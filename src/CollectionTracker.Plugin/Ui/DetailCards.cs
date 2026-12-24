@@ -14,6 +14,14 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 {
     private readonly Task<UseReader> uses = Task.Run(() => new UseReader(data, catalog.Origins, EmbeddedSources.LoadFishing()) { Company = () => character.Company }); // ready before the first page, without holding the game
 
+    /// <summary>R-1472: what the first pages would wait for; only the game's data, never what the character has.</summary>
+    public void Prepare()
+    {
+        Task.WaitAll(uses, links);
+        _ = (spots.Value, projects.Value, outfitsOf.Value, mapLevels.Value);
+        states.Prepare();
+    }
+
     /// <summary>Not <see cref="GameDataCatalog.ItemTabs"/>: a fish that unlocks a minion is there under the minion.</summary>
     private readonly Dictionary<uint, uint> fishLines = catalog.Fish.Items.Where(f => Fishing.IsLogged(f.Key)).GroupBy(f => f.Value, f => f.Key).ToDictionary(f => f.Key, f => f.First());
 

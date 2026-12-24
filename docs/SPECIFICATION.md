@@ -2953,7 +2953,7 @@ Demande de l'utilisateur du 2026-12-24.
 
 - **R-1445** La fenêtre des fiches et celle des quêtes ont dans leur barre de titre quatre boutons, J, E, D et F (japonais, anglais, allemand, français). Celui de la langue du client est choisi à l'ouverture. Un clic affiche la fiche dans cette langue : titre, textes du jeu, catégories et libellés du plugin. Les infobulles d'objet dessinées par le jeu restent dans la langue du client.
 - **R-1446** Le choix est ponctuel et n'est pas enregistré. Il reste tant qu'on passe d'une fiche à une autre, et revient à la langue du client quand la fenêtre est fermée. La liste de la fenêtre principale ne change pas de langue.
-- **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte ; une seule autre langue est gardée en mémoire. Si la lecture échoue, le choix revient à la langue du client.
+- **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte. Les langues lues sont gardées (R-1471). Si la lecture échoue, le choix revient à la langue du client.
 - **R-1448** Les réglages « Divulgâcher » valent dans toutes les langues : les noms des zones cachées sont aussi retirés des textes d'une autre langue.
 - **R-1449** Changer de langue ne change pas le contenu d'une fiche : ce qui s'obtient dans une zone est ce que trouve la langue du client, car le texte des sources n'est pas aussi précis dans toutes les langues.
 
@@ -2973,3 +2973,12 @@ Demande de l'utilisateur du 2026-12-24. Remplace le panneau de droite de l'ongle
 - **R-1462** Deux boutons, « Pièces » et « Sources ». Le choix reste d'une tenue à l'autre et n'est pas enregistré.
 - **R-1463** Les pièces sont un tableau : nom, emplacement, où elle est. Le nom est vert (obtenue), jaune (à ranger, ou dans une autre tenue) ou rouge (manquante) ; une pièce qui ne compte pas n'a pas de couleur. Un clic ouvre la fiche de la pièce. L'étoile de souhait est au bout de la ligne, aux conditions de R-303.
 - **R-1464** Tout lien vers une tenue ouvre sa fiche : souhaits, recommandations, quêtes, zones, événements, étapes. Depuis une autre fiche, le retour y ramène.
+
+## F157 — Changer de langue sans ralentir le jeu
+
+Demande de l'utilisateur du 2026-12-24 : le jeu se figeait à chaque changement de langue.
+
+- **R-1470** Une langue ne refait pas le catalogue : les fiches se servent de celui du client, par identifiant, et des feuilles de l'autre langue sans rouvrir les fichiers du jeu. Le graphe des quêtes retient les quêtes requises au lieu de les recalculer.
+- **R-1473** Les noms que le catalogue garde en texte (zones, personnages, quêtes, instances…) sont remplacés par ceux de l'autre langue. Quand la ligne porte un identifiant, son nom est celui de la même ligne de la feuille. Sinon, il est cherché par son texte : le texte entier d'abord, puis chaque partie d'un texte composé. Un texte déjà dans l'autre langue, inconnu, ou un nombre, reste tel quel. Les liens gardent leur nom : ils mènent à la fenêtre principale. Les noms cachés le sont après ce remplacement (R-1448).
+- **R-1471** Une langue lue est gardée : y revenir est immédiat, même après avoir fermé la fiche. Une lecture commencée se termine et sert plus tard, même si un autre choix a été fait. Une seule lecture à la fois : la suivante commence quand la précédente est finie, et seulement pour le dernier choix. Cinq minutes après le retour à la langue du client, les autres langues sont libérées.
+- **R-1472** La fiche ne change de langue qu'une fois tout ce dont une page a besoin préparé en arrière-plan : le premier affichage n'attend aucune lecture en cours.

@@ -46,11 +46,15 @@ public sealed class F154Tests
     {
         var sheets = Make();
         sheets.Choose(Language.English);
+        sheets.Choose(Language.Japanese);
         sheets.Choose(Language.German);
+        Assert.Equal([Language.English], read); // one at a time
+        readings[Language.English].SetResult("anglais"); // too late to be shown
+        sheets.Update();
+        Assert.Equal(("client", 0), (sheets.Current, sheets.Version));
         readings[Language.German].SetResult("allemand");
         sheets.Update();
-        readings[Language.English].SetResult("anglais"); // too late
-        sheets.Update();
+        Assert.Equal([Language.English, Language.German], read);
         Assert.Equal((Language.German, "allemand", 1), (sheets.Chosen, sheets.Current, sheets.Version));
     }
 
@@ -75,9 +79,9 @@ public sealed class F154Tests
         sheets.Choose(Language.German);
         readings[Language.German].SetResult("allemand");
         sheets.Update();
-        sheets.Choose(Language.English); // was not kept
-        Assert.Equal([Language.English, Language.German, Language.English], read);
-        Assert.Equal("allemand", sheets.Current);
+        sheets.Choose(Language.English); // R-1471: kept
+        Assert.Equal([Language.English, Language.German], read);
+        Assert.Equal("anglais", sheets.Current);
     }
 
     [Fact]
@@ -107,9 +111,8 @@ public sealed class F154Tests
         sheets.Update();
         Assert.Equal((Language.French, "client", 0), (sheets.Chosen, sheets.Current, sheets.Version));
         sheets.Choose(Language.English);
-        Assert.Equal(2, read.Count); // nothing was kept
-        readings[Language.English].SetResult("anglais");
-        sheets.Update();
+        Assert.Single(read); // R-1471: what was begun is used
+        Assert.Equal("anglais", sheets.Current);
         sheets.Reset();
         Assert.Equal((Language.French, "client", 2), (sheets.Chosen, sheets.Current, sheets.Version));
     }
@@ -132,7 +135,8 @@ public sealed class F154Tests
             }
         }
 
-        sheets.Update();
+        sheets.Update(); // what was being read
+        sheets.Update(); // what was chosen last
         return sheets.Current == sheets.Chosen.ToString() && sheets.Chosen == ((choices ?? []).Select(c => c % 5 == 4 ? Language.French : (Language)(c % 5)).LastOrDefault(Language.French));
     }
 }

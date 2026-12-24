@@ -41,6 +41,9 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     private readonly Lazy<List<DutyRow>> duties = new(() => [.. new[] { catalog.Dungeons, catalog.Trials, catalog.Raids }.SelectMany(c => c.Details.Values)]);
 
+    /// <summary>R-1472.</summary>
+    public void Prepare() => _ = (followed.Value, unlockedBy.Value, rollsFrom.Value, duties.Value);
+
     public OutfitView? Outfits { get; init; }
 
     /// <summary>R-1425: an item or an outfit that is only for the other gender, while the settings leave them out.</summary>

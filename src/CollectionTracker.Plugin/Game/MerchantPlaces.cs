@@ -14,7 +14,7 @@ internal sealed class MerchantPlaces
     private readonly IDataManager data;
     private readonly Dictionary<uint, (Map Map, float X, float Z)> places = [];
     private readonly Dictionary<uint, uint> merchantOf = [];
-    private readonly Dictionary<uint, (string Name, string? Zone, QuestPlace? Place)?> known = [];
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<uint, (string Name, string? Zone, QuestPlace? Place)?> known = []; // R-1470: the other languages ask it from elsewhere
     private readonly ILookup<uint, uint> shopsOf;
 
     /// <param name="keepers">R-1080: a person → the shops that no sheet gives.</param>

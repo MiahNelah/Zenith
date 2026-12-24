@@ -34,6 +34,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly SearchNames names;
     private readonly MainWindow mainWindow;
     private readonly ConfigWindow configWindow;
+    private readonly IFramework framework;
+    private readonly Core.Localization.SheetLanguage<LanguageSheets> sheetLanguage;
     private readonly NativeUi nativeUi;
 
     public Plugin(
@@ -115,7 +117,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = names.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
         var craftState = new CraftState(player, unlocks); // F67
-        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client);
+        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Core.Localization.Phrases? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
         var parts = Parts(data, catalog, metadata);
         var (outfitView, spoilers) = (parts.Outfits, parts.Spoilers);
         notifier.Counts = outfitView.Counts; // R-1121
@@ -147,7 +149,10 @@ public sealed class Plugin : IAsyncDalamudPlugin
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
         });
-        nativeUi = new NativeUi(native, new Core.Localization.SheetLanguage<LanguageSheets>(L.Language, new LanguageSheets(native, null), language => Task.Run(() => InLanguage(language)))); // F28, F154
+        sheetLanguage = new Core.Localization.SheetLanguage<LanguageSheets>(L.Language, new LanguageSheets(native, null), language => Task.Run(() => InLanguage(language))); // F154
+        nativeUi = new NativeUi(native, sheetLanguage); // F28
+        this.framework = framework;
+        framework.Update += UpdateLanguage;
 
         LanguageSheets InLanguage(Core.Localization.Language language) // R-1447
         {
@@ -158,7 +163,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             try
             {
                 var sheets = new LanguageData(data, L.Of(language));
-                var made = new LanguageSheets(Parts(sheets, GameDataCatalog.Load(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix), parts).Fill(native), texts);
+                var told = Parts(sheets, catalog, EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix), parts, PhraseReader.Load(data, sheets, catalog.Events)); // R-1470
+                told.Prepare(); // R-1472
+                var made = new LanguageSheets(told.Fill(native), texts);
                 log.Information("The sheets are ready in {Language} after {Elapsed} ms.", language, since.ElapsedMilliseconds);
                 return made;
             }
@@ -187,11 +194,15 @@ public sealed class Plugin : IAsyncDalamudPlugin
         commands.AddHandler(CommandAlias, new CommandInfo(OnCommand) { ShowInHelp = false });
     }
 
+    /// <summary>R-1471: also without any window, to let go of the languages.</summary>
+    private void UpdateLanguage(IFramework _) => sheetLanguage.Update();
+
     /// <summary>F28: KamiToolKit is initialized here, as its documentation requires.</summary>
     public Task LoadAsync(CancellationToken cancellationToken) => nativeUi.InitializeAsync(pluginInterface);
 
     public async ValueTask DisposeAsync()
     {
+        framework.Update -= UpdateLanguage;
         commands.RemoveHandler(CommandAlias);
         commands.RemoveHandler(CommandName);
         try

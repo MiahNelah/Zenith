@@ -13,19 +13,26 @@ public static class SheetLanguages
     ];
 }
 
-/// <summary>Spec F154: the language of the sheets, chosen for a while. Used from one thread; only the reading is elsewhere.</summary>
+/// <summary>Specs F154, F157: the language of the sheets, chosen for a while. Used from one thread; only the reading is elsewhere.</summary>
 /// <typeparam name="T">What shows the sheets in a language.</typeparam>
 public sealed class SheetLanguage<T>
     where T : class
 {
+    /// <summary>R-1471.</summary>
+    public static readonly TimeSpan Kept = TimeSpan.FromMinutes(5);
+
     private readonly Language client;
     private readonly T own;
     private readonly Func<Language, Task<T>> load;
+    private readonly TimeProvider time;
+    private readonly Dictionary<Language, T> known = []; // R-1471
+    private (Language Language, Task<T> Task)? reading; // one at a time
+    private long since; // back to the client's language
 
     /// <param name="own">In the client's language.</param>
-    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load)
+    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load, TimeProvider? time = null)
     {
-        (this.client, this.own, this.load) = (client, own, load);
+        (this.client, this.own, this.load, this.time) = (client, own, load, time ?? TimeProvider.System);
         (Chosen, Current) = (client, own);
     }
 
@@ -39,9 +46,6 @@ public sealed class SheetLanguage<T>
 
     public bool IsClient => ReferenceEquals(Current, own);
 
-    private (Language Language, Task<T> Task)? reading;
-    private (Language Language, T Sheets)? kept; // R-1447: one other language at most
-
     public void Choose(Language language)
     {
         if (language == Chosen)
@@ -50,18 +54,18 @@ public sealed class SheetLanguage<T>
         }
 
         Chosen = language;
-        reading = null; // the former choice does not count any more
         if (language == client)
         {
+            since = time.GetTimestamp();
             Show(own);
         }
-        else if (kept is { } known && known.Language == language)
+        else if (known.TryGetValue(language, out var sheets))
         {
-            Show(known.Sheets);
+            Show(sheets);
         }
         else
         {
-            reading = (language, load(language));
+            reading ??= (language, load(language));
         }
     }
 
@@ -74,32 +78,45 @@ public sealed class SheetLanguage<T>
         }
     }
 
-    /// <summary>At every update of a window: shows what has been read since.</summary>
+    /// <summary>At every update of the game: shows what has been read since, reads what was chosen meanwhile, lets go of what is not used any more.</summary>
     /// <returns>The error of a reading that failed, once.</returns>
     public Exception? Update()
     {
-        if (reading is not { Task.IsCompleted: true } done)
+        if (reading is { Task.IsCompleted: true } done)
         {
-            return null;
+            reading = null;
+            if (done.Task.IsCompletedSuccessfully)
+            {
+                known[done.Language] = done.Task.Result;
+            }
+            else if (done.Language == Chosen)
+            {
+                Chosen = client;
+                since = time.GetTimestamp();
+                Show(own);
+                return done.Task.Exception?.GetBaseException() ?? new OperationCanceledException();
+            }
         }
 
-        reading = null;
-        if (done.Task.IsCompletedSuccessfully)
+        if (Chosen == client)
         {
-            kept = (done.Language, done.Task.Result);
-            Show(done.Task.Result);
-            return null;
+            if (known.Count > 0 && time.GetElapsedTime(since) >= Kept)
+            {
+                known.Clear();
+            }
+        }
+        else if (known.TryGetValue(Chosen, out var sheets))
+        {
+            Show(sheets);
+        }
+        else
+        {
+            reading ??= (Chosen, load(Chosen));
         }
 
-        Chosen = client;
-        Show(own);
-        return done.Task.Exception?.GetBaseException() ?? new OperationCanceledException();
+        return null;
     }
 
     /// <summary>R-1446: no sheet is open any more.</summary>
-    public void Reset()
-    {
-        Choose(client);
-        kept = null;
-    }
+    public void Reset() => Choose(client);
 }

@@ -16,10 +16,11 @@ internal sealed class LanguageParts
 {
     private readonly Func<NativeSources, NativeSources> fill;
     private readonly Func<uint, AreaLines?> linesOf; // R-1449
+    private readonly Action prepare;
 
     public LanguageParts(
         IDataManager data, GameDataCatalog catalog, Core.Sources.SourceMetadata metadata, IReadOnlyDictionary<string, IReadOnlyDictionary<uint, string>> patches,
-        Configuration config, UiContext ui, OwnershipTracker tracker, CollectibleTracker collectibles, EpicProgress epic, CraftState craftState, ISeStringEvaluator evaluator, IPluginLog log, LanguageParts? client = null)
+        Configuration config, UiContext ui, OwnershipTracker tracker, CollectibleTracker collectibles, EpicProgress epic, CraftState craftState, ISeStringEvaluator evaluator, IPluginLog log, LanguageParts? client = null, Core.Localization.Phrases? phrases = null)
     {
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
@@ -220,26 +221,29 @@ internal sealed class LanguageParts
         questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut }; // F58
         var details = new DetailCards(data, catalog, questCards, craftState) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
+        ChainView? Chained(ChainView? view) => phrases is null ? view : phrases.Chain(view);
+        IReadOnlyList<QuestInfoRow> Said(IReadOnlyList<QuestInfoRow> rows) => phrases?.Rows(rows) ?? rows; // R-1473: before what is hidden
         linesOf = details.AreaLinesOf;
+        prepare = details.Prepare;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
         fill = sources => sources with
         {
             Outfits = outfitView,
             Tabs = ordered,
             Spoilers = spoilers, // F92
-            Chain = id => spoilers.Chain(Core.Collectibles.Quests.Chain(
-                catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone)), // R-565
-            QuestCard = id => spoilers.Card(id, questCards.For(id)) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
-            Details = page => page is { Kind: InfoKind.Outfit, Part: not (int)Core.Overview.OutfitPart.Sources } ? details.For(page) /* R-934: an outfit that is shown shows its pieces */ : QuestTints.Apply(page.Kind == InfoKind.Sources ? Core.Overview.Spoilers.WithoutSomeMasked(spoilers.Page(details.For(page))) /* R-1337 */ : details.OmitsHidden(page) ? Core.Overview.Spoilers.WithoutMasked(spoilers.Page(details.For(page))) : spoilers.Page(details.For(page)), !config.QuestStateText), // R-1297
+            Chain = id => spoilers.Chain(Chained(Core.Collectibles.Quests.Chain(
+                catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone))), // R-565
+            QuestCard = id => spoilers.Card(id, phrases is null ? questCards.For(id) : phrases.Card(questCards.For(id))) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
+            Details = page => page is { Kind: InfoKind.Outfit, Part: not (int)Core.Overview.OutfitPart.Sources } ? Said(details.For(page)) /* R-934: an outfit that is shown shows its pieces */ : QuestTints.Apply(page.Kind == InfoKind.Sources ? Core.Overview.Spoilers.WithoutSomeMasked(spoilers.Page(Said(details.For(page)))) /* R-1337 */ : details.OmitsHidden(page) ? Core.Overview.Spoilers.WithoutMasked(spoilers.Page(Said(details.For(page)))) : spoilers.Page(Said(details.For(page))), !config.QuestStateText), // R-1297
             PageOf = details.PageOf, // R-736
-            ButtonsOf = details.ButtonsOf, // R-740, R-751
+            ButtonsOf = page => phrases is null ? details.ButtonsOf(page) : [.. details.ButtonsOf(page).Select(b => b with { Label = phrases.Of(b.Label) })], // R-740, R-751
             TabOf = questCards.TabOf, // R-725, R-770
-            Title = details.Title, // R-770
+            Title = page => details.Title(page) is { } title ? phrases is null ? title : title with { Name = phrases.Title(page, title.Name) } : null, // R-770
             RollOf = details.RollOf, // R-1435
-            TextOf = page => details.TextOf(page) is { } told && spoilers.Page([told with { Inside = page }])[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339
+            TextOf = page => details.TextOf(page) is { } told && spoilers.Page(Said([told with { Inside = page }]))[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339
             CardOf = image => cards.GetValueOrDefault(image - Ui.Native.PreviewAddon.FirstCard), // R-800
             RecipeFor = details.RecipeFor, // R-792
-            Fixed = page => QuestTints.Apply(spoilers.Page(details.Fixed(page)), !config.QuestStateText && page.Kind != InfoKind.Event), // R-774, R-1370: « En cours » stays in words
+            Fixed = page => QuestTints.Apply(spoilers.Page(Said(details.Fixed(page))), !config.QuestStateText && page.Kind != InfoKind.Event), // R-774, R-1370: « En cours » stays in words
             HoursOf = details.HoursOf, // R-1137
             UnlockVersion = StateVersion,
         };
@@ -251,6 +255,9 @@ internal sealed class LanguageParts
     public IReadOnlyList<CollectibleTab> Tabs { get; }
 
     public SpoilerGuard Spoilers { get; }
+
+    /// <summary>R-1472: waits until the first page has all it needs. Not on the game's thread.</summary>
+    public void Prepare() => prepare();
 
     /// <summary>What the windows show, in this language.</summary>
     public NativeSources Fill(NativeSources sources) => fill(sources);
