@@ -2867,3 +2867,11 @@ Demandes de l'utilisateur le 2026-12-24.
 - **R-1381** Tant que Ctrl, Alt ou Maj est enfoncé, le nom en tête d'une fiche est suivi de son identifiant dans le jeu : « [Item 21800] », « [Mount 45] » ; quand la fiche est celle d'autre chose que l'objet montré, les deux. Vaut pour la fenêtre des détails, celle des quêtes et le détail d'une tenue. Les touches sont seulement lues.
 - **R-1382** Les sources d'une tenue ont la même présentation que celles d'un objet : une section par façon, avec ses colonnes. Un vendeur a son nom, son lieu dans l'infobulle, puis le prix de toute la tenue en icônes et en nombres : l'infobulle d'une icône nomme la monnaie, un clic ouvre sa fiche. Quatre monnaies au plus ; au-delà le prix n'est pas dit. L'emporte sur R-990, R-994 et R-1362 pour la présentation.
 - **R-1383** Ce que disent les textes de la communauté mène à sa page comme ailleurs (R-1336) : événement, quête, mission, vendeur. Une boutique en ligne n'est dite qu'une fois, sur la ligne « Obtention », comme toute source qui ne dit que le nom de sa catégorie.
+
+## F144 — De la coiffeuse mirage au bahut personnel
+
+Demande de l'utilisateur le 2026-12-24 (« en faisant attention aux doublons bien sûr »).
+
+- **R-1390** Les recommandations ont une rubrique « À passer de la coiffeuse au bahut » : chaque objet posé seul dans la coiffeuse et que le bahut accepte, une ligne par objet, avec la tenue dont il est une pièce s'il y en a une.
+- **R-1391** Un objet de la coiffeuse déjà dans le bahut est un doublon : il est dans « Peut être retiré », pas dans cette rubrique. Une pièce enregistrée dans une tenue de la coiffeuse n'est pas proposée : il faudrait défaire la tenue.
+- **R-1392** Rien n'est conseillé tant que la coiffeuse ou le bahut n'a pas été lu : un doublon ne pourrait pas être vu. La coiffeuse est un des lieux examinés, réglable comme les autres, activé au départ.

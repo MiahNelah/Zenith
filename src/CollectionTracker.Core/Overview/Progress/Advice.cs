@@ -14,6 +14,9 @@ public enum AdviceKind : byte
     /// <summary>R-1240.</summary>
     DoQuest,
     StoreArmoire,
+
+    /// <summary>R-1390.</summary>
+    MoveToArmoire,
     StoreDresser,
     Dispose,
 }
@@ -26,6 +29,9 @@ public enum AdviceSource : byte
     Equipped,
     Saddlebag,
     Retainers,
+
+    /// <summary>R-1390: examined on its own, only for what the armoire takes.</summary>
+    Dresser,
 }
 
 /// <summary>R-404: a way to get rid of an item.</summary>
@@ -92,7 +98,7 @@ public static class Advisor
     /// <summary>R-407: the sources examined by default.</summary>
     public static readonly IReadOnlySet<AdviceSource> DefaultSources = new HashSet<AdviceSource>
     {
-        AdviceSource.Bags, AdviceSource.Armory, AdviceSource.Saddlebag, AdviceSource.Retainers,
+        AdviceSource.Bags, AdviceSource.Armory, AdviceSource.Saddlebag, AdviceSource.Retainers, AdviceSource.Dresser,
     };
 
     /// <summary>R-406: the ownership source an examined source is read from, for the unread warning.</summary>
@@ -100,6 +106,7 @@ public static class Advisor
     {
         AdviceSource.Saddlebag => OwnershipSource.Saddlebag,
         AdviceSource.Retainers => OwnershipSource.Retainers,
+        AdviceSource.Dresser => OwnershipSource.Dresser,
         _ => null,
     };
 
@@ -127,7 +134,7 @@ public static class Advisor
         var included = input.Included ?? DefaultSources;
         var advices = new List<Advice>();
         var skipGear = input.SkipRetainerGear;
-        foreach (var item in Enum.GetValues<AdviceSource>().Where(included.Contains).SelectMany(source => ItemsOf(holdings, source, skipGear)).Distinct())
+        foreach (var item in Enum.GetValues<AdviceSource>().Where(s => s != AdviceSource.Dresser && included.Contains(s)).SelectMany(source => ItemsOf(holdings, source, skipGear)).Distinct())
         {
             if (input.SkipGearsetItems && holdings.Gearsets.Contains(item))
             {
@@ -173,6 +180,16 @@ public static class Advisor
 
             var advances = kind is AdviceKind.CompleteOutfit or AdviceKind.StoreArmoire && occurrences.Any(o => Completes(o.Set)); // R-412
             advices.Add(new Advice(item, kind, locations, [], shown, kind == AdviceKind.Dispose ? Disposals(input.FactsOf(item)) : []) { Advances = advances });
+        }
+
+        if (included.Contains(AdviceSource.Dresser) && !holdings.UnknownSources.Contains(OwnershipSource.Dresser) && !holdings.UnknownSources.Contains(OwnershipSource.Armoire)) // R-1392
+        {
+            foreach (var item in holdings.Dresser.Where(armoire.Contains))
+            {
+                var set = piecesOf.GetValueOrDefault(item)?.Select(o => o.Set).OrderByDescending(OwnedPieces).ThenBy(s => s.Set.SetId).Select(s => new AdviceSet(s.Set.SetId, s.Set.Name, OwnedPieces(s), s.Total)).FirstOrDefault();
+                var kept = holdings.Armoire.Contains(item); // R-1391
+                advices.Add(new Advice(item, kept ? AdviceKind.Dispose : AdviceKind.MoveToArmoire, [AdviceSource.Dresser], [], set, kept ? Disposals(input.FactsOf(item)) : []));
+            }
         }
 
         return [.. advices
@@ -230,7 +247,7 @@ public static class Advisor
     };
 
     private static IReadOnlyList<AdviceSource> Locations(OwnershipSnapshot holdings, uint item, IReadOnlySet<AdviceSource> included, bool skipRetainerGear)
-        => [.. Enum.GetValues<AdviceSource>().Where(source => included.Contains(source) && ItemsOf(holdings, source, skipRetainerGear).Contains(item))];
+        => [.. Enum.GetValues<AdviceSource>().Where(source => source != AdviceSource.Dresser && included.Contains(source) && ItemsOf(holdings, source, skipRetainerGear).Contains(item))];
 
     /// <summary>R-414.</summary>
     private static IReadOnlyList<string> RetainerNames(OwnershipSnapshot holdings, uint item, bool skipGear)
@@ -308,6 +325,7 @@ public static class AdviceRows
         AdviceKind.CompleteOutfit => Text.AdviceCompleteOutfit,
         AdviceKind.DoQuest => Text.AdviceDoQuest,
         AdviceKind.StoreArmoire => Text.AdviceStoreArmoire,
+        AdviceKind.MoveToArmoire => Text.AdviceMoveToArmoire,
         AdviceKind.StoreDresser => Text.AdviceStoreDresser,
         _ => Text.AdviceDispose,
     };
@@ -326,6 +344,7 @@ public static class AdviceRows
         AdviceSource.Armory => Text.SourceArmory,
         AdviceSource.Equipped => Text.SourceEquipped,
         AdviceSource.Saddlebag => Text.SourceSaddlebag,
+        AdviceSource.Dresser => Text.SourceDresser,
         _ => Text.SourceRetainers,
     };
 

@@ -79,6 +79,9 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool AdviceRetainers { get; set; } = true;
 
+    /// <summary>R-1392.</summary>
+    public bool AdviceDresser { get; set; } = true;
+
     /// <summary>R-408: leave out the items of the saved gearsets (off by default).</summary>
     public bool AdviceSkipGearsets { get; set; }
 
@@ -91,6 +94,7 @@ public sealed class Configuration : IPluginConfiguration
         Core.Overview.AdviceSource.Armory => AdviceArmory,
         Core.Overview.AdviceSource.Equipped => AdviceEquipped,
         Core.Overview.AdviceSource.Saddlebag => AdviceSaddlebag,
+        Core.Overview.AdviceSource.Dresser => AdviceDresser,
         _ => AdviceRetainers,
     };
 
@@ -102,6 +106,7 @@ public sealed class Configuration : IPluginConfiguration
             case Core.Overview.AdviceSource.Armory: AdviceArmory = on; break;
             case Core.Overview.AdviceSource.Equipped: AdviceEquipped = on; break;
             case Core.Overview.AdviceSource.Saddlebag: AdviceSaddlebag = on; break;
+            case Core.Overview.AdviceSource.Dresser: AdviceDresser = on; break;
             default: AdviceRetainers = on; break;
         }
     }

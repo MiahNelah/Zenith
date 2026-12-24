@@ -269,7 +269,7 @@ public sealed class AdviceSourceTests
     public void Equipped_items_are_ignored_by_default()
     {
         Assert.DoesNotContain(AdviceSource.Equipped, Advisor.DefaultSources);
-        Assert.Equal(4, Advisor.DefaultSources.Count);
+        Assert.Equal(5, Advisor.DefaultSources.Count); // R-1392: the dresser too
         Assert.DoesNotContain(AdviceData.Build(Spread, unlocks: id => id == 5 ? [AdviceData.Target(false)] : []), a => a.ItemId == 5);
     }
 

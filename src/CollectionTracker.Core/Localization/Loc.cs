@@ -659,6 +659,7 @@ public enum Text
     AdviceLearn,
     AdviceCompleteOutfit,
     AdviceStoreArmoire,
+    AdviceMoveToArmoire,
     AdviceStoreDresser,
     AdviceDoQuest,
     AdviceDispose,
@@ -1481,6 +1482,7 @@ public static class Loc
         [Text.TabAdvice] = ["Recommendations", "Recommandations", "Empfehlungen", "おすすめ"], // F39
         [Text.AdviceLearn] = ["To learn", "À apprendre", "Zu erlernen", "習得できる"],
         [Text.AdviceCompleteOutfit] = ["Completes an outfit", "Complète une tenue", "Vervollständigt ein Set", "装備一式が揃う"],
+        [Text.AdviceMoveToArmoire] = ["To move from the dresser to the armoire", "À passer de la coiffeuse au bahut", "Von der Kommode ins Kostbarkeitenkabinett", "ミラージュドレッサーから愛蔵品キャビネットへ"], // R-1390
         [Text.AdviceStoreArmoire] = ["To store in the armoire", "À ranger au bahut personnel", "Ins Kostbarkeitenkabinett", "愛蔵品キャビネットへ"],
         [Text.AdviceDoQuest] = ["Quests giving what an outfit lacks", "Quêtes donnant tout ce qui manque à une tenue", "Aufträge, die ein Outfit vervollständigen", "衣装の不足分がそろうクエスト"],
         [Text.AdviceStoreDresser] = ["To store in the glamour dresser", "À ranger dans la coiffeuse mirage", "In die Projektionskommode", "ミラージュドレッサーへ"],
