@@ -34,6 +34,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
     private readonly TextNode label;
     private readonly IconImageNode icon;
     private readonly GlyphNode glyph; // R-1354
+    private readonly CardSymbolNode symbol; // R-1357
     private readonly TextNode quantity;
     private readonly TextNode value;
     private readonly TextNode state;
@@ -57,6 +58,8 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         icon.AttachNode(this);
         glyph = new GlyphNode { IsVisible = false };
         glyph.AttachNode(this);
+        symbol = new CardSymbolNode { IsVisible = false };
+        symbol.AttachNode(this);
         quantity = Add(AlignmentType.Right); // R-707
         value = Add(AlignmentType.Left);
         state = Add(AlignmentType.Right);
@@ -127,6 +130,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         }
 
         glyph.Show(itemData.Glyph);
+        symbol.Show(itemData.Symbol);
         besideValue.TextColor = Colour(itemData.Beside); // R-864
         if (itemData.Beside is { Icon: not 0 } beside)
         {
@@ -297,12 +301,14 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
             x += LabelWidth + 4f;
         }
 
-        if (row is { Icon: not 0 } or { Glyph: not 0 })
+        if (row is { Icon: not 0 } or { Glyph: not 0 } or { Symbol: not 0 })
         {
             icon.Position = new Vector2(x, (Height - side) / 2f);
             icon.Size = new Vector2(side, side);
             glyph.Position = icon.Position;
             glyph.Size = icon.Size;
+            symbol.Position = icon.Position;
+            symbol.Size = icon.Size;
             x += Side + 6f;
         }
 
@@ -361,6 +367,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         Keep(label, parts.Label);
         Keep(icon, parts.Icon);
         Keep(glyph, row is { Glyph: not 0, IsHeader: false, Cells: null });
+        Keep(symbol, row is { Symbol: not 0, IsHeader: false, Cells: null });
         Keep(quantity, parts.Quantity);
         Keep(value, parts.Value);
         Keep(state, parts.State); // R-771

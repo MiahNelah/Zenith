@@ -38,7 +38,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
     private readonly TextNode restoration;
     private readonly List<(TextNode Node, int Cell)> cells = []; // R-900, created when needed
     private readonly List<(SimpleImageNode Node, int Cell, Vector2 At)> answers = []; // R-915, created when needed
-    private readonly List<(IconImageNode Icon, GlyphNode Glyph, ItemZoneNode Zone, ListColumn? Column, float X, float Width)> pictures = []; // R-1352, created when needed
+    private readonly List<(IconImageNode Icon, GlyphNode Glyph, CardSymbolNode Symbol, ItemZoneNode Zone, ListColumn? Column, float X, float Width)> pictures = []; // R-1352, created when needed
     private readonly CircleButtonNode open;
     private readonly CategoryTextNode category;
     private Vector4? nameColor; // R-1172: the usual one
@@ -447,24 +447,29 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             image.AttachNode(this);
             var glyph = new GlyphNode(); // R-1354
             glyph.AttachNode(this);
+            var symbol = new CardSymbolNode(); // R-1357
+            symbol.AttachNode(this);
             var zone = new ItemZoneNode { Target = RowTarget, Click = () => (ItemData is { } row ? ClickOf(row) : null)?.Invoke(), Position = QuestInfoRowNode.Away }; // over the line, which it stands for
             zone.AttachNode(this);
-            pictures.Add((image, glyph, zone, column, x, width));
+            pictures.Add((image, glyph, symbol, zone, column, x, width));
         }
 
-        pictures[index] = (pictures[index].Icon, pictures[index].Glyph, pictures[index].Zone, column, x, width);
+        pictures[index] = pictures[index] with { Column = column, X = x, Width = width };
     }
 
     /// <summary>R-1352: the icon of a cell, and the tooltip of the game over the whole cell; moved away rather than hidden (R-870).</summary>
     private void ShowPictures(ItemRow row)
     {
         var side = Height - 4f;
-        foreach (var (image, glyph, zone, column, x, width) in pictures)
+        foreach (var (image, glyph, symbol, zone, column, x, width) in pictures)
         {
             var picture = row.IsHeader || row.Masked ? null : column?.Pictures?.GetValueOrDefault(row.Id);
             glyph.Show(picture?.Glyph ?? 0);
             glyph.Size = new Vector2(side, side);
             glyph.Position = picture is { Glyph: not 0 } ? new Vector2(x, 2f) : QuestInfoRowNode.Away;
+            symbol.Show(picture?.Symbol ?? 0);
+            symbol.Size = new Vector2(side, side);
+            symbol.Position = picture is { Symbol: not 0 } ? new Vector2(x, 2f) : QuestInfoRowNode.Away;
             image.Position = picture is { Icon: not 0 } ? new Vector2(x, 2f) : QuestInfoRowNode.Away;
             if (picture is { Icon: not 0 })
             {

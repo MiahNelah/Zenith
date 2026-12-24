@@ -78,6 +78,10 @@ public static class Cards
             FacetBuilder.TypeFacet,
             Text.FacetType,
             [.. all.Where(c => NameOf(c) is not null).DistinctBy(c => c.TypeId).OrderBy(c => c.TypeId).Select(c => new FacetOption(Key(c), NameOf(c)!))],
-            all.ToDictionary(c => c.Id, c => (IReadOnlyList<string>)(NameOf(c) is null ? [] : [Key(c)]))) { Shown = true };
+            all.ToDictionary(c => c.Id, c => (IReadOnlyList<string>)(NameOf(c) is null ? [] : [Key(c)])))
+        {
+            Shown = true,
+            Pictures = all.Where(c => Symbol(c) is not null).ToDictionary(c => c.Id, c => new CellPicture(0) { Symbol = (uint)Symbol(c)!.Value }), // R-1357
+        };
     }
 }

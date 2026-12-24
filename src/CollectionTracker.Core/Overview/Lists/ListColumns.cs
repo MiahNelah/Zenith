@@ -1,3 +1,4 @@
+using CollectionTracker.Core.Collectibles;
 using CollectionTracker.Core.Localization;
 
 namespace CollectionTracker.Core.Overview;
@@ -56,6 +57,9 @@ public sealed record CellPicture(uint Icon, uint Action = 0)
 {
     /// <summary>R-1354: a symbol of the game's font instead of an icon, 0 for none.</summary>
     public uint Glyph { get; init; }
+
+    /// <summary>R-1357: where a symbol is in the game's drawing of a card (<see cref="Cards.Symbol"/>), 0 for none.</summary>
+    public uint Symbol { get; init; }
 }
 
 public readonly record struct PlacedColumn(ListColumn Column, float X, float Width);

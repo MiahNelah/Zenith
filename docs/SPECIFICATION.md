@@ -2815,3 +2815,9 @@ Demandes de l'utilisateur le 2026-12-23.
 - **R-1354** L'attaque auto d'une bête qui n'est pas d'un élément (contondant, perforant, tranchant, magie) a le symbole de la police du jeu devant son nom, dans la liste et dans la fiche.
 - **R-1355** Masquées au départ, toujours proposées dans le choix des colonnes : Source et Détail des bêtes et des cartes de Triple Triade, Catégorie et Détail des hauts faits, Rouleau abîmé des rouleaux d'orchestrion.
 - **R-1356** Une carte de Triple Triade sans type est « Normale », dans la liste, le filtre, le regroupement et la fiche.
+
+## F139 — Listes et fiches, demandes du 23 au soir
+
+Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
+
+- **R-1357** Le type d'une carte de Triple Triade a son symbole (celui que le jeu dessine sur la carte) devant son nom, dans la liste et en tête de la fiche. « Normale » n'a pas de symbole.

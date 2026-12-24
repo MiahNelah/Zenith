@@ -215,7 +215,7 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
                 break;
             case CollectibleKind.TripleTriadCard when CardOf(id) is { } card:
                 Add(Text.FacetRarity, new string('★', card.Stars));
-                Add(Text.FacetType, card.TypeId == 0 ? L.T(Text.CardNormal) : Cards.TypeOf(card));
+                Add(Text.FacetType, card.TypeId == 0 ? L.T(Text.CardNormal) : Cards.TypeOf(card), r => r with { Symbol = (uint)(Cards.Symbol(card) ?? 0) }); // R-1357
                 break;
             case CollectibleKind.PortraitFrame:
                 Add(Text.ColumnCategory, data.GetExcelSheet<BannerFrame>().GetRowOrDefault(id)?.Category.ValueNullable?.Name.ExtractText());
