@@ -33,6 +33,25 @@ public static class ToldRows
             language);
     }
 
+    /// <summary>R-1375: the only source of a line, short enough for the top of its page; null when it needs its table.</summary>
+    /// <param name="category">That of the source, in English, and in words.</param>
+    /// <param name="line">With the whole text as its value.</param>
+    public static QuestInfoRow? Obtained((string Key, string Name) category, QuestInfoRow line, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(line);
+        var text = line.Value.Trim();
+        if (text.Length > LongText || PartsOf(text) is not { Second.Length: 0, Third.Length: 0 })
+        {
+            return null;
+        }
+
+        var name = category.Name.Trim();
+        var told = Sources.SourceCategories.Comparer.Equals(category.Key, "Other") && text.Length > 0 ? text
+            : text.Length == 0 || text.Equals(name, StringComparison.OrdinalIgnoreCase) ? name
+            : name.Length == 0 ? text : $"{name} ({text})";
+        return told.Length == 0 ? null : line with { Label = Loc.Get(language, Text.ColumnObtained), Value = told };
+    }
+
     /// <summary>R-1343.</summary>
     public static (QuestInfoRow? Phrase, IReadOnlyList<QuestInfoRow> Others) Apart(IReadOnlyList<QuestInfoRow> rows)
     {

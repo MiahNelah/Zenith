@@ -77,6 +77,16 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             .Select(w => new QuestInfoRow(L.T(Text.ColumnObtained), w.Text) { Quest = w.Quest, Icon = w.Icon });
     }
 
+    /// <summary>R-1375: the only source of a line without item, null when it has a section.</summary>
+    private QuestInfoRow? Obtained(IReadOnlyList<ToldSource> told)
+        => told is [var only] ? ToldRows.Obtained((only.Source.Category, Labels.Category(only.Source.Category)), LineOf(only), L.Language) : null;
+
+    private IEnumerable<QuestInfoRow> ObtainedOf(InfoTarget line)
+        => HasTold(line) && states.Told(line.Tab, line.Id)?.Sources is { Count: > 0 } sources && Obtained(links.GetAwaiter().GetResult().Of(line.Tab, line.Id, sources, []).Told) is { } row ? [row] : [];
+
+    private QuestInfoRow LineOf(ToldSource source)
+        => new(string.Empty, source.Source.Label.Trim()) { Place = source.Source.Place, ItemId = source.Item, Icon = source.Item == 0 ? 0 : Single(source.Item)?.Icon ?? 0, Quest = source.Quest, Inside = source.Quest == 0 ? source.Inside : null };
+
     private static bool IsQuest(Origin way) => way.Kind == OriginKind.Quest && way.Quest != 0;
 
     /// <summary>R-1322: every way to get something, then what its collection says besides.</summary>
@@ -89,12 +99,13 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         }
 
         var (found, told) = links.GetAwaiter().GetResult().Of(line!.Tab, line.Id, sources, ways);
+        told = item.Id == 0 && Obtained(told) is not null ? [] : told; // R-1375
         var rows = new List<QuestInfoRow>(Origins.Rows(item, [.. ways, .. found.Where(f => !ways.Any(w => SheetSources.Same(f, w)) && !(item.Id == 0 && IsQuest(f)))], DutyState, L.Language));
         foreach (var group in told.GroupBy(t => t.Source.Category, Core.Sources.SourceCategories.Comparer))
         {
             var title = Core.Sources.SourceCategories.Comparer.Equals(group.Key, "Other") ? L.T(Text.ColumnObtained) : Labels.Category(group.Key); // "Other" says nothing
             var lines = group.Where(t => !string.IsNullOrWhiteSpace(t.Source.Label)).ToList();
-            rows.AddRange(ToldRows.Of(title, group.Key, [.. lines.Select(t => new QuestInfoRow(string.Empty, t.Source.Label.Trim()) { Place = t.Source.Place, ItemId = t.Item, Icon = t.Item == 0 ? 0 : Single(t.Item)?.Icon ?? 0, Quest = t.Quest, Inside = t.Quest == 0 ? t.Inside : null })], L.Language));
+            rows.AddRange(ToldRows.Of(title, group.Key, [.. lines.Select(LineOf)], L.Language));
             if (lines.Count == 0)
             {
                 rows[^1] = new QuestInfoRow(string.Empty, rows[^1].Label);
@@ -193,7 +204,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Prizes => GameOf(target.Id) is { } game ? KeeperOf(game) : [], // R-1151
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Fixed(sector, catalog.Voyages, L.Language) : [],
         InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Fixed(shown.Line, shown.Run, DateOnly.FromDateTime(DateTime.UtcNow), L.Language) : [],
-        InfoKind.Sources => [.. sheets.Facts(target), .. QuestsOf(target)], // R-1300, R-1346
+        InfoKind.Sources => [.. sheets.Facts(target), .. QuestsOf(target), .. ObtainedOf(target)], // R-1300, R-1346, R-1375
         _ => [],
     };
 

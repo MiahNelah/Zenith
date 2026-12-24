@@ -293,7 +293,8 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     }
 
     /// <summary>R-774, R-802: the rows that stay, the list of places, the buttons, then the category.</summary>
-    private void Arrange(InfoListNode top, InfoListNode scrolled, TabBarNode shownBar, InfoListNode rest, QuestInfoRow? told, QuestInfoRow? phrase, bool pictured, float rows, InfoPlan moving, bool buttons, bool below, bool searched)
+    /// <param name="before">R-1376: the height of the lines of the page that are above the picture, 0 when it is above them.</param>
+    private void Arrange(InfoListNode top, InfoListNode scrolled, TabBarNode shownBar, InfoListNode rest, QuestInfoRow? told, QuestInfoRow? phrase, bool pictured, float before, float rows, InfoPlan moving, bool buttons, bool below, bool searched)
     {
         static void Place(NodeBase node, Vector2 position, Vector2 size)
         {
@@ -313,7 +314,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         var (first, second) = (Deep(inset, told), Deep(wayInset, phrase)); // R-1324, R-1343
         var deep = first + second;
         var extent = picture?.Extent ?? PictureNode.ImageSize;
-        var share = pictured ? Math.Clamp((ContentSize.Y - y - deep - rows - (3 * Gap)) / extent.Y, 0.4f, 1f) : 0f; // R-1325: smaller under a long text
+        var share = pictured ? Math.Clamp((ContentSize.Y - y - deep - rows - before - (3 * Gap)) / extent.Y, 0.4f, 1f) : 0f; // R-1325: smaller under a long text
         var image = pictured ? (extent.Y * share) + Gap : 0f;
         var shares = InfoPages.Shares(ContentSize.Y - y - deep - image - (buttons ? Bar + Gap : 0f) - (searched ? Bar + Gap : 0f) - Gap, rows, moving.Total, below);
         top.IsVisible = shares.Fixed > 0f;
@@ -345,6 +346,13 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             }
         }
 
+        if (before > 0f)
+        {
+            var high = Math.Max(InfoHeights.Row, Math.Min(before, ContentSize.Y - y - image - Gap));
+            Place(rest, ContentStartPosition + new Vector2(0f, y), new Vector2(ContentSize.X, high));
+            y += high + Gap;
+        }
+
         if (picture is not null)
         {
             picture.IsVisible = pictured;
@@ -369,7 +377,10 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             }
         }
 
-        Place(rest, ContentStartPosition + new Vector2(0f, y), ContentSize - new Vector2(0f, y));
+        if (before <= 0f)
+        {
+            Place(rest, ContentStartPosition + new Vector2(0f, y), ContentSize - new Vector2(0f, y));
+        }
     }
 
     /// <summary>R-1191: the map takes the place of the list.</summary>
@@ -446,7 +457,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         var below = buttons.Count == 0 ? rows.Count > 0 || !pictured : on is not null;
         var moving = stays.Where(r => r.Scrolls).ToList();
         var still = stays.Where(r => !r.Scrolls).ToList();
-        Arrange(head, places, bar, list, told, phrase, pictured, InfoHeights.Plan(still).Total, InfoHeights.Plan(moving), buttons.Count > 0, below, searched);
+        Arrange(head, places, bar, list, told, phrase, pictured, portrait == 0 || rows.Count == 0 ? 0f : InfoHeights.Plan(list.Fit(rows)).Total /* R-1376 */, InfoHeights.Plan(still).Total, InfoHeights.Plan(moving), buttons.Count > 0, below, searched);
         ShowBar(bar, buttons, on);
         head.Show(still, anotherTarget, true);
         places.Show(moving, anotherTarget, true);

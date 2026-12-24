@@ -2859,3 +2859,5 @@ Demande de l'utilisateur le 2026-12-24.
 Demandes de l'utilisateur le 2026-12-24.
 
 - **R-1374** Ce qui reste en tête d'une fiche de collection n'élargit plus la fenêtre (R-1335) : un nom trop long y est coupé par « … », son texte entier dans l'infobulle.
+- **R-1375** Une ligne de collection sans objet dont la seule source ne dit qu'un lieu ou un nom l'a en tête, sur la ligne « Obtention » : la catégorie, puis le texte entre parenthèses quand il dit autre chose. Pas de section pour elle. Une source avec un vendeur, un prix ou une phrase garde son tableau.
+- **R-1376** L'image d'une coiffure est toujours en dernier dans sa fiche, sous les sources s'il y en a.
