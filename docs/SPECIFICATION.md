@@ -2919,3 +2919,4 @@ Demande de l'utilisateur notée le 2026-12-23 : suivre le bestiaire d'A Realm Re
 Demandes de l'utilisateur du 2026-12-24.
 
 - **R-1420** Dans la fiche d'une instance, un titre « Récompenses » précède le nombre d'objets obtenus et les listes d'objets, dans chaque page.
+- **R-1421** Dans les fiches d'Eurêka et de Bozja, la page « Lots » s'appelle « ALEAs » : ce sont eux qui donnent tout ce qu'elle montre. Les autres contenus gardent « Lots ».

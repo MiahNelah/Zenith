@@ -130,6 +130,6 @@ public sealed class F116Tests
     {
         Assert.Equal(["n", "b", ""], Areas.Sections("n", [("a", []), ("b", [new QuestInfoRow("", "x")])]).Select(r => r.Label));
         Assert.False(InfoPages.Useful(Areas.Sections("n", [("a", [])])));
-        Assert.Equal(7, Enum.GetValues<AreaPage>().Select(Areas.LabelOf).Distinct().Count());
+        Assert.Equal(7, Enum.GetValues<AreaPage>().Select(p => Areas.LabelOf(p)).Distinct().Count());
     }
 }

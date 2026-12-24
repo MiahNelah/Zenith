@@ -635,7 +635,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             case InfoKind.Leve:
                 return [.. Enum.GetValues<LevePage>().Select(p => Button((int)p, L.T(p == LevePage.Delivery ? Text.LeveDelivery : Text.InfoRewards), target with { Part = (int)p }))]; // R-790
             case InfoKind.Area:
-                return [.. (AreaOf(target) is { } place ? areas.PagesOf(place) : []).Select(p => Button((int)p, L.T(Areas.LabelOf(p)), p == AreaPage.Spots ? SpotsFrom(target) : target with { Part = (int)p }, p == AreaPage.Goods && AreaOf(target) is { } area ? areas.Sells(area) : null))]; // R-1183, R-1200
+                return [.. (AreaOf(target) is { } place ? areas.PagesOf(place) : []).Select(p => Button((int)p, L.T(Areas.LabelOf(p, AreaOf(target)?.Group)), p == AreaPage.Spots ? SpotsFrom(target) : target with { Part = (int)p }, p == AreaPage.Goods && AreaOf(target) is { } area ? areas.Sells(area) : null))]; // R-1183, R-1200
             case InfoKind.Monster or InfoKind.AetherCurrent or InfoKind.HuntingLog:
                 return InfoPages.Useful(For(SpotsFrom(target))) ? [Button(0, L.T(Text.PageDetails), target), Button(1, L.T(Text.PageSpots), SpotsFrom(target))] : []; // R-1230
             case InfoKind.Merchant:

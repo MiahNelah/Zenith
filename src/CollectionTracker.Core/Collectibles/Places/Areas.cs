@@ -196,11 +196,11 @@ public static class Areas
         return [new QuestInfoRow(name) { IsHeader = true }, .. sections.Where(s => s.Rows.Count > 0).SelectMany(s => s.Title.Length == 0 ? s.Rows : s.Rows.Prepend(new QuestInfoRow(s.Title) { IsHeader = true }))];
     }
 
-    public static Text LabelOf(AreaPage page) => page switch
+    public static Text LabelOf(AreaPage page, string? group = null) => page switch
     {
         AreaPage.Collections => Text.AreaCollections,
         AreaPage.Goods => Text.PageGoods,
-        AreaPage.Prizes => Text.PagePrizes,
+        AreaPage.Prizes => group is Eureka or Bozja ? Text.TabFates : Text.PagePrizes, // R-1421
         AreaPage.Gathering => Text.OriginGathering,
         AreaPage.Quests => Text.TabQuests,
         AreaPage.Spots => Text.PageSpots,

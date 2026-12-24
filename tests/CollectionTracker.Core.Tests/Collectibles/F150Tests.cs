@@ -26,4 +26,15 @@ public sealed class F150Tests
     [Trait("Spec", "R-1420")]
     [Trait("Category", "Adversarial")]
     public void Nothing_to_win_has_no_title() => Assert.Single(Loot.Rows("x", [new(0, [], [1])], _ => null, _ => null, Language.French));
+
+    [Fact]
+    [Trait("Spec", "R-1421")]
+    [Trait("Category", "Adversarial")]
+    public void The_prizes_of_eureka_and_bozja_are_their_fates()
+    {
+        Assert.All(new[] { Areas.Eureka, Areas.Bozja }, g => Assert.Equal(Text.TabFates, Areas.LabelOf(AreaPage.Prizes, g)));
+        Assert.Equal(Text.PagePrizes, Areas.LabelOf(AreaPage.Prizes, Areas.Diadem));
+        Assert.Equal(Text.PagePrizes, Areas.LabelOf(AreaPage.Prizes, null));
+        Assert.Equal(Text.PageGoods, Areas.LabelOf(AreaPage.Goods, Areas.Eureka));
+    }
 }
