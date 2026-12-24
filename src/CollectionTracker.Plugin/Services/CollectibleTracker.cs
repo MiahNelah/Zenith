@@ -152,6 +152,7 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Title] = ReadTitles(),
             [CollectibleKind.Fish] = ReadFish(), // F43, R-464
             [CollectibleKind.Vista] = Read(CollectibleKind.Vista, data.GetExcelSheet<Adventure>(), unlocks.IsAdventureComplete), // R-466
+            [CollectibleKind.Memento] = Read(CollectibleKind.Memento, data.GetExcelSheet<McGuffin>(), unlocks.IsMcGuffinUnlocked), // R-1411
             [CollectibleKind.HuntingLog] = ReadLogs(), // R-1416
             [CollectibleKind.AetherCurrent] = AetherCurrents.Obtained(catalog.Currents, ReadCurrent), // R-1407
             [CollectibleKind.Barding] = Read(CollectibleKind.Barding, data.GetExcelSheet<BuddyEquip>(), unlocks.IsBuddyEquipUnlocked), // R-472

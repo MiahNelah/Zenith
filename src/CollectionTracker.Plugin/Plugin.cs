@@ -294,7 +294,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Tab(CollectibleKind.Fate, catalog.Fates.Sources, catalog.Fates.Patches, null, catalog.Fates.Facets), // F65
             Tab(CollectibleKind.Monster, catalog.Monsters.Sources, catalog.Monsters.Patches, null, catalog.Monsters.Facets), // F74
             Tab(CollectibleKind.Npc, catalog.Npcs.Sources, catalog.Npcs.Patches, null, catalog.Npcs.Facets), // F108
-            Tab(CollectibleKind.KeyItem, catalog.KeyItems.Sources, catalog.KeyItems.Patches), // F148
+            Tab(CollectibleKind.Memento, Core.Sources.SourceMetadata.Empty, new Dictionary<uint, string>()), // F148
             .. Areas.Kinds.Select(k => Tab(k, catalog.Areas[k].Sources, catalog.Areas[k].Patches, null, catalog.Areas[k].Facets)), // F116
             .. MiscItems.Kinds.Select(k => Tab(k, catalog.Misc[k].Sources, new Dictionary<uint, string>(), null, k == CollectibleKind.Gardening ? [.. catalog.Misc[k].Facets, Harvest()] : catalog.Misc[k].Facets)), // F68, R-1363
         ];

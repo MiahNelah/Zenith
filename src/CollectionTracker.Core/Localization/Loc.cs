@@ -849,8 +849,7 @@ public enum Text
     VoyageAirship,
     TabHuntingLog,
     HuntSlain,
-    TabKeyItems,
-    KeyItemNoQuest,
+    TabMementos,
     TabCurrents,
     CurrentsField,
     CurrentName,
@@ -1673,8 +1672,7 @@ public static class Loc
         [Text.TabEvents] = ["Events", "Événements", "Events", "イベント"],
         [Text.TabHuntingLog] = ["Hunting log", "Bestiaire", "Bestiarium", "討伐手帳"], // F149
         [Text.HuntSlain] = ["Slain", "Tués", "Erlegt", "討伐数"],
-        [Text.TabKeyItems] = ["Key items", "Objets précieux", "Wichtige Gegenstände", "だいじなもの"], // F148
-        [Text.KeyItemNoQuest] = ["Without quest", "Sans quête", "Ohne Auftrag", "クエストなし"],
+        [Text.TabMementos] = ["Collection", "Objets précieux", "Kuriositäten", "コレクション"], // F148
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gebiet", "フィールド"],
         [Text.CurrentName] = ["Current {0}", "Vent {0}", "Quelle {0}", "風脈{0}"],

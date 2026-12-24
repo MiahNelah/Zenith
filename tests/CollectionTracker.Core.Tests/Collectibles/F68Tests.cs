@@ -120,7 +120,7 @@ public sealed class F68Tests
     [Trait("Spec", "R-724")]
     public void Information_tabs_close_the_default_order()
         => Assert.Equal(
-            ["SideContent", "Voyage", "Event", "Fate", "Monster", "Npc", "KeyItem", "Material", "Consumable", "Furnishing", "Materia", "Dye", "Gardening", "Vessel", "Misc"],
+            ["SideContent", "Voyage", "Event", "Fate", "Monster", "Npc", "Material", "Consumable", "Furnishing", "Materia", "Dye", "Gardening", "Vessel", "Misc"],
             SubTabs.Leaders(Sections.DefaultOrder).SkipWhile(s => !Sections.IsInformation(s)));
 
     [Fact]

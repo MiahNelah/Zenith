@@ -74,11 +74,6 @@ internal sealed class SpoilerGuard(IDataManager data, GameDataCatalog catalog, C
             return false;
         }
 
-        if (tab.Kind == CollectibleKind.KeyItem && catalog.KeyItems.Quests.TryGetValue(id, out var lender) && HidesQuest(lender))
-        {
-            return true; // R-1412
-        }
-
         var item = tab.ItemOf(id);
         var activity = tab.Kind == CollectibleKind.Quest || Duties.IsDuty(tab.Kind);
         var locked = activity && tracker.AvailableTest(tab.Kind)?.Invoke(id) == false

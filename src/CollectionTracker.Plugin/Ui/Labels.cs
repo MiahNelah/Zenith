@@ -119,7 +119,7 @@ internal static class Labels
         CollectibleKind.Armour => Text.TabArmour,
         CollectibleKind.Craft => Text.TabCraft,
         CollectibleKind.Voyage => Text.TabVoyages,
-        CollectibleKind.KeyItem => Text.TabKeyItems,
+        CollectibleKind.Memento => Text.TabMementos,
         CollectibleKind.HuntingLog => Text.TabHuntingLog,
         CollectibleKind.AetherCurrent => Text.TabCurrents,
         CollectibleKind.Event => Text.TabEvents,

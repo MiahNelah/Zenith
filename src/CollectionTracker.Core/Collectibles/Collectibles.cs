@@ -102,7 +102,7 @@ public enum CollectibleKind : byte
     AetherCurrent,
 
     /// <summary>F148.</summary>
-    KeyItem,
+    Memento,
 
     /// <summary>F149.</summary>
     HuntingLog,

@@ -277,7 +277,7 @@ public sealed class Configuration : IPluginConfiguration
         CollectibleKind.Armour => Armours,
         CollectibleKind.Craft => Crafts,
         CollectibleKind.Fate => Fates,
-        _ when kind is CollectibleKind.HuntingLog or CollectibleKind.AetherCurrent or CollectibleKind.KeyItem or CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SideContent || Areas.Kinds.Contains(kind) || MiscItems.Kinds.Contains(kind) => ItemsOf(kind),
+        _ when kind is CollectibleKind.HuntingLog or CollectibleKind.AetherCurrent or CollectibleKind.Memento or CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SideContent || Areas.Kinds.Contains(kind) || MiscItems.Kinds.Contains(kind) => ItemsOf(kind),
         _ => Cards,
     };
 }

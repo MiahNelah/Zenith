@@ -23,7 +23,7 @@ public static class Fates
     public const string LootFacet = "loot";
 
     /// <summary>R-697, R-721: the game tells nothing about a FATE once done; an item of no collection has nothing to obtain.</summary>
-    public static bool HasState(CollectibleKind kind) => kind is not (CollectibleKind.KeyItem or CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Fate or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SoulCrystal or CollectibleKind.Diadem or CollectibleKind.Firmament or CollectibleKind.IslandSanctuary) && !Areas.Kinds.Contains(kind) && !MiscItems.Kinds.Contains(kind);
+    public static bool HasState(CollectibleKind kind) => kind is not (CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Fate or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SoulCrystal or CollectibleKind.Diadem or CollectibleKind.Firmament or CollectibleKind.IslandSanctuary) && !Areas.Kinds.Contains(kind) && !MiscItems.Kinds.Contains(kind);
 
     public static FateCatalog Build(IEnumerable<FateRow> fates, Language language)
     {

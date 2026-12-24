@@ -2900,11 +2900,10 @@ Demande de l'utilisateur notée le 2026-12-23 : un onglet, une ligne par carte, 
 
 ## F148 — Objets précieux
 
-Demande de l'utilisateur notée le 2026-12-23 : un onglet pour les objets précieux.
+Demande de l'utilisateur notée le 2026-12-23 : un onglet pour les objets précieux. Une première version listait à tort les objets-clefs des quêtes (`EventItem`) : dans le jeu, « Objets précieux » est le menu des souvenirs (« Collection » en anglais).
 
-- **R-1410** Onglet d'information « Objets précieux » (nom du jeu), après les PNJ : les lignes nommées de `EventItem`, une seule pour les objets de même nom et de même quête, par rubrique du journal puis dans l'ordre du jeu. Colonnes : rubrique du journal (« Sans quête » sinon) et quête ; extension, icône et recherche comme ailleurs. Rien à suivre : le jeu les reprend.
-- **R-1411** La fiche donne la quête, cliquable, et la description du jeu.
-- **R-1412** Un objet dont la quête est masquée par « Ne pas révéler » est masqué aussi. Une quête absente du journal n'est pas citée.
+- **R-1410** Onglet suivi « Objets précieux » : les lignes nommées de `McGuffin`, dans l'ordre du menu du jeu, avec leur icône. Il compte dans l'avancement global.
+- **R-1411** L'état vient de `IUnlockState.IsMcGuffinUnlocked`. Le jeu ne dit pas d'où vient un objet : aucune source n'est inventée.
 
 ## F149 — Bestiaire
 
