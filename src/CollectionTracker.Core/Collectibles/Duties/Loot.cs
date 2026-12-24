@@ -159,6 +159,7 @@ public static class Loot
             return rows;
         }
 
+        rows.Add(new QuestInfoRow(Loc.Get(language, Text.InfoRewards)) { IsHeader = true }); // R-1420
         AddCount(rows, items.Values.Concat(items.Values.SelectMany(i => i.Contents)), language); // R-698
         IEnumerable<LootItem> Named(IEnumerable<uint> ids) => Sorted(ids.Distinct().Where(items.ContainsKey).Select(i => items[i]));
         if (part is null && Parts(groups, itemOf).Count == 0) // R-752

@@ -2913,3 +2913,9 @@ Demande de l'utilisateur notée le 2026-12-23 : suivre le bestiaire d'A Realm Re
 - **R-1416** Une page est faite quand le personnage a dépassé son rang, ou quand, à ce rang, chaque cible a son compte. Un rang impossible ne dit rien. Une page faite le reste (cache F17).
 - **R-1417** La fiche donne la classe, le rang, et un tableau des cibles : monstre (cliquable), tués sur demandés, lieu ; sans personnage, seulement le nombre demandé. Une page « Lieux » montre sur la carte les endroits connus de ces monstres dans la zone demandée, cochés une fois le compte atteint.
 - **R-1418** La lecture passe par `GameStateReader` : `MonsterNoteManager` (instance, rang et comptes), lecture seule, ajoutée à la liste permise pour cette demande.
+
+## F150 — Retouches des fiches et des cartes
+
+Demandes de l'utilisateur du 2026-12-24.
+
+- **R-1420** Dans la fiche d'une instance, un titre « Récompenses » précède le nombre d'objets obtenus et les listes d'objets, dans chaque page.

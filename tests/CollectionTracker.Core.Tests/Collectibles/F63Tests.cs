@@ -54,14 +54,14 @@ public sealed class F63Tests
     public void The_window_names_the_duty_its_progress_and_each_fight()
     {
         var rows = F63Data.Rows(F63Data.Build()[4], id => F63Data.Item(id, id switch { 11 => RowStatus.Owned, 12 or 20 => RowStatus.Missing, _ => null }));
-        Assert.Equal(["Sastasha", "Boss 1 : Boss 101", "Boss 2 : Boss 102", "Coffres du parcours", "Ailleurs dans l'instance"], rows.Where(r => r.IsHeader).Select(r => r.Label));
-        Assert.Equal(("Obtenus", "1 / 3"), (rows[1].Label, rows[1].Value));
+        Assert.Equal(["Sastasha", "Récompenses", "Boss 1 : Boss 101", "Boss 2 : Boss 102", "Coffres du parcours", "Ailleurs dans l'instance"], rows.Where(r => r.IsHeader).Select(r => r.Label));
+        Assert.Equal(("Obtenus", "1 / 3"), (rows[2].Label, rows[2].Value)); // R-1420
     }
 
     [Fact]
     [Trait("Spec", "R-680")]
     public void A_single_fight_has_no_section()
-        => Assert.Equal(["Sastasha"], F63Data.Rows(F63Data.Build()[9]).Where(r => r.IsHeader).Select(r => r.Label));
+        => Assert.Equal(["Sastasha", "Récompenses"], F63Data.Rows(F63Data.Build()[9]).Where(r => r.IsHeader).Select(r => r.Label));
 
     [Fact]
     [Trait("Spec", "R-681")]
@@ -113,7 +113,7 @@ public sealed class F63AdversarialTests
     public void Nameless_items_leave_no_empty_part()
     {
         var rows = F63Data.Rows(F63Data.Build()[4], id => id == 30 ? F63Data.Item(30) : null);
-        Assert.Equal(["Sastasha"], rows.Where(r => r.IsHeader).Select(r => r.Label));
+        Assert.Equal(["Sastasha", "Récompenses"], rows.Where(r => r.IsHeader).Select(r => r.Label));
         Assert.DoesNotContain(rows, r => r.Label == "Obtenus"); // nothing followed
     }
 
@@ -125,7 +125,7 @@ public sealed class F63AdversarialTests
     [Fact]
     [Trait("Spec", "R-680")]
     public void An_item_given_twice_counts_once()
-        => Assert.Equal("1 / 1", F63Data.Rows([new LootGroup(0, [], [5, 5]), new LootGroup(1, [], [5])], id => F63Data.Item(id, RowStatus.Owned))[1].Value);
+        => Assert.Equal("1 / 1", F63Data.Rows([new LootGroup(0, [], [5, 5]), new LootGroup(1, [], [5])], id => F63Data.Item(id, RowStatus.Owned))[2].Value);
 
     [Theory]
     [Trait("Spec", "R-682")]
@@ -155,5 +155,5 @@ public sealed class F63AdversarialTests
     [Fact]
     [Trait("Spec", "R-680")]
     public void A_boss_without_a_name_keeps_its_rank()
-        => Assert.Equal(["x", "Boss 1 : A", "Boss 3"], Loot.Rows("x", [new LootGroup(0, [6], [2]), new LootGroup(2, [7], [1])], id => id == 6 ? "a" : " ", id => F63Data.Item(id), Language.French).Where(r => r.IsHeader).Select(r => r.Label));
+        => Assert.Equal(["x", "Récompenses", "Boss 1 : A", "Boss 3"], Loot.Rows("x", [new LootGroup(0, [6], [2]), new LootGroup(2, [7], [1])], id => id == 6 ? "a" : " ", id => F63Data.Item(id), Language.French).Where(r => r.IsHeader).Select(r => r.Label));
 }

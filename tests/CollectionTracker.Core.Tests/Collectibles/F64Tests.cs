@@ -127,7 +127,7 @@ public sealed class F64Tests
         var rows = F63Data.Rows([new LootGroup(0, [], [5, 6])], id => id == 5 ? Coffer(F63Data.Item(6, RowStatus.Owned), F63Data.Item(7, RowStatus.Missing), F63Data.Item(8)) : F63Data.Item(6, RowStatus.Owned));
         var coffer = rows.Single(r => r.ItemId == 5);
         Assert.Equal((RowStatus.Available, "1 / 2", InfoKind.Container), (coffer.Status, coffer.StatusText, coffer.Inside!.Kind));
-        Assert.Equal("1 / 2", rows[1].Value); // item 6 is not counted twice
+        Assert.Equal("1 / 2", rows[2].Value); // item 6 is not counted twice
         Assert.Equal(["Objet 5", "Obtenus", "", "", ""], Loot.Contents(Coffer(F63Data.Item(6, RowStatus.Owned), F63Data.Item(7), F63Data.Item(8)), Language.French).Select(r => r.Label));
     }
 

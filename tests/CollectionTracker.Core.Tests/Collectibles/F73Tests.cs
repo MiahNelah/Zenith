@@ -19,8 +19,8 @@ public sealed class F73Tests
         var groups = F63Data.Build()[4];
         Assert.Equal([0, 1, Loot.Coffers, Loot.Elsewhere], Loot.Parts(groups, id => F63Data.Item(id)));
         Assert.Equal(["Boss 1", "Boss 2", "Coffres", "Ailleurs"], Loot.Parts(groups, id => F63Data.Item(id)).Select(p => Loot.PartLabel(p, Language.French)));
-        Assert.Equal(["# x", "# Boss 102", "Objet 20", "Objet 21"], Part(groups, 1));
-        Assert.Equal(["# x", "Objet 30"], Part(groups, Loot.Coffers));
+        Assert.Equal(["# x", "# Récompenses", "# Boss 102", "Objet 20", "Objet 21"], Part(groups, 1));
+        Assert.Equal(["# x", "# Récompenses", "Objet 30"], Part(groups, Loot.Coffers));
     }
 
     [Fact]
@@ -29,14 +29,14 @@ public sealed class F73Tests
     {
         LootGroup[] groups = [new(0, [7], [1, 2]), new(Loot.Elsewhere, [], [2, 3])];
         Assert.Empty(Loot.Parts(groups, id => F63Data.Item(id)));
-        Assert.Equal(["# x", "Objet 1", "Objet 2", "Objet 3"], Part(groups, null));
+        Assert.Equal(["# x", "# Récompenses", "Objet 1", "Objet 2", "Objet 3"], Part(groups, null));
         Assert.Empty(Loot.Parts([new LootGroup(Loot.Elsewhere, [], [2, 3])], id => F63Data.Item(id)));
     }
 
     [Fact]
     [Trait("Spec", "R-751")]
     public void The_count_is_that_of_the_whole_duty()
-        => Assert.Equal("1 / 2", Loot.Rows("x", [new(0, [], [1]), new(1, [], [2])], _ => null, id => F63Data.Item(id, id == 1 ? RowStatus.Owned : RowStatus.Missing), Language.French, 1)[1].Value);
+        => Assert.Equal("1 / 2", Loot.Rows("x", [new(0, [], [1]), new(1, [], [2])], _ => null, id => F63Data.Item(id, id == 1 ? RowStatus.Owned : RowStatus.Missing), Language.French, 1)[2].Value);
 
     [Fact]
     [Trait("Spec", "R-752")]
