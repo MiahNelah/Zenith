@@ -135,6 +135,13 @@ internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<Lang
         Refresh();
     }
 
+    /// <summary>R-1446.</summary>
+    protected override void OnHide(AtkUnitBase* addon)
+    {
+        base.OnHide(addon);
+        Closed?.Invoke();
+    }
+
     protected override void OnFinalize(AtkUnitBase* addon)
     {
         base.OnFinalize(addon);

@@ -10,57 +10,57 @@ namespace CollectionTracker.Ui.Native;
 /// <param name="Texts">Null for the client's language.</param>
 internal sealed record LanguageSheets(NativeSources Sources, L.Texts? Texts);
 
-/// <summary>R-1445: J, E, D and F in the title bar of a side window, before the way back.</summary>
+/// <summary>
+/// R-1445: J, E, D and F in the title bar of a side window, before the way back. Ordinary buttons, as that one:
+/// the tabs of the game do not answer to a click there.
+/// </summary>
 internal sealed class LanguageBar
 {
-    private const float Letter = 34f;
-    private const float Height = 26f;
+    private const float Letter = 42f;
+    private const float Height = 28f;
     private const float Beside = 33f + 28f + 12f; // the cross and the way back
 
-    private readonly TabBarNode bar;
+    private readonly List<(Language Language, TextButtonNode Button)> buttons = [];
     private readonly SheetLanguage<LanguageSheets> language;
     private Language? told;
-    private bool telling; // the bar follows the choice, it does not make it
 
-    private LanguageBar(TabBarNode bar, SheetLanguage<LanguageSheets> language) => (this.bar, this.language) = (bar, language);
+    private LanguageBar(SheetLanguage<LanguageSheets> language) => this.language = language;
 
     /// <param name="frame">The node of the window's border.</param>
     /// <param name="width">That of the window.</param>
     public static LanguageBar In(NativeAddon addon, NodeBase? frame, float width, SheetLanguage<LanguageSheets> language)
     {
-        var node = new TabBarNode { Position = At(width), Size = new Vector2(Letter * SheetLanguages.Buttons.Count, Height) };
-        if (frame is WindowNode window)
-        {
-            node.AttachNode(window.HeaderContainerNode);
-        }
-        else
-        {
-            node.AttachNode(addon);
-        }
-
-        var made = new LanguageBar(node, language);
+        var made = new LanguageBar(language);
         foreach (var (choice, letter, name) in SheetLanguages.Buttons)
         {
-            node.AddTab(letter, () => made.Choose(choice), name);
+            var button = new TextButtonNode { Size = new Vector2(Letter, Height), String = letter, TextTooltip = name, OnClick = () => language.Choose(choice) };
+            if (frame is WindowNode window)
+            {
+                button.AttachNode(window.HeaderContainerNode);
+            }
+            else
+            {
+                button.AttachNode(addon);
+            }
+
+            made.buttons.Add((choice, button));
         }
 
+        made.Place(width);
         made.Refresh();
         return made;
     }
 
-    private static Vector2 At(float width) => new(width - Beside - (Letter * SheetLanguages.Buttons.Count), 6f);
-
-    private void Choose(Language choice)
+    /// <summary>R-1335.</summary>
+    public void Place(float width)
     {
-        if (!telling)
+        foreach (var (rank, (_, button)) in buttons.Index())
         {
-            language.Choose(choice);
+            button.Position = new Vector2(width - Beside - (Letter * (buttons.Count - rank)), 5f);
         }
     }
 
-    /// <summary>R-1335.</summary>
-    public void Place(float width) => bar.Position = At(width);
-
+    /// <summary>The chosen one is yellow.</summary>
     public void Refresh()
     {
         if (told == language.Chosen)
@@ -69,14 +69,9 @@ internal sealed class LanguageBar
         }
 
         told = language.Chosen;
-        telling = true;
-        try
+        foreach (var (choice, button) in buttons)
         {
-            bar.SelectTab(SheetLanguages.Buttons.First(b => b.Language == language.Chosen).Letter);
-        }
-        finally
-        {
-            telling = false;
+            button.TextColor = choice == told ? Labels.Yellow : Labels.White;
         }
     }
 }

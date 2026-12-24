@@ -151,12 +151,16 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
         LanguageSheets InLanguage(Core.Localization.Language language) // R-1447
         {
+            var since = System.Diagnostics.Stopwatch.StartNew();
+            log.Information("Reading the sheets in {Language}.", language);
             var texts = L.Make(language, EmbeddedSources.LoadCategoryNames);
             using var spoken = L.Enter(texts);
             try
             {
                 var sheets = new LanguageData(data, L.Of(language));
-                return new LanguageSheets(Parts(sheets, GameDataCatalog.Load(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix), parts).Fill(native), texts);
+                var made = new LanguageSheets(Parts(sheets, GameDataCatalog.Load(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix), parts).Fill(native), texts);
+                log.Information("The sheets are ready in {Language} after {Elapsed} ms.", language, since.ElapsedMilliseconds);
+                return made;
             }
             catch (Exception e)
             {
