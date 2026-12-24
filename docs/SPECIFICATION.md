@@ -2825,3 +2825,4 @@ Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
 - **R-1359** La fiche d'une coiffure montre son image sous la description, carrée, à la taille que le jeu fournit.
 - **R-1360** Rien de ce qui se porte (armes, outils, armures, accessoires) n'a la catégorie « Éthérolyse » : aucun de ces objets ne s'éthérolyse dans les données du jeu.
 - **R-1361** Un objet n'est éthérolysable (colonne, filtre, fiche) que si l'on connaît au moins un résultat. Cinq matériaux (Origan, Terreau noir, Sauge sclarée, Mauve des vents, Perlite) sont marqués ainsi par le jeu sans qu'aucun résultat ne soit connu.
+- **R-1362** Dans les sources d'une tenue, chaque monnaie d'un prix est à part, après le marchand : son icône, le total et son nom ; un clic mène à la fiche de cette monnaie, le reste de la ligne mène au marchand. Au-delà de deux monnaies, le prix n'est pas dit (R-994). Sans l'objet de la monnaie, le prix reste un texte.

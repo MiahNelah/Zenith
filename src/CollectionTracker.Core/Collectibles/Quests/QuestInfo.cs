@@ -131,6 +131,9 @@ public sealed record QuestInfoRow(string Label, string Value = "")
     /// <summary>R-1357: a symbol of the game's drawing of a card in the place of <see cref="Icon"/>, 0 for none.</summary>
     public uint Symbol { get; init; }
 
+    /// <summary>R-1362: what is paid, after <see cref="Value"/>; each part leads to its own page.</summary>
+    public IReadOnlyList<PriceTag> Paid { get; init; } = [];
+
     /// <summary>R-707: shown before <see cref="Value"/>, in a column; empty: an empty place, null: no column.</summary>
     public string? Quantity { get; init; }
 

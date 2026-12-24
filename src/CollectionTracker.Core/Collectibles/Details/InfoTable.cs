@@ -154,10 +154,13 @@ public static class InfoTable
 
     private static float TagWidth(PriceTag tag, Func<string, float> measure) => IconRoom + MathF.Ceiling(measure(tag.Count));
 
-    private static List<PriceTag> Aligned(IReadOnlyList<PriceTag> tags, Func<string, float> measure)
+    /// <summary>R-1170, R-1362: one after the other.</summary>
+    public static IReadOnlyList<PriceTag> Aligned(IReadOnlyList<PriceTag> tags, Func<string, float> measure, float start = 0f)
     {
+        ArgumentNullException.ThrowIfNull(tags);
+        ArgumentNullException.ThrowIfNull(measure);
         var placed = new List<PriceTag>();
-        var left = 0f;
+        var left = start;
         foreach (var tag in tags)
         {
             var width = TagWidth(tag, measure);

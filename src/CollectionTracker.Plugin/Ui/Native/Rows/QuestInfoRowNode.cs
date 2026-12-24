@@ -215,7 +215,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
     /// <summary>R-1170: each part of a price has its name and its page.</summary>
     private void ShowTags(QuestInfoRow row)
     {
-        PriceTag[] all = [.. (row.Cells ?? []).SelectMany(c => c.Tags)];
+        PriceTag[] all = [.. (row.Cells ?? []).SelectMany(c => c.Tags), .. row.Paid];
         while (tags.Count < all.Length)
         {
             var image = new IconImageNode { FitTexture = true, IsVisible = false };
@@ -243,9 +243,24 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         }
     }
 
-    private void ArrangeTags(IReadOnlyList<InfoCell> row, float side)
+    /// <summary>R-1362: the value takes what it needs, then come the parts of the price.</summary>
+    /// <returns>The width of the value.</returns>
+    private float PlacePaid(QuestInfoRow row, float x, float right, out IReadOnlyList<(PriceTag Tag, float At)> placed)
     {
-        var placed = row.SelectMany(c => c.Tags.Select(t => (Tag: t, At: Before + c.Left + t.Left))).ToList();
+        const float Least = 80f;
+        const float Space = 8f;
+        var measure = Measure ?? (text => text.Length * 8f);
+        var alone = InfoTable.Aligned(row.Paid, measure);
+        var needed = alone[^1].Left + alone[^1].Width;
+        var wide = row.Value.Length == 0 ? 0f : Math.Min(measure(row.Value) + 4f, Math.Max(Least, right - x - needed - Space));
+        var tags = InfoTable.Aligned(row.Paid, measure, wide == 0f ? x : x + wide + Space);
+        placed = [.. tags.Where(t => t.Left + Side < right).Select(t => (t with { Width = Math.Min(t.Width, right - t.Left) }, t.Left))];
+        return wide;
+    }
+
+    private void ArrangeTags(IReadOnlyList<InfoCell> row, float side, IReadOnlyList<(PriceTag Tag, float At)> paid)
+    {
+        var placed = row.SelectMany(c => c.Tags.Select(t => (Tag: t, At: Before + c.Left + t.Left))).Concat(paid).ToList();
         for (var i = 0; i < tags.Count; i++)
         {
             var (image, text, zone) = tags[i];
@@ -256,6 +271,11 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
                 image.Size = new Vector2(side, side);
                 text.Position = new Vector2(at + Side + 6f, 0f);
                 text.Size = new Vector2(Math.Max(1f, tag.Width - Side - 4f), Height);
+                if (paid.Count > 0)
+                {
+                    Write(text, tag.Count); // cut to its room
+                }
+
                 zone.Position = new Vector2(at, 0f);
                 zone.Size = new Vector2(tag.Width, Height);
             }
@@ -358,9 +378,11 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         }
 
         ArrangeCells(row?.Cells ?? [], side, top);
-        ArrangeTags(row?.Cells ?? [], side);
+        IReadOnlyList<(PriceTag Tag, float At)> paid = [];
+        var wide = row is { Paid.Count: > 0, IsHeader: false, Cells: null } ? PlacePaid(row, x, right, out paid) : Math.Max(40f, right - x);
+        ArrangeTags(row?.Cells ?? [], side, paid);
         value.Position = new Vector2(x, 0f);
-        value.Size = new Vector2(Math.Max(40f, right - x), Height);
+        value.Size = new Vector2(wide, Height);
         var parts = InfoParts.Of(row);
         Keep(title, parts.Title);
         Keep(line, parts.Title);

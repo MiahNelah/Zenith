@@ -50,6 +50,8 @@ public static partial class OutfitSources
     /// <summary>One way to get one piece. <see cref="Coffer"/>: R-1081. <see cref="Group"/>: the same for the ways that make one line.</summary>
     private sealed record Found(int Piece, OriginKind Kind, string Group, IReadOnlyList<(string Name, uint Count)> Costs, QuestInfoRow Row, uint Coffer)
     {
+        public IReadOnlyList<PriceTag> Paid { get; init; } = [];
+
         public bool Leads => Row.Quest != 0 || Row.Inside is not null || Row.Place is not null;
     }
 
@@ -70,7 +72,7 @@ public static partial class OutfitSources
             Quest = origin.Quest,
             Inside = seller ? origin.Seller ?? origin.Inside : origin.Inside, // R-1031
             Place = origin.Place,
-        }, origin.Coffer);
+        }, origin.Coffer) { Paid = origin.Paid };
     }
 
     /// <summary>R-991: each name once, with what leads the best.</summary>
@@ -94,6 +96,13 @@ public static partial class OutfitSources
         if (costs.Count == 0)
         {
             return new Way(best.Kind, [], best.Row);
+        }
+
+        // R-1362: each currency has its own page, when all of them are known.
+        var known = same.SelectMany(f => f.Paid).Where(p => p.Item != 0 && p.Name.Length > 0).DistinctBy(p => p.Name).ToDictionary(p => p.Name, StringComparer.Ordinal);
+        if (costs.Count <= MaxCurrencies && costs.TrueForAll(c => known.ContainsKey(c.Name)))
+        {
+            return new Way(best.Kind, [.. costs.Select(c => c.Count)], best.Row with { Icon = 0, Paid = [.. costs.Select(c => known[c.Name] with { Count = $"{QuestInfo.Number(c.Count, language)}x {c.Name}" })] });
         }
 
         var price = string.Join(" + ", costs.Select(c => c.Name.Length == 0 ? QuestInfo.Number(c.Count, language) : $"{QuestInfo.Number(c.Count, language)}x {c.Name}"));
