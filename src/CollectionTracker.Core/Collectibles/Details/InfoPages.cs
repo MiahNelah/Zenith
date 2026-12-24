@@ -39,7 +39,7 @@ public static class InfoPages
     {
         InfoKind.Item when hunt => spots ? [InfoPage.Sources, InfoPage.Rewards, InfoPage.Spots] : [InfoPage.Sources, InfoPage.Rewards], // R-1242, R-1270
         InfoKind.Item when MiscItems.KindOf(type) == CollectibleKind.Vessel => [], // R-1295: only how it is made
-        InfoKind.Item when spots && !coffer && MiscItems.HasSpots(type) => [InfoPage.Sources, InfoPage.Spots, .. Of(kind, type, coffer: coffer, grows: grows, worn: worn).Skip(1)], // R-1190, R-1290
+        InfoKind.Item when spots && !coffer && !worn && MiscItems.HasSpots(type) => [InfoPage.Sources, InfoPage.Spots, .. Of(kind, type, coffer: coffer, grows: grows, worn: worn).Skip(1)], // R-1190, R-1290, R-1377
         InfoKind.Fish when spots => [InfoPage.Spots, .. Of(kind, type)], // R-1231
         InfoKind.Fish => [InfoPage.Uses, InfoPage.Desynthesis, InfoPage.Reduction],
         InfoKind.Item =>

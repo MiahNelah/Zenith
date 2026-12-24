@@ -40,4 +40,14 @@ public sealed class F143Tests
     [Trait("Spec", "R-1375")]
     [Trait("Category", "Adversarial")]
     public bool It_always_says_something(string? text) => Obtained("Premium", "Boutique", text ?? string.Empty) is not { } row || row.Value.Trim().Length > 0;
+
+    [Property]
+    [Trait("Spec", "R-1377")]
+    [Trait("Category", "Adversarial")]
+    public bool Gear_has_no_places(byte type) => InfoPages.Of(InfoKind.Item, type, spots: true, worn: true).SequenceEqual(InfoPages.Of(InfoKind.Item, type, worn: true));
+
+    [Fact]
+    [Trait("Spec", "R-1377")]
+    [Trait("Category", "Adversarial")]
+    public void Anything_else_keeps_them() => Assert.Contains(InfoPage.Spots, InfoPages.Of(InfoKind.Item, 48, spots: true));
 }
