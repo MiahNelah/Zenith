@@ -320,7 +320,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
     private FooterLine? footer; // R-970
     private WarningPanel? warning;
     private CollectibleView? shownView;
-    private (string Search, int Filters, OwnershipFilter Ownership, ExpansionChoice Expansion, int Wishes, bool? Loaded, bool Coloured)? shownFilters;
+    private (string Search, int Filters, OwnershipFilter Ownership, ExpansionChoice Expansion, int Wishes, bool? Loaded, bool Coloured, int Notes)? shownFilters;
 
     private TabBarNode? categories; // R-512
 
@@ -524,7 +524,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         }
 
         var listLoaded = sources.Ui.SimulateUnread && tab.ListLoaded is not null ? false : tab.ListLoaded; // R-375
-        var filters = (search, tab.FilterVersion + (localVersion << 16), tab.Ownership, expansion, sources.Ui.WishlistVersion, listLoaded, ColouredStates);
+        var filters = (search, tab.FilterVersion + (localVersion << 16), tab.Ownership, expansion, sources.Ui.WishlistVersion, listLoaded, ColouredStates, tab.NoteVersion?.Invoke() ?? 0); // R-1364, R-1367: what a line tells of the other tabs
         if (ReferenceEquals(view, shownView) && filters == shownFilters && foldVersion == shownFolds && shownSpoilers == sources.Spoilers.Version)
         {
             return;
@@ -544,7 +544,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
             levels, // R-342
             tab.FacetsActive || tab.Listed is not null || only.Count > 0
                 ? id => (only.Count == 0 || only.Contains(id)) && tab.Listed?.Invoke(id) != false && (!tab.FacetsActive || Facets.Matches(tab.FacetList, tab.ChosenFacets, id)) // R-582
-                : null) { Extra = tab.Extra, TypeOf = tab.TypeOf, Cells = tab.RelicsShown ? [] : ChosenCells, CategoryName = Labels.Category, LabelOf = Labels.OfSource, SortBy = SortCell, SortDescending = tab.Descending }; // R-950, R-474, F53, R-641, R-900
+                : null) { Extra = tab.Extra, Complete = tab.Complete, TypeOf = tab.TypeOf, Cells = tab.RelicsShown ? [] : ChosenCells, CategoryName = Labels.Category, LabelOf = Labels.OfSource, SortBy = SortCell, SortDescending = tab.Descending }; // R-950, R-474, F53, R-641, R-900
         var rows = DisplayRows.Items(view, tab.Query(only.Count > 0 ? string.Empty : search), Labels.Describe, L.Language, options);
         var kept = rows; // R-961
         if (tab.RelicsShown)

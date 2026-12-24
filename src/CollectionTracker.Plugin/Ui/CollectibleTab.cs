@@ -54,6 +54,12 @@ internal sealed class CollectibleTab
     /// <summary>R-826: a text after the sources of a line, null for none.</summary>
     public Func<uint, string?>? Note { get; init; }
 
+    /// <summary>What <see cref="Note"/> and <see cref="Complete"/> depend on besides the tab, null for nothing.</summary>
+    public Func<int>? NoteVersion { get; init; }
+
+    /// <summary>R-1364: whether everything that a line holds is obtained.</summary>
+    public Func<uint, bool>? Complete { get; init; }
+
     /// <summary>R-575.</summary>
     public bool InDutyFinder(uint id) => Duties.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.InDutyFinder(duty);
 

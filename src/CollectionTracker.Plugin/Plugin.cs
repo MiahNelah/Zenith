@@ -168,7 +168,13 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var spoilers = new SpoilerGuard(data, catalog, collectibles, ui, epic, () => mainWindow!.Tabs); // F92
         var rules = new GlobalRules(catalog, metadata, collectibles, epic, ui); // F109, F110
         QuestCards? questCards = null; // made after the tabs, which ask it for the coffers
+        DetailCards? sheets = null; // so are the sheets, asked for the maps
         var baseEmotes = data.GetExcelSheet<Lumina.Excel.Sheets.Emote>().Where(GameDataCatalog.IsBase).Select(e => e.RowId).ToHashSet(); // R-1358
+        int StateVersion() => HashCode.Combine(collectibles.Version, tracker.Version, ui.TrackingVersion, spoilers.Version, config.QuestStateText, config.CompactHeads, config.HideDescriptions);
+        (int Owned, int Total)? Held(CollectibleKind kind, uint id) // R-1201, R-826, R-1364
+            => Cards.Count(packs.GetValueOrDefault(id), OwnedCards()) ?? (kind == CollectibleKind.TreasureMap ? sheets?.HuntCount(id) : questCards?.OpenedOf(id));
+        string? NoteOf(CollectibleKind kind, uint id)
+            => Held(kind, id) is { } held ? L.F(packs.ContainsKey(id) ? Core.Localization.Text.PackCount : Core.Localization.Text.ContentsCount, held.Owned, held.Total) : null;
         CollectibleTab Tab(
             CollectibleKind kind, Core.Sources.SourceMetadata sources, IReadOnlyDictionary<uint, string> kindPatches, Func<Collectible, string>? nameOf = null,
             IReadOnlyList<Core.Overview.Facet>? facets = null)
@@ -198,7 +204,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
                     _ => new Dictionary<uint, Core.Collectibles.DutyRow>(),
                 }, // F53
                 FacetList = [.. facets ?? [], .. Core.Overview.ItemFilters.Build(catalog.Collectibles[kind].Select(c => c.Id), itemOf, catalog.Properties, catalog.Waters, L.Language, Core.Overview.ColumnChoices.Gear(kind))], // R-474, R-884
-                Note = !MiscItems.Kinds.Contains(kind) ? null : id => Cards.Count(packs.GetValueOrDefault(id), OwnedCards()) is { } count ? L.F(Core.Localization.Text.PackCount, count.Owned, count.Total) : questCards?.OpenedOf(id) is { } opened ? L.F(Core.Localization.Text.ContentsCount, opened.Owned, opened.Total) : null, // R-1201, R-826
+                Note = MiscItems.Kinds.Contains(kind) ? id => NoteOf(kind, id) : null,
+                NoteVersion = MiscItems.Kinds.Contains(kind) ? StateVersion : null,
+                Complete = MiscItems.Kinds.Contains(kind) ? id => CraftRecipes.IsWhole(Held(kind, id)) : null, // R-1364
                 Lines = kind switch { CollectibleKind.Weapon => catalog.Weapons.Lines, CollectibleKind.Tool => catalog.Tools.Lines, CollectibleKind.Armour => catalog.Armours.Lines, _ => [] }, // R-505
                 Counted = kind switch
                 {
@@ -289,7 +297,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         questCards = new QuestCards(data, catalog, mainWindow.Tabs, collectibles); // F58
         var questMap = new QuestMap(gameGui); // R-626
         var craftState = new CraftState(player, unlocks); // F67
-        var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        sheets = details;
         nativeUi = new NativeUi(new NativeSources(
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,
             mainWindow.PruneWishlist, ItemFacts, OrnamentOwned, SpellAction)
@@ -326,7 +335,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             HoursOf = details.HoursOf, // R-1137
             ShowOnMap = questMap.Show,
             MapImage = MapPlaces.Images(data, textures), // R-1191
-            UnlockVersion = () => HashCode.Combine(collectibles.Version, tracker.Version, ui.TrackingVersion, spoilers.Version, config.QuestStateText, config.CompactHeads, config.HideDescriptions),
+            UnlockVersion = StateVersion,
         }); // F28
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)

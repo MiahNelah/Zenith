@@ -170,4 +170,29 @@ public sealed class F139Tests
         Assert.Equal([1u], facet.Pictures!.Keys);
         Assert.All(new uint[] { 3, 4, 5 }, id => Assert.Empty(facet.Of(id)));
     }
+
+    [Theory]
+    [InlineData(3, 3, true)]
+    [InlineData(2, 3, false)]
+    [InlineData(0, 0, false)] // nothing is followed
+    [Trait("Spec", "R-1364")]
+    [Trait("Category", "Adversarial")]
+    public void Whole_when_all_is_obtained(int owned, int total, bool expected)
+    {
+        Assert.Equal(expected, CraftRecipes.IsWhole((owned, total)));
+        Assert.False(CraftRecipes.IsWhole(null));
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1364")]
+    [Trait("Category", "Adversarial")]
+    public void A_whole_line_is_another_line_and_keeps_no_state()
+    {
+        var catalog = CollectibleCatalogBuilder.Build(CollectibleKind.Coffer, [new RawCollectible(1, "Coffre", 1, 1), new RawCollectible(2, "Sac", 1, 2)]);
+        var view = CollectibleViewBuilder.Build(catalog, null, SourceMetadata.Empty, isTracked: _ => false);
+        var rows = DisplayRows.Items(view, new CollectibleQuery(), s => s.Label, Language.French, new ItemRowOptions { Complete = id => id == 1 });
+        Assert.Equal([true, false], rows.Select(r => r.Complete));
+        Assert.All(rows, r => Assert.Equal(RowStatus.Unknown, r.Status));
+        Assert.NotEqual(rows[0], rows[0] with { Complete = false }); // else the list keeps the old colour
+    }
 }

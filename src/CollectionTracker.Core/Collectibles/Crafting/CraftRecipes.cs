@@ -48,6 +48,9 @@ public static class CraftRecipes
     public static RowStatus StatusOf((int Owned, int Total) opened)
         => opened.Owned >= opened.Total ? RowStatus.Owned : opened.Owned > 0 ? RowStatus.Available : RowStatus.Missing;
 
+    /// <summary>R-1364: everything that is followed is obtained, and something is followed.</summary>
+    public static bool IsWhole((int Owned, int Total)? opened) => opened is { Total: > 0 } known && known.Owned >= known.Total;
+
     /// <summary>Spec R-155: ingredients of the family of unlock items that no recipe can produce (faded copies).</summary>
     /// <param name="collectibleOf">Unlock item → collectible id.</param>
     /// <param name="sameFamily">Whether an item is in the unlock items' category.</param>

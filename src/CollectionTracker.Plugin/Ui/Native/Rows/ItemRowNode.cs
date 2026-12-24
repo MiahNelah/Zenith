@@ -191,8 +191,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
         section.String = Layout?.Section == true ? itemData.SectionLabel ?? string.Empty : string.Empty;
         name.String = itemData.Name;
         nameColor ??= name.TextColor;
-        var told = Layout?.Coloured == true && !itemData.Masked && itemData.Status != RowStatus.Unknown; // R-1172
-        name.TextColor = told ? Labels.OfState(itemData.Status) : nameColor.Value;
+        TintName(itemData);
         points.String = Layout?.Points == true ? itemData.Points ?? string.Empty : string.Empty;
         (status.String, status.TextColor) = itemData.Status switch
         {
@@ -229,6 +228,11 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
         base.OnSizeChanged();
         Arrange();
     }
+
+    private void TintName(ItemRow row)
+        => name.TextColor = row is { Complete: true, Masked: false } ? Labels.Green // R-1364
+            : Layout?.Coloured == true && !row.Masked && row.Status != RowStatus.Unknown ? Labels.OfState(row.Status) // R-1172
+            : nameColor ?? Labels.White;
 
     /// <summary>R-1000: also called when the time changes; every cell, as a text may have been that column before.</summary>
     public void TintHours()
@@ -397,6 +401,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
         {
             ShowAnswers(shown); // the width may change after the line is filled
             ShowPictures(shown);
+            TintName(shown);
         }
 
         PlaceDots();

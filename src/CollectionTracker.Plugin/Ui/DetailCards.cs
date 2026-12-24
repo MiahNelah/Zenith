@@ -202,10 +202,31 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     public Func<Func<uint, bool>?> OwnedCards { get; init; } = () => null;
 
+    /// <summary>Changes with what is obtained and what is followed.</summary>
+    public Func<int> StateVersion { get; init; } = () => 0;
+
+    private readonly Dictionary<(CollectibleKind Tab, uint Id), (int Owned, int Total)?> counts = []; // asked for each line of a list
+    private int countsVersion;
+
+    private (int Owned, int Total)? Counted((CollectibleKind Tab, uint Id) line, Func<(int Owned, int Total)?> count)
+    {
+        if (StateVersion() is var version && version != countsVersion)
+        {
+            counts.Clear();
+            countsVersion = version;
+        }
+
+        return counts.TryGetValue(line, out var known) ? known : counts[line] = count();
+    }
+
+    /// <summary>R-1364: how much of the rewards of a treasure map is obtained, null when nothing is followed.</summary>
+    public (int Owned, int Total)? HuntCount(uint map)
+        => Counted((CollectibleKind.TreasureMap, map), () => CraftRecipes.Opened(HuntOf(map).Where(r => !r.IsHeader).Select(r => r.State)));
+
     private IReadOnlyList<QuestInfoRow> PackOf(uint id)
         => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards()) is { } count
             ? [new QuestInfoRow(L.T(Text.PackCards), $"{count.Owned} / {count.Total}") { Met = count.Owned == count.Total ? true : null }]
-            : states.OpenedOf(id) is { } opened // R-1201
+            : (IsHunt(id) ? HuntCount(id) : states.OpenedOf(id)) is { } opened // R-1201, R-1364
                 ? [new QuestInfoRow(L.T(Text.ContentsObtained), $"{opened.Owned} / {opened.Total}") { Met = opened.Owned == opened.Total ? true : null }]
                 : [];
 
