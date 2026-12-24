@@ -305,6 +305,8 @@ public enum Text
     NpcTravel,
     NpcOther,
     DutyTreasure,
+    DutyNovice,
+    DutySupport,
     MenuRelated,
     MenuMaterials,
     MenuGather,
@@ -1106,6 +1108,8 @@ public static class Loc
         [Text.NpcDeliveries] = ["Custom deliveries", "Commandes spéciales", "Wunschlieferungen", "お得意様取引"],
         [Text.NpcTravel] = ["Travel", "Transport", "Reise", "移動"],
         [Text.NpcOther] = ["Others", "Autres", "Andere", "その他"],
+        [Text.DutyNovice] = ["Hall of the Novice", "Salle des novices", "Halle der Neulinge", "初心者の館"], // R-1401
+        [Text.DutySupport] = ["Duty Support", "Renforts", "Inhaltshilfe", "コンテンツサポーター"], // R-1400, the game's words
         [Text.DutyTreasure] = ["Treasure hunt", "Chasse aux trésors", "Schatzsuche", "トレジャーハント"], // R-1060
         [Text.MenuRelated] = ["Search Recipes Using This Material", "Recettes associées", "Nach Rezept mit diesem Material suchen", "この素材から作れるものを確認"], // R-1070: the game's own words
         [Text.MenuMaterials] = ["Raw Materials List", "Liste des matériaux de base", "Materialliste anzeigen", "必要素材リストを確認"],

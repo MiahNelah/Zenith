@@ -2882,3 +2882,10 @@ Demande de l'utilisateur le 2026-12-24 (« identifier en masse toutes les quête
 
 - **R-1395** L'onglet des quêtes a un filtre « Récompenses », qui est aussi un regroupement et une colonne : « Tenue entière » quand la fiche de la quête montre une ligne « Tenue » (F142), « Tenue dans un coffre » quand un coffre donné contient toutes les pièces d'une tenue.
 - **R-1396** Une quête qui a plusieurs versions répond pour toutes ; ce qui n'est pas donné à coup sûr (au choix, selon un cas) ne compte pas ; une quête sans tenue n'a pas de réponse.
+
+## F146 — Donjons : renforts et salle des novices
+
+Demandes de l'utilisateur notées le 2026-12-23.
+
+- **R-1400** Donjons et défis ont un filtre et une colonne « Renforts » (nom du jeu pour les alliés PNJ), répondus par oui ou non d'après la feuille `DawnContent`. La fiche d'une mission qui les accepte le dit. L'onglet des raids, où aucune ne les accepte, n'a pas ce filtre.
+- **R-1401** Les exercices de la salle des novices (`ContentType` 20) sont dans l'onglet des donjons, avec leur propre type. Aucune quête ne les ouvre : ils sont toujours débloqués. Ils comptent dans l'avancement quand le jeu les dit terminés. L'outil de mission ne les propose pas.

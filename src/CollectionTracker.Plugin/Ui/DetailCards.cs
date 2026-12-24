@@ -208,6 +208,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Fixed(catalog.Monsters.Details[line], L.Language) : [],
         InfoKind.Item => [.. OutfitsOf(target.Id), .. GearOf(target.Id), .. VesselOf(target.Id), .. PackOf(target.Id)],
         InfoKind.Leve => LeveOf(target.Id) is { } leve ? LeveInfo.Fixed(leve, L.Language) : [], // R-790
+        InfoKind.Duty => DutyOf(target) is { } duty ? Duties.Fixed(duty, L.Language) : [], // R-1400
         InfoKind.Merchant => PersonOf(target.Id) is { } person ? [.. Npcs.Fixed(person, L.Language)] : [], // R-1030, R-1102
         InfoKind.Area => AreaOf(target) is { } area ? areas.Fixed(area) : [], // R-1182
         InfoKind.Prizes => GameOf(target.Id) is { } game ? KeeperOf(game) : [], // R-1151

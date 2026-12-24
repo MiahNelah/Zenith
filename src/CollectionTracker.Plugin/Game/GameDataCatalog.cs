@@ -546,6 +546,7 @@ internal sealed class GameDataCatalog
         const uint VariantType = 30;
         var categories = data.GetExcelSheet<ContentUICategory>(Dalamud.Game.ClientLanguage.English);
         var english = data.GetExcelSheet<ContentFinderCondition>(Dalamud.Game.ClientLanguage.English);
+        var supported = data.GetExcelSheet<DawnContent>().Select(d => d.Content.RowId).ToHashSet(); // R-1400
         return
         [
             .. data.GetExcelSheet<ContentFinderCondition>()
@@ -561,7 +562,7 @@ internal sealed class GameDataCatalog
                     c.SortKey,
                     c.ContentType.RowId == TreasureType ? Duties.TreasureExpansion(c.ClassJobLevelSync)
                         : c.TerritoryType.ValueNullable is { } territory ? (int)territory.ExVersion.RowId : null,
-                    english.TryGetRow(c.RowId, out var named) ? named.Name.ExtractText() : null)),
+                    english.TryGetRow(c.RowId, out var named) ? named.Name.ExtractText() : null) { Support = supported.Contains(c.RowId) }),
             .. LoadVariantDungeons(data),
             .. LoadDeepDungeons(data),
             .. LoadBozjaRaids(data),

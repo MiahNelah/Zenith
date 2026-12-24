@@ -35,6 +35,9 @@ public sealed record DutyRow(uint Id, uint Instance, string? Name, uint Icon, in
     /// <summary>R-613: <see cref="UnlockedBy"/> is only the last quest needed before.</summary>
     public bool Prior { get; init; }
 
+    /// <summary>R-1400: the game's own companions can come.</summary>
+    public bool Support { get; init; }
+
     /// <summary>Where it takes place, when it is not a duty of its own.</summary>
     public string? Place { get; init; }
 }
@@ -69,7 +72,9 @@ public static partial class Duties
     public const string VariantDungeon = "Variant Dungeon";
     public const string DeepDungeon = "Deep Dungeon";
     public const string TreasureDungeon = "Treasure Dungeon";
+    public const string Novice = "Hall of the Novice";
     public const string BozjaRaid = "Bozja Raid";
+    public const string SupportFacet = "support";
     public const string NormalRaid = "Normal Raid";
     public const string AllianceRaid = "Alliance Raid";
     public const string SavageRaid = "Savage Raid";
@@ -83,6 +88,7 @@ public static partial class Duties
     public static bool IsDuty(CollectibleKind kind) => kind is CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid;
 
     private const uint TreasureType = 9;
+    private const uint NoviceType = 20;
     private const uint DeepType = 21;
     private const uint FieldType = 29;
     private const uint VariantType = 30;
@@ -90,7 +96,7 @@ public static partial class Duties
     /// <summary>R-480: null for the other content types.</summary>
     public static CollectibleKind? KindOf(uint contentType) => contentType switch
     {
-        2 or TreasureType or DeepType or VariantType => CollectibleKind.Dungeon, // R-570, R-1060
+        2 or TreasureType or NoviceType or DeepType or VariantType => CollectibleKind.Dungeon, // R-570, R-1060
         4 or 28 => CollectibleKind.Trial, // R-540
         5 or 37 or FieldType => CollectibleKind.Raid,
         _ => null,
@@ -101,6 +107,7 @@ public static partial class Duties
     {
         2 => Dungeon,
         TreasureType => TreasureDungeon,
+        NoviceType => Novice,
         DeepType => DeepDungeon,
         VariantType => VariantDungeon,
         FieldType => BozjaRaid,
@@ -222,21 +229,28 @@ public static partial class Duties
         [280] = 259, [539] = 295, [694] = 690, [788] = 801, [908] = 884, [1006] = 992, [1094] = 1075, // ultimates: a savage raid
     };
 
-    /// <summary>R-1061: only a treasure map leads there, nothing opens it for good.</summary>
+    /// <summary>R-1061, R-1401: only a treasure map leads there, or a person of the starting cities; nothing opens it for good.</summary>
     public static bool AlwaysOpen(DutyRow duty)
     {
         ArgumentNullException.ThrowIfNull(duty);
-        return duty.ContentType == TreasureType;
+        return duty.ContentType is TreasureType or NoviceType;
     }
 
     /// <summary>R-1062: the zones of the first ones are not in the expansion of their maps, their level is.</summary>
     public static int? TreasureExpansion(int level) => level is >= 60 and < 200 ? (level / 10) - 5 : null;
 
+    /// <summary>R-1400: what stays above the loot.</summary>
+    public static IReadOnlyList<QuestInfoRow> Fixed(DutyRow duty, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(duty);
+        return duty.Support ? [new QuestInfoRow(Loc.Get(language, Text.DutySupport), Loc.Get(language, Text.AnswerYes)) { Compact = true }] : [];
+    }
+
     /// <summary>R-575.</summary>
     public static bool InDutyFinder(DutyRow duty)
     {
         ArgumentNullException.ThrowIfNull(duty);
-        return duty.ContentType is not (TreasureType or DeepType or FieldType or VariantType);
+        return duty.ContentType is not (TreasureType or NoviceType or DeepType or FieldType or VariantType);
     }
 
     /// <summary>R-573, R-574. <paramref name="route"/>, <paramref name="achievement"/>: null when not readable.</summary>
@@ -262,7 +276,7 @@ public static partial class Duties
 
     private static readonly (string Category, Text Label)[] Types =
     [
-        (Dungeon, Text.TabDungeons), (VariantDungeon, Text.DutyVariant), (DeepDungeon, Text.DutyDeep), (TreasureDungeon, Text.DutyTreasure),
+        (Dungeon, Text.TabDungeons), (VariantDungeon, Text.DutyVariant), (DeepDungeon, Text.DutyDeep), (TreasureDungeon, Text.DutyTreasure), (Novice, Text.DutyNovice),
         (NormalTrial, Text.TrialNormal), (ExtremeTrial, Text.TrialExtreme), (UnrealTrial, Text.TrialUnreal),
         (NormalRaid, Text.RaidNormal), (SavageRaid, Text.RaidSavage), (AllianceRaid, Text.RaidAlliance), (ChaoticRaid, Text.RaidChaotic), (BozjaRaid, Text.RaidBozja),
         (UltimateRaid, Text.RaidUltimate),
@@ -275,6 +289,13 @@ public static partial class Duties
         var used = typeOf.Values.SelectMany(t => t).ToHashSet(StringComparer.Ordinal);
         return new Facet(FacetBuilder.TypeFacet, Text.FacetType, [.. Types.Where(t => used.Contains(t.Category)).Select(t => new FacetOption(t.Category, Loc.Get(language, t.Label)))], typeOf) { GroupOnly = true };
     }
+
+    /// <summary>R-1400: none where nobody comes.</summary>
+    private static IEnumerable<Facet> SupportOf(List<DutyRow> duties, Language language) => !duties.Exists(d => d.Support) ? [] :
+    [
+        new Facet(SupportFacet, Text.DutySupport, [new FacetOption(ItemFilters.Yes, Loc.Get(language, Text.AnswerYes)), new FacetOption(ItemFilters.No, Loc.Get(language, Text.AnswerNo))],
+            duties.ToDictionary(d => d.Id, d => (IReadOnlyList<string>)[d.Support ? ItemFilters.Yes : ItemFilters.No])) { YesNo = true },
+    ];
 
     private static bool IsUnreal(string? englishName) => englishName?.Contains("(Unreal)", StringComparison.OrdinalIgnoreCase) == true;
 
@@ -294,6 +315,6 @@ public static partial class Duties
             new SourceMetadata(duties.ToDictionary(d => d.Id, d => (IReadOnlyList<SetSource>)
                 [new SetSource(Category(d.ContentType, d.UiCategory, d.EnglishName), d.Level > 0 ? Loc.Format(language, Text.FishLevel, d.Level) : string.Empty) { Facts = new SourceFacts { Level = d.Level } }])),
             duties.Where(d => d.Expansion is >= 0).ToDictionary(d => d.Id, d => Expansions.Patch(d.Expansion!.Value)),
-            duties.Where(d => !d.Public && d.Floors.Count == 0).ToDictionary(d => d.Id, d => d.Instance)) { Details = duties.ToDictionary(d => d.Id), Facets = [TypeFacet(duties, language), Weapons.LevelFacetOf([.. duties.Select(d => (d.Id, d.Level))])] };
+            duties.Where(d => !d.Public && d.Floors.Count == 0).ToDictionary(d => d.Id, d => d.Instance)) { Details = duties.ToDictionary(d => d.Id), Facets = [TypeFacet(duties, language), Weapons.LevelFacetOf([.. duties.Select(d => (d.Id, d.Level))]), .. SupportOf(duties, language)] };
     }
 }

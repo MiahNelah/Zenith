@@ -125,6 +125,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             [Core.Collectibles.Duties.VariantDungeon] = L.T(Core.Localization.Text.DutyVariant), // R-570
             [Core.Collectibles.Duties.DeepDungeon] = L.T(Core.Localization.Text.DutyDeep),
             [Core.Collectibles.Duties.TreasureDungeon] = L.T(Core.Localization.Text.DutyTreasure), // R-1060
+            [Core.Collectibles.Duties.Novice] = L.T(Core.Localization.Text.DutyNovice), // R-1401
             [Core.Collectibles.Duties.BozjaRaid] = L.T(Core.Localization.Text.RaidBozja),
             [Core.Collectibles.Duties.NormalRaid] = L.T(Core.Localization.Text.RaidNormal),
             [Core.Collectibles.Duties.AllianceRaid] = L.T(Core.Localization.Text.RaidAlliance),
