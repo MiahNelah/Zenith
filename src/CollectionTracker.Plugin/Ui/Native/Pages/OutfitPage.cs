@@ -43,6 +43,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
     private ItemZoneNode? detailZone;
     private MenuTarget? detailTarget;
     private TextNode? detailName;
+    private IdNode? detailId; // R-1423
     private TextNode? detailHeader;
     private TextNode? detailCount;
     private InfoListNode? detailSources; // R-990
@@ -171,6 +172,8 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         detailIcon.AttachNode(body);
         detailName = AddText(body, new Vector2(dx + 48f, top), new Vector2(dw - 48f, Line));
         detailName.FontSize = 14;
+        detailId = new IdNode();
+        detailId.AttachNode(body);
         detailHeader = AddText(body, new Vector2(dx + 48f, top + Line), new Vector2((dw - 48f) * 0.3f, Line)); // R-900: state, pieces, to store
         detailCount = AddText(body, new Vector2(dx + 48f + ((dw - 48f) * 0.3f), top + Line), new Vector2((dw - 48f) * 0.35f, Line));
         detailStore = AddText(body, new Vector2(dx + 48f + ((dw - 48f) * 0.65f), top + Line), new Vector2((dw - 48f) * 0.35f, Line), color: Labels.Yellow);
@@ -231,6 +234,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         detailIcon = null;
         detailZone = null;
         detailName = null;
+        detailId = null;
         detailHeader = null;
         detailStore = null;
         detailCount = null;
@@ -384,7 +388,8 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
     private void NameIt()
     {
         numbered = sources.ShowsIds();
-        detailName?.String = InfoIds.Name(named.Name, $"Item {named.Set}", numbered);
+        detailName?.String = named.Name;
+        detailId?.Show(detailName, InfoIds.Told(named.Set), numbered);
     }
 
     /// <summary>R-286.</summary>
@@ -413,6 +418,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
 
         if (entry is null)
         {
+            detailId?.Show(null, string.Empty, false);
             pieces.Options = [];
             return;
         }

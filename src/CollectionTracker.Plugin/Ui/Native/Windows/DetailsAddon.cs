@@ -26,6 +26,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     private IconNode? framed; // R-770: an item, as in its tooltip
     private IconImageNode? plain; // anything else
     private TextNode? name;
+    private IdNode? id; // R-1423
     private ItemZoneNode? zone;
     private MenuTarget? menu;
     private TabBarNode? bar; // R-740, R-751
@@ -125,6 +126,8 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             TextColor = Labels.White,
         };
         name.AttachNode(this);
+        id = new IdNode();
+        id.AttachNode(this);
         zone = new ItemZoneNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, IconSize), Target = () => menu, IsVisible = false }; // R-330
         zone.AttachNode(this);
         bar = new TabBarNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, Bar), IsVisible = false };
@@ -168,6 +171,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         framed = null;
         plain = null;
         name = null;
+        id = null;
         zone = null;
         menu = null;
         bar = null;
@@ -267,7 +271,8 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     private void NameIt()
     {
         numbered = sources.ShowsIds();
-        name?.String = InfoIds.Name(titled?.Text, target is { } page ? InfoIds.Of(page, titled?.Item ?? 0) : string.Empty, numbered);
+        name?.String = titled?.Text ?? string.Empty;
+        id?.Show(name, target is { } page ? InfoIds.Of(page, titled?.Item ?? 0) : string.Empty, numbered);
     }
 
     /// <summary>R-770: a large icon, the name at its right.</summary>

@@ -2921,3 +2921,4 @@ Demandes de l'utilisateur du 2026-12-24.
 - **R-1420** Dans la fiche d'une instance, un titre « Récompenses » précède le nombre d'objets obtenus et les listes d'objets, dans chaque page.
 - **R-1421** Dans les fiches d'Eurêka et de Bozja, la page « Lots » s'appelle « ALEAs » : ce sont eux qui donnent tout ce qu'elle montre. Les autres contenus gardent « Lots ».
 - **R-1422** Sur les cartes du plugin, une personne a l'icône 60403 et un monstre l'icône 60401, choisies par l'utilisateur ; un marchand garde la sienne (60412). Le drapeau (60561) ne reste que pour un lieu qui n'est ni une personne ni une chose connue.
+- **R-1423** Tant que Ctrl, Alt ou Maj est enfoncé (R-1381), le numéro est seul, sans le nom technique de son type, en plus petit et en gris. C'est celui de l'objet quand la fiche est celle d'un objet, sinon celui de la fiche. Il suit le nom ; quand il n'a pas la place, il va en bas à droite du titre.

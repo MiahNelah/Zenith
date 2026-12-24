@@ -110,28 +110,32 @@ public sealed class F143Tests
 
     [Theory]
     [Trait("Spec", "R-1381")]
-    [InlineData(InfoKind.Item, default(CollectibleKind), 21800u, 21800u, "Item 21800")]
-    [InlineData(InfoKind.Fish, CollectibleKind.Fish, 5u, 5u, "Item 5")]
-    [InlineData(InfoKind.Recipe, default(CollectibleKind), 7u, 21800u, "Recipe 7, Item 21800")]
-    [InlineData(InfoKind.Sources, CollectibleKind.Mount, 45u, 0u, "Mount 45")]
-    [InlineData(InfoKind.Duty, CollectibleKind.Raid, 9u, 0u, "Duty 9")]
+    [InlineData(InfoKind.Item, default(CollectibleKind), 21800u, 21800u, "21800")]
+    [InlineData(InfoKind.Fish, CollectibleKind.Fish, 5u, 5u, "5")]
+    [InlineData(InfoKind.Recipe, default(CollectibleKind), 7u, 21800u, "21800")]
+    [InlineData(InfoKind.Sources, CollectibleKind.Mount, 45u, 0u, "45")]
+    [InlineData(InfoKind.Duty, CollectibleKind.Raid, 9u, 0u, "9")]
     public void A_page_has_its_number(InfoKind kind, CollectibleKind tab, uint id, uint item, string told) => Assert.Equal(told, InfoIds.Of(new InfoTarget(kind, id, tab), item));
 
     [Fact]
-    [Trait("Spec", "R-1381")]
+    [Trait("Spec", "R-1423")]
     [Trait("Category", "Adversarial")]
-    public void It_is_only_told_while_a_key_is_held()
-    {
-        Assert.Equal("Baudrier", InfoIds.Name("Baudrier", "Item 5", false));
-        Assert.Equal("Baudrier  [Item 5]", InfoIds.Name("Baudrier", "Item 5", true));
-        Assert.Equal("Baudrier", InfoIds.Name("Baudrier", string.Empty, true));
-        Assert.Equal(string.Empty, InfoIds.Name(null, "Item 5", false));
-    }
+    public void Nothing_has_no_number() => Assert.Equal(string.Empty, InfoIds.Of(new InfoTarget(InfoKind.Item, 0)));
+
+    [Theory]
+    [Trait("Spec", "R-1423")]
+    [Trait("Category", "Adversarial")]
+    [InlineData(100f, 30f, 200f, 108f)]
+    [InlineData(162f, 30f, 200f, 170f)]
+    [InlineData(163f, 30f, 200f, null)]
+    [InlineData(900f, 30f, 200f, null)]
+    [InlineData(0f, 30f, 200f, 0f)]
+    public void The_number_follows_the_name_when_there_is_room(float name, float number, float room, float? at) => Assert.Equal(at, InfoIds.After(name, number, room));
 
     [Property]
     [Trait("Spec", "R-1381")]
     [Trait("Category", "Adversarial")]
-    public bool The_number_is_always_there(uint id) => Enum.GetValues<InfoKind>().All(k => InfoIds.Of(new InfoTarget(k, id)).Contains(id.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal));
+    public bool The_number_is_always_there(uint id) => id == 0 || Enum.GetValues<InfoKind>().All(k => InfoIds.Of(new InfoTarget(k, id)).Contains(id.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal));
 
     private static Origin Sold(string seller, uint item, string currency, uint count, string? zone = null) => new(OriginKind.Exchange, "prix")
     {

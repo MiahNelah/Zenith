@@ -28,6 +28,7 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
     private ListNode<ChainRow, ChainRowNode>? list;
     private IconImageNode? icon;
     private TextNode? name;
+    private IdNode? id; // R-1423
     private InfoListNode? head; // R-1341
     private IconImageNode? banner; // R-1349
     private SimpleNineGridNode? frame; // R-1351
@@ -78,6 +79,8 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
             TextColor = Labels.White,
         };
         name.AttachNode(this);
+        id = new IdNode();
+        id.AttachNode(this);
         head = new InfoListNode(new QuestInfoActions(open, sources.ShowOnMap, Go)) { Position = ContentStartPosition + new Vector2(0f, IconSize + Gap), Size = new Vector2(ContentSize.X, InfoHeights.Compact), IsVisible = false };
         head.AttachNode(this);
         frame = new SimpleNineGridNode // R-1351: the frame of the pictures of the journal, with its shadow
@@ -137,6 +140,7 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
         list = null;
         icon = null;
         name = null;
+        id = null;
         head = null;
         banner = null;
         frame = null;
@@ -210,7 +214,8 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
     private void NameIt()
     {
         numbered = sources.ShowsIds();
-        name?.String = InfoIds.Name(named, $"Quest {quest}", numbered);
+        name?.String = named ?? string.Empty;
+        id?.Show(name, InfoIds.Told(quest), numbered);
     }
 
     /// <summary>R-1341: the quest and what it asks, then the buttons, then the category.</summary>
