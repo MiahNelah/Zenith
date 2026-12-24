@@ -227,6 +227,7 @@ Ensembles de tenues :
 - **Sous-catégories et cartes (F123)** : sous-onglets en retrait dans la colonne de gauche ; cartes des emplacements agrandissables à la molette.
 - **Contenus annexes (F140)** : dans la partie haute de la colonne de gauche, avec leurs récompenses obtenues sur le total ; catégories repliables par un bouton rond.
 - **Listes et fiches (F139)** : symbole du type des cartes, récolte des graines, nom en vert d'un contenant ou d'une carte au trésor dont tout est obtenu, monnaies cliquables dans les sources d'une tenue.
+- **Tenue entière en récompense de quête (F142)** : une seule ligne, qui mène à la tenue.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
 - **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.

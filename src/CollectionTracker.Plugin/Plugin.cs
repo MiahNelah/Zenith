@@ -295,7 +295,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         mainWindow = new MainWindow(ui, outfitView, [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))]);
         configWindow = new ConfigWindow(config, Save);
         unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player); // R-424
-        questCards = new QuestCards(data, catalog, mainWindow.Tabs, collectibles); // F58
+        questCards = new QuestCards(data, catalog, mainWindow.Tabs, collectibles) { Outfits = outfitView }; // F58
         var questMap = new QuestMap(gameGui); // R-626
         var craftState = new CraftState(player, unlocks); // F67
         var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693

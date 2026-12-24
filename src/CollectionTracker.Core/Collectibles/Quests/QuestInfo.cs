@@ -36,6 +36,9 @@ public enum QuestGainKind
     Emote,
     Action,
     Other,
+
+    /// <summary>R-1371: every piece of it.</summary>
+    Outfit,
 }
 
 public enum QuestGainRule
@@ -431,6 +434,7 @@ public static class QuestInfo
                     QuestGainKind.Item => Text.InfoItem,
                     QuestGainKind.Emote => Text.InfoEmote,
                     QuestGainKind.Action => Text.InfoAction,
+                    QuestGainKind.Outfit => Text.ColumnOutfit, // R-1371
                     _ => Text.InfoOther,
                 },
             };
@@ -439,7 +443,7 @@ public static class QuestInfo
             {
                 Icon = gain.Icon,
                 Name = name,
-                ItemId = gain.Kind == QuestGainKind.Item ? gain.Id : 0,
+                ItemId = gain.Kind is QuestGainKind.Item or QuestGainKind.Outfit ? gain.Id : 0,
                 ActionId = gain.Kind == QuestGainKind.Action ? gain.Id : 0,
                 State = stateOf(gain),
             }, gain.Kind == QuestGainKind.Item ? gain.Count : 0));

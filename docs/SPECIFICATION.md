@@ -2844,3 +2844,12 @@ Demande de l'utilisateur le 2026-12-23, développée le 2026-12-24. L'emporte su
 - **R-1368** Une ligne par nom d'événement, toutes ses éditions ensemble, la plus récente en premier ; le nom n'a plus l'année. Les éditions d'une même fête sont réunies même quand le jeu ne nomme pas les plus anciennes. Les Collections Mog Mog sont une seule ligne. Le numéro de la ligne est celui de sa première édition : une nouvelle édition ne le change pas.
 - **R-1369** Colonnes : type, années (« 2013-2026, 2010 », les plus récentes d'abord), dates de la dernière édition. L'année est celle que porte le nom de l'édition (la Nouvelle année qui commence le 31 décembre 2010 est celle de 2011). Le filtre et le regroupement par année trouvent un événement par chacune de ses années.
 - **R-1370** En tête de la fiche : le type, puis toutes les éditions, la dernière d'abord (année, dates, titre d'une Collection Mog Mog, « En cours » ou « À venir »). Un clic en choisit une, sans changer de page ; elle est surlignée, et ce qui est en dessous (quêtes, objets de collection) est le sien. Au départ c'est la dernière, ou celle que nomme la source d'où l'on vient. Une édition dont on ne sait rien le dit.
+
+## F142 — Une tenue entière en récompense de quête
+
+Demande de l'utilisateur le 2026-12-24.
+
+- **R-1371** Dans les récompenses d'une quête, les pièces d'une même tenue, quand la quête les donne toutes, font une seule ligne « Tenue » à la place de la première : icône et nom de la tenue, son état dans l'onglet des tenues ; un clic ouvre son détail. S'il manque une seule pièce, les pièces restent une par une.
+- **R-1372** Ne compte que ce que la quête donne à coup sûr. Des pièces au choix, selon le sexe ou selon un cas ne font pas une tenue. Ce qui dépend du métier est vu métier par métier, et la ligne garde le nom du métier.
+- **I-1371** Rien n'est perdu ni dit deux fois : chaque pièce est dans une seule tenue (la plus grande d'abord), ou reste une ligne ; ce qui n'est pas une pièce ne change pas, ni l'ordre.
+- **R-1373** Une pièce donnée en plusieurs exemplaires reste une ligne : la tenue ne dirait pas combien. Une « tenue » d'une seule pièce n'en est pas une.

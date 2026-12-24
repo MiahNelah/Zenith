@@ -41,6 +41,8 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     private readonly Lazy<List<DutyRow>> duties = new(() => [.. new[] { catalog.Dungeons, catalog.Trials, catalog.Raids }.SelectMany(c => c.Details.Values)]);
 
+    public OutfitView? Outfits { get; init; }
+
     public QuestCard? For(uint line)
     {
         var progress = tracker.QuestProgress;
@@ -54,7 +56,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         var versions = catalog.Quests.Variants.GetValueOrDefault(line) ?? [id];
         return QuestInfo.Build(
             quest,
-            facts,
+            facts with { Gains = QuestOutfits.Group(facts.Gains, catalog.Sets, set => data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(set)?.Icon ?? 0) }, // R-1371
             Quests.Needs(catalog.Quests.Graph, line, questsFollowed ? tracker.UnlockTest(CollectibleKind.Quest) : null, questsFollowed ? tracker.AvailableTest(CollectibleKind.Quest) : null, L.Language, tracker.QuestPossible), // R-567
             questsFollowed ? progress : null,
             [.. duties.Value.Where(d => !d.Prior && d.UnlockedBy != 0 && versions.Contains(d.UnlockedBy)).Select(Content)],
@@ -68,6 +70,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     public QuestState? StateOf(QuestGain gain) => gain.Kind switch
     {
+        QuestGainKind.Outfit => Outfits is { } outfits ? AreaCards.OutfitState(outfits, gain.Id) : null, // R-1371
         QuestGainKind.Emote => State((CollectibleKind.Emote, gain.Id)),
         QuestGainKind.Item => OwnState(gain.Id) ?? CofferState(gain.Id), // R-1201
         _ => null,
