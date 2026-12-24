@@ -86,6 +86,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
     private static InfoKind? InfoOf(CollectibleKind kind) => kind switch
     {
         CollectibleKind.Voyage => InfoKind.Voyage, // R-1331
+        CollectibleKind.AetherCurrent => InfoKind.AetherCurrent, // R-1406
         CollectibleKind.Event => InfoKind.Event, // R-1333
         CollectibleKind.Fate => InfoKind.Fate,
         CollectibleKind.Craft => InfoKind.Recipe,

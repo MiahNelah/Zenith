@@ -165,6 +165,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var cards = CardReader.Load(data); // F78
         var cardOfItem = catalog.UnlockItems.Where(u => u.Key.Kind == CollectibleKind.TripleTriadCard && u.Value != 0).GroupBy(u => u.Value, u => u.Key.Id).ToDictionary(g => g.Key, g => g.First());
         var packs = Cards.Packs(catalog.Origins.Supplement.Containers, cardOfItem.GetValueOrDefault); // R-826
+        Func<uint, bool>? OwnedCurrents() => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.AetherCurrent)) ? collectibles.UnlockTest(CollectibleKind.AetherCurrent) : null; // R-1407
         Func<uint, bool>? OwnedCards() => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.TripleTriadCard)) ? collectibles.UnlockTest(CollectibleKind.TripleTriadCard) : null; // R-922
         Func<uint, bool>? OfQuests(Func<uint, bool>? test) => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.Quest)) ? test : null;
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
@@ -177,7 +178,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         (int Owned, int Total)? Held(CollectibleKind kind, uint id) // R-1201, R-826, R-1364
             => Cards.Count(packs.GetValueOrDefault(id), OwnedCards()) ?? (kind == CollectibleKind.TreasureMap ? sheets?.HuntCount(id) : questCards?.OpenedOf(id));
         string? NoteOf(CollectibleKind kind, uint id)
-            => Areas.Kinds.Contains(kind) ? sheets?.AreaCount(kind, id) is { } area ? $"{area.Owned} / {area.Total}" : null // R-1367
+            => kind == CollectibleKind.AetherCurrent ? sheets?.CurrentCount(id) is { } currents ? $"{currents.Owned} / {currents.Total}" : null // R-1405
+                : Areas.Kinds.Contains(kind) ? sheets?.AreaCount(kind, id) is { } area ? $"{area.Owned} / {area.Total}" : null // R-1367
                 : Held(kind, id) is { } held ? L.F(packs.ContainsKey(id) ? Core.Localization.Text.PackCount : Core.Localization.Text.ContentsCount, held.Owned, held.Total) : null;
         CollectibleTab Tab(
             CollectibleKind kind, Core.Sources.SourceMetadata sources, IReadOnlyDictionary<uint, string> kindPatches, Func<Collectible, string>? nameOf = null,
@@ -208,8 +210,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
                     _ => new Dictionary<uint, Core.Collectibles.DutyRow>(),
                 }, // F53
                 FacetList = [.. facets ?? [], .. Core.Overview.ItemFilters.Build(catalog.Collectibles[kind].Select(c => c.Id), itemOf, catalog.Properties, catalog.Waters, L.Language, Core.Overview.ColumnChoices.Gear(kind))], // R-474, R-884
-                Note = MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? id => NoteOf(kind, id) : null,
-                NoteVersion = MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? StateVersion : null,
+                Note = kind == CollectibleKind.AetherCurrent || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? id => NoteOf(kind, id) : null,
+                NoteVersion = kind == CollectibleKind.AetherCurrent || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? StateVersion : null,
                 Complete = MiscItems.Kinds.Contains(kind) ? id => CraftRecipes.IsWhole(Held(kind, id)) : null, // R-1364
                 Lines = kind switch { CollectibleKind.Weapon => catalog.Weapons.Lines, CollectibleKind.Tool => catalog.Tools.Lines, CollectibleKind.Armour => catalog.Armours.Lines, _ => [] }, // R-505
                 Counted = kind switch
@@ -274,6 +276,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 c => Core.Collectibles.Titles.NameFor(catalog.Titles, c.Id, tracker.Character) ?? c.Name), // F29, R-295
             Tab(CollectibleKind.Fish, catalog.Fish.Sources, catalog.Fish.Patches, null, catalog.Fish.Facets), // F43
             Tab(CollectibleKind.Vista, catalog.Vistas.Sources, catalog.Vistas.Patches, null, catalog.Vistas.Facets),
+            Tab(CollectibleKind.AetherCurrent, catalog.Currents.Sources, catalog.Currents.Patches, null, catalog.Currents.Facets), // F147
             Embedded(CollectibleKind.Barding, EmbeddedSources.Bardings, SheetFacets.Bardings(data)), // F44
             Tab(CollectibleKind.Leve, catalog.Leves.Sources, catalog.Leves.Patches, null, catalog.Leves.Facets),
             Tab(CollectibleKind.Dungeon, catalog.Dungeons.Sources, catalog.Dungeons.Patches, null, catalog.Dungeons.Facets), // F45
@@ -301,7 +304,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         questCards = new QuestCards(data, catalog, mainWindow.Tabs, collectibles) { Outfits = outfitView }; // F58
         var questMap = new QuestMap(gameGui); // R-626
         var craftState = new CraftState(player, unlocks); // F67
-        var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
         nativeUi = new NativeUi(new NativeSources(
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,

@@ -152,6 +152,7 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Title] = ReadTitles(),
             [CollectibleKind.Fish] = ReadFish(), // F43, R-464
             [CollectibleKind.Vista] = Read(CollectibleKind.Vista, data.GetExcelSheet<Adventure>(), unlocks.IsAdventureComplete), // R-466
+            [CollectibleKind.AetherCurrent] = AetherCurrents.Obtained(catalog.Currents, ReadCurrent), // R-1407
             [CollectibleKind.Barding] = Read(CollectibleKind.Barding, data.GetExcelSheet<BuddyEquip>(), unlocks.IsBuddyEquipUnlocked), // R-472
             [CollectibleKind.Leve] = Read(CollectibleKind.Leve, data.GetExcelSheet<Leve>(), unlocks.IsLeveCompleted), // R-473
             [CollectibleKind.Dungeon] = ReadCompleted(catalog.Dungeons, cache.For(CollectibleKind.Quest)), // R-482
@@ -379,6 +380,9 @@ internal sealed class CollectibleTracker : IDisposable
 
         return result;
     }
+
+    /// <summary>R-1407: once unlocked it stays so.</summary>
+    private bool ReadCurrent(uint id) => cache?.For(CollectibleKind.AetherCurrent).Contains(id) == true || (data.GetExcelSheet<AetherCurrent>().TryGetRow(id, out var current) && unlocks.IsAetherCurrentUnlocked(current));
 
     private HashSet<uint> Read<T>(CollectibleKind kind, Lumina.Excel.ExcelSheet<T> sheet, Func<T, bool> isUnlocked)
         where T : struct, Lumina.Excel.IExcelRow<T>

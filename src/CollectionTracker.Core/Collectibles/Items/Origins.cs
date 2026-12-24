@@ -66,6 +66,9 @@ public enum InfoKind
 
     /// <summary>F131.</summary>
     Event,
+
+    /// <summary>F147.</summary>
+    AetherCurrent,
 }
 
 /// <summary>R-691: in the order of the filter.</summary>

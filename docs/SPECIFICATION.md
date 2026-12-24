@@ -2889,3 +2889,11 @@ Demandes de l'utilisateur notées le 2026-12-23.
 
 - **R-1400** Donjons et défis ont un filtre et une colonne « Renforts » (nom du jeu pour les alliés PNJ), répondus par oui ou non d'après la feuille `DawnContent`. La fiche d'une mission qui les accepte le dit. L'onglet des raids, où aucune ne les accepte, n'a pas ce filtre.
 - **R-1401** Les exercices de la salle des novices (`ContentType` 20) sont dans l'onglet des donjons, avec leur propre type. Aucune quête ne les ouvre : ils sont toujours débloqués. Ils comptent dans l'avancement quand le jeu les dit terminés. L'outil de mission ne les propose pas.
+
+## F147 — Vents éthérés
+
+Demande de l'utilisateur notée le 2026-12-23 : un onglet, une ligne par carte, une fiche avec la carte et les vents, d'une autre icône une fois débloqués ; compte dans l'avancement global.
+
+- **R-1405** Une ligne par zone de `AetherCurrentCompFlgSet` qui a au moins un vent, par extension puis dans l'ordre du jeu ; région, extension, et nombre de vents débloqués sur le total. La ligne est obtenue quand tous ses vents le sont. L'onglet est suivi et compte dans l'avancement global.
+- **R-1406** La fiche a deux pages. « Détails » : les vents de terrain avec leurs coordonnées, puis les quêtes qui en donnent un ; chacun dit s'il est débloqué. « Emplacements » : la carte, avec un cristal vert pour un vent de terrain, un point de quête au départ d'une quête, et une coche pour ceux déjà débloqués.
+- **R-1407** L'état vient de `IUnlockState.IsAetherCurrentUnlocked`, rien d'autre n'est lu en mémoire. Sans personnage, les vents sont listés sans état et sans coche. La place d'un vent de terrain vient des fichiers de zone du jeu (`EObj` dont `Data` est le vent) ; un vent sans place connue reste dans la liste, sans coordonnées.

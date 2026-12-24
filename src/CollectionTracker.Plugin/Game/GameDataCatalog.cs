@@ -38,6 +38,7 @@ internal sealed class GameDataCatalog
         Npcs = collectibles.Extra.Npcs;
         Areas = collectibles.Extra.Areas;
         Voyages = collectibles.Extra.Voyages;
+        Currents = collectibles.Extra.Currents;
         Events = collectibles.Extra.Events;
         Places = collectibles.Extra.Places;
         RelicSeries = collectibles.Extra.Series;
@@ -142,6 +143,8 @@ internal sealed class GameDataCatalog
 
     public VoyageCatalog Voyages { get; } // F130
 
+    public CurrentCatalog Currents { get; } // F147
+
     public EventCatalog Events { get; } // F131
 
     /// <summary>R-1183: the quests that start in each zone.</summary>
@@ -235,7 +238,7 @@ internal sealed class GameDataCatalog
     private sealed record ExtraData(
         LeveCatalog Leves, DutyCatalog Dungeons, DutyCatalog Trials, DutyCatalog Raids, RelicCatalog Weapons, RelicCatalog Tools, IReadOnlyList<RelicSeries> Series, Dictionary<string, string> Names, QuestCatalog Quests, ArmourCatalog Armours, CraftCatalog Crafts, FateCatalog Fates, ItemOrigins Origins,
         IReadOnlyDictionary<(CollectibleKind Kind, uint Id), QuestPlace> Places,
-        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events);
+        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents);
 
     private static CollectibleData LoadCollectibles(IDataManager data, IReadOnlyList<OutfitSet> sets)
     {
@@ -363,6 +366,8 @@ internal sealed class GameDataCatalog
         catalogs[CollectibleKind.Fate] = Build(CollectibleKind.Fate, fates.Rows);
         var voyages = VoyageReader.Load(data);
         catalogs[CollectibleKind.Voyage] = Build(CollectibleKind.Voyage, voyages.Rows);
+        var currents = CurrentReader.Load(data);
+        catalogs[CollectibleKind.AetherCurrent] = Build(CollectibleKind.AetherCurrent, currents.Rows); // F147
         var events = VoyageReader.Events(data);
         catalogs[CollectibleKind.Event] = Build(CollectibleKind.Event, events.Rows);
         var origins = new ItemOrigins(data, voyages, supplement, Services.EmbeddedSources.LoadSalvage(), Services.EmbeddedSources.LoadLoot(), Services.EmbeddedSources.LoadPrizes(), [.. new[] { dungeons, trials, raids }.SelectMany(c => c.Details.Values)], fates.Details, people);
@@ -432,7 +437,7 @@ internal sealed class GameDataCatalog
             catalogs[kind] = Build(kind, area.Rows);
         }
 
-        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events);
+        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents);
 
         return new CollectibleData(catalogs, hairRows, new SourceMetadata(frameSources), styleOfItem, achievementSources, achievementNames, titles, unlockItems, fish, vistas, extra);
     }

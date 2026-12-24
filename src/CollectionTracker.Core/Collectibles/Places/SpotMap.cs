@@ -23,6 +23,10 @@ public static class SpotMap
     public const uint Fishing = 60465;
     public const uint Fate = 60501;
     public const uint Quest = 71221;
+    public const uint Current = 60033;
+
+    /// <summary>R-1406: what is there is obtained.</summary>
+    public const uint Done = 60081;
 
     /// <summary>R-1233: the marks of a zone at most.</summary>
     public const int Most = 40;

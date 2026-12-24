@@ -97,6 +97,9 @@ public enum CollectibleKind : byte
 
     /// <summary>F131.</summary>
     Event,
+
+    /// <summary>F147.</summary>
+    AetherCurrent,
 }
 
 /// <summary>A raw sheet row (Companion, Mount, TripleTriadCard + Resident).</summary>

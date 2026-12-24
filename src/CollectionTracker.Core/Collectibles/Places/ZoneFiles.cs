@@ -10,6 +10,9 @@ public enum ZoneObject
     /// <summary>A person, by its ENpcBase row.</summary>
     Person = 8,
 
+    /// <summary>R-1407: a thing to touch, by its EObj row.</summary>
+    Thing = 45,
+
     /// <summary>An area, by its own id.</summary>
     Area = 49,
 }
@@ -27,7 +30,7 @@ public static class ZoneFiles
         const int Step = 4;
         const int OwnIdAt = 4, XAt = 12, ZAt = 20, RowAt = 48;
         const float Farthest = 4096f;
-        var idAt = kind == ZoneObject.Person ? RowAt : OwnIdAt;
+        var idAt = kind is ZoneObject.Person or ZoneObject.Thing ? RowAt : OwnIdAt;
         var size = Math.Max(ZAt, idAt) + sizeof(uint);
         var found = new Dictionary<uint, (float X, float Z)>();
         for (var i = 0; i + size <= file.Length; i += Step)
