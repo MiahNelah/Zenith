@@ -23,4 +23,36 @@ public sealed class F139Tests
         Assert.Equal([1u], types.Pictures.Keys); // neither the normal ones nor a type that the drawing does not have
         Assert.Same(types.Pictures, Column(CollectibleKind.TripleTriadCard, types, 1).Pictures);
     }
+
+    [Theory]
+    [InlineData(0u, 5u, 3, true)] // Scruter
+    [InlineData(9u, 5u, 3, false)] // bought
+    [InlineData(0u, 0u, 3, false)] // standing up again
+    [InlineData(0u, 5u, 0, false)] // out of the list of the game
+    [Trait("Spec", "R-1358")]
+    [Trait("Category", "Adversarial")]
+    public void A_base_emote_is_in_the_list_of_the_game(uint link, uint command, int order, bool expected) => Assert.Equal(expected, Emotes.IsBase(link, command, order));
+
+    [Fact]
+    [Trait("Spec", "R-1358")]
+    [Trait("Category", "Adversarial")]
+    public void What_was_listed_still_is()
+    {
+        Assert.True(Emotes.IsListed(9, 5, 0));
+        Assert.True(Emotes.IsListed(0, 5, 3));
+        Assert.False(Emotes.IsListed(9, 0, 3));
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1358")]
+    [Trait("Category", "Adversarial")]
+    public void A_known_source_is_kept()
+    {
+        var known = new SourceMetadata(new Dictionary<uint, IReadOnlyList<SetSource>> { [1] = [new SetSource("Quest", "a")], [7] = [new SetSource("Event", "b")] });
+        var told = Emotes.WithBase(known, [1, 2, 2]);
+        Assert.Equal("Quest", Assert.Single(told.For(1)).Category);
+        Assert.Equal(Emotes.Base, Assert.Single(told.For(2)).Category);
+        Assert.Equal("Event", Assert.Single(told.For(7)).Category);
+        Assert.Empty(known.For(2));
+    }
 }

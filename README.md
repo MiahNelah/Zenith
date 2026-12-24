@@ -36,7 +36,7 @@ plugin).
 Accessoires, lunettes, magies bleues, bêtes (spécification F18) : 52 accessoires, 60 modèles de lunettes,
 124 magies bleues (avec leur numéro), 50 bêtes.
 
-Emotes, coiffures, orchestrion, cadres (spécification F15–F16) : 201 emotes, 54 coiffures, 886 rouleaux,
+Emotes, coiffures, orchestrion, cadres (spécification F15–F16) : 295 emotes (dont 94 de base, hors progression), 54 coiffures, 886 rouleaux,
 350 cadres, état lu via `IUnlockState`. Les sources viennent de FFXIV Collect, sauf pour les cadres
 (catégorie et indice d'obtention fournis par le jeu). Onglet Orchestrion : colonne « Partition abîmée »
 qui indique si vous détenez (inventaire, sacoche, servants) les partitions abîmées permettant de

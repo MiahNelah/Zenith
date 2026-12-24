@@ -139,7 +139,7 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Minion] = Read(CollectibleKind.Minion, data.GetExcelSheet<Companion>(), unlocks.IsCompanionUnlocked),
             [CollectibleKind.Mount] = Read(CollectibleKind.Mount, data.GetExcelSheet<Mount>(), unlocks.IsMountUnlocked),
             [CollectibleKind.TripleTriadCard] = Read(CollectibleKind.TripleTriadCard, data.GetExcelSheet<TripleTriadCard>(), unlocks.IsTripleTriadCardUnlocked),
-            [CollectibleKind.Emote] = Read(CollectibleKind.Emote, data.GetExcelSheet<Emote>(), unlocks.IsEmoteUnlocked),
+            [CollectibleKind.Emote] = Read(CollectibleKind.Emote, data.GetExcelSheet<Emote>(), e => GameDataCatalog.IsBase(e) || unlocks.IsEmoteUnlocked(e)), // R-1358
             [CollectibleKind.Orchestrion] = Read(CollectibleKind.Orchestrion, data.GetExcelSheet<Orchestrion>(), unlocks.IsOrchestrionUnlocked),
             // Only readable while the portrait editor is open: the cache keeps them afterwards (F17).
             [CollectibleKind.PortraitFrame] = Read(CollectibleKind.PortraitFrame, data.GetExcelSheet<BannerFrame>(), unlocks.IsBannerFrameUnlocked),

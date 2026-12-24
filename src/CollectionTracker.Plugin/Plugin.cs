@@ -142,6 +142,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             [MiscItems.Item] = L.T(Core.Localization.Text.CategoryItem), // R-723
             [MiscItems.Obsolete] = L.T(Core.Localization.Text.CategoryObsolete),
             [Core.Collectibles.Fishing.OtherCategory] = L.T(Core.Localization.Text.CatchOther), // R-755
+            [Emotes.Base] = L.T(Core.Localization.Text.FrameFree), // R-1358
             [Crafting.Log] = L.T(Core.Localization.Text.CraftLog),
             [Crafting.Master] = L.T(Core.Localization.Text.CraftMaster),
             [Crafting.Cosmic] = L.T(Core.Localization.Text.CraftCosmic),
@@ -167,6 +168,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var spoilers = new SpoilerGuard(data, catalog, collectibles, ui, epic, () => mainWindow!.Tabs); // F92
         var rules = new GlobalRules(catalog, metadata, collectibles, epic, ui); // F109, F110
         QuestCards? questCards = null; // made after the tabs, which ask it for the coffers
+        var baseEmotes = data.GetExcelSheet<Lumina.Excel.Sheets.Emote>().Where(GameDataCatalog.IsBase).Select(e => e.RowId).ToHashSet(); // R-1358
         CollectibleTab Tab(
             CollectibleKind kind, Core.Sources.SourceMetadata sources, IReadOnlyDictionary<uint, string> kindPatches, Func<Collectible, string>? nameOf = null,
             IReadOnlyList<Core.Overview.Facet>? facets = null)
@@ -201,6 +203,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 Counted = kind switch
                 {
                     CollectibleKind.Quest => collectibles.QuestCounted, // R-564
+                    CollectibleKind.Emote => id => !baseEmotes.Contains(id), // R-1358
                     CollectibleKind.Dungeon => id => catalog.Dungeons.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
                     _ => null,
                 },
@@ -246,7 +249,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Embedded(CollectibleKind.Minion, EmbeddedSources.Minions, SheetFacets.Minions(data)),
             Embedded(CollectibleKind.Mount, EmbeddedSources.Mounts, SheetFacets.Mounts(data)),
             Embedded(CollectibleKind.TripleTriadCard, EmbeddedSources.Cards, [Cards.Types(cards.Values, L.T(Core.Localization.Text.CardNormal)), .. Cards.Values(cards.Values)]),
-            Embedded(CollectibleKind.Emote, EmbeddedSources.Emotes),
+            Tab(CollectibleKind.Emote, Emotes.WithBase(zones.Locate(EmbeddedSources.Load(log, EmbeddedSources.Emotes, L.Suffix)), baseEmotes), EmbeddedSources.PatchesOf(patches, EmbeddedSources.Emotes)), // R-1358
             Embedded(CollectibleKind.Hairstyle, EmbeddedSources.Hairstyles),
             Embedded(CollectibleKind.Orchestrion, EmbeddedSources.Orchestrion),
             Tab(CollectibleKind.PortraitFrame, catalog.FrameSources, new Dictionary<uint, string>()),

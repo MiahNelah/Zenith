@@ -222,6 +222,9 @@ internal sealed class GameDataCatalog
         };
     }
 
+    /// <summary>R-1358: that every character has.</summary>
+    public static bool IsBase(Emote emote) => Emotes.IsBase(emote.UnlockLink, emote.TextCommand.RowId, emote.Icon == 0 ? 0 : emote.Order);
+
     private sealed record CollectibleData(
         Dictionary<CollectibleKind, IReadOnlyList<Collectible>> Catalogs, Dictionary<uint, uint> HairstyleRows, SourceMetadata FrameSources,
         Dictionary<uint, uint> FacewearStyleOfItem, SourceMetadata AchievementSources, IReadOnlyDictionary<string, string> AchievementCategoryNames,
@@ -252,9 +255,9 @@ internal sealed class GameDataCatalog
                 .Select(c => residents.TryGetRow(c.RowId, out var r)
                     ? new RawCollectible(c.RowId, c.Name.ExtractText(), 88000 + c.RowId, r.Order, (byte)r.TripleTriadCardRarity.RowId)
                     : new RawCollectible(c.RowId, null, 0, 0))),
-            // R-140: only emotes with an unlock and a text command are collectibles.
+            // R-140, R-1358: those with an unlock and a text command, then the base ones.
             [CollectibleKind.Emote] = Build(CollectibleKind.Emote, data.GetExcelSheet<Emote>()
-                .Select(e => new RawCollectible(e.RowId, e.UnlockLink != 0 && e.TextCommand.RowId != 0 ? e.Name.ExtractText() : null, e.Icon, e.Order))),
+                .Select(e => new RawCollectible(e.RowId, Emotes.IsListed(e.UnlockLink, e.TextCommand.RowId, e.Icon == 0 ? 0 : e.Order) ? e.Name.ExtractText() : null, e.Icon, e.Order))),
             [CollectibleKind.Orchestrion] = Build(CollectibleKind.Orchestrion, LoadOrchestrion(data)),
         };
 
