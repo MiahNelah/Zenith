@@ -278,8 +278,10 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Tab(CollectibleKind.Monster, catalog.Monsters.Sources, catalog.Monsters.Patches, null, catalog.Monsters.Facets), // F74
             Tab(CollectibleKind.Npc, catalog.Npcs.Sources, catalog.Npcs.Patches, null, catalog.Npcs.Facets), // F108
             .. Areas.Kinds.Select(k => Tab(k, catalog.Areas[k].Sources, catalog.Areas[k].Patches, null, catalog.Areas[k].Facets)), // F116
-            .. MiscItems.Kinds.Select(k => Tab(k, catalog.Misc[k].Sources, new Dictionary<uint, string>(), null, catalog.Misc[k].Facets)), // F68
+            .. MiscItems.Kinds.Select(k => Tab(k, catalog.Misc[k].Sources, new Dictionary<uint, string>(), null, k == CollectibleKind.Gardening ? [.. catalog.Misc[k].Facets, Harvest()] : catalog.Misc[k].Facets)), // F68, R-1363
         ];
+        Core.Overview.Facet Harvest() => Gardens.Harvest(
+            catalog.Collectibles[CollectibleKind.Gardening].Select(c => c.Id), catalog.Origins.Supplement.Garden, i => items.TryGetRow(i, out var item) ? (item.Name.ExtractText(), item.Icon) : null);
         var defaultOrder = Core.Overview.Sections.DefaultOrder.ToList(); // R-530
         mainWindow = new MainWindow(ui, outfitView, [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))]);
         configWindow = new ConfigWindow(config, Save);

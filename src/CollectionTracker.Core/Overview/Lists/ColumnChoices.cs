@@ -41,7 +41,7 @@ public static class ColumnChoices
     public static bool Gear(CollectibleKind kind) => kind is CollectibleKind.Weapon or CollectibleKind.Tool or CollectibleKind.Armour;
 
     /// <summary>R-1136: the tabs where some of these columns are shown at first.</summary>
-    public static bool Preset(CollectibleKind kind) => Gear(kind) || kind is CollectibleKind.Npc or CollectibleKind.TripleTriadCard or CollectibleKind.Beast;
+    public static bool Preset(CollectibleKind kind) => Gear(kind) || kind is CollectibleKind.Npc or CollectibleKind.TripleTriadCard or CollectibleKind.Beast or CollectibleKind.Gardening; // R-1363
 
     private static Text? StoredIn(string facet) => facet == ItemFilters.IdOf(ItemTraits.Armoire) ? Text.PieceInArmoire : facet == ItemFilters.IdOf(ItemTraits.Glamour) ? Text.PieceShortDresser : null;
 

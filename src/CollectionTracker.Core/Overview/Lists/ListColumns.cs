@@ -60,6 +60,9 @@ public sealed record CellPicture(uint Icon, uint Action = 0)
 
     /// <summary>R-1357: where a symbol is in the game's drawing of a card (<see cref="Cards.Symbol"/>), 0 for none.</summary>
     public uint Symbol { get; init; }
+
+    /// <summary>R-1363: the item the game tells of under the cursor, 0 for none.</summary>
+    public uint Item { get; init; }
 }
 
 public readonly record struct PlacedColumn(ListColumn Column, float X, float Width);

@@ -478,8 +478,10 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             }
 
             var action = picture?.Action ?? 0;
+            var item = picture?.Item ?? 0; // R-1363
             zone.ActionTooltip = action;
-            zone.Position = action == 0 ? QuestInfoRowNode.Away : new Vector2(x, 0f);
+            zone.ItemTooltip = item;
+            zone.Position = (action | item) == 0 ? QuestInfoRowNode.Away : new Vector2(x, 0f);
             zone.Size = new Vector2(width, Height);
         }
     }

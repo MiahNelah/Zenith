@@ -143,4 +143,31 @@ public sealed class F139Tests
         Assert.True(tags[1].Left >= tags[0].Left + tags[0].Width);
         Assert.All(tags, t => Assert.True(t.Width > t.Count.Length * 7f));
     }
+
+    private static readonly Dictionary<uint, IReadOnlyList<uint>> Garden = new() { [1] = [50], [2] = [50, 51], [3] = [99], [4] = [] };
+
+    private static Facet Harvest() => Gardens.Harvest([1, 2, 3, 4, 5], Garden, i => i switch { 50 => ("Oignon", 500u), 51 => ("Ail", 510u), _ => null });
+
+    [Fact]
+    [Trait("Spec", "R-1363")]
+    public void A_seed_has_what_it_gives()
+    {
+        var facet = Harvest();
+        Assert.Equal((500u, 50u), (facet.Pictures![1].Icon, facet.Pictures[1].Item));
+        Assert.Equal(["Ail", "Oignon"], facet.Options.Select(o => o.Label));
+        var column = Column(CollectibleKind.Gardening, facet, 1);
+        Assert.False(column.Optional);
+        Assert.True(ColumnChoices.Preset(CollectibleKind.Gardening)); // else it is not shown until a column is chosen
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1363")]
+    [Trait("Category", "Adversarial")]
+    public void A_seed_of_several_things_has_no_icon_and_the_others_have_nothing()
+    {
+        var facet = Harvest();
+        Assert.Equal(2, facet.Of(2).Count);
+        Assert.Equal([1u], facet.Pictures!.Keys);
+        Assert.All(new uint[] { 3, 4, 5 }, id => Assert.Empty(facet.Of(id)));
+    }
 }
