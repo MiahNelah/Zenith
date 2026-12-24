@@ -50,7 +50,7 @@ public sealed class F136Tests
     [Trait("Spec", "R-1344")]
     [Trait("Category", "Adversarial")]
     public void A_long_description_does_not_widen_the_page()
-        => Assert.Equal(InfoWidths.Slight, InfoWidths.Of(false, [], [Head("Fiche"), new("Description", new string('a', 2000)) { Wraps = true }]));
+        => Assert.Equal(InfoWidths.Slight, InfoWidths.Of(false, [Head("Fiche"), new("Description", new string('a', 2000)) { Wraps = true }]));
 
     [Fact]
     [Trait("Spec", "R-1345")]

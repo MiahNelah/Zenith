@@ -214,7 +214,7 @@ public sealed class F133Tests
 {
     private static readonly QuestInfoRow Title = new("Carte") { IsHeader = true };
 
-    private static float Of(params QuestInfoRow[] rows) => InfoWidths.Of(false, [new QuestInfoRow("Rareté", "★★★")], [Title, .. rows]);
+    private static float Of(params QuestInfoRow[] rows) => InfoWidths.Of(false, [Title, .. rows]);
 
     [Fact]
     [Trait("Spec", "R-1335")]
@@ -226,8 +226,7 @@ public sealed class F133Tests
     [Trait("Category", "Adversarial")]
     public void What_does_not_fit_keeps_the_whole_width()
     {
-        Assert.Equal(InfoWidths.Whole, InfoWidths.Of(true, [], [Title]));
-        Assert.Equal(InfoWidths.Whole, InfoWidths.Of(false, [new QuestInfoRow("Obtention", new string('a', 60))], [Title]));
+        Assert.Equal(InfoWidths.Whole, InfoWidths.Of(true, [Title]));
         Assert.Equal(InfoWidths.Whole, Of(new QuestInfoRow(string.Empty, new string('a', 80))));
         Assert.Equal(InfoWidths.Whole, Of([.. Enumerable.Range(0, 9).Select(i => new QuestInfoRow(string.Empty, $"{i}"))]));
         Assert.Equal(InfoWidths.Whole, Of(new QuestInfoRow(string.Empty, "a") { Cells = [new InfoCell(new string('a', 30)), new InfoCell("b")] }, new QuestInfoRow(string.Empty, "a") { Cells = [new InfoCell("a"), new InfoCell(new string('b', 30))] }));
@@ -236,10 +235,10 @@ public sealed class F133Tests
     [Fact]
     [Trait("Spec", "R-1335")]
     [Trait("Category", "Adversarial")]
-    public void Nothing_at_all_is_narrow() => Assert.Equal(InfoWidths.Slight, InfoWidths.Of(false, [], []));
+    public void Nothing_at_all_is_narrow() => Assert.Equal(InfoWidths.Slight, InfoWidths.Of(false, []));
 
     [Property]
     [Trait("Spec", "R-1335")]
     [Trait("Category", "Adversarial")]
-    public bool There_are_two_widths_only(bool buttons, string? text) => Of(new QuestInfoRow(string.Empty, text ?? string.Empty)) is InfoWidths.Slight or InfoWidths.Whole && InfoWidths.Of(buttons, [], []) == (buttons ? InfoWidths.Whole : InfoWidths.Slight);
+    public bool There_are_two_widths_only(bool buttons, string? text) => Of(new QuestInfoRow(string.Empty, text ?? string.Empty)) is InfoWidths.Slight or InfoWidths.Whole && InfoWidths.Of(buttons, []) == (buttons ? InfoWidths.Whole : InfoWidths.Slight);
 }

@@ -2853,3 +2853,9 @@ Demande de l'utilisateur le 2026-12-24.
 - **R-1372** Ne compte que ce que la quête donne à coup sûr. Des pièces au choix, selon le sexe ou selon un cas ne font pas une tenue. Ce qui dépend du métier est vu métier par métier, et la ligne garde le nom du métier.
 - **I-1371** Rien n'est perdu ni dit deux fois : chaque pièce est dans une seule tenue (la plus grande d'abord), ou reste une ligne ; ce qui n'est pas une pièce ne change pas, ni l'ordre.
 - **R-1373** Une pièce donnée en plusieurs exemplaires reste une ligne : la tenue ne dirait pas combien. Une « tenue » d'une seule pièce n'en est pas une.
+
+## F143 — Retours du 2026-12-24 sur les fiches et les listes
+
+Demandes de l'utilisateur le 2026-12-24.
+
+- **R-1374** Ce qui reste en tête d'une fiche de collection n'élargit plus la fenêtre (R-1335) : un nom trop long y est coupé par « … », son texte entier dans l'infobulle.

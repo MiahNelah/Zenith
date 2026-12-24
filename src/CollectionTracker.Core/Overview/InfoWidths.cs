@@ -13,18 +13,15 @@ public static class InfoWidths
     private const float IconRoom = 28f;
     private const float StateRoom = 94f;
     private const float Space = 8f;
-    private const float LabelRoom = 110f;
     private const int MaxLines = 8;
 
     /// <param name="buttons">The page has categories.</param>
-    /// <param name="top">What stays.</param>
     /// <param name="rows">Title included.</param>
-    public static float Of(bool buttons, IReadOnlyList<QuestInfoRow> top, IReadOnlyList<QuestInfoRow> rows)
+    public static float Of(bool buttons, IReadOnlyList<QuestInfoRow> rows)
     {
-        ArgumentNullException.ThrowIfNull(top);
         ArgumentNullException.ThrowIfNull(rows);
         var lines = rows.Skip(1).Where(r => !r.Wraps).ToList();
-        return buttons || lines.Count(r => !r.IsHeader) > MaxLines || top.Any(r => LabelRoom + Wide(r.Value, r.Icon) > Room) || !Fits(lines) ? Whole : Slight;
+        return buttons || lines.Count(r => !r.IsHeader) > MaxLines || !Fits(lines) ? Whole : Slight;
     }
 
     private static float Wide(string text, uint icon) => (text.Length * Letter) + (icon == 0 ? 0f : IconRoom);

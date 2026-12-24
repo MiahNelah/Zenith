@@ -83,7 +83,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         }
     }
 
-    private float WidthOf(InfoTarget page) => page.Kind is InfoKind.Sources ? InfoWidths.Of(sources.ButtonsOf(page).Count > 0, sources.Fixed(page), sources.Details(page)) : InfoWidths.Whole;
+    private float WidthOf(InfoTarget page) => page.Kind is InfoKind.Sources ? InfoWidths.Of(sources.ButtonsOf(page).Count > 0, sources.Details(page)) : InfoWidths.Whole;
 
     /// <summary>R-1335.</summary>
     private void Resize(InfoTarget page)
