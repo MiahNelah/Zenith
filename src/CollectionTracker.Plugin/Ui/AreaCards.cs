@@ -103,6 +103,9 @@ internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
         return ObtainedFrom(source => Areas.Has(area, source, all.Value));
     }
 
+    /// <summary>R-1367: how much of it is obtained, null when nothing is followed.</summary>
+    public (int Owned, int Total)? Count(AreaRow area) => CraftRecipes.Opened(Obtained(area).SelectMany(s => s.Rows).Select(r => r.State));
+
     /// <summary>The outfits, then the lines of the collections, whose source is one of these.</summary>
     public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<Core.Sources.SetSource, bool> source)
     {

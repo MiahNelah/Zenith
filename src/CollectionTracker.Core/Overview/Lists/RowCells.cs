@@ -48,7 +48,8 @@ public static class RowCells
     private static readonly IReadOnlyList<ListCell> Raids = Numbered(DutyType(), Text(Localization.Text.InfoPlace, 110f, 2f, f => f.Extra ?? string.Empty), Level);
 
     private static readonly IReadOnlyList<ListCell> Zones = Numbered( // R-1181
-        Fact(Localization.Text.AreaUnlock, 170f, 2f, f => f.Type), Level);
+        Fact(Localization.Text.AreaUnlock, 170f, 2f, f => f.Type), Level,
+        Text(Localization.Text.InfoRewards, 90f, 0f, f => f.Extra ?? string.Empty) with { Order = f => Share(f.Extra) }); // R-1367
 
     private static readonly Dictionary<CollectibleKind, IReadOnlyList<ListCell>> Tabs = new()
     {
@@ -142,6 +143,11 @@ public static class RowCells
 
     /// <summary>R-951: of several sources, the lowest value.</summary>
     private static Func<RowFacts, double?> Lowest(Func<SourceFacts, double?> value) => f => f.Sources.Min(s => s.Facts is { } facts ? value(facts) : null);
+
+    /// <summary>R-1367: "3 / 12" as a share, null when it says nothing.</summary>
+    private static double? Share(string? count)
+        => (count ?? string.Empty).Split('/') is [var owned, var total] && int.TryParse(owned, NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out var some)
+            && int.TryParse(total, NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out var all) && all > 0 ? (double)some / all : null;
 
     /// <summary>R-577: the source of a duty is its type.</summary>
     private static ListCell DutyType() => Text(Localization.Text.FacetType, 110f, 1f, Categories, FacetBuilder.TypeFacet);

@@ -223,6 +223,10 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     public (int Owned, int Total)? HuntCount(uint map)
         => Counted((CollectibleKind.TreasureMap, map), () => CraftRecipes.Opened(HuntOf(map).Where(r => !r.IsHeader).Select(r => r.State)));
 
+    /// <summary>R-1367.</summary>
+    public (int Owned, int Total)? AreaCount(CollectibleKind tab, uint id)
+        => Counted((tab, id), () => AreaOf(new InfoTarget(InfoKind.Area, id, tab)) is { } area ? areas.Count(area) : null);
+
     private IReadOnlyList<QuestInfoRow> PackOf(uint id)
         => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards()) is { } count
             ? [new QuestInfoRow(L.T(Text.PackCards), $"{count.Owned} / {count.Total}") { Met = count.Owned == count.Total ? true : null }]

@@ -381,7 +381,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             ];
         }
 
-        var tabs = TreeEntries(folded).ToLookup(t => Sections.IsInformation(SubTabs.LeaderOf(t.Id)), t => Entry(t.Id, t.Title) with { Under = t.Under, Folded = SubTabs.GroupOf(t.Id)?.Leader == t.Id ? folded.Contains(t.Id) : null, Fold = Fold }); // R-520, R-724
+        var tabs = TreeEntries(folded).ToLookup(t => Sections.IsBelow(SubTabs.LeaderOf(t.Id)), t => Entry(t.Id, t.Title) with { Under = t.Under, Folded = SubTabs.GroupOf(t.Id)?.Leader == t.Id ? folded.Contains(t.Id) : null, Fold = Fold }); // R-520, R-724
         sidebar.Options = [.. tabs[false], new NavEntry(string.Empty, string.Empty, false) { IsSeparator = true }, .. tabs[true]];
         shownOrder = sources.Ui.TabOrderVersion;
         shownWishes = sources.Ui.WishlistVersion;

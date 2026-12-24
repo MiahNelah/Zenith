@@ -2834,3 +2834,5 @@ Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
 Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
 
 - **R-1365** Les sous-onglets restent en retrait, sans trait à leur gauche. Une catégorie se replie par un bouton rond du jeu (flèche à droite : repliée ; flèche en bas : dépliée). L'emporte sur R-1250 et R-1261 pour l'aspect.
+- **R-1366** Les contenus annexes sont dans la partie haute de la colonne de gauche et des réglages d'ordre, après les titres : on y suit des récompenses. Ils n'ont pas d'état pour autant : ni progression globale, ni souhaits, ni notifications.
+- **R-1367** Chaque ligne des contenus annexes a une colonne « Récompenses » : obtenues / total, parmi les lignes de collection de sa fiche (R-1183) qui sont suivies. Elle se trie par part obtenue. Vide quand rien n'est suivi ou connu. Complète R-1181.

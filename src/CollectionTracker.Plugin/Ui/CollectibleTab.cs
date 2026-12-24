@@ -49,7 +49,7 @@ internal sealed class CollectibleTab
     /// <summary>F53: the duties of the tab.</summary>
     public IReadOnlyDictionary<uint, DutyRow> Duties { get; init; } = new Dictionary<uint, DutyRow>();
 
-    public RowExtra? Extra(uint id) => Duties.GetValueOrDefault(id) is { } duty ? Ignored && (duty.Routes.Count > 0 || duty.Floors.Count > 0) ? null : tracker.DutyExtra(duty) : Note?.Invoke(id) is { } note ? new RowExtra(note) : null;
+    public RowExtra? Extra(uint id) => Note is { } tell ? tell(id) is { } note ? new RowExtra(note) : null : Duties.GetValueOrDefault(id) is { } duty ? Ignored && (duty.Routes.Count > 0 || duty.Floors.Count > 0) ? null : tracker.DutyExtra(duty) : null;
 
     /// <summary>R-826: a text after the sources of a line, null for none.</summary>
     public Func<uint, string?>? Note { get; init; }

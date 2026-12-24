@@ -242,7 +242,7 @@ internal sealed class SettingsPage(
         };
         reset.AttachNode(root);
         var columnWidth = (size.X - ((Columns - 1) * 2 * Gap)) / Columns;
-        var followed = tabEntries().Count(t => !Sections.IsInformation(t.Id)); // R-724: these come first
+        var followed = tabEntries().Count(t => !Sections.IsBelow(t.Id)); // R-724, R-1366: these come first
         List(Text.NativeTabsFollowed, 0, followed);
         y += 2 * Gap;
         List(Text.NativeTabsInformation, followed, tabEntries().Count - followed);

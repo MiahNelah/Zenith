@@ -70,7 +70,7 @@ public sealed class F116Tests
         Assert.Equal(["Eurêka", "Bozja"], c.Facets[0].Options.Select(o => o.Label));
         Assert.Equal(68614u, c.Duties[732].UnlockedBy);
         var cells = RowCells.Values(RowCells.Of(CollectibleKind.Eureka), new RowFacts(c.Sources.For(732), null, x => x, s => s.Label));
-        Assert.Equal(["Eurêka, l'île mystérieuse", "70"], cells);
+        Assert.Equal(["Eurêka, l'île mystérieuse", "70", string.Empty], cells); // R-1367: the rewards, not known here
     }
 
     [Fact]

@@ -196,3 +196,69 @@ public sealed class F139Tests
         Assert.NotEqual(rows[0], rows[0] with { Complete = false }); // else the list keeps the old colour
     }
 }
+
+[Trait("Feature", "F140")]
+public sealed class F140Tests
+{
+    [Fact]
+    [Trait("Spec", "R-1366")]
+    [Trait("Category", "Adversarial")]
+    public void Side_contents_are_above_without_being_followed()
+    {
+        Assert.All(Areas.Kinds, k => Assert.False(Sections.IsBelow(k.ToString())));
+        Assert.All(Areas.Kinds, k => Assert.True(Sections.IsInformation(k.ToString())));
+        Assert.All(Areas.Kinds, k => Assert.False(Tracking.Follows(k.ToString(), false, null)));
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1366")]
+    [Trait("Category", "Adversarial")]
+    public void The_others_did_not_move()
+        => Assert.All(Sections.DefaultOrder.Where(s => !Areas.Kinds.Any(k => k.ToString() == s)), s => Assert.Equal(Sections.IsInformation(s), Sections.IsBelow(s)));
+
+    [Fact]
+    [Trait("Spec", "R-1366")]
+    [Trait("Category", "Adversarial")]
+    public void An_order_saved_before_puts_them_above_too()
+    {
+        var order = TabOrder.Grouped(TabOrder.Apply(["Mount", "Fate", "Eureka", "SideContent", "Title"], Sections.DefaultOrder), Sections.IsBelow).ToList();
+        Assert.True(order.IndexOf("Eureka") < order.IndexOf("Fate"));
+        Assert.True(order.IndexOf("SideContent") < order.IndexOf("Voyage"));
+        Assert.Equal(Sections.DefaultOrder.Count, order.Count);
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1366")]
+    [Trait("Category", "Adversarial")]
+    public void Their_group_is_whole() => Assert.Equal(Areas.Kinds.Select(k => k.ToString()), Sections.DefaultOrder.Where(s => SubTabs.LeaderOf(s) == nameof(CollectibleKind.SideContent) && !Sections.IsBelow(s)));
+
+    private static ListCell Rewards => RowCells.Of(CollectibleKind.Eureka).Single(c => c.Column.Heading == Text.InfoRewards);
+
+    private static RowFacts Line(string? extra) => new([], extra, x => x, s => s.Label);
+
+    [Fact]
+    [Trait("Spec", "R-1367")]
+    public void A_zone_tells_its_rewards()
+    {
+        Assert.Equal("3 / 12", Rewards.Value(Line("3 / 12")));
+        Assert.All(Areas.Kinds, k => Assert.Contains(RowCells.Of(k), c => c.Column.Heading == Text.InfoRewards && !c.Column.Optional));
+    }
+
+    [Theory]
+    [InlineData("10 / 12", "3 / 4", 1)] // not the letters
+    [InlineData("2 / 4", "1 / 2", 0)]
+    [InlineData("0 / 9", "1 / 90", -1)]
+    [Trait("Spec", "R-1367")]
+    [Trait("Category", "Adversarial")]
+    public void Sorted_by_the_share(string a, string b, int expected)
+        => Assert.Equal(expected, Math.Sign(Rewards.Order!(Line(a))!.Value.CompareTo(Rewards.Order!(Line(b))!.Value)));
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("? / 3")]
+    [InlineData("0 / 0")]
+    [Trait("Spec", "R-1367")]
+    [Trait("Category", "Adversarial")]
+    public void Nothing_known_is_not_sorted(string? extra) => Assert.Null(Rewards.Order!(Line(extra)));
+}

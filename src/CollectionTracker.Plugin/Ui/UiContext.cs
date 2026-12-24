@@ -21,7 +21,7 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
     public int TabOrderVersion { get; private set; }
 
     /// <summary>R-520, R-521: sections in the player's order.</summary>
-    public IReadOnlyList<string> Ordered(IReadOnlyList<string> sections) => TabOrder.Grouped(TabOrder.Apply(Config.TabOrder, sections), Sections.IsInformation); // R-724
+    public IReadOnlyList<string> Ordered(IReadOnlyList<string> sections) => TabOrder.Grouped(TabOrder.Apply(Config.TabOrder, sections), Sections.IsBelow); // R-724, R-1366
 
     /// <summary>R-522: empty for the original order.</summary>
     public void SetTabOrder(IEnumerable<string> sections)
