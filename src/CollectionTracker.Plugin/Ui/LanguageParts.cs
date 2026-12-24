@@ -141,6 +141,7 @@ internal sealed class LanguageParts
                 PlaceOf = id => ShownPlace((kind == CollectibleKind.TripleTriadCard ? cardPlaces.GetAwaiter().GetResult().GetValueOrDefault(id) : null) ?? catalog.Places.GetValueOrDefault((kind, id)) ?? sources.For(id).Select(s => s.Place).FirstOrDefault(p => p is not null)), // R-699, R-706, R-935
                 SourcePlaces = kind == CollectibleKind.Quest ? catalog.Quests.SourcePlaces : null, // R-600
                 Listed = kind == CollectibleKind.Quest ? collectibles.QuestPossible : null, // R-582
+                Gone = kind == CollectibleKind.Quest ? collectibles.QuestGone : null, // R-1451
                 TypeOf = kind switch { CollectibleKind.Armour => catalog.Armours.Types.GetValueOrDefault, CollectibleKind.Craft => catalog.Crafts.Jobs.GetValueOrDefault, _ => catalog.Misc.GetValueOrDefault(kind) is { } items ? items.Types.GetValueOrDefault : null }, // R-641, R-654, R-721
                 TypeColumn = kind == CollectibleKind.Craft ? Core.Overview.FacetBuilder.JobFacet : Core.Overview.FacetBuilder.TypeFacet,
                 Tracked = kind switch { CollectibleKind.Craft => Crafting.IsTracked, CollectibleKind.Fish => Core.Collectibles.Fishing.IsLogged, _ => Core.Collectibles.Fates.HasState(kind) ? null : _ => false }, // R-652, R-697, R-721
@@ -227,7 +228,7 @@ internal sealed class LanguageParts
             Tabs = ordered,
             Spoilers = spoilers, // F92
             Chain = id => spoilers.Chain(Core.Collectibles.Quests.Chain(
-                catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible)), // R-565
+                catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone)), // R-565
             QuestCard = id => spoilers.Card(id, questCards.For(id)) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
             Details = page => QuestTints.Apply(page.Kind == InfoKind.Sources ? Core.Overview.Spoilers.WithoutSomeMasked(spoilers.Page(details.For(page))) /* R-1337 */ : details.OmitsHidden(page) ? Core.Overview.Spoilers.WithoutMasked(spoilers.Page(details.For(page))) : spoilers.Page(details.For(page)), !config.QuestStateText), // R-1297
             PageOf = details.PageOf, // R-736

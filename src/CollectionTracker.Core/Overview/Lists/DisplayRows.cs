@@ -128,6 +128,9 @@ public sealed record ItemRowOptions(
     /// <summary>R-1364.</summary>
     public Func<uint, RowStatus?>? Holds { get; init; }
 
+    /// <summary>R-1451.</summary>
+    public Func<uint, bool>? Gone { get; init; }
+
     /// <summary>R-641: the type column.</summary>
     public Func<uint, string?>? TypeOf { get; init; }
 
@@ -548,13 +551,15 @@ public static class DisplayRows
             Cells = options.Cells.Count == 0 ? [] : RowCells.Values(options.Cells, Facts(e, extra?.Detail, options)), // R-900
             Untracked = !e.Followed,
             Holds = options.Holds?.Invoke(item.Id), // R-1364
-            StatusText = !e.Followed ? Loc.Get(language, Text.CraftUntracked) : StatusLabel(item.Kind, status) is { } text ? Loc.Get(language, text) : null, // R-477
+            StatusText = !e.Followed ? Loc.Get(language, Text.CraftUntracked) : StatusLabel(item.Kind, status, status == RowStatus.Missing && options.Gone?.Invoke(item.Id) == true) is { } text ? Loc.Get(language, text) : null, // R-477
         };
     }
 
     /// <summary>R-477: the state of an activity; null for what is collected, or unknown.</summary>
-    public static Text? StatusLabel(CollectibleKind kind, RowStatus status) => (kind, status) switch
+    /// <param name="gone">R-1451: it can no longer be done.</param>
+    public static Text? StatusLabel(CollectibleKind kind, RowStatus status, bool gone = false) => (kind, status) switch
     {
+        (CollectibleKind.Quest, RowStatus.Missing) when gone => Text.QuestGone,
         (CollectibleKind.Leve or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid, RowStatus.Owned) => Text.StatusDone,
         (CollectibleKind.Craft, RowStatus.Owned) => Text.CraftDone, // R-652
         (CollectibleKind.Craft, RowStatus.Missing) => Text.CraftToDo,

@@ -535,6 +535,7 @@ internal sealed class GameDataCatalog
                 Unlocks = quest.EventIconType.RowId == Blue, // R-583
                 Repeatable = quest.IsRepeatable,
                 Event = quest.Festival.RowId != 0,
+                Retired = quest.IssuerLocation.RowId == 0, // R-1450
                 LastDay = Services.EmbeddedSources.Events.LastDay(quest.Festival.RowId), // R-1161
             });
         }

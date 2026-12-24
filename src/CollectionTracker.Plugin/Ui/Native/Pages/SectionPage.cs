@@ -547,7 +547,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
             levels, // R-342
             tab.FacetsActive || tab.Listed is not null || only.Count > 0
                 ? id => (only.Count == 0 || only.Contains(id)) && tab.Listed?.Invoke(id) != false && (!tab.FacetsActive || Facets.Matches(tab.FacetList, tab.ChosenFacets, id)) // R-582
-                : null) { Extra = tab.Extra, Holds = tab.Holds, TypeOf = tab.TypeOf, Cells = tab.RelicsShown ? [] : ChosenCells, CategoryName = Labels.Category, LabelOf = Labels.OfSource, SortBy = SortCell, SortDescending = tab.Descending }; // R-950, R-474, F53, R-641, R-900
+                : null) { Extra = tab.Extra, Holds = tab.Holds, Gone = tab.Gone, TypeOf = tab.TypeOf, Cells = tab.RelicsShown ? [] : ChosenCells, CategoryName = Labels.Category, LabelOf = Labels.OfSource, SortBy = SortCell, SortDescending = tab.Descending }; // R-950, R-474, F53, R-641, R-900
         var rows = DisplayRows.Items(view, tab.Query(only.Count > 0 ? string.Empty : search), Labels.Describe, L.Language, options);
         var kept = rows; // R-961
         if (tab.RelicsShown)

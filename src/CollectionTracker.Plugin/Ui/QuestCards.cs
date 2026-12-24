@@ -60,7 +60,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         return QuestInfo.Build(
             quest,
             facts with { Gains = [.. QuestOutfits.Group(facts.Gains, catalog.Sets, set => data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(set)?.Icon ?? 0).Where(g => g.Kind is not (QuestGainKind.Item or QuestGainKind.Outfit) || !LeavesOut(g.Id))] }, // R-1371, R-1425
-            Quests.Needs(catalog.Quests.Graph, line, questsFollowed ? tracker.UnlockTest(CollectibleKind.Quest) : null, questsFollowed ? tracker.AvailableTest(CollectibleKind.Quest) : null, L.Language, tracker.QuestPossible), // R-567
+            Quests.Needs(catalog.Quests.Graph, line, questsFollowed ? tracker.UnlockTest(CollectibleKind.Quest) : null, questsFollowed ? tracker.AvailableTest(CollectibleKind.Quest) : null, L.Language, tracker.QuestPossible, tracker.QuestGone), // R-567
             questsFollowed ? progress : null,
             [.. duties.Value.Where(d => !d.Prior && d.UnlockedBy != 0 && versions.Contains(d.UnlockedBy)).Select(Content)],
             instance => duties.Value.FirstOrDefault(d => !d.Public && d.Instance == instance) is { } duty ? Content(duty) : null,
@@ -156,7 +156,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
             : tab.IsObtained(item.Id) ? RowStatus.Owned
             : tracker.AvailableTest(tab.Kind)?.Invoke(item.Id) == true ? RowStatus.Available
             : RowStatus.Missing;
-        var text = status == RowStatus.Unknown ? "?" : L.T(DisplayRows.StatusLabel(tab.Kind, status) ?? (status == RowStatus.Owned ? Text.Owned : Text.Missing));
+        var text = status == RowStatus.Unknown ? "?" : L.T(DisplayRows.StatusLabel(tab.Kind, status, tab.Gone?.Invoke(item.Id) == true) ?? (status == RowStatus.Owned ? Text.Owned : Text.Missing));
         return new QuestState(status, text, new WishLink(tab.Section, 0, tab.NameOf(item)) { Item = item.Id });
     }
 }

@@ -849,6 +849,7 @@ public enum Text
     VoyageAirship,
     RollPlay,
     RollStop,
+    QuestGone,
     TabHuntingLog,
     HuntSlain,
     TabMementos,
@@ -1673,6 +1674,7 @@ public static class Loc
         [Text.TabVoyages] = ["Voyages", "Expéditions", "Erkundungen", "ボイジャー"],
         [Text.TabEvents] = ["Events", "Événements", "Events", "イベント"],
         [Text.RollPlay] = ["Listen", "Écouter", "Anhören", "試聴する"], // F152
+        [Text.QuestGone] = ["No longer available", "Plus accessible", "Nicht mehr verfügbar", "受注不可"], // F155
         [Text.RollStop] = ["Stop the music", "Arrêter la musique", "Musik anhalten", "試聴をやめる"],
         [Text.TabHuntingLog] = ["Hunting log", "Bestiaire", "Bestiarium", "討伐手帳"], // F149
         [Text.HuntSlain] = ["Slain", "Tués", "Erlegt", "討伐数"],

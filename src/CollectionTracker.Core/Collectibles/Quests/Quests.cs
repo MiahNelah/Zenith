@@ -56,6 +56,9 @@ public sealed record QuestRow(uint Id, string? Name, uint Icon, int Sort, int Le
     /// <summary>R-1161: the last day of its event, null when it is not known.</summary>
     public DateOnly? LastDay { get; init; }
 
+    /// <summary>R-1450: no longer in the game.</summary>
+    public bool Retired { get; init; }
+
     /// <summary>R-583: a blue quest.</summary>
     public bool Unlocks { get; init; }
 
@@ -125,7 +128,10 @@ public sealed record QuestCatalog(
 
     /// <summary>R-582.</summary>
     public bool Possible(uint id, Func<uint, bool> done)
-        => Of(id).Any(v => Raw.Rows.TryGetValue(v, out var q) && (done(v) || !q.Locks.Any(done)));
+        => Of(id).Any(v => Raw.Rows.TryGetValue(v, out var q) && (done(v) || (!q.Retired && !q.Locks.Any(done))));
+
+    /// <summary>R-1451: the event of all its versions is over.</summary>
+    public bool Gone(uint id, DateOnly today) => Of(id) is { Count: > 0 } all && all.All(v => Raw.Rows.TryGetValue(v, out var q) && q.Event && q.LastDay < today);
 
     /// <summary>R-564, R-580, R-582. <paramref name="company"/>: the character's, 0 when unknown.</summary>
     public bool Counted(uint id, Func<uint, bool>? done, uint company = 0)
@@ -241,7 +247,7 @@ public sealed class QuestGraph
     public IReadOnlyList<uint> Needs(QuestRow quest, Func<uint, bool> done, Func<uint, bool>? possible = null)
     {
         var previous = Previous(quest);
-        return !quest.AnyPrevious ? [.. previous.Where(p => !done(p))]
+        return !quest.AnyPrevious ? [.. previous.Where(p => !done(p) && !rows[p].Retired)] // R-1450
             : previous.Count == 0 || previous.Any(done) ? []
             : [MainPrevious(quest.Id, done, possible)!.Value];
     }
@@ -315,7 +321,7 @@ public static class Quests
         ArgumentNullException.ThrowIfNull(graph);
         ArgumentNullException.ThrowIfNull(progress);
         return graph.Rows.Values
-            .Where(q => !q.Event && !progress.Done(q.Id) && !q.Locks.Any(progress.Done)
+            .Where(q => q is { Event: false, Retired: false } && !progress.Done(q.Id) && !q.Locks.Any(progress.Done)
                         && graph.Needs(q, progress.Done).Count == 0
                         && (q.Company == 0 || q.Company == progress.Company)
                         && q.Instances.All(progress.InstanceDone)
@@ -327,7 +333,7 @@ public static class Quests
     public static bool Counted(QuestGraph graph, uint id, Func<uint, bool>? done)
     {
         ArgumentNullException.ThrowIfNull(graph);
-        return graph.Rows.TryGetValue(id, out var q) && !q.Event && !q.Repeatable && (done is null || done(id) || !q.Locks.Any(done));
+        return graph.Rows.TryGetValue(id, out var q) && !q.Event && !q.Repeatable && (done?.Invoke(id) == true || (!q.Retired && (done is null || !q.Locks.Any(done))));
     }
 
     /// <summary>R-565: how many lines before and after, sliding at both ends.</summary>
@@ -341,7 +347,7 @@ public static class Quests
     }
 
     /// <summary>R-567. <paramref name="done"/>: null without character.</summary>
-    public static QuestNeeds Needs(QuestGraph graph, uint id, Func<uint, bool>? done, Func<uint, bool>? available, Language language, Func<uint, bool>? possible = null)
+    public static QuestNeeds Needs(QuestGraph graph, uint id, Func<uint, bool>? done, Func<uint, bool>? available, Language language, Func<uint, bool>? possible = null, Func<uint, bool>? gone = null)
     {
         ArgumentNullException.ThrowIfNull(graph);
         if (!graph.Rows.TryGetValue(id, out var quest))
@@ -352,7 +358,7 @@ public static class Quests
         QuestNeed Of(uint q)
         {
             var status = StatusOf(q, done, available);
-            return new QuestNeed(q, Title(graph.Rows[q]), graph.Rows[q].Icon, status, DisplayRows.StatusLabel(CollectibleKind.Quest, status) is { } text ? Loc.Get(language, text) : null);
+            return new QuestNeed(q, Title(graph.Rows[q]), graph.Rows[q].Icon, status, DisplayRows.StatusLabel(CollectibleKind.Quest, status, gone?.Invoke(q) == true) is { } text ? Loc.Get(language, text) : null);
         }
 
         var direct = graph.Previous(quest);
@@ -365,7 +371,7 @@ public static class Quests
         => done is null ? RowStatus.Unknown : done(id) ? RowStatus.Owned : available?.Invoke(id) == true ? RowStatus.Available : RowStatus.Missing;
 
     /// <summary>R-565, R-566; null for an unknown quest. <paramref name="done"/>: null without character.</summary>
-    public static ChainView? Chain(QuestGraph graph, uint id, Func<uint, bool>? done, Func<uint, bool>? available, Language language, Func<uint, bool>? possible = null)
+    public static ChainView? Chain(QuestGraph graph, uint id, Func<uint, bool>? done, Func<uint, bool>? available, Language language, Func<uint, bool>? possible = null, Func<uint, bool>? gone = null)
     {
         ArgumentNullException.ThrowIfNull(graph);
         if (!graph.Rows.ContainsKey(id))
@@ -390,11 +396,11 @@ public static class Quests
         var after = Follow(q => graph.MainNext(q, possible));
         var (shownBefore, shownAfter) = Slide(before.Count, after.Count);
         List<uint> line = [.. before.Take(shownBefore).Reverse(), id, .. after.Take(shownAfter)];
-        var rows = line.Select((quest, i) => Row(graph, graph.Rows[quest], i > 0 ? line[i - 1] : 0, i + 1 < line.Count ? line[i + 1] : 0, done, available, quest == id, language)).ToList();
+        var rows = line.Select((quest, i) => Row(graph, graph.Rows[quest], i > 0 ? line[i - 1] : 0, i + 1 < line.Count ? line[i + 1] : 0, done, available, quest == id, language, gone)).ToList();
         return new ChainView(rows);
     }
 
-    private static ChainRow Row(QuestGraph graph, QuestRow q, uint previous, uint next, Func<uint, bool>? done, Func<uint, bool>? available, bool current, Language language)
+    private static ChainRow Row(QuestGraph graph, QuestRow q, uint previous, uint next, Func<uint, bool>? done, Func<uint, bool>? available, bool current, Language language, Func<uint, bool>? gone)
     {
         const int MaxNames = 8;
         string Names(IReadOnlyList<uint> ids)
@@ -425,7 +431,7 @@ public static class Quests
 
         var status = StatusOf(q.Id, done, available);
         return new ChainRow(q.Id, q.Icon, Title(q), string.Join(", ", details.Where(d => d.Length > 0)), string.Join("\n\n", tooltip), status,
-            DisplayRows.StatusLabel(CollectibleKind.Quest, status) is { } text ? Loc.Get(language, text) : null, current, next == 0);
+            DisplayRows.StatusLabel(CollectibleKind.Quest, status, gone?.Invoke(q.Id) == true) is { } text ? Loc.Get(language, text) : null, current, next == 0);
     }
 
     /// <summary>R-583.</summary>

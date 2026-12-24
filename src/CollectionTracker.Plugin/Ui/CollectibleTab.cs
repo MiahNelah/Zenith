@@ -60,6 +60,9 @@ internal sealed class CollectibleTab
     /// <summary>R-1364, R-1430: how much of what a line holds is obtained.</summary>
     public Func<uint, RowStatus?>? Holds { get; init; }
 
+    /// <summary>R-1451.</summary>
+    public Func<uint, bool>? Gone { get; init; }
+
     /// <summary>R-575.</summary>
     public bool InDutyFinder(uint id) => Duties.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.InDutyFinder(duty);
 

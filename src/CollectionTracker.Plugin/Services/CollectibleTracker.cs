@@ -68,6 +68,9 @@ internal sealed class CollectibleTracker : IDisposable
     /// <summary>R-582; true without character.</summary>
     public bool QuestPossible(uint id) => cache?.For(CollectibleKind.Quest) is not { } done || catalog.Quests.Possible(id, done.Contains);
 
+    /// <summary>R-1451.</summary>
+    public bool QuestGone(uint id) => catalog.Quests.Gone(id, DateOnly.FromDateTime(DateTime.UtcNow));
+
     /// <summary>R-621: the character against the conditions of the quests; null without character.</summary>
     public QuestProgress? QuestProgress => cache is null ? null : questProgress;
 

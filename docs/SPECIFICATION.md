@@ -2956,3 +2956,10 @@ Demande de l'utilisateur du 2026-12-24.
 - **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte ; une seule autre langue est gardée en mémoire. Si la lecture échoue, le choix revient à la langue du client.
 - **R-1448** Les réglages « Divulgâcher » valent dans toutes les langues : les noms des zones cachées sont aussi retirés des textes d'une autre langue.
 - **R-1449** Changer de langue ne change pas le contenu d'une fiche : ce qui s'obtient dans une zone est ce que trouve la langue du client, car le texte des sources n'est pas aussi précis dans toutes les langues.
+
+## F155 — Quêtes qui ne sont plus accessibles
+
+Demande de l'utilisateur du 2026-12-24.
+
+- **R-1450** Une quête sans lieu (`Quest.IssuerLocation` à 0) a été retirée du jeu : jamais « Disponible », ni comptée, ni listée, sauf si elle est faite. Elle ne vaut plus comme prérequis à faire.
+- **R-1451** Une quête non faite dont l'événement est terminé (R-1161, dès le lendemain du dernier jour, UTC) est dite « Plus accessible » au lieu de « Verrouillée », dans l'onglet, les fiches et les enchaînements. Une quête dont la fin de l'événement est inconnue, ou qui reste dans le jeu, garde son état.
