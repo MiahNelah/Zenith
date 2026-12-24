@@ -696,11 +696,11 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             OriginKind.Monster when way.Place is { } at && way.Inside is { } page && catalog.Monsters.Lines.TryGetValue(page.Id, out var line)
                 => catalog.Monsters.Details[line].Zones.SelectMany(z => z.Places).Where(p => p.Map == at.Map).DefaultIfEmpty(at).Select(p => At(p, way.Text, SpotMap.Monster)),
             OriginKind.Fate => [At(way.Inside is { } fate ? catalog.Fates.Details.GetValueOrDefault(fate.Id)?.Place : null, way.Text, SpotMap.Fate)],
-            OriginKind.Gathering => [At(way.Place, Told(way.Second ?? way.Text, way.Third), way.Icon == 0 ? SpotMap.Person : way.Icon)],
+            OriginKind.Gathering => [At(way.Place, Told(way.Second ?? way.Text, way.Third), way.Icon == 0 ? SpotMap.Spot : way.Icon)],
             OriginKind.Fishing => [At(way.Place, Told(way.Second ?? way.Text, way.Third), SpotMap.Fishing)],
             OriginKind.Quest => [At(way.Place, way.Text, SpotMap.Quest)],
             OriginKind.Shop or OriginKind.Exchange or OriginKind.Company => [At(way.Place, way.Second, SpotMap.Merchant)],
-            _ => [At(way.Place, way.Text, SpotMap.Person)],
+            _ => [At(way.Place, way.Text, SpotMap.Spot)],
         };
     }
 

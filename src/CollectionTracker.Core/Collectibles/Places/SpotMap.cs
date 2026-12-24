@@ -19,7 +19,10 @@ public static class SpotMap
 {
     public const uint Monster = 60401;
     public const uint Merchant = 60412;
-    public const uint Person = 60561;
+    public const uint Person = 60403; // R-1422
+
+    /// <summary>R-1422: a place that is neither someone nor something known: the flag of the game.</summary>
+    public const uint Spot = 60561;
     public const uint Fishing = 60465;
     public const uint Fate = 60501;
     public const uint Quest = 71221;

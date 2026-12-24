@@ -37,4 +37,14 @@ public sealed class F150Tests
         Assert.Equal(Text.PagePrizes, Areas.LabelOf(AreaPage.Prizes, null));
         Assert.Equal(Text.PageGoods, Areas.LabelOf(AreaPage.Goods, Areas.Eureka));
     }
+
+    [Fact]
+    [Trait("Spec", "R-1422")]
+    [Trait("Category", "Adversarial")]
+    public void Each_kind_of_mark_has_its_own_icon()
+    {
+        Assert.Equal((60403u, 60401u), (SpotMap.Person, SpotMap.Monster));
+        uint[] all = [SpotMap.Person, SpotMap.Monster, SpotMap.Merchant, SpotMap.Spot, SpotMap.Fishing, SpotMap.Fate, SpotMap.Quest, SpotMap.Current, SpotMap.Done];
+        Assert.Equal(all.Length, all.Distinct().Count());
+    }
 }
