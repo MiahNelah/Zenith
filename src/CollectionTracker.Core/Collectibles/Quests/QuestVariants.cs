@@ -76,14 +76,22 @@ internal static partial class QuestVariants
     private static List<QuestRow> WithChoices(QuestGraph graph, IReadOnlyList<uint[]> choices)
     {
         var locks = new Dictionary<uint, HashSet<uint>>();
-        var all = Reachable(graph, 0);
+        var ways = new Ways(graph);
+        var all = ways.Without(0);
         foreach (var choice in choices)
         {
             var known = choice.Where(graph.Rows.ContainsKey).ToList();
             foreach (var one in known.Where(_ => known.Count > 1))
             {
-                foreach (var id in all.Except(Reachable(graph, one)))
+                var left = ways.Without(one);
+                for (var i = 0; i < left.Length; i++)
                 {
+                    if (!all[i] || left[i])
+                    {
+                        continue;
+                    }
+
+                    var id = ways.Ids[i];
                     if (!locks.TryGetValue(id, out var others))
                     {
                         locks[id] = others = [];
@@ -97,29 +105,46 @@ internal static partial class QuestVariants
         return [.. graph.Rows.Values.Select(q => locks.TryGetValue(q.Id, out var more) ? q with { Locks = [.. q.Locks.Union(more)] } : q)];
     }
 
-    /// <summary>What can be done, in time, without <paramref name="without"/>.</summary>
-    private static HashSet<uint> Reachable(QuestGraph graph, uint without)
+    /// <summary>What can be done, in time, without one quest. Asked for every choice: by index, without a set for each (R-1470).</summary>
+    private sealed class Ways
     {
-        var missing = graph.Rows.Values.ToDictionary(q => q.Id, q => q.AnyPrevious ? Math.Min(1, graph.Previous(q).Count) : graph.Previous(q).Count);
-        var found = new HashSet<uint>();
-        var todo = new Queue<uint>(missing.Where(m => m.Value == 0).Select(m => m.Key));
-        while (todo.TryDequeue(out var id))
-        {
-            if (id == without || !found.Add(id))
-            {
-                continue;
-            }
+        private readonly int[] missing;
+        private readonly int[][] next;
 
-            foreach (var next in graph.Next(id))
-            {
-                if (--missing[next] == 0)
-                {
-                    todo.Enqueue(next);
-                }
-            }
+        public Ways(QuestGraph graph)
+        {
+            Ids = [.. graph.Rows.Keys];
+            var index = Ids.Select((id, i) => (id, i)).ToDictionary(x => x.id, x => x.i);
+            next = [.. Ids.Select(id => graph.Next(id).Select(n => index[n]).ToArray())];
+            missing = [.. Ids.Select(id => graph.Rows[id] is { AnyPrevious: true } any ? Math.Min(1, graph.Previous(any).Count) : graph.Previous(graph.Rows[id]).Count)];
         }
 
-        return found;
+        public uint[] Ids { get; }
+
+        public bool[] Without(uint quest)
+        {
+            var waiting = (int[])missing.Clone();
+            var found = new bool[Ids.Length];
+            var todo = new Queue<int>(Enumerable.Range(0, Ids.Length).Where(i => missing[i] == 0));
+            while (todo.TryDequeue(out var at))
+            {
+                if (Ids[at] == quest || found[at])
+                {
+                    continue;
+                }
+
+                found[at] = true;
+                foreach (var after in next[at])
+                {
+                    if (--waiting[after] == 0)
+                    {
+                        todo.Enqueue(after);
+                    }
+                }
+            }
+
+            return found;
+        }
     }
 
     private static QuestRow Line(List<QuestRow> variants, Dictionary<uint, uint> lineOf, QuestGraph graph)

@@ -173,6 +173,7 @@ public sealed record QuestNeeds(IReadOnlyList<QuestNeed> Direct, bool OneIsEnoug
 public sealed class QuestGraph
 {
     private readonly Dictionary<uint, QuestRow> rows;
+    private readonly Dictionary<uint, IReadOnlyList<uint>> before; // R-1470: asked thousands of times
     private readonly Dictionary<uint, List<uint>> followers = [];
     private readonly Dictionary<uint, int> depth = [];
     private readonly Dictionary<uint, int> height = [];
@@ -180,6 +181,7 @@ public sealed class QuestGraph
     public QuestGraph(IEnumerable<QuestRow> quests)
     {
         rows = quests.Where(q => q.Id != 0 && !string.IsNullOrWhiteSpace(q.Name)).DistinctBy(q => q.Id).ToDictionary(q => q.Id);
+        before = rows.Values.ToDictionary(q => q.Id, Known);
         foreach (var quest in rows.Values)
         {
             foreach (var previous in Previous(quest))
@@ -219,7 +221,9 @@ public sealed class QuestGraph
     public IReadOnlyDictionary<uint, QuestRow> Rows => rows;
 
     /// <summary>The known quests required before this one.</summary>
-    public IReadOnlyList<uint> Previous(QuestRow quest) => [.. quest.Previous.Where(p => p != quest.Id && rows.ContainsKey(p)).Distinct()];
+    public IReadOnlyList<uint> Previous(QuestRow quest) => rows.TryGetValue(quest.Id, out var own) && ReferenceEquals(own, quest) ? before[quest.Id] : Known(quest);
+
+    private IReadOnlyList<uint> Known(QuestRow quest) => quest.Previous.Count == 0 ? [] : [.. quest.Previous.Where(p => p != quest.Id && rows.ContainsKey(p)).Distinct()];
 
     public IReadOnlyList<uint> Next(uint id) => followers.GetValueOrDefault(id) ?? [];
 
