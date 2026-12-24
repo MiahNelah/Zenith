@@ -30,7 +30,7 @@ public sealed class PluginAssemblyTests
             .Select(i => (i.Target!.Type, i.Target.Name, i.Target.Signature))
             .ToHashSet();
 
-        var unused = PluginPolicy.Instance.Allowlist.Concat(PluginPolicy.Menu.Allowlist).Concat(PluginPolicy.Notify.Allowlist).Where(a => !used.Contains((a.Type, a.Name, a.Signature))).ToList();
+        var unused = PluginPolicy.Instance.Allowlist.Concat(PluginPolicy.Menu.Allowlist).Concat(PluginPolicy.Notify.Allowlist).Concat(PluginPolicy.Sample.Allowlist).Where(a => !used.Contains((a.Type, a.Name, a.Signature))).ToList();
         Assert.True(unused.Count == 0, "Unused allowlist entries:\n" + string.Join("\n", unused));
         Assert.NotEmpty(used);
     }

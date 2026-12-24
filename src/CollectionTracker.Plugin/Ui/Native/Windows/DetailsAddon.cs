@@ -28,6 +28,9 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     private TextNode? name;
     private IdNode? id; // R-1423
     private ItemZoneNode? zone;
+    private readonly RollSample sample = RollPlayer.Make(); // F152
+    private CircleButtonNode? play;
+    private CircleButtonNode? stop;
     private MenuTarget? menu;
     private TabBarNode? bar; // R-740, R-751
     private IReadOnlyList<InfoButton> inBar = [];
@@ -89,11 +92,12 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     private float WidthOf(InfoTarget page) => page.Kind is InfoKind.Sources ? InfoWidths.Of(sources.ButtonsOf(page).Count > 0, sources.Details(page)) : InfoWidths.Whole;
 
     /// <summary>R-1335.</summary>
-    private void Resize(InfoTarget page)
+    /// <returns>Whether the title must be laid out again.</returns>
+    private bool Resize(InfoTarget page)
     {
         if (WidthOf(page) is var wanted && wanted == width)
         {
-            return;
+            return false;
         }
 
         width = wanted;
@@ -104,8 +108,8 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             node!.Size = node.Size with { X = ContentSize.X }; // before they measure their lines
         }
 
-        zone!.Size = new Vector2(ContentSize.X, IconSize);
         Resized?.Invoke();
+        return true;
     }
 
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
@@ -130,6 +134,10 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         id.AttachNode(this);
         zone = new ItemZoneNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, IconSize), Target = () => menu, IsVisible = false }; // R-330
         zone.AttachNode(this);
+        play = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.Volume, TextTooltip = L.T(Text.RollPlay), IsVisible = false, Position = QuestInfoRowNode.Away, OnClick = () => sample.Play(Roll) };
+        play.AttachNode(this); // R-1435
+        stop = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.Mute, TextTooltip = L.T(Text.RollStop), IsVisible = false, Position = QuestInfoRowNode.Away, OnClick = sample.Stop };
+        stop.AttachNode(this);
         bar = new TabBarNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, Bar), IsVisible = false };
         bar.AttachNode(this);
         inBar = [];
@@ -167,6 +175,9 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     protected override void OnFinalize(AtkUnitBase* addon)
     {
         base.OnFinalize(addon);
+        sample.Stop(); // R-1436
+        play = null;
+        stop = null;
         back = null;
         framed = null;
         plain = null;
@@ -275,6 +286,9 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         id?.Show(name, target is { } page ? InfoIds.Of(page, titled?.Item ?? 0) : string.Empty, numbered);
     }
 
+    /// <summary>R-1435: the roll of the page, 0 for none.</summary>
+    private uint Roll => target is { } page ? sources.RollOf(page) : 0;
+
     /// <summary>R-770: a large icon, the name at its right.</summary>
     private void ShowTitle(InfoTitle? title)
     {
@@ -298,11 +312,19 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
 
         var x = icon == 0 ? 0f : IconSize + Gap + 4f;
         name.Position = ContentStartPosition + new Vector2(x, 0f);
-        name.Size = new Vector2(ContentSize.X - x, IconSize);
+        var rolls = Roll != 0;
+        name.Size = new Vector2(ContentSize.X - x - (rolls ? 2f * (Bar + 4f) : 0f), IconSize);
+        foreach (var (button, rank) in new[] { (play, 2), (stop, 1) })
+        {
+            button!.IsVisible = rolls;
+            button.Position = rolls ? ContentStartPosition + new Vector2(ContentSize.X - (rank * (Bar + 4f)), (IconSize - Bar) / 2f) : QuestInfoRowNode.Away;
+        }
+
         titled = title;
         NameIt();
         menu = item == 0 ? null : new MenuTarget(item, title!.Name);
         zone.IsVisible = item != 0;
+        zone.Size = new Vector2(x + name.Size.X, IconSize); // not over the buttons
         zone.SetTooltip(item, string.Empty);
         zone.Click = title?.Inside is { } inside ? () => Go(inside) : null; // the item of a recipe
     }
@@ -424,6 +446,12 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         }
 
         back.Refresh();
+        sample.Show(Roll); // R-1436
+        if (stop is not null && stop.IsEnabled != (sample.Playing != 0))
+        {
+            stop.IsEnabled = sample.Playing != 0;
+        }
+
         var buttons = sources.ButtonsOf(asked);
         var usable = buttons.Where(b => b.Enabled).ToList();
         var key = InfoPages.On([.. usable.Select(b => b.Key)], ChosenOf(asked));
@@ -455,8 +483,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
 
         var (anotherTarget, anotherPage) = (shown?.Target != asked, shown?.Page != page || shown?.Search != search);
         shown = now;
-        Resize(asked);
-        if (anotherTarget)
+        if (Resize(asked) || anotherTarget)
         {
             ShowTitle(sources.Title(asked));
         }

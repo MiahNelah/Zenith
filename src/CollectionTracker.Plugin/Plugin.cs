@@ -342,6 +342,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             ShowsIds = () => keys[VirtualKey.CONTROL] || keys[VirtualKey.MENU] || keys[VirtualKey.SHIFT], // R-1381
             HidesDescriptions = () => config.HideDescriptions, // R-1344
             Title = details.Title, // R-770
+            RollOf = details.RollOf, // R-1435
             TextOf = page => details.TextOf(page) is { } told && spoilers.Page([told with { Inside = page }])[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339
             CardOf = image => cards.GetValueOrDefault(image - Ui.Native.PreviewAddon.FirstCard), // R-800
             RecipeFor = details.RecipeFor, // R-792

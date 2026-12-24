@@ -2931,3 +2931,11 @@ Demande de l'utilisateur du 2026-12-24.
 
 - **R-1430** Dans l'onglet « Événements », le nom est vert quand toutes les récompenses suivies de toutes les éditions sont obtenues, jaune quand certaines le sont, et garde sa couleur sinon. Une édition sans récompense connue ne compte pas ; un événement sans aucune récompense connue n'a pas de couleur.
 - **R-1431** Dans la fiche, chaque édition de la liste suit la même règle avec ses seules récompenses. Une récompense dont la source ne dit pas l'année compte pour chaque édition où la fiche la montre. « En cours » et « À venir » restent écrits.
+
+## F152 — Écouter un rouleau d'orchestrion
+
+Demande de l'utilisateur du 2026-12-24.
+
+- **R-1435** La fiche d'un rouleau d'orchestrion a deux boutons à droite de son nom : écouter et arrêter. Le second est grisé quand rien n'est joué. Aucune musique ne part sans un clic.
+- **R-1436** La musique s'arrête quand la fenêtre se ferme, quand une autre fiche s'affiche et quand le plugin s'arrête. Le plugin n'arrête que ce qu'il a lancé.
+- **R-1437** Exception à la lecture seule, limitée à la classe `RollPlayer` et à deux fonctions du jeu, `OrchestrionManager.PlaySample` et `StopSample` : l'extrait que le jeu joue dans sa propre liste, sur le seul poste du joueur. `PlayTrack`, qui peut écrire au serveur, reste interdit partout. Contrôlé par l'analyse de la DLL.

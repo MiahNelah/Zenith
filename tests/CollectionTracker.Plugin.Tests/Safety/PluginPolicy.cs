@@ -138,6 +138,18 @@ public static class PluginPolicy
         new("FFXIVClientStructs.FFXIV.Client.UI.UIGlobals", "PlayChatSoundEffect", "void(uint32)"),
     ]);
 
+    public const string SampleGateway = "CollectionTracker.Ui.Native.RollPlayer";
+
+    /// <summary>
+    /// R-1437: the sample of an orchestrion roll, on the player's own machine, after a click (asked for by the user on 2026-12-24).
+    /// Never PlayTrack, which may write to the server.
+    /// </summary>
+    public static ReadOnlyPolicy Sample { get; } = new(SampleGateway,
+    [
+        new($"{GameNs}.OrchestrionManager", "PlaySample", "void(uint16)"),
+        new($"{GameNs}.OrchestrionManager", "StopSample", "void()"),
+    ]);
+
     /// <summary>The read-only policy everywhere but in the item menu and the notifier, their own policy there (R-94, R-98, R-427).</summary>
     public static IReadOnlyList<string> Violations(IEnumerable<IlInstruction> instructions)
     {
@@ -145,9 +157,10 @@ public static class PluginPolicy
         static bool In(IlInstruction i, string gateway) => i.CallerType == gateway || i.CallerType.StartsWith(gateway + "+", StringComparison.Ordinal);
         return
         [
-            .. Instance.Violations(all.Where(i => !In(i, MenuGateway) && !In(i, NotifyGateway))),
+            .. Instance.Violations(all.Where(i => !In(i, MenuGateway) && !In(i, NotifyGateway) && !In(i, SampleGateway))),
             .. Menu.Violations(all.Where(i => In(i, MenuGateway))),
             .. Notify.Violations(all.Where(i => In(i, NotifyGateway))),
+            .. Sample.Violations(all.Where(i => In(i, SampleGateway))),
         ];
     }
 }

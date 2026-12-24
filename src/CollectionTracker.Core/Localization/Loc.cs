@@ -847,6 +847,8 @@ public enum Text
     VoyageSea,
     VoyageSector,
     VoyageAirship,
+    RollPlay,
+    RollStop,
     TabHuntingLog,
     HuntSlain,
     TabMementos,
@@ -1670,6 +1672,8 @@ public static class Loc
         [Text.SheetHint] = ["Hint", "Indice", "Hinweis", "ヒント"],
         [Text.TabVoyages] = ["Voyages", "Expéditions", "Erkundungen", "ボイジャー"],
         [Text.TabEvents] = ["Events", "Événements", "Events", "イベント"],
+        [Text.RollPlay] = ["Listen", "Écouter", "Anhören", "試聴する"], // F152
+        [Text.RollStop] = ["Stop the music", "Arrêter la musique", "Musik anhalten", "試聴をやめる"],
         [Text.TabHuntingLog] = ["Hunting log", "Bestiaire", "Bestiarium", "討伐手帳"], // F149
         [Text.HuntSlain] = ["Slain", "Tués", "Erlegt", "討伐数"],
         [Text.TabMementos] = ["Collection", "Objets précieux", "Kuriositäten", "コレクション"], // F148
