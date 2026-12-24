@@ -50,4 +50,28 @@ public sealed class F143Tests
     [Trait("Spec", "R-1377")]
     [Trait("Category", "Adversarial")]
     public void Anything_else_keeps_them() => Assert.Contains(InfoPage.Spots, InfoPages.Of(InfoKind.Item, 48, spots: true));
+
+    [Fact]
+    [Trait("Spec", "R-1379")]
+    public void Gardening_starts_without_type_nor_origin()
+    {
+        Assert.All(RowCells.Of(CollectibleKind.Gardening), c => Assert.True(c.Column.Optional));
+        Assert.Contains(RowCells.Of(CollectibleKind.Gardening), c => c.Column.Heading == Text.ColumnObtained);
+        Assert.Contains(RowCells.Of(CollectibleKind.Material), c => !c.Column.Optional);
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1379")]
+    [Trait("Category", "Adversarial")]
+    public void A_saved_choice_is_kept()
+    {
+        var column = RowCells.Of(CollectibleKind.Gardening)[0].Column;
+        Assert.True(ColumnChoices.Shown(column, new Dictionary<string, bool> { [column.Id] = true }));
+        Assert.False(ColumnChoices.Shown(column, null));
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1379")]
+    [Trait("Category", "Adversarial")]
+    public void Only_gardening_hides_its_type() => Assert.Equal([CollectibleKind.Gardening], Enum.GetValues<CollectibleKind>().Where(ColumnChoices.HidesType));
 }

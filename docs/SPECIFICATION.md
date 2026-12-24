@@ -2862,3 +2862,4 @@ Demandes de l'utilisateur le 2026-12-24.
 - **R-1375** Une ligne de collection sans objet dont la seule source ne dit qu'un lieu ou un nom l'a en tête, sur la ligne « Obtention » : la catégorie, puis le texte entre parenthèses quand il dit autre chose. Pas de section pour elle. Une source avec un vendeur, un prix ou une phrase garde son tableau.
 - **R-1376** L'image d'une coiffure est toujours en dernier dans sa fiche, sous les sources s'il y en a.
 - **R-1377** Ni une arme, ni un outil, ni une armure n'a la catégorie « Lieux » : elle ne montrait que les marchands, dont la fiche a déjà la place. L'emporte sur R-1190 et R-1230.
+- **R-1379** Dans Jardinage, les colonnes « Type » et « Obtention » sont masquées au départ, toujours proposées dans le choix des colonnes. Ce que le joueur a déjà choisi ne change pas.

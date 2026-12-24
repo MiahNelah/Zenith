@@ -70,6 +70,11 @@ internal sealed record RowLayout(
 
     public Text SectionHeading { get; init; } = Text.FacetType;
 
+    /// <summary>R-1379: hidden until asked for.</summary>
+    public bool SectionHidden { get; init; }
+
+    public ListColumn SectionColumn => new(ListColumnKind.Section, SectionHeading, 110f, 0.5f) { Optional = SectionHidden };
+
     /// <summary>R-902: where everything is on a line of this width.</summary>
     public IReadOnlyList<PlacedColumn> Columns(float width) => ListColumns.Place(Wanted, TextStart, width - EndRoom);
 
@@ -91,7 +96,7 @@ internal sealed record RowLayout(
         yield return new ListColumn(ListColumnKind.Name, Text.ColumnName, 190f, 3f);
         if (Section)
         {
-            yield return new ListColumn(ListColumnKind.Section, SectionHeading, 110f, 0.5f); // R-331: after the name
+            yield return SectionColumn; // R-331: after the name
         }
 
         if (Points)

@@ -43,6 +43,9 @@ public static class ColumnChoices
     /// <summary>R-1136: the tabs where some of these columns are shown at first.</summary>
     public static bool Preset(CollectibleKind kind) => Gear(kind) || kind is CollectibleKind.Npc or CollectibleKind.TripleTriadCard or CollectibleKind.Beast or CollectibleKind.Gardening; // R-1363
 
+    /// <summary>R-1379: the tabs whose type column is hidden at first.</summary>
+    public static bool HidesType(CollectibleKind kind) => kind == CollectibleKind.Gardening;
+
     private static Text? StoredIn(string facet) => facet == ItemFilters.IdOf(ItemTraits.Armoire) ? Text.PieceInArmoire : facet == ItemFilters.IdOf(ItemTraits.Glamour) ? Text.PieceShortDresser : null;
 
     /// <summary>R-911: collections whose patches are known; elsewhere only the expansion is.</summary>

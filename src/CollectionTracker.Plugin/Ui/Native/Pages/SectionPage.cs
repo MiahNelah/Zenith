@@ -34,6 +34,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
     {
         Wish = hasState, // R-873
         OpenNow = tab.Kind == CollectibleKind.Vista ? row => Vistas.StateOf(row.SourceList, EorzeaClock.Minute(DateTimeOffset.UtcNow), sources.Ui.Config.ScheduleNotice) : null, // R-1000
+        SectionHidden = ColumnChoices.HidesType(tab.Kind),
         SectionHeading = tab.Kind switch { CollectibleKind.Craft => Text.ColumnClass, CollectibleKind.Armour => Text.ColumnSlot, _ => Text.FacetType },
         PreviewIcon = PreviewLinks.Has(tab.Kind) ? row => PreviewLinks.IconOf(tab.Kind, row) : null, // R-356, R-364
         ShowPreview = preview.Show,
@@ -264,7 +265,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
                 Number = whole.Number && Shows(Text.ColumnNumber), // R-910
                 Points = whole.Points && Shows(Text.ColumnPoints),
                 Restoration = whole.Restoration && followed && ColumnChoices.Shown(RowLayout.FadedCopy, SavedColumns),
-                Section = whole.Section && columns.Type && Shows(whole.SectionHeading),
+                Section = whole.Section && columns.Type && ColumnChoices.Shown(whole.SectionColumn, SavedColumns),
                 Status = whole.Status && columns.State && followed && !ColouredStates && Shows(Text.ColumnStatus),
                 Cells = tab.RelicsShown ? [.. RowCells.Relics(tab.Lines).Where(c => (c.Group is null || c.Group != chosen) && ColumnChoices.Shown(c, SavedColumns))]
                     : [.. RowCells.Columns(ChosenCells).Where(c => (c.Group is null || c.Group != chosen) && (followed || c.Heading != Text.ColumnProgress))], // R-903
