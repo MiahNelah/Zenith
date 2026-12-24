@@ -50,6 +50,13 @@ public static class PluginPolicy
         new($"{Game}.UI.UIState", "IsPublicContentCompleted", "boolean(uint32)"),
         new($"{Game}.UI.PlayerState", "get_CompletedVVDNotebookContents", "System.Span`1<byte>()"),
 
+        // R-1418: the hunting logs: the rank of each one and what was slain at this rank (pure reads, for the user's request to follow them, 2026-12-23).
+        new($"{Game}.MonsterNoteManager", "Instance", $"{Game}.MonsterNoteManager*()"),
+        new($"{Game}.MonsterNoteManager", "get_RankData", $"System.Span`1<{Game}.MonsterNoteRankInfo>()"),
+        new($"{Game}.MonsterNoteRankInfo", "get_RankData", $"System.Span`1<{Game}.RankData>()"),
+        new($"{Game}.MonsterNoteRankInfo", "Rank", "int32"),
+        new($"{Game}.RankData", "get_Counts", "System.Span`1<byte>()"),
+
         // R-408: the items of the saved gearsets (read only, to leave them out of the recommendations).
         new(Gearsets, "Instance", $"{Gearsets}*()"),
         new(Gearsets, "IsValidGearset", "boolean(int32)"),

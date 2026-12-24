@@ -103,6 +103,9 @@ public enum CollectibleKind : byte
 
     /// <summary>F148.</summary>
     KeyItem,
+
+    /// <summary>F149.</summary>
+    HuntingLog,
 }
 
 /// <summary>A raw sheet row (Companion, Mount, TripleTriadCard + Resident).</summary>

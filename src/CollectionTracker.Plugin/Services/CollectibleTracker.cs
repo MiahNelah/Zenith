@@ -152,6 +152,7 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Title] = ReadTitles(),
             [CollectibleKind.Fish] = ReadFish(), // F43, R-464
             [CollectibleKind.Vista] = Read(CollectibleKind.Vista, data.GetExcelSheet<Adventure>(), unlocks.IsAdventureComplete), // R-466
+            [CollectibleKind.HuntingLog] = ReadLogs(), // R-1416
             [CollectibleKind.AetherCurrent] = AetherCurrents.Obtained(catalog.Currents, ReadCurrent), // R-1407
             [CollectibleKind.Barding] = Read(CollectibleKind.Barding, data.GetExcelSheet<BuddyEquip>(), unlocks.IsBuddyEquipUnlocked), // R-472
             [CollectibleKind.Leve] = Read(CollectibleKind.Leve, data.GetExcelSheet<Leve>(), unlocks.IsLeveCompleted), // R-473
@@ -379,6 +380,21 @@ internal sealed class CollectibleTracker : IDisposable
         }
 
         return result;
+    }
+
+    /// <summary>R-1417: by the number of the log; empty without character.</summary>
+    public IReadOnlyDictionary<int, LogProgress> HuntingLogs { get; private set; } = new Dictionary<int, LogProgress>();
+
+    private IReadOnlySet<uint> ReadLogs()
+    {
+        var now = GameStateReader.ReadHuntingLogs() ?? [];
+        if (now.Count != HuntingLogs.Count || now.Any(l => HuntingLogs.GetValueOrDefault(l.Key) is not { } old || old.Rank != l.Value.Rank || !old.Slain.SelectMany(s => s).SequenceEqual(l.Value.Slain.SelectMany(s => s))))
+        {
+            HuntingLogs = now;
+            Version++;
+        }
+
+        return Core.Collectibles.HuntingLogs.Done(catalog.HuntingLogs, now);
     }
 
     /// <summary>R-1407: once unlocked it stays so.</summary>

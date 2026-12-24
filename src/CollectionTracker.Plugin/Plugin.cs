@@ -165,6 +165,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var cards = CardReader.Load(data); // F78
         var cardOfItem = catalog.UnlockItems.Where(u => u.Key.Kind == CollectibleKind.TripleTriadCard && u.Value != 0).GroupBy(u => u.Value, u => u.Key.Id).ToDictionary(g => g.Key, g => g.First());
         var packs = Cards.Packs(catalog.Origins.Supplement.Containers, cardOfItem.GetValueOrDefault); // R-826
+        Func<uint, bool>? DoneLogs() => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.HuntingLog)) ? collectibles.UnlockTest(CollectibleKind.HuntingLog) : null; // R-1417
         Func<uint, bool>? OwnedCurrents() => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.AetherCurrent)) ? collectibles.UnlockTest(CollectibleKind.AetherCurrent) : null; // R-1407
         Func<uint, bool>? OwnedCards() => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.TripleTriadCard)) ? collectibles.UnlockTest(CollectibleKind.TripleTriadCard) : null; // R-922
         Func<uint, bool>? OfQuests(Func<uint, bool>? test) => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.Quest)) ? test : null;
@@ -229,7 +230,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 TypeColumn = kind == CollectibleKind.Craft ? Core.Overview.FacetBuilder.JobFacet : Core.Overview.FacetBuilder.TypeFacet,
                 Tracked = kind switch { CollectibleKind.Craft => Crafting.IsTracked, CollectibleKind.Fish => Core.Collectibles.Fishing.IsLogged, _ => Core.Collectibles.Fates.HasState(kind) ? null : _ => false }, // R-652, R-697, R-721
                 Sets = kind == CollectibleKind.Armour ? catalog.Armours.Sets : new Dictionary<uint, uint>(), // R-644
-                InTotal = kind is CollectibleKind.Quest or CollectibleKind.Armour ? _ => false : kind is CollectibleKind.Weapon or CollectibleKind.Tool ? relicStages.Contains : _ => true, // R-507
+                InTotal = kind == CollectibleKind.HuntingLog ? id => catalog.HuntingLogs.Details.GetValueOrDefault(id) is not { Company: true } /* R-1415 */ : kind is CollectibleKind.Quest or CollectibleKind.Armour ? _ => false : kind is CollectibleKind.Weapon or CollectibleKind.Tool ? relicStages.Contains : _ => true, // R-507
                 NameOf = nameOf ?? (c => c.Name),
             };
         }
@@ -276,6 +277,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 c => Core.Collectibles.Titles.NameFor(catalog.Titles, c.Id, tracker.Character) ?? c.Name), // F29, R-295
             Tab(CollectibleKind.Fish, catalog.Fish.Sources, catalog.Fish.Patches, null, catalog.Fish.Facets), // F43
             Tab(CollectibleKind.Vista, catalog.Vistas.Sources, catalog.Vistas.Patches, null, catalog.Vistas.Facets),
+            Tab(CollectibleKind.HuntingLog, catalog.HuntingLogs.Sources, catalog.HuntingLogs.Patches, null, catalog.HuntingLogs.Facets), // F149
             Tab(CollectibleKind.AetherCurrent, catalog.Currents.Sources, catalog.Currents.Patches, null, catalog.Currents.Facets), // F147
             Embedded(CollectibleKind.Barding, EmbeddedSources.Bardings, SheetFacets.Bardings(data)), // F44
             Tab(CollectibleKind.Leve, catalog.Leves.Sources, catalog.Leves.Patches, null, catalog.Leves.Facets),
@@ -305,7 +307,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         questCards = new QuestCards(data, catalog, mainWindow.Tabs, collectibles) { Outfits = outfitView }; // F58
         var questMap = new QuestMap(gameGui); // R-626
         var craftState = new CraftState(player, unlocks); // F67
-        var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
         nativeUi = new NativeUi(new NativeSources(
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,

@@ -2905,3 +2905,12 @@ Demande de l'utilisateur notée le 2026-12-23 : un onglet pour les objets préci
 - **R-1410** Onglet d'information « Objets précieux » (nom du jeu), après les PNJ : les lignes nommées de `EventItem`, une seule pour les objets de même nom et de même quête, par rubrique du journal puis dans l'ordre du jeu. Colonnes : rubrique du journal (« Sans quête » sinon) et quête ; extension, icône et recherche comme ailleurs. Rien à suivre : le jeu les reprend.
 - **R-1411** La fiche donne la quête, cliquable, et la description du jeu.
 - **R-1412** Un objet dont la quête est masquée par « Ne pas révéler » est masqué aussi. Une quête absente du journal n'est pas citée.
+
+## F149 — Bestiaire
+
+Demande de l'utilisateur notée le 2026-12-23 : suivre le bestiaire d'A Realm Reborn (à ne pas confondre avec les bêtes du dresseur).
+
+- **R-1415** Onglet « Bestiaire », suivi : une ligne par page de `MonsterNote` qui a une cible (« Gladiateur 01 »), par classe puis par compagnie, dans l'ordre du jeu ; colonnes : classe ou compagnie, lieux, rang (dix pages par rang). Les pages des grandes compagnies comptent dans l'onglet mais pas dans l'avancement global : un personnage n'est que dans une compagnie à la fois.
+- **R-1416** Une page est faite quand le personnage a dépassé son rang, ou quand, à ce rang, chaque cible a son compte. Un rang impossible ne dit rien. Une page faite le reste (cache F17).
+- **R-1417** La fiche donne la classe, le rang, et un tableau des cibles : monstre (cliquable), tués sur demandés, lieu ; sans personnage, seulement le nombre demandé. Une page « Lieux » montre sur la carte les endroits connus de ces monstres dans la zone demandée, cochés une fois le compte atteint.
+- **R-1418** La lecture passe par `GameStateReader` : `MonsterNoteManager` (instance, rang et comptes), lecture seule, ajoutée à la liste permise pour cette demande.

@@ -87,6 +87,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
     {
         CollectibleKind.Voyage => InfoKind.Voyage, // R-1331
         CollectibleKind.AetherCurrent => InfoKind.AetherCurrent, // R-1406
+        CollectibleKind.HuntingLog => InfoKind.HuntingLog, // R-1417
         CollectibleKind.Event => InfoKind.Event, // R-1333
         CollectibleKind.Fate => InfoKind.Fate,
         CollectibleKind.Craft => InfoKind.Recipe,

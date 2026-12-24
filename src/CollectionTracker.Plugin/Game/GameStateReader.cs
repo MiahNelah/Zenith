@@ -104,6 +104,40 @@ internal static unsafe class GameStateReader
         return caught;
     }
 
+    /// <summary>R-1418: the rank of each hunting log and what was slain at this rank, by the number of the log; null while the player state is not loaded.</summary>
+    public static Dictionary<int, LogProgress>? ReadHuntingLogs()
+    {
+        var state = PlayerState.Instance();
+        var manager = MonsterNoteManager.Instance();
+        if (state == null || !state->IsLoaded || manager == null)
+        {
+            return null;
+        }
+
+        var logs = new Dictionary<int, LogProgress>();
+        var all = manager->RankData;
+        for (var log = 0; log < all.Length; log++)
+        {
+            var pages = all[log].RankData;
+            var slain = new List<IReadOnlyList<int>>();
+            for (var page = 0; page < pages.Length; page++)
+            {
+                var counts = pages[page].Counts;
+                var read = new int[counts.Length];
+                for (var target = 0; target < counts.Length; target++)
+                {
+                    read[target] = counts[target];
+                }
+
+                slain.Add(read);
+            }
+
+            logs[log] = new LogProgress(all[log].Rank, slain);
+        }
+
+        return logs;
+    }
+
     /// <summary>R-651: the recipes made at least once among <paramref name="recipes"/>; null while the player state is not loaded.</summary>
     public static HashSet<uint>? ReadCompletedRecipes(IReadOnlyCollection<uint> recipes)
     {

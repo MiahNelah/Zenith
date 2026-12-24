@@ -69,6 +69,9 @@ public enum InfoKind
 
     /// <summary>F147.</summary>
     AetherCurrent,
+
+    /// <summary>F149.</summary>
+    HuntingLog,
 }
 
 /// <summary>R-691: in the order of the filter.</summary>

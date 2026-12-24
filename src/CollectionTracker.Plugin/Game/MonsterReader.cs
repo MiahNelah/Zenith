@@ -7,6 +7,37 @@ namespace CollectionTracker.Game;
 /// <summary>Spec F74: every name of the game's monsters, with what its sheets and the embedded files say of them.</summary>
 internal static class MonsterReader
 {
+    /// <summary>R-1415: a page is the number of its class times ten thousand, or of its company times a million, then its place from 1.</summary>
+    public static LogCatalog Logs(IDataManager data)
+    {
+        const uint OfClass = 10000;
+        const uint OfCompany = 1000000;
+        const uint NoLog = 127;
+        var jobs = data.GetExcelSheet<ClassJob>();
+        var companies = data.GetExcelSheet<GrandCompany>();
+        LogPage PageOf(MonsterNote page)
+        {
+            var company = page.RowId >= OfCompany;
+            var owner = page.RowId / (company ? OfCompany : OfClass);
+            var log = company ? companies.GetRowOrDefault(owner)?.MonsterNote.RowId : jobs.GetRowOrDefault(owner)?.MonsterNote.RowId;
+            var name = company ? companies.GetRowOrDefault(owner)?.Name.ExtractText() : jobs.GetRowOrDefault(owner)?.Name.ExtractText();
+            var targets = new List<LogTarget>();
+            for (var i = 0; i < page.MonsterNoteTarget.Count && page.MonsterNoteTarget[i].RowId != 0; i++) // the counts of the game are in the same order
+            {
+                if (page.MonsterNoteTarget[i].ValueNullable is { } target)
+                {
+                    string Places(IEnumerable<string?> names) => string.Join(", ", names.Where(n => !string.IsNullOrWhiteSpace(n)).Distinct());
+                    targets.Add(new LogTarget(target.BNpcName.RowId, target.BNpcName.ValueNullable?.Singular.ExtractText().Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal) ?? string.Empty, // German endings
+                        (uint)Math.Max(0, target.Icon), page.Count[i], Places(target.PlaceNameZone.Select(z => z.ValueNullable?.Name.ExtractText())), Places(target.PlaceNameLocation.Select(z => z.ValueNullable?.Name.ExtractText()))));
+                }
+            }
+
+            return new LogPage(page.RowId, page.Name.ExtractText(), log is null or NoLog ? -1 : (int)log, (int)(page.RowId % (company ? OfCompany : OfClass)) - 1, Names.Capitalize(name), company, targets);
+        }
+
+        return HuntingLogs.Build(data.GetExcelSheet<MonsterNote>().Where(p => p.RowId > OfClass && !p.Name.IsEmpty).Select(PageOf));
+    }
+
     /// <param name="duties">Those of the tabs.</param>
     public static MonsterCatalog Load(IDataManager data, Supplement supplement, IReadOnlyDictionary<uint, IReadOnlyList<LootGroup>> loot, IReadOnlyList<DutyRow> duties)
     {

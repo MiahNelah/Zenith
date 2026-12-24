@@ -847,6 +847,8 @@ public enum Text
     VoyageSea,
     VoyageSector,
     VoyageAirship,
+    TabHuntingLog,
+    HuntSlain,
     TabKeyItems,
     KeyItemNoQuest,
     TabCurrents,
@@ -1114,8 +1116,8 @@ public static class Loc
         [Text.NpcDeliveries] = ["Custom deliveries", "Commandes spéciales", "Wunschlieferungen", "お得意様取引"],
         [Text.NpcTravel] = ["Travel", "Transport", "Reise", "移動"],
         [Text.NpcOther] = ["Others", "Autres", "Andere", "その他"],
-        [Text.DutyNovice] = ["Hall of the Novice", "Salle des novices", "Halle der Neulinge", "初心者の館"], // R-1401
-        [Text.DutySupport] = ["Duty Support", "Renforts", "Inhaltshilfe", "コンテンツサポーター"], // R-1400, the game's words
+        [Text.DutyNovice] = ["Hall of the Novice", "Salle des novices", "Anfänger-Arena", "初心者の館"], // R-1401
+        [Text.DutySupport] = ["Duty Support", "Renforts", "Inhaltshelfer", "コンテンツサポーター"], // R-1400, the game's words
         [Text.DutyTreasure] = ["Treasure hunt", "Chasse aux trésors", "Schatzsuche", "トレジャーハント"], // R-1060
         [Text.MenuRelated] = ["Search Recipes Using This Material", "Recettes associées", "Nach Rezept mit diesem Material suchen", "この素材から作れるものを確認"], // R-1070: the game's own words
         [Text.MenuMaterials] = ["Raw Materials List", "Liste des matériaux de base", "Materialliste anzeigen", "必要素材リストを確認"],
@@ -1669,6 +1671,8 @@ public static class Loc
         [Text.SheetHint] = ["Hint", "Indice", "Hinweis", "ヒント"],
         [Text.TabVoyages] = ["Voyages", "Expéditions", "Erkundungen", "ボイジャー"],
         [Text.TabEvents] = ["Events", "Événements", "Events", "イベント"],
+        [Text.TabHuntingLog] = ["Hunting log", "Bestiaire", "Bestiarium", "討伐手帳"], // F149
+        [Text.HuntSlain] = ["Slain", "Tués", "Erlegt", "討伐数"],
         [Text.TabKeyItems] = ["Key items", "Objets précieux", "Wichtige Gegenstände", "だいじなもの"], // F148
         [Text.KeyItemNoQuest] = ["Without quest", "Sans quête", "Ohne Auftrag", "クエストなし"],
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147

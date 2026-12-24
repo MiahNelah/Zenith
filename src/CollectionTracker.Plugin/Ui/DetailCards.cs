@@ -33,6 +33,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Rows(sector, catalog.Voyages, Single, i => data.GetExcelSheet<Item>().GetRowOrDefault(i)?.PriceLow ?? 0, L.Language) : [], // R-1331
         InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Rows(shown.Line, shown.Run, catalog.Events, Given(shown.Run), QuestStateOf, L.Language) : [], // R-1370
         InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Rows(zone, OwnedCurrents(), QuestStateOf, L.Language) : [], // R-1406
+        InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Rows(log, LogOf(log), LogDone(log), L.Language) : [], // R-1417
         InfoKind.Container => ItemOf(target.Id) is { } coffer ? Loot.Contents(coffer, L.Language) : [],
         InfoKind.Item when ProjectOf(target.Id) is { } project => WorkshopOf(project), // R-1295
         InfoKind.Item => ItemOf(target.Id) is { } item ? WithTold(item, OriginsOf(target.Id), sheets.LineOf(target.Id)) : [], // R-1322
@@ -177,7 +178,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         uint IconOf(CollectibleKind kind) => catalog.Collectibles[kind].FirstOrDefault(c => c.Id == target.Id || c.Variants.Contains(target.Id))?.Icon ?? 0;
         var item = target.Kind switch
         {
-            InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent => 0u,
+            InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog => 0u,
             InfoKind.Recipe => data.GetExcelSheet<Recipe>().GetRowOrDefault(target.Id)?.ItemResult.RowId ?? 0,
             InfoKind.Workshop => data.GetExcelSheet<CompanyCraftSequence>().GetRowOrDefault(target.Id)?.ResultItem.RowId ?? 0,
             _ => target.Id,
@@ -187,7 +188,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             InfoKind.Duty => DutyOf(target)?.Icon ?? 0,
             InfoKind.Fate => catalog.Fates.Details.GetValueOrDefault(target.Id)?.Icon ?? 0,
             InfoKind.Leve => IconOf(CollectibleKind.Leve),
-            InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent => IconOf(target.Tab),
+            InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog => IconOf(target.Tab),
             _ => 0u,
         };
         var shown = item == 0 ? null : Single(item);
@@ -213,6 +214,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Merchant => PersonOf(target.Id) is { } person ? [.. Npcs.Fixed(person, L.Language)] : [], // R-1030, R-1102
         InfoKind.Area => AreaOf(target) is { } area ? areas.Fixed(area) : [], // R-1182
         InfoKind.Prizes => GameOf(target.Id) is { } game ? KeeperOf(game) : [], // R-1151
+        InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Fixed(log, L.Language) : [],
         InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Fixed(zone, OwnedCurrents(), L.Language) : [],
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Fixed(sector, catalog.Voyages, L.Language) : [],
         InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Fixed(shown.Line, shown.Run, DateOnly.FromDateTime(DateTime.UtcNow), L.Language) : [],
@@ -227,6 +229,17 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     /// <summary>R-1407: by AetherCurrent row, null without character.</summary>
     public Func<Func<uint, bool>?> OwnedCurrents { get; init; } = () => null;
+
+    /// <summary>R-1417: the pages done, null without character; and where each log is.</summary>
+    public Func<Func<uint, bool>?> DoneLogs { get; init; } = () => null;
+
+    public Func<IReadOnlyDictionary<int, LogProgress>> LogProgress { get; init; } = () => new Dictionary<int, LogProgress>();
+
+    private LogPage? PageOf(uint id) => catalog.HuntingLogs.Details.GetValueOrDefault(id);
+
+    private LogProgress? LogOf(LogPage page) => LogProgress().GetValueOrDefault(page.Log);
+
+    private bool? LogDone(LogPage page) => DoneLogs()?.Invoke(page.Id);
 
     private CurrentZone? ZoneOf(uint id) => catalog.Currents.Details.GetValueOrDefault(id);
 
@@ -623,7 +636,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                 return [.. Enum.GetValues<LevePage>().Select(p => Button((int)p, L.T(p == LevePage.Delivery ? Text.LeveDelivery : Text.InfoRewards), target with { Part = (int)p }))]; // R-790
             case InfoKind.Area:
                 return [.. (AreaOf(target) is { } place ? areas.PagesOf(place) : []).Select(p => Button((int)p, L.T(Areas.LabelOf(p)), p == AreaPage.Spots ? SpotsFrom(target) : target with { Part = (int)p }, p == AreaPage.Goods && AreaOf(target) is { } area ? areas.Sells(area) : null))]; // R-1183, R-1200
-            case InfoKind.Monster or InfoKind.AetherCurrent:
+            case InfoKind.Monster or InfoKind.AetherCurrent or InfoKind.HuntingLog:
                 return InfoPages.Useful(For(SpotsFrom(target))) ? [Button(0, L.T(Text.PageDetails), target), Button(1, L.T(Text.PageSpots), SpotsFrom(target))] : []; // R-1230
             case InfoKind.Merchant:
                 return [.. Enum.GetValues<MerchantPage>().Select(p => Button((int)p, L.T(p switch { MerchantPage.Goods => Text.PageGoods, MerchantPage.Quests => Text.TabQuests, MerchantPage.Prizes => Text.PagePrizes, MerchantPage.Spots => Text.PageSpots, _ => Text.TabCards }), p == MerchantPage.Spots ? SpotsFrom(target) : target with { Part = (int)p }))]; // R-1030
@@ -658,6 +671,10 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                     : [];
             case InfoKind.Merchant:
                 return PersonOf(target.Id) is { } person ? SpotMap.Rows(string.Empty, person.Places.Select(p => new MapSpot(p.Place, string.Empty, AreaCards.IconOf(person))), L.Language) : [];
+            case InfoKind.HuntingLog:
+                return PageOf(target.Id) is { } log
+                    ? HuntingLogs.Spots(log, LogOf(log), LogDone(log), m => catalog.Monsters.Lines.TryGetValue(m, out var hunted) ? catalog.Monsters.Details[hunted].Zones : [], L.Language)
+                    : [];
             case InfoKind.AetherCurrent:
                 return ZoneOf(target.Id) is { } currents ? AetherCurrents.Spots(currents, OwnedCurrents(), L.Language) : [];
             case InfoKind.Area:

@@ -40,6 +40,7 @@ public static class Sections
         nameof(CollectibleKind.Tackle), // R-1221
         nameof(CollectibleKind.Vista),
         nameof(CollectibleKind.AetherCurrent), // F147
+        nameof(CollectibleKind.HuntingLog), // F149
         nameof(CollectibleKind.BlueMagic),
         nameof(CollectibleKind.Beast),
         nameof(CollectibleKind.Achievement),
