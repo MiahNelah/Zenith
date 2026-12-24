@@ -59,7 +59,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
     private ResNode? body;
     private WarningPanel? warning;
     private CollectionView? shownView;
-    private (string Search, int Filters, ExpansionChoice Expansion, int Wishes, uint Selected, Gender? Character, string? Unread, string Grouping, int Spoilers, int PieceSort)? shownFilters;
+    private (string Search, int Filters, ExpansionChoice Expansion, int Wishes, uint Selected, Gender? Character, string? Unread, string Grouping, int Spoilers, int PieceSort, int Names)? shownFilters;
 
     private OutfitView Outfits => sources.Outfits;
 
@@ -343,7 +343,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         var unread = sources.Ui.SimulateUnread && character is not null
             ? string.Join(", ", Enum.GetValues<OwnershipSource>().Select(Labels.Of)) // R-375
             : Outfits.UnreadSources;
-        var filters = (search, Outfits.FilterVersion, expansion, sources.Ui.WishlistVersion, selected, character, unread, grouping, sources.Spoilers.Version, (pieceSort.Version * 2) + (Coloured ? 1 : 0));
+        var filters = (search, Outfits.FilterVersion, expansion, sources.Ui.WishlistVersion, selected, character, unread, grouping, sources.Spoilers.Version, (pieceSort.Version * 2) + (Coloured ? 1 : 0), sources.Ui.NamesFor(search).Version);
         if (ReferenceEquals(view, shownView) && filters == shownFilters)
         {
             return;

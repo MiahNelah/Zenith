@@ -2939,3 +2939,10 @@ Demande de l'utilisateur du 2026-12-24.
 - **R-1435** La fiche d'un rouleau d'orchestrion a deux boutons à droite de son nom : écouter et arrêter. Le second est grisé quand rien n'est joué. Aucune musique ne part sans un clic.
 - **R-1436** La musique s'arrête quand la fenêtre se ferme, quand une autre fiche s'affiche et quand le plugin s'arrête. Le plugin n'arrête que ce qu'il a lancé.
 - **R-1437** Exception à la lecture seule, limitée à la classe `RollPlayer` et à deux fonctions du jeu, `OrchestrionManager.PlaySample` et `StopSample` : l'extrait que le jeu joue dans sa propre liste, sur le seul poste du joueur. `PlayTrack`, qui peut écrire au serveur, reste interdit partout. Contrôlé par l'analyse de la DLL.
+
+## F153 — Chercher un nom dans une autre langue
+
+Demande de l'utilisateur du 2026-12-24 : jouer en français et trouver un objet par son nom anglais.
+
+- **R-1440** La recherche des onglets, des tenues (et de leurs pièces), de la liste de souhaits, des recommandations et des fiches trouve aussi une ligne par son nom dans les trois autres langues du jeu. La ligne garde son nom dans la langue du client. Mêmes règles que la recherche ordinaire (casse, accents, texte vide).
+- **R-1441** Les noms des autres langues ne sont lus qu'à la première recherche, en arrière-plan, une langue après l'autre ; la liste se complète à mesure. Une langue illisible est ignorée. Seuls les noms différents de ceux du client sont gardés.

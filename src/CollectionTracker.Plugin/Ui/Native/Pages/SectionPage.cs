@@ -527,7 +527,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         }
 
         var listLoaded = sources.Ui.SimulateUnread && tab.ListLoaded is not null ? false : tab.ListLoaded; // R-375
-        var filters = (search, tab.FilterVersion + (localVersion << 16), tab.Ownership, expansion, sources.Ui.WishlistVersion, listLoaded, ColouredStates, tab.NoteVersion?.Invoke() ?? 0); // R-1364, R-1367: what a line tells of the other tabs
+        var filters = (search, tab.FilterVersion + (localVersion << 16), tab.Ownership, expansion, sources.Ui.WishlistVersion, listLoaded, ColouredStates, HashCode.Combine(tab.NoteVersion?.Invoke() ?? 0, sources.Ui.NamesFor(search).Version)); // R-1364, R-1367: what a line tells of the other tabs
         if (ReferenceEquals(view, shownView) && filters == shownFilters && foldVersion == shownFolds && shownSpoilers == sources.Spoilers.Version)
         {
             return;

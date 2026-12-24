@@ -156,7 +156,7 @@ internal sealed class OutfitView
 
     /// <summary>The section's filters with a given search text.</summary>
     public SetQuery Query(string text)
-        => new(text, Follows ? config.States : null, config.GenderFilter, config.IncludeCategories, config.ExcludeCategories, Sort, config.Descending);
+        => new(text, Follows ? config.States : null, config.GenderFilter, config.IncludeCategories, config.ExcludeCategories, Sort, config.Descending) { Others = ui.NamesFor(text) };
 
     public Core.Outfits.Gender? Character => tracker.Character;
 

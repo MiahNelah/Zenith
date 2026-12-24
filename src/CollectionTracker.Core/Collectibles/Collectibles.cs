@@ -384,6 +384,9 @@ public sealed record CollectibleQuery(
     bool Descending = false)
 {
     public static CollectibleQuery Neutral { get; } = new();
+
+    /// <summary>F153.</summary>
+    public OtherNames Others { get; init; } = OtherNames.None;
 }
 
 /// <summary>Spec F13 (filters).</summary>
@@ -410,7 +413,7 @@ public static class CollectibleQueryEngine
                 _ => true,
             }
             && categories.Matches(e.Sources)            // R-127
-            && TextSearch.Contains(e.Item.Name, text))   // R-125
+            && (TextSearch.Contains(e.Item.Name, text) || query.Others.Has(e.Item.Kind, e.Item.Id, text)))   // R-125, R-1440
             .ToList();
 
         var direction = query.Descending ? -1 : 1;

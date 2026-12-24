@@ -31,6 +31,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly CompletionNotifier notifier;
     private readonly Notifier alerts;
     private readonly UnlockNotifier unlockNotifier;
+    private readonly SearchNames names;
     private readonly MainWindow mainWindow;
     private readonly ConfigWindow configWindow;
     private readonly NativeUi nativeUi;
@@ -110,7 +111,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         // F21: expansion names from the game (client language), patches from FFXIV Collect.
         var expansionNames = data.GetExcelSheet<Lumina.Excel.Sheets.ExVersion>().OrderBy(r => r.RowId).Select(r => r.Name.ExtractText()).ToList();
         var patches = EmbeddedSources.LoadPatches();
-        var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character };
+        names = new SearchNames(data, catalog, log); // F153
+        var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = names.For };
         L.AddCategoryNames(catalog.AchievementCategoryNames); // R-251
         L.AddCategoryNames(new Dictionary<string, string> // R-462
         {
@@ -396,6 +398,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         windows.RemoveAllWindows();
         notifier.Dispose();
         unlockNotifier.Dispose();
+        names.Dispose();
         collectibles.Dispose();
         tracker.Dispose();
     }

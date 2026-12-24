@@ -1,6 +1,7 @@
 using System.Globalization;
 using CollectionTracker.Core.Collectibles;
 using CollectionTracker.Core.Localization;
+using CollectionTracker.Core.Search;
 using CollectionTracker.Core.Outfits;
 
 namespace CollectionTracker.Core.Overview;
@@ -403,7 +404,7 @@ public static class AdviceRows
 
     /// <summary>R-405, R-410: a header per kind ("title (n)"), then its items by name; <paramref name="search"/> keeps the matching ones.</summary>
     public static IReadOnlyList<ItemRow> Rows(
-        IReadOnlyList<Advice> advices, Func<uint, string> nameOf, Func<uint, uint> iconOf, Func<CollectibleKind, string> kindTitle, Language language, string? search = null, AdviceFilter? filter = null)
+        IReadOnlyList<Advice> advices, Func<uint, string> nameOf, Func<uint, uint> iconOf, Func<CollectibleKind, string> kindTitle, Language language, string? search = null, AdviceFilter? filter = null, OtherNames? others = null)
     {
         ArgumentNullException.ThrowIfNull(advices);
         if (filter is not null && filter != AdviceFilter.None)
@@ -414,7 +415,7 @@ public static class AdviceRows
         ArgumentNullException.ThrowIfNull(nameOf);
         ArgumentNullException.ThrowIfNull(iconOf);
         var rows = new List<ItemRow>();
-        foreach (var group in Lines(advices, nameOf, iconOf, kindTitle, language, search).GroupBy(l => l.Kind).OrderBy(g => g.Key))
+        foreach (var group in Lines(advices, nameOf, iconOf, kindTitle, language, search, others).GroupBy(l => l.Kind).OrderBy(g => g.Key))
         {
             var items = group.Select(l => l.Row).ToList();
             rows.Add(new ItemRow(0, 0, $"{Loc.Get(language, Title(group.Key))} ({items.Count.ToString(CultureInfo.InvariantCulture)})", RowStatus.Unknown, string.Empty, string.Empty) { IsHeader = true });
@@ -425,7 +426,7 @@ public static class AdviceRows
     }
 
     private static IEnumerable<(AdviceKind Kind, ItemRow Row)> Lines(
-        IReadOnlyList<Advice> advices, Func<uint, string> nameOf, Func<uint, uint> iconOf, Func<CollectibleKind, string> kindTitle, Language language, string? search)
+        IReadOnlyList<Advice> advices, Func<uint, string> nameOf, Func<uint, uint> iconOf, Func<CollectibleKind, string> kindTitle, Language language, string? search, OtherNames? others)
     {
         var text = search?.Trim() ?? string.Empty;
         foreach (var advice in advices)
@@ -438,7 +439,8 @@ public static class AdviceRows
 
             if (text.Length == 0
                 || row.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase)
-                || row.Sources.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+                || row.Sources.Contains(text, StringComparison.CurrentCultureIgnoreCase)
+                || (others is not null && TextSearch.Clean(text) is var asked && (others.HasItem(row.ItemId, asked) || others.Has(CollectibleKind.Quest, row.Quest, asked)))) // R-1440
             {
                 yield return (advice.Kind, row);
             }

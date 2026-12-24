@@ -419,7 +419,7 @@ internal sealed class CollectibleTab
         => SavedQuery(text) with { IncludeCategories = IncludedCategories, ExcludeCategories = ExcludedCategories };
 
     private CollectibleQuery SavedQuery(string text)
-        => new(text, relicsShown && Split ? OwnershipFilter.All : Ownership, settings.IncludeCategories, settings.ExcludeCategories, settings.Sort, settings.Descending);
+        => new(text, relicsShown && Split ? OwnershipFilter.All : Ownership, settings.IncludeCategories, settings.ExcludeCategories, settings.Sort, settings.Descending) { Others = ui.NamesFor(text) };
 
     /// <summary>R-541 to R-543: the states the shown category offers.</summary>
     public IReadOnlyList<OwnershipFilter> StateChoices => StateFilters.For(Kind, restorable, Split && relicsShown);

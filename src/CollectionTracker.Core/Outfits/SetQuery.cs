@@ -45,6 +45,9 @@ public sealed record SetQuery(
     bool Descending = false)
 {
     public static SetQuery Neutral { get; } = new();
+
+    /// <summary>F153.</summary>
+    public OtherNames Others { get; init; } = OtherNames.None;
 }
 
 /// <summary>Spec F8.</summary>
@@ -64,7 +67,8 @@ public static class SetQueryEngine
             && (states is null || (e.Followed && states.Contains(e.Progress.Completion)))                     // R-72, R-1121
             && GenderRules.Matches(e.Gender, query.Gender, character)                                    // R-54
             && categories.Matches(e.Sources)                                                             // R-73, R-74
-            && (TextSearch.Contains(e.Set.Name, text) || e.Set.Pieces.Any(p => TextSearch.Contains(p.Name, text)))); // R-70, R-71
+            && (TextSearch.Contains(e.Set.Name, text) || e.Set.Pieces.Any(p => TextSearch.Contains(p.Name, text)) // R-70, R-71
+                || query.Others.HasItem(e.Set.SetId, text) || e.Set.Pieces.Any(p => query.Others.HasItem(p.ItemId, text)))); // R-1440
 
         return Sort(filtered, query.Sort, query.Descending);
     }

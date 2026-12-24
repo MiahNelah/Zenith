@@ -88,6 +88,9 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
         Character = Gender(),
     };
 
+    /// <summary>F153: the names in the other languages, for what is searched.</summary>
+    public Func<string?, Core.Search.OtherNames> NamesFor { get; init; } = _ => Core.Search.OtherNames.None;
+
     /// <summary>R-1112: null without character.</summary>
     public Func<Core.Outfits.Gender?> Gender { get; init; } = () => null;
 

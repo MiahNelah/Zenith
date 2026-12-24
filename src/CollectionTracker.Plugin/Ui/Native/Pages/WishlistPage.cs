@@ -46,7 +46,7 @@ internal sealed class WishlistPage(NativeSources sources, Action<string, Func<Se
     private ListNode<ItemRow, ItemRowNode>? list;
     private ColumnHeadings? headings; // R-903
     private RowLayout? layout;
-    private (int Version, HashSet<string>? List, int Views, string Search, int Choices, bool Confirming, int Folds, int Tracking, int Sort)? shown;
+    private (int Version, HashSet<string>? List, int Views, string Search, int Choices, bool Confirming, int Folds, int Tracking, int Sort, int Names)? shown;
     private readonly LocalSort sort = new(); // R-1020
     private readonly HashSet<string> closedGroups = new(StringComparer.Ordinal); // R-610, not saved
     private int folds;
@@ -293,7 +293,7 @@ internal sealed class WishlistPage(NativeSources sources, Action<string, Func<Se
             confirming = false; // R-440: nothing to remove
         }
 
-        var key = (sources.Ui.WishlistVersion, wishlist, views, search, choices, confirming, folds, sources.Ui.TrackingVersion, sort.Version);
+        var key = (sources.Ui.WishlistVersion, wishlist, views, search, choices, confirming, folds, sources.Ui.TrackingVersion, sort.Version, sources.Ui.NamesFor(search).Version);
         if (shown == key)
         {
             return;
@@ -312,7 +312,7 @@ internal sealed class WishlistPage(NativeSources sources, Action<string, Func<Se
             filters.Remove(gone.Key); // the last wish with this value was removed
         }
 
-        var kept = WishColumns.Filter(wishes, offered, filters, search);
+        var kept = WishColumns.Filter(wishes, offered, filters, search, sources.Ui.NamesFor(search));
         var by = GroupedBy;
         IReadOnlyList<WishColumn> columns = [.. offered.Where(c => c != by && ColumnChoices.Shown(c.Column, SavedColumns))]; // R-903
         var narrowed = filters.Count > 0 || TextSearch.Clean(search).Length > 0;

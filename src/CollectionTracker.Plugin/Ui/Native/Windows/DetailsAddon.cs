@@ -464,7 +464,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         }
 
         var searched = page is { Kind: InfoKind.Merchant, Part: (int)MerchantPage.Goods or (int)MerchantPage.Quests or (int)MerchantPage.Prizes } or { Kind: InfoKind.Area } && on is not null || on?.Searched == true; // R-1171, R-1294
-        var now = (asked, page, sources.UnlockVersion(), page.Kind == InfoKind.Recipe ? sources.StockVersion() : HashCode.Combine(sources.HoursOf(page), sources.HoursOf(asked)), search); // R-711, R-1137
+        var now = (asked, page, sources.UnlockVersion(), page.Kind == InfoKind.Recipe ? sources.StockVersion() : HashCode.Combine(sources.HoursOf(page), sources.HoursOf(asked), sources.Ui.NamesFor(search).Version), search); // R-711, R-1137
         if (shown == now)
         {
             if (numbered != sources.ShowsIds())
@@ -515,6 +515,6 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             return;
         }
 
-        list.Show(page.Kind == InfoKind.Spots || (buttons.Count > 0 && on is null) ? [] : InfoSearch.Keep(rows, searched ? search : null, L.Language), anotherPage);
+        list.Show(page.Kind == InfoKind.Spots || (buttons.Count > 0 && on is null) ? [] : InfoSearch.Keep(rows, searched ? search : null, L.Language, sources.Ui.NamesFor(search)), anotherPage);
     }
 }

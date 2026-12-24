@@ -8,7 +8,7 @@ namespace CollectionTracker.Core.Collectibles;
 public static class InfoSearch
 {
     /// <summary>The lines whose name, or what is to be given for them, has the text; a title stays with one of its lines.</summary>
-    public static IReadOnlyList<QuestInfoRow> Keep(IReadOnlyList<QuestInfoRow> rows, string? search, Language language)
+    public static IReadOnlyList<QuestInfoRow> Keep(IReadOnlyList<QuestInfoRow> rows, string? search, Language language, OtherNames? others = null)
     {
         ArgumentNullException.ThrowIfNull(rows);
         var text = TextSearch.Clean(search);
@@ -25,7 +25,7 @@ public static class InfoSearch
             {
                 title = row;
             }
-            else if (Has(row, text))
+            else if (Has(row, text) || others?.HasItem(row.ItemId, text) == true || others?.Has(CollectibleKind.Quest, row.Quest, text) == true) // R-1440
             {
                 if (title is not null)
                 {

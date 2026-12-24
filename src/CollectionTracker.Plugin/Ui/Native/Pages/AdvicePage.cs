@@ -32,7 +32,7 @@ internal sealed class AdvicePage(NativeSources sources, Action<string, Func<Sect
     private ColumnHeadings? headings; // R-903
     private readonly LocalSort sort = new(); // R-1020
     private RowLayout? layout;
-    private (IReadOnlyList<Advice> Advice, string? Unread, string Search, AdviceFilter Filter, int Folds, int Sort)? shown;
+    private (IReadOnlyList<Advice> Advice, string? Unread, string Search, AdviceFilter Filter, int Folds, int Sort, int Names)? shown;
     private readonly HashSet<string> closedGroups = new(StringComparer.Ordinal); // R-610, not saved
     private int folds;
 
@@ -156,8 +156,8 @@ internal sealed class AdvicePage(NativeSources sources, Action<string, Func<Sect
         var current = advice.Current;
         var unread = string.Join(", ", advice.Included.Select(Advisor.OwnershipOf).OfType<OwnershipSource>() // R-406: only examined sources
             .Where(advice.Unread.Contains).Order().Select(Labels.Of));
-        var key = (current, string.IsNullOrEmpty(unread) ? null : unread, search, filter, folds, sort.Version);
-        if (shown is { } before && ReferenceEquals(before.Advice, current) && before.Unread == key.Item2 && before.Search == search && before.Filter == filter && before.Folds == folds && before.Sort == sort.Version)
+        var key = (current, string.IsNullOrEmpty(unread) ? null : unread, search, filter, folds, sort.Version, sources.Ui.NamesFor(search).Version);
+        if (shown is { } before && ReferenceEquals(before.Advice, current) && before.Unread == key.Item2 && before.Search == search && before.Filter == filter && before.Folds == folds && before.Sort == sort.Version && before.Names == key.Item7)
         {
             return;
         }
@@ -165,7 +165,7 @@ internal sealed class AdvicePage(NativeSources sources, Action<string, Func<Sect
         var searchChanged = shown is { } previous && (previous.Search != search || previous.Filter != filter);
         shown = key;
         string KindTitle(CollectibleKind kind) => Labels.Of(kind);
-        var rows = AdviceRows.Rows(current, sources.ItemName, sources.ItemIcon, KindTitle, L.Language, search, filter);
+        var rows = AdviceRows.Rows(current, sources.ItemName, sources.ItemIcon, KindTitle, L.Language, search, filter, sources.Ui.NamesFor(search));
         (notices.String, notices.TextColor) = !advice.Known ? (L.T(Text.WishlistNoCharacter), Labels.Grey)
             : key.Item2 is { } names ? (L.F(Text.AdviceNotRead, names), Labels.Yellow) // R-406
             : current.Count == 0 ? (L.T(Text.AdviceEmpty), Labels.Grey)

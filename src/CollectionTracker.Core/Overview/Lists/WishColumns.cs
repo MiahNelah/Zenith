@@ -89,7 +89,7 @@ public static class WishColumns
     }
 
     /// <summary>R-1092. <paramref name="chosen"/>: a value by column, <see cref="ListColumn.Id"/>; a column that is not offered filters nothing.</summary>
-    public static IReadOnlyList<WishLine> Filter(IReadOnlyList<WishLine> lines, IReadOnlyList<WishColumn> offered, IReadOnlyDictionary<string, string> chosen, string search)
+    public static IReadOnlyList<WishLine> Filter(IReadOnlyList<WishLine> lines, IReadOnlyList<WishColumn> offered, IReadOnlyDictionary<string, string> chosen, string search, OtherNames? others = null)
     {
         ArgumentNullException.ThrowIfNull(lines);
         ArgumentNullException.ThrowIfNull(offered);
@@ -97,7 +97,7 @@ public static class WishColumns
         var asked = offered.Where(c => chosen.ContainsKey(c.Column.Id)).Select(c => (Column: c, Key: chosen[c.Column.Id])).ToList();
         var text = TextSearch.Clean(search);
         return [.. lines.Where(l => asked.All(a => a.Column.Keys(l).Contains(a.Key, StringComparer.Ordinal))
-                                    && (text.Length == 0 || TextSearch.Contains(l.Row.Name, text) || l.Categories.Concat(l.Details).Append(l.Outfit ?? string.Empty).Any(t => TextSearch.Contains(t, text))))];
+                                    && (text.Length == 0 || TextSearch.Contains(l.Row.Name, text) || others?.Has(l.Row.Section, l.Row.Id, text) == true || others?.HasItem(l.Row.ItemId, text) == true || l.Categories.Concat(l.Details).Append(l.Outfit ?? string.Empty).Any(t => TextSearch.Contains(t, text))))];
     }
 
     /// <summary>R-1090, R-1091: the lines with the cells of <paramref name="shown"/>, under the values of <paramref name="by"/>.</summary>
