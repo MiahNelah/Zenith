@@ -76,28 +76,30 @@ internal sealed class NavRowNode : ListItemNode<NavEntry>, IListItemNode
 {
     private readonly TextNode label;
     private readonly HorizontalLineNode line; // R-724
-    private readonly VerticalLineNode branch; // R-1250
     private readonly uint size;
-    private readonly TextNode arrow; // R-1261
-    private const float ArrowRoom = 22f;
+    private readonly CircleButtonNode arrow; // R-1261, R-1365
+    private const float ArrowSide = 22f;
 
     public NavRowNode()
     {
         line = new HorizontalLineNode { IsVisible = false };
         line.AttachNode(this);
-        branch = new VerticalLineNode { Size = new Vector2(ItemHeight, 4f), Origin = new Vector2(ItemHeight / 2f, 2f), Position = new Vector2(14f - (ItemHeight / 2f), (ItemHeight / 2f) - 2f), IsVisible = false }; // turned, see NativeSeparator.Vertical
-        branch.AttachNode(this);
         label = new TextNode { TextFlags = TextFlags.Ellipsis, AlignmentType = AlignmentType.Left };
         label.AttachNode(this);
         size = label.FontSize;
-        arrow = new TextNode { FontSize = 12, AlignmentType = AlignmentType.Center, TextColor = Labels.Grey, ShowClickableCursor = true, IsVisible = false };
-        arrow.AddEvent(AtkEventType.MouseClick, () =>
+        arrow = new CircleButtonNode
         {
-            if (ItemData is { Folded: not null } row)
+            Icon = CircleButtonIcon.ArrowDown,
+            Size = new Vector2(ArrowSide, ArrowSide),
+            Position = QuestInfoRowNode.Away,
+            OnClick = () =>
             {
-                row.Fold?.Invoke(row.Id);
-            }
-        });
+                if (ItemData is { Folded: not null } row)
+                {
+                    row.Fold?.Invoke(row.Id);
+                }
+            },
+        };
         arrow.AttachNode(this); // last: over the line
     }
 
@@ -108,9 +110,8 @@ internal sealed class NavRowNode : ListItemNode<NavEntry>, IListItemNode
         label.String = itemData.Label;
         label.TextColor = itemData.Under && !itemData.Current ? Labels.Grey : Labels.White; // R-916: the highlight tells the current one
         label.FontSize = itemData.Under ? size - 1 : size;
-        branch.IsVisible = itemData.Under;
         arrow.IsVisible = itemData.Folded is not null;
-        arrow.String = itemData.Folded == true ? "▶" : "▼";
+        arrow.Icon = itemData.Folded == true ? CircleButtonIcon.RightArrow : CircleButtonIcon.ArrowDown;
         arrow.TextTooltip = itemData.Folded is { } closed ? L.T(closed ? Text.Unfold : Text.Fold) : string.Empty;
         Place(itemData);
         IsSelected = itemData.Current;
@@ -130,9 +131,8 @@ internal sealed class NavRowNode : ListItemNode<NavEntry>, IListItemNode
     private void Place(NavEntry? entry)
     {
         var start = entry?.Under == true ? 24f : 6f;
-        var end = entry?.Folded is null ? 2f : ArrowRoom;
-        arrow.Position = new Vector2(Width - ArrowRoom, 0f);
-        arrow.Size = new Vector2(ArrowRoom, Height);
+        var end = entry?.Folded is null ? 2f : ArrowSide + 4f;
+        arrow.Position = entry?.Folded is null ? QuestInfoRowNode.Away : new Vector2(Width - ArrowSide - 2f, (Height - ArrowSide) / 2f); // R-870
         label.Position = new Vector2(start, 0f);
         label.Size = new Vector2(Math.Max(20f, Width - start - end), Height);
     }

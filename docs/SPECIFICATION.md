@@ -2828,3 +2828,9 @@ Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
 - **R-1362** Dans les sources d'une tenue, chaque monnaie d'un prix est à part, après le marchand : son icône, le total et son nom ; un clic mène à la fiche de cette monnaie, le reste de la ligne mène au marchand. Au-delà de deux monnaies, le prix n'est pas dit (R-994). Sans l'objet de la monnaie, le prix reste un texte.
 - **R-1363** Le jardinage a une colonne « Récolte », affichée d'office : l'objet que donne une graine, son icône, et son infobulle au survol de la case. Une graine qui peut donner plusieurs objets a leurs noms, sans icône. La colonne se trie et se filtre.
 - **R-1364** Dans les listes d'objets, le nom de ce qui contient d'autres objets est en vert quand tout ce qu'il contient, parmi ce qui est suivi, est obtenu. De même pour une carte au trésor et les récompenses de sa fiche ; la liste dit aussi combien en sont obtenues. Rien n'est vert quand rien n'est suivi.
+
+## F140 — Colonne de gauche et contenus annexes
+
+Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
+
+- **R-1365** Les sous-onglets restent en retrait, sans trait à leur gauche. Une catégorie se replie par un bouton rond du jeu (flèche à droite : repliée ; flèche en bas : dépliée). L'emporte sur R-1250 et R-1261 pour l'aspect.
