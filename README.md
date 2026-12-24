@@ -228,6 +228,13 @@ Ensembles de tenues :
 - **Contenus annexes (F140)** : dans la partie haute de la colonne de gauche, avec leurs récompenses obtenues sur le total ; catégories repliables par un bouton rond.
 - **Listes et fiches (F139)** : symbole du type des cartes, récolte des graines, nom en vert d'un contenant ou d'une carte au trésor dont tout est obtenu, monnaies cliquables dans les sources d'une tenue.
 - **Tenue entière en récompense de quête (F142)** : une seule ligne, qui mène à la tenue.
+- **Fiches et sources (F143)** : nom long tronqué, identifiant tant que Ctrl, Alt ou Maj est enfoncé, sources d'une tenue en tableaux avec les prix en icônes, événements permanents ou à la fin non annoncée.
+- **De la coiffeuse au bahut (F144)** : dans les recommandations, ce qui peut changer de meuble, sans les doublons.
+- **Quêtes qui donnent des tenues (F145)** : filtre, regroupement et colonne « Récompenses » des quêtes.
+- **Renforts et salle des novices (F146)** : filtre et colonne « Renforts » des donjons et défis ; les exercices de la salle des novices.
+- **Vents éthérés (F147)** : une ligne par zone ; la fiche montre les vents et les quêtes, et leur place sur la carte.
+- **Objets précieux (F148)** : les souvenirs du menu du jeu.
+- **Bestiaire (F149)** : les pages des classes et des grandes compagnies, avec le nombre tué et la carte des monstres.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
 - **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.
