@@ -44,6 +44,8 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     private string search = string.Empty; // of the page shown
     private InfoTarget? target;
     private float width = InfoWidths.Whole; // R-1335
+    private InfoTitle? titled;
+    private bool numbered; // R-1381
 
     /// <summary>R-1335: the window has another width.</summary>
     public Action? Resized { get; init; }
@@ -261,6 +263,13 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         }
     }
 
+    /// <summary>R-1381.</summary>
+    private void NameIt()
+    {
+        numbered = sources.ShowsIds();
+        name?.String = InfoIds.Name(titled?.Text, target is { } page ? InfoIds.Of(page, titled?.Item ?? 0) : string.Empty, numbered);
+    }
+
     /// <summary>R-770: a large icon, the name at its right.</summary>
     private void ShowTitle(InfoTitle? title)
     {
@@ -285,7 +294,8 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         var x = icon == 0 ? 0f : IconSize + Gap + 4f;
         name.Position = ContentStartPosition + new Vector2(x, 0f);
         name.Size = new Vector2(ContentSize.X - x, IconSize);
-        name.String = title?.Text ?? string.Empty;
+        titled = title;
+        NameIt();
         menu = item == 0 ? null : new MenuTarget(item, title!.Name);
         zone.IsVisible = item != 0;
         zone.SetTooltip(item, string.Empty);
@@ -424,6 +434,11 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         var now = (asked, page, sources.UnlockVersion(), page.Kind == InfoKind.Recipe ? sources.StockVersion() : HashCode.Combine(sources.HoursOf(page), sources.HoursOf(asked)), search); // R-711, R-1137
         if (shown == now)
         {
+            if (numbered != sources.ShowsIds())
+            {
+                NameIt();
+            }
+
             head.Tick();
             inset?.Tick();
             wayInset?.Tick();

@@ -317,6 +317,11 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
 
         NativeLists.Guard(sets); // R-316
         detailSources?.Tick();
+        if (numbered != sources.ShowsIds())
+        {
+            NameIt();
+        }
+
         banner.Sync(); // R-388
         footer?.Sync(); // R-963
         var view = Outfits.View;
@@ -372,6 +377,16 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         shownFilters = filters;
     }
 
+    private (string Name, uint Set) named;
+    private bool numbered;
+
+    /// <summary>R-1381.</summary>
+    private void NameIt()
+    {
+        numbered = sources.ShowsIds();
+        detailName?.String = InfoIds.Name(named.Name, $"Item {named.Set}", numbered);
+    }
+
     /// <summary>R-286.</summary>
     private void ShowDetail(SetEntry? entry, bool known)
     {
@@ -404,7 +419,8 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
 
         var detail = OutfitRows.Detail(entry, known, Outfits.IconOf, Labels.Of, Labels.Describe, L.Language);
         detailIcon.IconId = detail.Icon;
-        detailName.String = detail.Name;
+        named = (detail.Name, entry.Set.SetId);
+        NameIt();
         detailHeader.String = entry.Followed ? Labels.Of(entry.Progress.Completion) : L.T(Text.CraftUntracked); // R-900, R-1121
         detailCount.String = L.F(Text.PiecesObtained, OutfitRows.PieceCount(entry.Progress));
         detailHeader.TextColor = entry.Followed ? Labels.ColorOf(entry.Progress.Completion) : Labels.Grey;

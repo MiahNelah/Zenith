@@ -52,6 +52,9 @@ internal sealed record NativeSources(
     /// <summary>R-770: the top of a page.</summary>
     public Func<Core.Collectibles.InfoTarget, Core.Collectibles.InfoTitle?> Title { get; init; } = _ => null;
 
+    /// <summary>R-1381: Ctrl, Alt or Shift is held.</summary>
+    public Func<bool> ShowsIds { get; init; } = () => false;
+
     /// <summary>R-1344.</summary>
     public Func<bool> HidesDescriptions { get; init; } = () => false;
 

@@ -107,4 +107,29 @@ public sealed class F143Tests
         Assert.False(Core.Sources.EventCalendar.Lasts(Run("Heavensturn (2027)", Autumn)));
         Assert.Null(GameEvents.StateOf(Run("x", Autumn, Autumn), Autumn.AddDays(1)));
     }
+
+    [Theory]
+    [Trait("Spec", "R-1381")]
+    [InlineData(InfoKind.Item, default(CollectibleKind), 21800u, 21800u, "Item 21800")]
+    [InlineData(InfoKind.Fish, CollectibleKind.Fish, 5u, 5u, "Item 5")]
+    [InlineData(InfoKind.Recipe, default(CollectibleKind), 7u, 21800u, "Recipe 7, Item 21800")]
+    [InlineData(InfoKind.Sources, CollectibleKind.Mount, 45u, 0u, "Mount 45")]
+    [InlineData(InfoKind.Duty, CollectibleKind.Raid, 9u, 0u, "Duty 9")]
+    public void A_page_has_its_number(InfoKind kind, CollectibleKind tab, uint id, uint item, string told) => Assert.Equal(told, InfoIds.Of(new InfoTarget(kind, id, tab), item));
+
+    [Fact]
+    [Trait("Spec", "R-1381")]
+    [Trait("Category", "Adversarial")]
+    public void It_is_only_told_while_a_key_is_held()
+    {
+        Assert.Equal("Baudrier", InfoIds.Name("Baudrier", "Item 5", false));
+        Assert.Equal("Baudrier  [Item 5]", InfoIds.Name("Baudrier", "Item 5", true));
+        Assert.Equal("Baudrier", InfoIds.Name("Baudrier", string.Empty, true));
+        Assert.Equal(string.Empty, InfoIds.Name(null, "Item 5", false));
+    }
+
+    [Property]
+    [Trait("Spec", "R-1381")]
+    [Trait("Category", "Adversarial")]
+    public bool The_number_is_always_there(uint id) => Enum.GetValues<InfoKind>().All(k => InfoIds.Of(new InfoTarget(k, id)).Contains(id.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal));
 }

@@ -3,6 +3,7 @@ using CollectionTracker.Game;
 using CollectionTracker.Services;
 using CollectionTracker.Ui;
 using CollectionTracker.Ui.Native;
+using Dalamud.Game.ClientState.Keys;
 using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
@@ -48,6 +49,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         IFramework framework,
         ISeStringEvaluator evaluator,
         ITextureProvider textures,
+        IKeyState keys,
         IPluginLog log)
     {
         this.pluginInterface = pluginInterface;
@@ -326,6 +328,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             ButtonsOf = details.ButtonsOf, // R-740, R-751
             OriginsOf = details.OriginsOf, // R-990
             TabOf = questCards.TabOf, // R-725, R-770
+            ShowsIds = () => keys[VirtualKey.CONTROL] || keys[VirtualKey.MENU] || keys[VirtualKey.SHIFT], // R-1381
             HidesDescriptions = () => config.HideDescriptions, // R-1344
             Title = details.Title, // R-770
             TextOf = page => details.TextOf(page) is { } told && spoilers.Page([told with { Inside = page }])[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339

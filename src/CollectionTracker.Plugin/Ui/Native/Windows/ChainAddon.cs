@@ -40,6 +40,8 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
     private bool selecting; // R-773: the bar follows the page shown
     private BackButton? back; // R-1141
     private uint quest;
+    private string? named;
+    private bool numbered; // R-1381
     private (uint Quest, int Version)? shown;
 
     public static Vector2 WindowSize => new(560f, CollectionAddon.WindowSize.Y); // R-620
@@ -172,6 +174,11 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
         back.Refresh();
         if (shown == (quest, sources.UnlockVersion()))
         {
+            if (numbered != sources.ShowsIds())
+            {
+                NameIt();
+            }
+
             card.Tick();
             head?.Tick();
             if (shownPage != Usable())
@@ -199,6 +206,13 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
     /// <summary>A quest alone is not a chain.</summary>
     private bool Has(QuestPage choice) => choice == QuestPage.Chain ? links > 1 : sheet?.On(choice).Count > 0;
 
+    /// <summary>R-1381.</summary>
+    private void NameIt()
+    {
+        numbered = sources.ShowsIds();
+        name?.String = InfoIds.Name(named, $"Quest {quest}", numbered);
+    }
+
     /// <summary>R-1341: the quest and what it asks, then the buttons, then the category.</summary>
     private void ShowHead(ChainRow? shownQuest, bool another)
     {
@@ -216,7 +230,8 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
 
         name.Position = ContentStartPosition + new Vector2(x, 0f);
         name.Size = new Vector2(ContentSize.X - x, IconSize);
-        name.String = shownQuest?.Name ?? string.Empty;
+        named = shownQuest?.Name;
+        NameIt();
         var y = IconSize + Gap;
         banner.IsVisible = sheet is { Banner: not 0 };
         banner.Position = banner.IsVisible ? ContentStartPosition + new Vector2(MathF.Max(0f, (ContentSize.X - BannerSize.X) / 2f), y + Border) : QuestInfoRowNode.Away;
