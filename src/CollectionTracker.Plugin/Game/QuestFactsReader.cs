@@ -80,6 +80,15 @@ internal static class QuestFactsReader
         return offers;
     }
 
+    /// <summary>R-1395.</summary>
+    public static Facet Rewards(IDataManager data, GameDataCatalog catalog)
+        => QuestOutfits.Rewards(
+            data.GetExcelSheet<Quest>().Where(q => q.JournalGenre.RowId != 0).Select(q => (Line: catalog.Quests.LineOf(q.RowId)?.Id, Quest: q)).Where(q => q.Line is not null)
+                .Select(q => (q.Line!.Value, (IReadOnlyList<QuestGain>)GainsOf(data, q.Quest))),
+            catalog.Sets,
+            catalog.Origins.Supplement.Containers.ToDictionary(c => c.Key, c => (IReadOnlyList<uint>)[.. c.Value]),
+            Ui.L.Language);
+
     private static List<QuestGain> GainsOf(IDataManager data, Quest quest)
     {
         var gains = new List<QuestGain>();

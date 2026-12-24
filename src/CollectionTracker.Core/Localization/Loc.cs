@@ -761,6 +761,8 @@ public enum Text
     CardsToWin,
     PagePrizes,
     OriginPrize,
+    RewardOutfit,
+    RewardOutfitCoffer,
     CofferTreasure,
     CofferPot,
     CofferBunny,
@@ -1582,6 +1584,8 @@ public static class Loc
         [Text.CardQuests] = ["Required quest", "Quête requise", "Benötigter Auftrag", "必要クエスト"],
         [Text.LootCompletion] = ["Completion rewards", "Récompenses de fin d'instance", "Abschlussbelohnungen", "コンプリート報酬"],
         [Text.LootCompletionShort] = ["Completion", "Complétion", "Abschluss", "コンプリート"],
+        [Text.RewardOutfit] = ["Whole outfit", "Tenue entière", "Ganzes Outfit", "一式装備"], // R-1395
+        [Text.RewardOutfitCoffer] = ["Outfit in a coffer", "Tenue dans un coffre", "Outfit in einer Truhe", "箱入り一式装備"],
         [Text.CofferTreasure] = ["Treasure coffers", "Coffres au trésor", "Schatztruhen", "宝箱"], // R-1154, the game's words
         [Text.CofferPot] = ["Persistent pot coffers", "Coffres du pot persistant", "Truhen des Wunderpotts", "おねだりポットの宝箱"],
         [Text.CofferBunny] = ["Happy bunny coffers", "Coffres du lapin du bonheur", "Truhen des Glückshasen", "しあわせうさぎの宝箱"],

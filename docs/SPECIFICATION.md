@@ -2875,3 +2875,10 @@ Demande de l'utilisateur le 2026-12-24 (« en faisant attention aux doublons bie
 - **R-1390** Les recommandations ont une rubrique « À passer de la coiffeuse au bahut » : chaque objet posé seul dans la coiffeuse et que le bahut accepte, une ligne par objet, avec la tenue dont il est une pièce s'il y en a une.
 - **R-1391** Un objet de la coiffeuse déjà dans le bahut est un doublon : il est dans « Peut être retiré », pas dans cette rubrique. Une pièce enregistrée dans une tenue de la coiffeuse n'est pas proposée : il faudrait défaire la tenue.
 - **R-1392** Rien n'est conseillé tant que la coiffeuse ou le bahut n'a pas été lu : un doublon ne pourrait pas être vu. La coiffeuse est un des lieux examinés, réglable comme les autres, activé au départ.
+
+## F145 — Les quêtes qui donnent des tenues
+
+Demande de l'utilisateur le 2026-12-24 (« identifier en masse toutes les quêtes qui donnent des tenues »).
+
+- **R-1395** L'onglet des quêtes a un filtre « Récompenses », qui est aussi un regroupement et une colonne : « Tenue entière » quand la fiche de la quête montre une ligne « Tenue » (F142), « Tenue dans un coffre » quand un coffre donné contient toutes les pièces d'une tenue.
+- **R-1396** Une quête qui a plusieurs versions répond pour toutes ; ce qui n'est pas donné à coup sûr (au choix, selon un cas) ne compte pas ; une quête sans tenue n'a pas de réponse.

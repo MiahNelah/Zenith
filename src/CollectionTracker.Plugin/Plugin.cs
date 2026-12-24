@@ -278,7 +278,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Tab(CollectibleKind.Dungeon, catalog.Dungeons.Sources, catalog.Dungeons.Patches, null, catalog.Dungeons.Facets), // F45
             Tab(CollectibleKind.Trial, catalog.Trials.Sources, catalog.Trials.Patches, null, catalog.Trials.Facets), // F50
             Tab(CollectibleKind.Raid, catalog.Raids.Sources, catalog.Raids.Patches, null, catalog.Raids.Facets),
-            Tab(CollectibleKind.Quest, catalog.Quests.Sources, catalog.Quests.Patches, null, catalog.Quests.Facets), // F52
+            Tab(CollectibleKind.Quest, catalog.Quests.Sources, catalog.Quests.Patches, null, [.. catalog.Quests.Facets, QuestFactsReader.Rewards(data, catalog)]), // F52
             Tab(CollectibleKind.Weapon, catalog.Weapons.Sources, catalog.Weapons.Patches, null, catalog.Weapons.Facets), // F47
             Tab(CollectibleKind.Tool, catalog.Tools.Sources, catalog.Tools.Patches, null, catalog.Tools.Facets),
             Tab(CollectibleKind.Armour, catalog.Armours.Sources, catalog.Armours.Patches, null, catalog.Armours.Facets), // F59
