@@ -115,7 +115,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = names.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
         var craftState = new CraftState(player, unlocks); // F67
-        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log);
+        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client);
         var parts = Parts(data, catalog, metadata);
         var (outfitView, spoilers) = (parts.Outfits, parts.Spoilers);
         notifier.Counts = outfitView.Counts; // R-1121
@@ -123,7 +123,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         configWindow = new ConfigWindow(config, Save);
         unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player); // R-424
         var questMap = new QuestMap(gameGui); // R-626
-        nativeUi = new NativeUi(parts.Fill(new NativeSources(
+        var native = parts.Fill(new NativeSources(
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,
             mainWindow.PruneWishlist, ItemFacts, OrnamentOwned, SpellAction)
         {
@@ -146,7 +146,25 @@ public sealed class Plugin : IAsyncDalamudPlugin
             ShowOnMap = questMap.Show,
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
-        })); // F28
+        });
+        nativeUi = new NativeUi(native, new Core.Localization.SheetLanguage<LanguageSheets>(L.Language, new LanguageSheets(native, null), language => Task.Run(() => InLanguage(language)))); // F28, F154
+
+        LanguageSheets InLanguage(Core.Localization.Language language) // R-1447
+        {
+            var texts = L.Make(language, EmbeddedSources.LoadCategoryNames);
+            using var spoken = L.Enter(texts);
+            try
+            {
+                var sheets = new LanguageData(data, L.Of(language));
+                return new LanguageSheets(Parts(sheets, GameDataCatalog.Load(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix), parts).Fill(native), texts);
+            }
+            catch (Exception e)
+            {
+                log.Warning(e, "The sheets could not be made in {Language}.", language);
+                throw; // the client's language comes back
+            }
+        }
+
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {

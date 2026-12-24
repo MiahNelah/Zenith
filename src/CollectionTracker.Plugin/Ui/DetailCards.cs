@@ -19,7 +19,12 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     private readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<QuestPlace>>> spots = new(() => AreaReader.TreasureSpots(data)); // F117
 
-    private AreaCards areas => field ??= new AreaCards(catalog, states) { Single = Single, HidesQuest = HidesQuest, Outfits = Outfits, QuestStateOf = QuestStateOf };
+    private AreaCards areas => field ??= new AreaCards(catalog, states) { Single = Single, HidesQuest = HidesQuest, Outfits = Outfits, QuestStateOf = QuestStateOf, Known = KnownLines };
+
+    /// <summary>R-1449: null in the client's language.</summary>
+    public Func<uint, AreaLines?>? KnownLines { get; init; }
+
+    public AreaLines? AreaLinesOf(uint zone) => areas.LinesOf(zone);
 
     public OutfitView? Outfits { get; init; }
 
@@ -759,7 +764,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         IReadOnlyList<QuestInfoRow> coffer = [.. ItemUses.Rows(map, UsesOf(item), Won, L.Language).Skip(1)
             .Select(r => r.IsHeader && r.Label == L.T(Text.UseContents) ? r with { Label = L.T(Text.LootTitle) } : r)]; // R-1270
         var held = coffer.Select(r => r.ItemId).Where(i => i != 0).ToHashSet();
-        var named = states.ObtainedFrom(s => s.Category == Category && TreasureMaps.Names(s.Label, map.Name, maps))
+        var named = states.ObtainedFrom((_, e) => e.Sources.Any(s => s.Category == Category && TreasureMaps.Names(s.Label, map.Name, maps)))
             .Select(t => (t.Title, (IReadOnlyList<QuestInfoRow>)[.. t.Rows.Where(r => !held.Contains(r.ItemId))])); // not twice
         return Areas.Sections(map.Name, named.Prepend((string.Empty, coffer)).Prepend((L.T(Text.HuntPortal), portals)));
     }

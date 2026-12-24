@@ -2946,3 +2946,13 @@ Demande de l'utilisateur du 2026-12-24 : jouer en français et trouver un objet 
 
 - **R-1440** La recherche des onglets, des tenues (et de leurs pièces), de la liste de souhaits, des recommandations et des fiches trouve aussi une ligne par son nom dans les trois autres langues du jeu. La ligne garde son nom dans la langue du client. Mêmes règles que la recherche ordinaire (casse, accents, texte vide).
 - **R-1441** Les noms des autres langues ne sont lus qu'à la première recherche, en arrière-plan, une langue après l'autre ; la liste se complète à mesure. Une langue illisible est ignorée. Seuls les noms différents de ceux du client sont gardés.
+
+## F154 — Fiches dans une autre langue
+
+Demande de l'utilisateur du 2026-12-24.
+
+- **R-1445** La fenêtre des fiches et celle des quêtes ont dans leur barre de titre quatre boutons, J, E, D et F (japonais, anglais, allemand, français). Celui de la langue du client est choisi à l'ouverture. Un clic affiche la fiche dans cette langue : titre, textes du jeu, catégories et libellés du plugin. Les infobulles d'objet dessinées par le jeu restent dans la langue du client.
+- **R-1446** Le choix est ponctuel et n'est pas enregistré. Il reste tant qu'on passe d'une fiche à une autre, et revient à la langue du client quand la fenêtre est fermée. La liste de la fenêtre principale ne change pas de langue.
+- **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte ; une seule autre langue est gardée en mémoire. Si la lecture échoue, le choix revient à la langue du client.
+- **R-1448** Les réglages « Divulgâcher » valent dans toutes les langues : les noms des zones cachées sont aussi retirés des textes d'une autre langue.
+- **R-1449** Changer de langue ne change pas le contenu d'une fiche : ce qui s'obtient dans une zone est ce que trouve la langue du client, car le texte des sources n'est pas aussi précis dans toutes les langues.

@@ -14,7 +14,7 @@ using KamiToolKit.UI.Nodes.Simplified;
 namespace CollectionTracker.Ui.Native;
 
 /// <summary>Spec R-565, R-566, F58: a quest between those before and after it, then its sheet, in a window of its own.</summary>
-internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> open, Action<uint> go, Navigation navigation) : NativeAddon
+internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<LanguageSheets> language, Action<WishLink> open, Action<uint> go, Navigation navigation) : NativeAddon
 {
     private const float ButtonHeight = 28f;
     private const float Gap = 8f;
@@ -40,6 +40,15 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
     private TabBarNode? tabs;
     private bool selecting; // R-773: the bar follows the page shown
     private BackButton? back; // R-1141
+    private LanguageBar? letters; // R-1445
+    private int shownLanguage;
+
+    /// <summary>F154: in the language chosen for the sheets.</summary>
+    private NativeSources sources => language.Current.Sources;
+
+    /// <summary>R-1446: the window is closed.</summary>
+    public Action? Closed { get; init; }
+
     private uint quest;
     private string? named;
     private bool numbered; // R-1381
@@ -64,7 +73,7 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
             EnableSelection = false,
             ShowPlaceholderString = false,
             AutoResetScroll = false,
-            NodeReferenceData = new ChainActions(Go, () => !sources.Ui.Config.QuestStateText),
+            NodeReferenceData = new ChainActions(Go, () => !client.Ui.Config.QuestStateText),
         };
         list.AttachNode(this);
         icon = new IconImageNode { Position = ContentStartPosition, Size = new Vector2(IconSize, IconSize), FitTexture = true, IsVisible = false };
@@ -81,7 +90,7 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
         name.AttachNode(this);
         id = new IdNode();
         id.AttachNode(this);
-        head = new InfoListNode(new QuestInfoActions(open, sources.ShowOnMap, Go)) { Position = ContentStartPosition + new Vector2(0f, IconSize + Gap), Size = new Vector2(ContentSize.X, InfoHeights.Compact), IsVisible = false };
+        head = new InfoListNode(new QuestInfoActions(open, client.ShowOnMap, Go)) { Position = ContentStartPosition + new Vector2(0f, IconSize + Gap), Size = new Vector2(ContentSize.X, InfoHeights.Compact), IsVisible = false };
         head.AttachNode(this);
         frame = new SimpleNineGridNode // R-1351: the frame of the pictures of the journal, with its shadow
         {
@@ -100,20 +109,12 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
         banner.AttachNode(this);
         tabs = new TabBarNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, ButtonHeight) }; // R-620, as R-512
         tabs.AttachNode(this);
-        foreach (var choice in Pages)
-        {
-            tabs.AddTab(PageLabel(choice), () =>
-            {
-                if (!selecting)
-                {
-                    page = choice;
-                }
-            }); // shown at the next update, not inside the event
-        }
-
+        shownLanguage = language.Version;
+        MakeTabs();
         shownPage = null;
         back = BackButton.In(this, WindowNode, Size.X, navigation);
-        card = new InfoListNode(new QuestInfoActions(open, sources.ShowOnMap, Go)) // R-626
+        letters = LanguageBar.In(this, WindowNode, Size.X, language);
+        card = new InfoListNode(new QuestInfoActions(open, client.ShowOnMap, Go)) // R-626
         {
             Position = ContentStartPosition,
             Size = ContentSize,
@@ -148,8 +149,27 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
         card = null;
         sheet = null;
         back = null;
+        letters = null;
         shownPage = null;
         shown = null;
+        Closed?.Invoke();
+    }
+
+    /// <summary>In the language of the sheet.</summary>
+    private void MakeTabs()
+    {
+        using var spoken = L.Enter(language.Current.Texts);
+        tabs?.Clear();
+        foreach (var choice in Pages)
+        {
+            tabs?.AddTab(PageLabel(choice), () =>
+            {
+                if (!selecting)
+                {
+                    page = choice;
+                }
+            }); // shown at the next update, not inside the event
+        }
     }
 
     private static string PageLabel(QuestPage page) => L.T(page switch
@@ -175,7 +195,17 @@ internal sealed unsafe class ChainAddon(NativeSources sources, Action<WishLink> 
             return;
         }
 
+        language.Update(); // R-1447
+        using var spoken = L.Enter(language.Current.Texts);
         back.Refresh();
+        letters?.Refresh();
+        if (shownLanguage != language.Version)
+        {
+            shownLanguage = language.Version;
+            MakeTabs();
+            shown = null;
+        }
+
         if (shown == (quest, sources.UnlockVersion()))
         {
             if (numbered != sources.ShowsIds())

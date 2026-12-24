@@ -15,10 +15,11 @@ namespace CollectionTracker.Ui;
 internal sealed class LanguageParts
 {
     private readonly Func<NativeSources, NativeSources> fill;
+    private readonly Func<uint, AreaLines?> linesOf; // R-1449
 
     public LanguageParts(
         IDataManager data, GameDataCatalog catalog, Core.Sources.SourceMetadata metadata, IReadOnlyDictionary<string, IReadOnlyDictionary<uint, string>> patches,
-        Configuration config, UiContext ui, OwnershipTracker tracker, CollectibleTracker collectibles, EpicProgress epic, CraftState craftState, ISeStringEvaluator evaluator, IPluginLog log)
+        Configuration config, UiContext ui, OwnershipTracker tracker, CollectibleTracker collectibles, EpicProgress epic, CraftState craftState, ISeStringEvaluator evaluator, IPluginLog log, LanguageParts? client = null)
     {
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
@@ -216,8 +217,9 @@ internal sealed class LanguageParts
         var defaultOrder = Core.Overview.Sections.DefaultOrder.ToList(); // R-530
         ordered = [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))];
         questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut }; // F58
-        var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState) { KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
+        linesOf = details.AreaLinesOf;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
         fill = sources => sources with
         {

@@ -1,4 +1,5 @@
 using CollectionTracker.Core.Overview;
+using CollectionTracker.Core.Localization;
 using Dalamud.Plugin;
 using KamiToolKit;
 
@@ -107,7 +108,7 @@ internal sealed record NativeSources(
 /// Spec F28, R-97: the native window, built with KamiToolKit, in parallel with the ImGui window.
 /// The only type outside this namespace that the plugin uses for it; it exposes no KamiToolKit type.
 /// </summary>
-internal sealed class NativeUi(NativeSources sources) : IAsyncDisposable
+internal sealed class NativeUi(NativeSources sources, SheetLanguage<LanguageSheets> language) : IAsyncDisposable
 {
     /// <summary>R-1141: what the three side windows show.</summary>
     private abstract record SidePage;
@@ -358,6 +359,17 @@ internal sealed class NativeUi(NativeSources sources) : IAsyncDisposable
         return WindowDock.Beyond(frame.Position, frame.Size, at, side.Size * scale, preview.Size * scale, Dalamud.Bindings.ImGui.ImGui.GetMainViewport().Size);
     }
 
+    private KamiToolKit.Core.Primitives.NativeAddon? sheet; // the last one shown
+
+    /// <summary>R-1446: a window that gives its place to the other one is not the end of the reading.</summary>
+    private void SheetClosed(KamiToolKit.Core.Primitives.NativeAddon? closed)
+    {
+        if (ReferenceEquals(closed, sheet))
+        {
+            language.Reset();
+        }
+    }
+
     /// <summary>R-565: the chain of a quest, next to the main window; it takes the place of the filters.</summary>
     private void ShowChain(uint quest)
     {
@@ -366,14 +378,16 @@ internal sealed class NativeUi(NativeSources sources) : IAsyncDisposable
             return; // the plugin is stopping
         }
 
-        chain ??= new ChainAddon(sources, OpenInMain, FollowQuest, Back)
+        chain ??= new ChainAddon(sources, language, OpenInMain, FollowQuest, Back)
         {
             InternalName = "CollectionTrackerNativeChain",
             Title = L.T(Core.Localization.Text.ChainTitle),
             Subtitle = string.Empty, // R-383
             Size = ChainAddon.WindowSize,
             RememberClosePosition = false,
+            Closed = () => SheetClosed(chain),
         };
+        sheet = chain;
         chain.Show(quest);
         if (!chain.IsOpen)
         {
@@ -481,7 +495,7 @@ internal sealed class NativeUi(NativeSources sources) : IAsyncDisposable
             return; // the plugin is stopping
         }
 
-        details ??= new DetailsAddon(sources, OpenInMain, ShowQuest, FollowPage, Back)
+        details ??= new DetailsAddon(sources, language, OpenInMain, ShowQuest, FollowPage, Back)
         {
             InternalName = "CollectionTrackerNativeDetails",
             Title = L.T(Core.Localization.Text.InfoTitle),
@@ -489,7 +503,9 @@ internal sealed class NativeUi(NativeSources sources) : IAsyncDisposable
             Size = ChainAddon.WindowSize,
             RememberClosePosition = false,
             Resized = KeepSide,
+            Closed = () => SheetClosed(details),
         };
+        sheet = details;
         details.Show(page, again);
         if (details.Pictured && preview?.IsOpen == true)
         {
@@ -552,9 +568,14 @@ internal sealed class NativeUi(NativeSources sources) : IAsyncDisposable
     {
         if (addon?.IsOpen == true)
         {
-            addon.Open(link);
+            addon.Open(InClient(link));
         }
     }
+
+    /// <summary>R-1446: the search of the main window has the name of the client.</summary>
+    private WishLink InClient(WishLink link)
+        => !language.IsClient && link.Item != 0 && sources.Tabs.FirstOrDefault(t => t.Section == link.Section) is { } tab && tab.View.Entries.FirstOrDefault(e => e.Item.Id == link.Item) is { } line
+            ? link with { Search = tab.NameOf(line.Item) } : link;
 
     /// <summary>R-363: an open preview window shows the hovered line.</summary>
     private void HoverPreview(uint icon, string name)

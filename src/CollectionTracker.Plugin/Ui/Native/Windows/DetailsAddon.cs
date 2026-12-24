@@ -15,7 +15,7 @@ namespace CollectionTracker.Ui.Native;
 /// Spec R-680, R-693, F75: the loot of a duty or of a FATE, the contents of a coffer, the origins of an item, a recipe;
 /// each page leads to others. A page has its icon and its name (R-770), rows that stay (R-774), category buttons, then the rows of the category.
 /// </summary>
-internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink> open, Action<uint> quest, Action<InfoTarget> go, Navigation navigation) : NativeAddon
+internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<LanguageSheets> language, Action<WishLink> open, Action<uint> quest, Action<InfoTarget> go, Navigation navigation) : NativeAddon
 {
     private const float Bar = 28f;
     private const float Gap = 8f;
@@ -23,6 +23,15 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     private const int MostLines = 6; // R-1339, R-1344
 
     private BackButton? back; // R-1141
+    private LanguageBar? letters; // R-1445
+    private int shownLanguage;
+
+    /// <summary>F154: in the language chosen for the sheets.</summary>
+    private NativeSources sources => language.Current.Sources;
+
+    /// <summary>R-1446: the window is closed.</summary>
+    public Action? Closed { get; init; }
+
     private IconNode? framed; // R-770: an item, as in its tooltip
     private IconImageNode? plain; // anything else
     private TextNode? name;
@@ -81,6 +90,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             parts.Clear();
         }
 
+        using var told = L.Enter(language.Current.Texts);
         target = sources.PageOf(page); // shown at the next update, not inside the event
         if (!IsOpen)
         {
@@ -103,6 +113,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         width = wanted;
         SetWindowSize(Size with { X = width });
         back?.Place(width);
+        letters?.Place(width);
         foreach (var node in new[] { head, places, list })
         {
             node!.Size = node.Size with { X = ContentSize.X }; // before they measure their lines
@@ -115,6 +126,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
         back = BackButton.In(this, WindowNode, Size.X, navigation);
+        letters = LanguageBar.In(this, WindowNode, Size.X, language);
 
         framed = new IconNode { Position = ContentStartPosition, Size = new Vector2(IconSize, IconSize), IsVisible = false };
         framed.AttachNode(this);
@@ -155,7 +167,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         places = List();
         places.IsVisible = false;
         list = List();
-        map = new SpotMapNode(sources, () => RootNode.Scale.X) { Position = ContentStartPosition, Size = ContentSize, IsVisible = false };
+        map = new SpotMapNode(client, () => RootNode.Scale.X) { Position = ContentStartPosition, Size = ContentSize, IsVisible = false };
         map.AttachNode(this);
         shown = null;
         Refresh();
@@ -179,6 +191,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         play = null;
         stop = null;
         back = null;
+        letters = null;
         framed = null;
         plain = null;
         name = null;
@@ -196,6 +209,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         map = null;
         searchInput = null;
         shown = null;
+        Closed?.Invoke();
     }
 
     private int ChosenOf(InfoTarget page) => page.Kind is InfoKind.Item or InfoKind.Fish ? (int)itemPage : parts.GetValueOrDefault(page);
@@ -259,7 +273,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
 
     private InfoListNode List()
     {
-        var node = new InfoListNode(new QuestInfoActions(open, sources.ShowOnMap, quest) { Inside = Go }) { Position = ContentStartPosition, Size = ContentSize };
+        var node = new InfoListNode(new QuestInfoActions(open, client.ShowOnMap, quest) { Inside = Go }) { Position = ContentStartPosition, Size = ContentSize };
         node.AttachNode(this);
         return node;
     }
@@ -445,7 +459,16 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             return;
         }
 
+        language.Update(); // R-1447
+        using var spoken = L.Enter(language.Current.Texts);
         back.Refresh();
+        letters?.Refresh();
+        if (shownLanguage != language.Version)
+        {
+            shownLanguage = language.Version;
+            shown = null; // R-1445: the same page, told again
+        }
+
         sample.Show(Roll); // R-1436
         if (stop is not null && stop.IsEnabled != (sample.Playing != 0))
         {

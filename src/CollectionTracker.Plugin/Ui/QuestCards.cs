@@ -99,14 +99,18 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         => tabs.FirstOrDefault(t => t.Kind == kind) is { } tab && tab.View.Entries.FirstOrDefault(e => e.Item.Id == id) is { } entry ? (tab.NameOf(entry.Item), entry.Sources) : null;
 
     /// <summary>R-1183: the lines of the collections whose source is one of these, by tab.</summary>
-    public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<Core.Sources.SetSource, bool> source)
+    public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<CollectibleKind, CollectibleEntry, bool> given)
         => [.. tabs.Where(t => Fates.HasState(t.Kind)).Select(t => (Labels.Of(t.Kind), (IReadOnlyList<QuestInfoRow>)
-            [.. t.View.Entries.Where(e => e.Sources.Any(source) && !LeavesOut(t.ItemOf(e.Item.Id))).Select(e => new QuestInfoRow(string.Empty, t.NameOf(e.Item))
+            [.. t.View.Entries.Where(e => given(t.Kind, e) && !LeavesOut(t.ItemOf(e.Item.Id))).Select(e => new QuestInfoRow(string.Empty, t.NameOf(e.Item))
             {
                 Icon = e.Item.Icon,
                 ItemId = t.ItemOf(e.Item.Id),
                 State = State((t.Kind, e.Item.Id)) ?? new QuestState(RowStatus.Unknown, string.Empty, new WishLink(t.Section, 0, t.NameOf(e.Item)) { Item = e.Item.Id }),
             })]))];
+
+    /// <summary>R-1449.</summary>
+    public IEnumerable<(CollectibleKind Kind, uint Id)> LinesFrom(Func<Core.Sources.SetSource, bool> source)
+        => tabs.Where(t => Fates.HasState(t.Kind)).SelectMany(t => t.View.Entries.Where(e => e.Sources.Any(source)).Select(e => (t.Kind, e.Item.Id)));
 
     /// <summary>R-1430: the lines of the collections that an event gives, once for each event their sources name.</summary>
     public IEnumerable<(uint Event, (CollectibleKind Kind, uint Id) Line, uint Item)> FromEvents()

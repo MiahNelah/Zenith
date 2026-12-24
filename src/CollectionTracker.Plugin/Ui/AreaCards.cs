@@ -5,6 +5,9 @@ using CollectionTracker.Game;
 
 namespace CollectionTracker.Ui;
 
+/// <summary>R-1449: what a zone gives.</summary>
+internal sealed record AreaLines(IReadOnlySet<uint> Outfits, IReadOnlySet<(CollectibleKind Kind, uint Id)> Lines);
+
 /// <summary>Spec R-1182, R-1183: the page of a zone.</summary>
 internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
 {
@@ -100,7 +103,9 @@ internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
     /// <summary>R-1184.</summary>
     private IEnumerable<(string Title, IReadOnlyList<QuestInfoRow> Rows)> Obtained(AreaRow area)
     {
-        return ObtainedFrom(source => Areas.Has(area, source, all.Value));
+        return Known?.Invoke(area.Id) is { } known
+            ? ObtainedFrom(e => known.Outfits.Contains(e.Set.SetId), (kind, e) => known.Lines.Contains((kind, e.Item.Id)))
+            : ObtainedFrom(source => Areas.Has(area, source, all.Value));
     }
 
     /// <summary>R-1367: how much of it is obtained, null when nothing is followed.</summary>
@@ -108,9 +113,27 @@ internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
 
     /// <summary>The outfits, then the lines of the collections, whose source is one of these.</summary>
     public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<Core.Sources.SetSource, bool> source)
+        => ObtainedFrom(e => e.Sources.Any(source), (_, e) => e.Sources.Any(source));
+
+    /// <summary>R-1449: what a zone gives according to the client's language; null in this language.</summary>
+    public Func<uint, AreaLines?>? Known { get; init; }
+
+    /// <summary>R-1449: null for an unknown zone.</summary>
+    public AreaLines? LinesOf(uint zone)
     {
-        var tabs = states.ObtainedFrom(source);
-        return Outfits is not { } outfits ? tabs : [(OutfitView.Title, [.. outfits.View.Entries.Where(e => e.Sources.Any(source) && !states.LeavesOut(e.Set.SetId)).Select(e => new QuestInfoRow(string.Empty, e.Set.Name)
+        if (all.Value.FirstOrDefault(a => a.Id == zone) is not { } area)
+        {
+            return null;
+        }
+
+        bool Has(Core.Sources.SetSource source) => Areas.Has(area, source, all.Value);
+        return new AreaLines((Outfits?.View.Entries ?? []).Where(e => e.Sources.Any(Has)).Select(e => e.Set.SetId).ToHashSet(), states.LinesFrom(Has).ToHashSet());
+    }
+
+    private IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<Core.Outfits.SetEntry, bool> outfit, Func<CollectibleKind, CollectibleEntry, bool> line)
+    {
+        var tabs = states.ObtainedFrom(line);
+        return Outfits is not { } outfits ? tabs : [(OutfitView.Title, [.. outfits.View.Entries.Where(e => outfit(e) && !states.LeavesOut(e.Set.SetId)).Select(e => new QuestInfoRow(string.Empty, e.Set.Name)
         {
             Icon = outfits.IconOf(e.Set.SetId),
             ItemId = e.Set.SetId,
