@@ -8,23 +8,13 @@ namespace CollectionTracker.Core.Tests.Localization;
 [Trait("Feature", "F157")]
 public sealed class F157Tests
 {
-    private sealed class Clock : TimeProvider
-    {
-        public TimeSpan Now { get; set; }
-
-        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
-
-        public override long GetTimestamp() => Now.Ticks;
-    }
-
-    private readonly Clock clock = new();
     private readonly List<Language> read = [];
 
     private SheetLanguage<string> Ready() => new(Language.French, "French", l =>
     {
         read.Add(l);
         return Task.FromResult(l.ToString());
-    }, clock);
+    });
 
     private static void Go(SheetLanguage<string> sheets, params Language[] choices)
     {
@@ -45,49 +35,62 @@ public sealed class F157Tests
         Assert.Equal("German", sheets.Current);
     }
 
-    [Theory]
-    [Trait("Spec", "R-1471")]
-    [Trait("Category", "Adversarial")]
-    [InlineData(4.9, 1)]
-    [InlineData(5, 2)]
-    public void What_is_not_used_any_more_is_let_go(double minutes, int readings)
+    [Fact]
+    [Trait("Spec", "R-1484")]
+    public void The_others_are_read_ahead_one_after_the_other()
     {
         var sheets = Ready();
-        Go(sheets, Language.English);
-        sheets.Reset();
-        clock.Now += TimeSpan.FromMinutes(minutes);
+        sheets.Prepare();
+        Assert.Empty(read); // not before the first update
+        for (var i = 1; i <= 3; i++)
+        {
+            sheets.Update();
+            Assert.Equal(i, read.Count);
+        }
+
         sheets.Update();
-        Go(sheets, Language.English);
-        Assert.Equal(readings, read.Count);
+        Assert.Equal([Language.English, Language.German, Language.Japanese], read);
+        Assert.Equal((Language.French, "French", 0), (sheets.Chosen, sheets.Current, sheets.Version)); // nothing changes on the screen
+        Go(sheets, Language.Japanese);
+        Assert.Equal(("Japanese", 3), (sheets.Current, read.Count)); // at once
     }
 
     [Fact]
-    [Trait("Spec", "R-1471")]
+    [Trait("Spec", "R-1484")]
     [Trait("Category", "Adversarial")]
-    public void A_language_that_is_shown_is_never_let_go()
+    public void What_is_chosen_goes_before_the_others()
     {
         var sheets = Ready();
-        Go(sheets, Language.French, Language.English);
-        clock.Now += TimeSpan.FromHours(3);
+        sheets.Prepare();
+        sheets.Choose(Language.Japanese);
         sheets.Update();
-        Assert.Equal("English", sheets.Current);
-        Go(sheets, Language.French, Language.English); // the time counts from the return
-        Assert.Single(read);
+        Assert.Equal((Language.Japanese, "Japanese"), (read[0], sheets.Current));
+        Go(sheets, Language.French);
+        sheets.Update();
+        sheets.Update();
+        Assert.Equal([Language.Japanese, Language.English, Language.German], read); // never twice
     }
 
     [Fact]
-    [Trait("Spec", "R-1471")]
+    [Trait("Spec", "R-1484")]
     [Trait("Category", "Adversarial")]
-    public void Closing_again_does_not_start_the_time_again()
+    public void One_that_cannot_be_read_ahead_does_not_stop_the_others()
     {
-        var sheets = Ready();
-        Go(sheets, Language.English, Language.French);
-        clock.Now += TimeSpan.FromMinutes(4);
-        sheets.Reset();
-        clock.Now += TimeSpan.FromMinutes(1);
-        sheets.Update();
-        Go(sheets, Language.English);
-        Assert.Equal(2, read.Count);
+        var sheets = new SheetLanguage<string>(Language.French, "French", l =>
+        {
+            read.Add(l);
+            return l == Language.English ? Task.FromException<string>(new InvalidDataException("x")) : Task.FromResult(l.ToString());
+        });
+        sheets.Prepare();
+        for (var i = 0; i < 5; i++)
+        {
+            Assert.Null(sheets.Update()); // nobody asked for it
+        }
+
+        Assert.Equal([Language.English, Language.German, Language.Japanese], read);
+        Assert.Equal(Language.French, sheets.Chosen);
+        sheets.Choose(Language.English); // tried again
+        Assert.IsType<InvalidDataException>(sheets.Update());
     }
 
     [Fact]
@@ -96,7 +99,7 @@ public sealed class F157Tests
     public void The_failure_of_a_choice_left_since_is_not_told()
     {
         var english = new TaskCompletionSource<string>();
-        var sheets = new SheetLanguage<string>(Language.French, "French", l => l == Language.English ? english.Task : Task.FromResult(l.ToString()), clock);
+        var sheets = new SheetLanguage<string>(Language.French, "French", l => l == Language.English ? english.Task : Task.FromResult(l.ToString()));
         sheets.Choose(Language.English);
         sheets.Choose(Language.German);
         english.SetException(new InvalidDataException("x"));
@@ -115,11 +118,14 @@ public sealed class F157Tests
         {
             open.Add(new TaskCompletionSource<string>());
             return open[^1].Task;
-        }, clock);
+        });
         foreach (var step in steps ?? [])
         {
-            switch (step % 6)
+            switch (step % 7)
             {
+                case 6:
+                    sheets.Prepare();
+                    break;
                 case 4:
                     open.LastOrDefault()?.TrySetResult("read");
                     break;
@@ -127,7 +133,7 @@ public sealed class F157Tests
                     sheets.Update();
                     break;
                 default:
-                    sheets.Choose((Language)(step % 6));
+                    sheets.Choose((Language)(step % 7));
                     break;
             }
 

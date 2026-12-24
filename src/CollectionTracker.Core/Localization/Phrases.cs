@@ -2,55 +2,51 @@ using CollectionTracker.Core.Collectibles;
 
 namespace CollectionTracker.Core.Localization;
 
-/// <summary>Spec R-1473: the names of the game from the client's language to another one.</summary>
+/// <summary>Specs R-1473, R-1481: the lines of the sheets from the client's language to another one. Used from one thread.</summary>
 public sealed class Phrases
 {
     /// <summary>What joins names in a line, the longest first.</summary>
     private static readonly string[] Joints = ["\n", " — ", " – ", " · ", " : ", " / ", ": ", "; ", ", ", " (", "（", "、"];
     private static readonly string[] Ends = [")", "）"];
 
-    private readonly Dictionary<string, string> names = new(StringComparer.OrdinalIgnoreCase);
-    private readonly HashSet<string> told = new(StringComparer.OrdinalIgnoreCase); // already in the other language
+    private readonly NameTable table;
+    private readonly Language language;
+    private readonly HashSet<string> labels; // of the plugin, already in the other language
     private readonly Dictionary<string, string> known = new(StringComparer.Ordinal); // the lines are made again and again
 
-    /// <param name="pairs">The first of a name wins.</param>
-    /// <param name="people">After them: someone may be called as anything is in another language.</param>
-    public Phrases(IEnumerable<(string? From, string? To)> pairs, Language language, IEnumerable<(string? From, string? To)>? people = null)
+    /// <param name="language">The one to tell.</param>
+    public Phrases(NameTable table, Language language)
     {
-        ArgumentNullException.ThrowIfNull(pairs);
-        foreach (var (from, to, person) in pairs.Select(p => (p.From, p.To, false)).Concat((people ?? []).Select(p => (p.From, p.To, true))))
+        ArgumentNullException.ThrowIfNull(table);
+        (this.table, this.language) = (table, language);
+        labels = Enum.GetValues<Text>().Select(t => Loc.Get(language, t)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public static bool IsJoined(string text) => Joints.Any(j => text?.IndexOf(j, StringComparison.Ordinal) > 0);
+
+    /// <summary>R-1481: by the numbers of the line, surer than its text, which something else may have; else by its text.</summary>
+    private string Of(string text, params ReadOnlySpan<NameKey?> keys)
+    {
+        var clean = NameTable.Clean(text);
+        if (clean.Length > 0)
         {
-            if (Clean(from) is { Length: > 1 } name && Clean(to) is { Length: > 0 } other)
+            foreach (var key in keys)
             {
-                names.TryAdd(name, other);
-                if (!person)
+                if ((table.Of(key, clean, language) ?? (key is { Sheet: NameKeys.Person } person ? table.Of(person with { Column = 1 }, clean, language) : null)) is { } name) // or what someone does
                 {
-                    told.Add(other);
+                    return Names.Capitalize(name)!;
                 }
             }
         }
 
-        told.UnionWith(Enum.GetValues<Text>().Select(t => Loc.Get(language, t)));
+        return Of(text);
     }
 
-    public int Count => names.Count;
-
-    /// <summary>The two names of what a line leads to, by its number: surer than its text, which something else may have. Null for nothing.</summary>
-    public Func<InfoTarget?, uint, (string From, string To)?> Exact { get; init; } = (_, _) => null;
-
-    private string Of(string text, (string From, string To)? exact)
-        => exact is { } own && Clean(own.To).Length > 0 && string.Equals(Clean(own.From), Clean(text), StringComparison.OrdinalIgnoreCase) ? Names.Capitalize(Clean(own.To))! : Of(text);
-
     /// <summary>The name at the top of a page.</summary>
-    public string Title(InfoTarget page, string name) => Of(name, Exact(page, 0));
+    public string Title(InfoTarget page, string name) => Of(name, NameKeys.Of(page));
 
-    /// <summary>Without the German endings nor the symbols of the quests.</summary>
-    private static string Clean(string? text)
-        => text is null ? string.Empty : text.Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal).Trim('\uE0BE', '\uE0BF', ' ');
-
-    /// <summary>The ending of a German adjective, by the gender of its name.</summary>
-    public static string German(string text, int gender)
-        => text?.Replace("[a]", gender switch { 0 => "er", 1 => "e", 2 => "es", _ => string.Empty }, StringComparison.Ordinal) ?? string.Empty;
+    /// <summary>R-1482: a line of a tab.</summary>
+    public string Line(CollectibleKind kind, uint id, string name) => Of(name, NameKeys.Of(kind, id));
 
     public string Of(string text)
     {
@@ -70,13 +66,13 @@ public sealed class Phrases
 
     private string Find(string text)
     {
-        var clean = Clean(text);
-        if (told.Contains(clean))
+        var clean = NameTable.Clean(text);
+        if (labels.Contains(clean) || table.IsTold(clean, language))
         {
             return text;
         }
 
-        if (names.TryGetValue(clean, out var name))
+        if (table.Find(clean, language) is { } name)
         {
             return char.IsUpper(clean[0]) ? Names.Capitalize(name)! : name;
         }
@@ -120,30 +116,48 @@ public sealed class Phrases
 
     private string? Maybe(string? text) => text is null ? null : Of(text);
 
+    private static NameKey? ItemKey(uint item) => item == 0 ? null : new NameKey(NameKeys.Item, item);
+
+    private static NameKey? QuestKey(uint quest) => quest == 0 ? null : new NameKey(NameKeys.Quest, quest);
+
+    private static NameKey? ZoneKey(QuestPlace? place) => place is { Territory: not 0 } ? new NameKey(NameKeys.Zone, place.Territory) : null;
+
     /// <summary>The links keep their names: they lead to the main window.</summary>
-    public QuestInfoRow Row(QuestInfoRow row)
+    /// <param name="page">The one that has the line: its first lines tell its own name.</param>
+    public QuestInfoRow Row(QuestInfoRow row, InfoTarget? page = null)
     {
         ArgumentNullException.ThrowIfNull(row);
-        var exact = Exact(row.Inside, row.Quest);
+        ReadOnlySpan<NameKey?> keys = [QuestKey(row.Quest), NameKeys.Of(row.Inside), ItemKey(row.ItemId), ZoneKey(row.Place), NameKeys.Of(page)];
         return row with
         {
-            Label = Of(row.Label, exact),
-            Value = Of(row.Value, exact),
-            Name = row.Name is { } named ? Of(named, exact) : null,
+            Label = Of(row.Label, keys),
+            Value = Of(row.Value, keys),
+            Name = row.Name is { } named ? Of(named, keys) : null,
             Tooltip = Maybe(row.Tooltip),
             StatusText = Maybe(row.StatusText),
-            Beside = row.Beside is { } beside ? Row(beside) : null,
+            Beside = row.Beside is { } beside ? Row(beside, page) : null,
             Place = Place(row.Place),
-            Cells = row.Cells is { } cells ? [.. cells.Select(c => c with { Text = Of(c.Text, exact), Tags = [.. c.Tags.Select(t => t with { Name = Of(t.Name) })] })] : null,
+            Cells = row.Cells is { } cells ? Cells(cells, keys) : null,
         };
     }
 
-    private QuestPlace? Place(QuestPlace? place) => place is null ? null : place with { Giver = Maybe(place.Giver), Zone = Maybe(place.Zone) };
+    private InfoCell[] Cells(IReadOnlyList<InfoCell> cells, ReadOnlySpan<NameKey?> keys)
+    {
+        var made = new InfoCell[cells.Count];
+        for (var i = 0; i < made.Length; i++)
+        {
+            made[i] = cells[i] with { Text = Of(cells[i].Text, keys), Tags = [.. cells[i].Tags.Select(t => t with { Name = Of(t.Name, ItemKey(t.Item)) })] };
+        }
 
-    public IReadOnlyList<QuestInfoRow> Rows(IReadOnlyList<QuestInfoRow> rows) => [.. rows.Select(Row)];
+        return made;
+    }
+
+    private QuestPlace? Place(QuestPlace? place) => place is null ? null : place with { Giver = Maybe(place.Giver), Zone = place.Zone is { } zone ? Of(zone, ZoneKey(place)) : null };
+
+    public IReadOnlyList<QuestInfoRow> Rows(IReadOnlyList<QuestInfoRow> rows, InfoTarget? page = null) => [.. rows.Select(r => Row(r, page))];
 
     public QuestCard? Card(QuestCard? card) => card is null ? null : card with { Rows = Rows(card.Rows), Place = Place(card.Place) };
 
     public ChainView? Chain(ChainView? view)
-        => view is null ? null : new ChainView([.. view.Rows.Select(r => r with { Name = Of(r.Name, Exact(null, r.Id)), Detail = Of(r.Detail), Tooltip = Of(r.Tooltip) })]);
+        => view is null ? null : new ChainView([.. view.Rows.Select(r => r with { Name = Of(r.Name, QuestKey(r.Id)), Detail = Of(r.Detail), Tooltip = Of(r.Tooltip) })]);
 }

@@ -23,19 +23,18 @@ public sealed class OtherNames
 
     public OtherNames With(IReadOnlyDictionary<(CollectibleKind Kind, uint Id), string> language) => new(items, [.. languages, language]);
 
-    /// <summary>R-1441: the names that are not those of the client.</summary>
-    public static IReadOnlyDictionary<(CollectibleKind Kind, uint Id), string> Differing(
-        IReadOnlyDictionary<CollectibleKind, IReadOnlyList<Collectible>> client, IReadOnlyDictionary<CollectibleKind, IReadOnlyList<Collectible>> other)
+    /// <summary>R-1441, R-1482: the names that are not those of the client.</summary>
+    /// <param name="other">In the other language, null when unknown.</param>
+    public static IReadOnlyDictionary<(CollectibleKind Kind, uint Id), string> Differing(IReadOnlyDictionary<CollectibleKind, IReadOnlyList<Collectible>> client, Func<CollectibleKind, Collectible, string?> other)
     {
         ArgumentNullException.ThrowIfNull(client);
         ArgumentNullException.ThrowIfNull(other);
         var kept = new Dictionary<(CollectibleKind, uint), string>();
         foreach (var (kind, lines) in client)
         {
-            var theirs = other.GetValueOrDefault(kind, []).ToDictionary(l => l.Id, l => l.Name);
             foreach (var line in lines)
             {
-                if (theirs.GetValueOrDefault(line.Id) is { Length: > 0 } name && name != line.Name)
+                if (other(kind, line) is { Length: > 0 } name && name != line.Name)
                 {
                     kept[(kind, line.Id)] = name;
                 }

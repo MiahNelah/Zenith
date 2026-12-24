@@ -10,9 +10,12 @@ using Lumina.Excel.Sheets;
 namespace CollectionTracker.Ui;
 
 /// <summary>Spec R-693: the pages of the details window.</summary>
-internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, QuestCards states, CraftState character)
+internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, QuestCards states, CraftState character, DetailCards? client = null)
 {
-    private readonly Task<UseReader> uses = Task.Run(() => new UseReader(data, catalog.Origins, EmbeddedSources.LoadFishing()) { Company = () => character.Company }); // ready before the first page, without holding the game
+    private readonly Task<UseReader> uses = client is null ? Task.Run(() => new UseReader(data, catalog.Origins, EmbeddedSources.LoadFishing()) { Company = () => character.Company }) : InAsync(client.uses, u => u.In(data, catalog.Origins)); // ready before the first page, without holding the game
+
+    /// <summary>R-1483: what does not depend on the language is made once.</summary>
+    private static async Task<T> InAsync<T>(Task<T> own, Func<T, T> told) => told(await own.ConfigureAwait(false));
 
     /// <summary>R-1472: what the first pages would wait for; only the game's data, never what the character has.</summary>
     public void Prepare()
@@ -23,9 +26,9 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     /// <summary>Not <see cref="GameDataCatalog.ItemTabs"/>: a fish that unlocks a minion is there under the minion.</summary>
-    private readonly Dictionary<uint, uint> fishLines = catalog.Fish.Items.Where(f => Fishing.IsLogged(f.Key)).GroupBy(f => f.Value, f => f.Key).ToDictionary(f => f.Key, f => f.First());
+    private readonly Dictionary<uint, uint> fishLines = client?.fishLines ?? catalog.Fish.Items.Where(f => Fishing.IsLogged(f.Key)).GroupBy(f => f.Value, f => f.Key).ToDictionary(f => f.Key, f => f.First());
 
-    private readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<QuestPlace>>> spots = new(() => AreaReader.TreasureSpots(data)); // F117
+    private readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<QuestPlace>>> spots = client?.spots ?? new(() => AreaReader.TreasureSpots(data)); // F117; R-1483: only numbers and places
 
     private AreaCards areas => field ??= new AreaCards(catalog, states) { Single = Single, HidesQuest = HidesQuest, Outfits = Outfits, QuestStateOf = QuestStateOf, Known = KnownLines };
 
@@ -71,7 +74,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     private CollectionSheets sheets => field ??= new CollectionSheets(data, catalog) { Single = Single, RecipeFor = RecipeFor, HoursOf = VistaHours };
 
-    private readonly Task<SourceLinks> links = Task.Run(() => new SourceLinks(data, catalog)); // ready before the first page
+    private readonly Task<SourceLinks> links = client is null ? Task.Run(() => new SourceLinks(data, catalog)) : InAsync(client.links, l => l.In(data, catalog)); // ready before the first page
 
     private HoursState VistaHours(uint vista) => Vistas.StateOf(catalog.Vistas.Sources.For(vista), EorzeaClock.Minute(DateTimeOffset.UtcNow), Notice());
 
@@ -179,7 +182,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     private bool IsCoffer(uint item) => catalog.Misc.GetValueOrDefault(CollectibleKind.Coffer)?.Types.ContainsKey(item) == true;
 
-    private readonly Lazy<IReadOnlyDictionary<uint, uint>> projects = new(() => data.GetExcelSheet<CompanyCraftSequence>().Where(p => p.ResultItem.RowId != 0).GroupBy(p => p.ResultItem.RowId).ToDictionary(g => g.Key, g => g.First().RowId));
+    private readonly Lazy<IReadOnlyDictionary<uint, uint>> projects = client?.projects ?? new(() => data.GetExcelSheet<CompanyCraftSequence>().Where(p => p.ResultItem.RowId != 0).GroupBy(p => p.ResultItem.RowId).ToDictionary(g => g.Key, g => g.First().RowId));
 
     /// <summary>R-1295: how a part of an airship or of a submersible is made, null for anything else.</summary>
     private uint? ProjectOf(uint item) => MiscItems.KindOf(TypeOf(item)) == CollectibleKind.Vessel && projects.Value.TryGetValue(item, out var project) ? project : null;
@@ -327,7 +330,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                 ? [new QuestInfoRow(L.T(Text.ContentsObtained), $"{opened.Owned} / {opened.Total}") { Met = opened.Owned == opened.Total ? true : null }]
                 : [];
 
-    private readonly Lazy<ILookup<uint, Core.Outfits.OutfitSet>> outfitsOf = new(() => catalog.Sets.SelectMany(s => s.Pieces.Select(p => (p.ItemId, Set: s))).Distinct().ToLookup(p => p.ItemId, p => p.Set));
+    private readonly Lazy<ILookup<uint, Core.Outfits.OutfitSet>> outfitsOf = client?.outfitsOf ?? new(() => catalog.Sets.SelectMany(s => s.Pieces.Select(p => (p.ItemId, Set: s))).Distinct().ToLookup(p => p.ItemId, p => p.Set));
 
     /// <summary>R-1214: the outfits a piece belongs to.</summary>
     private IReadOnlyList<QuestInfoRow> OutfitsOf(uint item)
@@ -755,7 +758,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         };
     }
 
-    private readonly Lazy<IReadOnlyDictionary<uint, int>> mapLevels = new(() => data.GetExcelSheet<GatheringItem>().Where(g => g.Item.RowId != 0 && g.GatheringItemLevel.RowId != 0)
+    private readonly Lazy<IReadOnlyDictionary<uint, int>> mapLevels = client?.mapLevels ?? new(() => data.GetExcelSheet<GatheringItem>().Where(g => g.Item.RowId != 0 && g.GatheringItemLevel.RowId != 0)
         .GroupBy(g => g.Item.RowId).ToDictionary(g => g.Key, g => (int)(g.First().GatheringItemLevel.ValueNullable?.GatheringItemLevel ?? 0)));
 
     /// <summary>R-1241: a treasure map is at every gathering point of its level, which no sheet lists.</summary>

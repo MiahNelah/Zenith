@@ -9,8 +9,8 @@ namespace CollectionTracker.Game;
 /// <summary>Spec R-727: what each item is for, from the sheets and the embedded files. The index is made once, the texts when they are asked for.</summary>
 internal sealed class UseReader
 {
-    private readonly IDataManager data;
-    private readonly ItemOrigins origins;
+    private IDataManager data; // both changed only by In
+    private ItemOrigins origins;
     private readonly Dictionary<uint, List<Use>> uses = [];
 
     public UseReader(IDataManager data, ItemOrigins origins, IReadOnlyDictionary<uint, FishGuide> guides)
@@ -27,6 +27,14 @@ internal sealed class UseReader
         AddCollectables();
         AddExchanges();
         AddGiven(origins.Supplement.Garden, UseKind.Garden);
+    }
+
+    /// <summary>R-1483: the same uses, told in another language.</summary>
+    public UseReader In(IDataManager language, ItemOrigins told)
+    {
+        var made = (UseReader)MemberwiseClone();
+        (made.data, made.origins) = (language, told);
+        return made;
     }
 
     /// <summary>R-834: the Grand Company of the character, 0 for none.</summary>

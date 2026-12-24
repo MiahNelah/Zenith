@@ -70,8 +70,8 @@ public sealed class F153Tests
     public void Only_the_names_that_differ_are_kept()
     {
         Dictionary<CollectibleKind, IReadOnlyList<Collectible>> mine = new() { [CollectibleKind.Minion] = Named(CollectibleKind.Minion, (1, "Curseur"), (2, "Moogle")) };
-        Dictionary<CollectibleKind, IReadOnlyList<Collectible>> theirs = new() { [CollectibleKind.Minion] = Named(CollectibleKind.Minion, (1, "Cursor"), (2, "Moogle"), (3, "Unknown here")), [CollectibleKind.Mount] = Named(CollectibleKind.Mount, (1, "Chocobo")) };
-        Assert.Equal([((CollectibleKind.Minion, 1u), "Cursor")], OtherNames.Differing(mine, theirs).Select(n => (n.Key, n.Value)));
+        Assert.Equal([((CollectibleKind.Minion, 1u), "Cursor")], OtherNames.Differing(mine, (_, line) => line.Id switch { 1 => "Cursor", 2 => "Moogle", _ => null }).Select(n => (n.Key, n.Value)));
+        Assert.Empty(OtherNames.Differing(mine, (_, line) => line.Id == 1 ? string.Empty : null));
     }
 
     [Fact]

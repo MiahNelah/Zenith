@@ -31,7 +31,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly CompletionNotifier notifier;
     private readonly Notifier alerts;
     private readonly UnlockNotifier unlockNotifier;
-    private readonly SearchNames names;
+    private readonly CancellationTokenSource closing = new();
+    private readonly Task<Core.Localization.NameTable> names; // F158
     private readonly MainWindow mainWindow;
     private readonly ConfigWindow configWindow;
     private readonly IFramework framework;
@@ -113,8 +114,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
         // F21: expansion names from the game (client language), patches from FFXIV Collect.
         var expansionNames = data.GetExcelSheet<Lumina.Excel.Sheets.ExVersion>().OrderBy(r => r.RowId).Select(r => r.Name.ExtractText()).ToList();
         var patches = EmbeddedSources.LoadPatches();
-        names = new SearchNames(data, catalog, log); // F153
-        var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = names.For };
+        names = Task.Run(ReadNames);
+        var searched = new SearchNames(names, catalog, log); // F153
+        var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
         var craftState = new CraftState(player, unlocks); // F67
         LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Core.Localization.Phrases? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
@@ -149,10 +151,25 @@ public sealed class Plugin : IAsyncDalamudPlugin
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
         });
-        sheetLanguage = new Core.Localization.SheetLanguage<LanguageSheets>(L.Language, new LanguageSheets(native, null), language => Task.Run(() => InLanguage(language))); // F154
+        sheetLanguage = new Core.Localization.SheetLanguage<LanguageSheets>(L.Language, new LanguageSheets(native, null), language => Task.Run(() => InLanguage(language), closing.Token)); // F154
+        sheetLanguage.Prepare(); // R-1484
         nativeUi = new NativeUi(native, sheetLanguage); // F28
         this.framework = framework;
         framework.Update += UpdateLanguage;
+
+        Core.Localization.NameTable ReadNames() // R-1480
+        {
+            var since = System.Diagnostics.Stopwatch.StartNew();
+            // Sheets of its own: they are let go once read, the names alone stay.
+            var own = Enum.GetValues<Core.Localization.Language>().ToDictionary(l => l, l => (IDataManager)new LanguageData(data, L.Of(l)));
+            var table = new NameReader(l => own[l], L.Language, closing.Token).Load((language, sheets) =>
+            {
+                using var spoken = L.Enter(L.Make(language, EmbeddedSources.LoadCategoryNames));
+                return language == L.Of(client.ClientLanguage) ? catalog.Events : VoyageReader.Events(sheets);
+            }, catalog.SameNames);
+            log.Information("{Count} names read in four languages after {Elapsed} ms.", table.Count, since.ElapsedMilliseconds);
+            return table;
+        }
 
         LanguageSheets InLanguage(Core.Localization.Language language) // R-1447
         {
@@ -162,14 +179,16 @@ public sealed class Plugin : IAsyncDalamudPlugin
             using var spoken = L.Enter(texts);
             try
             {
+                var table = names.GetAwaiter().GetResult();
+                closing.Token.ThrowIfCancellationRequested();
                 var sheets = new LanguageData(data, L.Of(language));
-                var told = Parts(sheets, catalog, EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix), parts, PhraseReader.Load(data, sheets, catalog.Events)); // R-1470
+                var told = Parts(sheets, catalog.In(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix), parts, new Core.Localization.Phrases(table, language)); // R-1470, R-1481
                 told.Prepare(); // R-1472
                 var made = new LanguageSheets(told.Fill(native), texts);
                 log.Information("The sheets are ready in {Language} after {Elapsed} ms.", language, since.ElapsedMilliseconds);
                 return made;
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OperationCanceledException)
             {
                 log.Warning(e, "The sheets could not be made in {Language}.", language);
                 throw; // the client's language comes back
@@ -203,6 +222,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     public async ValueTask DisposeAsync()
     {
         framework.Update -= UpdateLanguage;
+        await closing.CancelAsync(); // the names and the sheets that are being read
         commands.RemoveHandler(CommandAlias);
         commands.RemoveHandler(CommandName);
         try
@@ -223,7 +243,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
         windows.RemoveAllWindows();
         notifier.Dispose();
         unlockNotifier.Dispose();
-        names.Dispose();
         collectibles.Dispose();
         tracker.Dispose();
     }

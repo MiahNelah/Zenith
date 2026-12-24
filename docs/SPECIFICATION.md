@@ -2980,5 +2980,15 @@ Demande de l'utilisateur du 2026-12-24 : le jeu se figeait à chaque changement 
 
 - **R-1470** Une langue ne refait pas le catalogue : les fiches se servent de celui du client, par identifiant, et des feuilles de l'autre langue sans rouvrir les fichiers du jeu. Le graphe des quêtes retient les quêtes requises au lieu de les recalculer.
 - **R-1473** Les noms que le catalogue garde en texte (zones, personnages, quêtes, instances…) sont remplacés par ceux de l'autre langue. Quand la ligne porte un identifiant, son nom est celui de la même ligne de la feuille. Sinon, il est cherché par son texte : le texte entier d'abord, puis chaque partie d'un texte composé. Un texte déjà dans l'autre langue, inconnu, ou un nombre, reste tel quel. Les liens gardent leur nom : ils mènent à la fenêtre principale. Les noms cachés le sont après ce remplacement (R-1448).
-- **R-1471** Une langue lue est gardée : y revenir est immédiat, même après avoir fermé la fiche. Une lecture commencée se termine et sert plus tard, même si un autre choix a été fait. Une seule lecture à la fois : la suivante commence quand la précédente est finie, et seulement pour le dernier choix. Cinq minutes après le retour à la langue du client, les autres langues sont libérées.
+- **R-1471** Une langue lue est gardée jusqu'à la fermeture du plugin : y revenir est immédiat, même après avoir fermé la fiche. Une lecture commencée se termine et sert plus tard, même si un autre choix a été fait. Une seule lecture à la fois : la suivante commence quand la précédente est finie, pour le dernier choix d'abord.
 - **R-1472** La fiche ne change de langue qu'une fois tout ce dont une page a besoin préparé en arrière-plan : le premier affichage n'attend aucune lecture en cours.
+
+## F158 — Une table des noms, par identifiant
+
+Demande de l'utilisateur du 2026-12-24 : « identifiant → nom FR, nom JP, nom EN, nom DE », préparée au lancement, pour que le changement de langue soit immédiat.
+
+- **R-1480** Une seule table donne, pour une feuille et un numéro de ligne, le nom dans les quatre langues. Elle est construite une fois, en arrière-plan, au lancement du plugin. Le même numéro dans deux feuilles désigne deux choses. Les événements y sont aussi, par leur numéro du calendrier.
+- **R-1481** Un nom d'une fiche est pris par l'identifiant que porte sa ligne : quête, page liée, objet, zone du lieu, monnaie, puis la page qui contient la ligne. Le métier d'un personnage est pris de même. Le numéro ne sert que si le texte est bien le nom de cette ligne dans la langue du client. Sans identifiant, le nom est cherché par son texte dans la même table (R-1473).
+- **R-1482** Les lignes des onglets se cherchent dans les autres langues par la même table (R-1441), dès qu'elle est prête. Tant qu'elle ne l'est pas, la recherche se fait dans la langue du client.
+- **R-1483** Ce qui ne dépend pas de la langue (origines, marchands, usages, liens des sources) n'existe qu'une fois ; ses textes sont lus par numéro dans la langue de la fiche.
+- **R-1484** Les fiches des trois autres langues sont préparées au lancement, l'une après l'autre, en arrière-plan. Une langue choisie entre-temps passe devant. Une langue qui ne peut pas être lue n'arrête pas les autres et n'est signalée que si elle est choisie.
