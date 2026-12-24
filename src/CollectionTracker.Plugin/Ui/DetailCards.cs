@@ -48,7 +48,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Area => AreaOf(target) is { } area ? areas.Rows(area, (AreaPage)(target.Part ?? 0)) : [], // R-1183
         InfoKind.Hunt => HuntOf(target.Id), // R-1242
         InfoKind.Spots => SpotsOf(target), // R-1190, R-1230
-        InfoKind.Prizes => GameOf(target.Id) is { } game ? Prizes.Rows(catalog.Origins.NameOf(game), game, target.Part, Single, L.Language) : [], // R-1151
+        InfoKind.Prizes => GameOf(target.Id) is { } game ? Prizes.Rows(catalog.Origins.NameOf(game), game, target.Part, Won, L.Language) : [], // R-1151
         _ => RecipeOf(target.Id),
     };
 
@@ -166,7 +166,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         }
 
         var all = UsesOf(id);
-        var rows = ItemUses.Rows(item, MiscItems.KindOf(TypeOf(id)) == CollectibleKind.Gardening ? [.. all.Where(u => u.Kind == UseKind.Garden)] : all, Single, L.Language);
+        var rows = ItemUses.Rows(item, MiscItems.KindOf(TypeOf(id)) == CollectibleKind.Gardening ? [.. all.Where(u => u.Kind == UseKind.Garden)] : all, IsCoffer(id) ? Won : Single, L.Language);
         return !IsCoffer(id) ? rows : [.. rows.Where((r, i) => i == 0 || !r.IsHeader || r.Label != L.T(Text.UseContents))];
     }
 
@@ -363,7 +363,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
         if (page == MerchantPage.Prizes)
         {
-            return Prizes.Kept(name, GamesOf(person), Single, L.Language); // R-1153
+            return Prizes.Kept(name, GamesOf(person), Won, L.Language); // R-1153
         }
 
         if (lastMerchant is not { } last || last.Npc != person.Id || last.Language != L.Language)
@@ -489,7 +489,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     /// <summary>R-763: the page of a name.</summary>
     private IReadOnlyList<QuestInfoRow> MonsterOf(InfoTarget target)
-        => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Rows(catalog.Monsters.Details[line], ItemOf, duty => states.State((duty.Tab, duty.Id)), L.Language) : [];
+        => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Rows(catalog.Monsters.Details[line], Given, duty => states.State((duty.Tab, duty.Id)), L.Language) : [];
 
     /// <summary>R-727: the line of a collection that the item unlocks; a weapon or a fish is its own line.</summary>
     private IEnumerable<ItemUse> Unlocks(uint item)
@@ -513,7 +513,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             Names.Capitalize(duty.Name) ?? string.Empty,
             Loot.Of(catalog.Origins.Loot, duty),
             id => bosses.GetRowOrDefault(id)?.Singular.ExtractText().Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal), // German endings
-            ItemOf,
+            Given,
             L.Language,
             target.Part,
             Loot.GivenAtTheEnd(duty));
@@ -524,7 +524,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     /// <summary>R-697.</summary>
     private IReadOnlyList<QuestInfoRow> FateOf(FateRow fate)
-        => Fates.Rows(fate, [.. fate.Items.Select(i => ItemOf(i.Id)).OfType<LootItem>()], L.Language);
+        => Fates.Rows(fate, [.. fate.Items.Select(i => Given(i.Id)).OfType<LootItem>()], L.Language);
 
     /// <summary>R-700.</summary>
     private LeveFacts? LeveOf(uint id)
@@ -559,7 +559,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                 var items = new List<LeveItem>();
                 for (var j = 0; j < group.Item.Count; j++)
                 {
-                    if (group.Item[j].RowId != 0 && ItemOf(group.Item[j].RowId) is { } item)
+                    if (group.Item[j].RowId != 0 && Given(group.Item[j].RowId) is { } item)
                     {
                         items.Add(new LeveItem(item, group.Count[j], group.IsHQ[j]));
                     }
@@ -623,7 +623,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         {
             case InfoKind.Duty:
                 var end = DutyOf(target) is { } row && Loot.GivenAtTheEnd(row); // R-1140
-                var parts = DutyOf(target) is { } duty ? Loot.Parts(Loot.Of(catalog.Origins.Loot, duty), Single) : [];
+                var parts = DutyOf(target) is { } duty ? Loot.Parts(Loot.Of(catalog.Origins.Loot, duty), Won) : [];
                 return [.. Loot.Slots(parts).Select(p => Button(p, Loot.PartLabel(p, L.Language, end), target with { Part = p }, parts.Contains(p), p switch
                 {
                     Loot.Coffers => L.T(Text.LootCoffers),
@@ -734,7 +734,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         var portals = TreasureMaps.Portals.GetValueOrDefault(item, []).Select(d => Duties.KindOf(TreasureType) is { } kind ? new InfoTarget(InfoKind.Duty, d, kind) : null).OfType<InfoTarget>()
             .Select(t => (Target: t, Duty: DutyOf(t))).Where(d => d.Duty is not null)
             .Select(d => new QuestInfoRow(string.Empty, Names.Capitalize(d.Duty!.Name) ?? string.Empty) { Icon = d.Duty.Icon, Inside = d.Target }).ToList();
-        IReadOnlyList<QuestInfoRow> coffer = [.. ItemUses.Rows(map, UsesOf(item), Single, L.Language).Skip(1)
+        IReadOnlyList<QuestInfoRow> coffer = [.. ItemUses.Rows(map, UsesOf(item), Won, L.Language).Skip(1)
             .Select(r => r.IsHeader && r.Label == L.T(Text.UseContents) ? r with { Label = L.T(Text.LootTitle) } : r)]; // R-1270
         var held = coffer.Select(r => r.ItemId).Where(i => i != 0).ToHashSet();
         var named = states.ObtainedFrom(s => s.Category == Category && TreasureMaps.Names(s.Label, map.Name, maps))
@@ -896,8 +896,13 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>R-698: with its contents for a coffer.</summary>
     private LootItem? ItemOf(uint id)
         => Single(id) is { } item && catalog.Origins.Supplement.Containers.TryGetValue(id, out var contents)
-            ? item with { Contents = [.. contents.Select(Single).OfType<LootItem>()] }
+            ? item with { Contents = [.. contents.Select(Won).OfType<LootItem>()] }
             : Single(id);
+
+    /// <summary>R-1425: a reward, null when the settings leave it out.</summary>
+    private LootItem? Won(uint id) => states.LeavesOut(id) ? null : Single(id);
+
+    private LootItem? Given(uint id) => states.LeavesOut(id) ? null : ItemOf(id);
 
     private LootItem? Single(uint id)
         => data.GetExcelSheet<Item>().GetRowOrDefault(id) is { } item && item.Name.ExtractText() is { Length: > 0 } name

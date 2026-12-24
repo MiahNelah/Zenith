@@ -19,6 +19,14 @@ public enum GenderFilter : byte
 public static class GenderRules
 {
     /// <summary>R-50. Undefined enum values are never considered opposite.</summary>
+    public static bool IsForOther(IEnumerable<GenderRestriction> pieces, Gender? character)
+    {
+        ArgumentNullException.ThrowIfNull(pieces);
+        var all = pieces.ToList();
+        return all.Count > 0 && all.TrueForAll(p => IsOppositeGender(p, character)); // R-1425
+    }
+
+
     public static bool IsOppositeGender(GenderRestriction restriction, Gender? character) => (restriction, character) switch
     {
         (GenderRestriction.MaleOnly, Gender.Female) => true,

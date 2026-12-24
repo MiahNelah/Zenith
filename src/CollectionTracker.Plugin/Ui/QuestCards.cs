@@ -43,6 +43,9 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     public OutfitView? Outfits { get; init; }
 
+    /// <summary>R-1425: an item or an outfit that is only for the other gender, while the settings leave them out.</summary>
+    public Func<uint, bool> LeavesOut { get; init; } = _ => false;
+
     public QuestCard? For(uint line)
     {
         var progress = tracker.QuestProgress;
@@ -56,7 +59,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         var versions = catalog.Quests.Variants.GetValueOrDefault(line) ?? [id];
         return QuestInfo.Build(
             quest,
-            facts with { Gains = QuestOutfits.Group(facts.Gains, catalog.Sets, set => data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(set)?.Icon ?? 0) }, // R-1371
+            facts with { Gains = [.. QuestOutfits.Group(facts.Gains, catalog.Sets, set => data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(set)?.Icon ?? 0).Where(g => g.Kind is not (QuestGainKind.Item or QuestGainKind.Outfit) || !LeavesOut(g.Id))] }, // R-1371, R-1425
             Quests.Needs(catalog.Quests.Graph, line, questsFollowed ? tracker.UnlockTest(CollectibleKind.Quest) : null, questsFollowed ? tracker.AvailableTest(CollectibleKind.Quest) : null, L.Language, tracker.QuestPossible), // R-567
             questsFollowed ? progress : null,
             [.. duties.Value.Where(d => !d.Prior && d.UnlockedBy != 0 && versions.Contains(d.UnlockedBy)).Select(Content)],
@@ -85,7 +88,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     /// <summary>R-1201: null for what is not a coffer, or holds nothing that is followed.</summary>
     public (int Owned, int Total)? OpenedOf(uint item)
-        => catalog.Origins.Supplement.Containers.TryGetValue(item, out var contents) ? CraftRecipes.Opened(contents.Distinct().Select(OwnState)) : null;
+        => catalog.Origins.Supplement.Containers.TryGetValue(item, out var contents) ? CraftRecipes.Opened(contents.Distinct().Where(i => !LeavesOut(i)).Select(OwnState)) : null;
 
     private QuestState? CofferState(uint item)
         => OpenedOf(item) is { } opened && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
@@ -98,7 +101,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     /// <summary>R-1183: the lines of the collections whose source is one of these, by tab.</summary>
     public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<Core.Sources.SetSource, bool> source)
         => [.. tabs.Where(t => Fates.HasState(t.Kind)).Select(t => (Labels.Of(t.Kind), (IReadOnlyList<QuestInfoRow>)
-            [.. t.View.Entries.Where(e => e.Sources.Any(source)).Select(e => new QuestInfoRow(string.Empty, t.NameOf(e.Item))
+            [.. t.View.Entries.Where(e => e.Sources.Any(source) && !LeavesOut(t.ItemOf(e.Item.Id))).Select(e => new QuestInfoRow(string.Empty, t.NameOf(e.Item))
             {
                 Icon = e.Item.Icon,
                 ItemId = t.ItemOf(e.Item.Id),

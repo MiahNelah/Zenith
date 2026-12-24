@@ -110,7 +110,7 @@ internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
     public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<Core.Sources.SetSource, bool> source)
     {
         var tabs = states.ObtainedFrom(source);
-        return Outfits is not { } outfits ? tabs : [(OutfitView.Title, [.. outfits.View.Entries.Where(e => e.Sources.Any(source)).Select(e => new QuestInfoRow(string.Empty, e.Set.Name)
+        return Outfits is not { } outfits ? tabs : [(OutfitView.Title, [.. outfits.View.Entries.Where(e => e.Sources.Any(source) && !states.LeavesOut(e.Set.SetId)).Select(e => new QuestInfoRow(string.Empty, e.Set.Name)
         {
             Icon = outfits.IconOf(e.Set.SetId),
             ItemId = e.Set.SetId,
@@ -132,7 +132,7 @@ internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
             .OrderBy(g => g.Id).Select(g => (g, L.T(g.Field?.Kind ?? (g.Type == Prizes.KupoOfFortune ? Text.PrizeKupo : Text.PrizeCosmic)))).ToList();
         return
         [
-            .. Prizes.Kept(name, games, Single, L.Language),
+            .. Prizes.Kept(name, games, i => states.LeavesOut(i) ? null : Single(i), L.Language),
             .. Areas.Sections(name, [(L.T(Text.TabFates), [.. catalog.Fates.Details.Values.Where(f => f.Zone == area.Name).OrderBy(f => f.Level).ThenBy(f => f.Id)
                 .Select(f => new QuestInfoRow(string.Empty, f.Name ?? string.Empty) { Icon = f.Icon, Inside = new InfoTarget(InfoKind.Fate, f.Id), Place = f.Place })])]).Skip(1),
         ];

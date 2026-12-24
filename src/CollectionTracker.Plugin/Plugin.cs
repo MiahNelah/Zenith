@@ -175,7 +175,10 @@ public sealed class Plugin : IAsyncDalamudPlugin
         QuestCards? questCards = null; // made after the tabs, which ask it for the coffers
         DetailCards? sheets = null; // so are the sheets, asked for the maps and the zones
         var baseEmotes = data.GetExcelSheet<Lumina.Excel.Sheets.Emote>().Where(GameDataCatalog.IsBase).Select(e => e.RowId).ToHashSet(); // R-1358
-        int StateVersion() => HashCode.Combine(collectibles.Version, tracker.Version, ui.TrackingVersion, spoilers.Version, config.QuestStateText, config.CompactHeads, config.HideDescriptions);
+        int StateVersion() => HashCode.Combine(collectibles.Version, tracker.Version, ui.TrackingVersion, spoilers.Version, config.QuestStateText, config.CompactHeads, config.HideDescriptions, HashCode.Combine(config.OppositeGender, tracker.Character));
+        var wornBy = catalog.Sets.ToDictionary(s => s.SetId, s => s.Pieces.Select(p => p.Restriction).ToList());
+        bool LeavesOut(uint item) => config.OppositeGender == Core.Outfits.OppositeGenderPolicy.Exclude
+            && Core.Outfits.GenderRules.IsForOther(wornBy.GetValueOrDefault(item) ?? [catalog.Properties.GetValueOrDefault(item).Restriction], tracker.Character); // R-1425
         (int Owned, int Total)? Held(CollectibleKind kind, uint id) // R-1201, R-826, R-1364
             => Cards.Count(packs.GetValueOrDefault(id), OwnedCards()) ?? (kind == CollectibleKind.TreasureMap ? sheets?.HuntCount(id) : questCards?.OpenedOf(id));
         string? NoteOf(CollectibleKind kind, uint id)
@@ -304,7 +307,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         mainWindow = new MainWindow(ui, outfitView, [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))]);
         configWindow = new ConfigWindow(config, Save);
         unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player); // R-424
-        questCards = new QuestCards(data, catalog, mainWindow.Tabs, collectibles) { Outfits = outfitView }; // F58
+        questCards = new QuestCards(data, catalog, mainWindow.Tabs, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut }; // F58
         var questMap = new QuestMap(gameGui); // R-626
         var craftState = new CraftState(player, unlocks); // F67
         var details = new DetailCards(data, catalog, questCards, craftState) { Say = text => evaluator.Evaluate(text).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
