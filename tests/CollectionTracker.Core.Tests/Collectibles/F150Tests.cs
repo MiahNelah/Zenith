@@ -47,4 +47,20 @@ public sealed class F150Tests
         uint[] all = [SpotMap.Person, SpotMap.Monster, SpotMap.Merchant, SpotMap.Spot, SpotMap.Fishing, SpotMap.Fate, SpotMap.Quest, SpotMap.Current, SpotMap.Done];
         Assert.Equal(all.Length, all.Distinct().Count());
     }
+
+    [Fact]
+    [Trait("Spec", "R-1424")]
+    [Trait("Category", "Adversarial")]
+    public void Every_known_source_of_an_outfit_has_a_name_to_copy()
+    {
+        KnownSource[] known =
+        [
+            new("Event", "Événement", "Noces de Valention"),
+            new("Event", "Événement", "Avec sa page") { Line = new QuestInfoRow(string.Empty, "x") { Inside = GameEvents.Page(4) } },
+            new("Tribal", "Tribus", " Pixies ") { Line = new QuestInfoRow(string.Empty, "x") { Name = "Autre nom", ItemId = 5 } },
+        ];
+        var rows = OutfitSources.Rows([], [], known, Language.French).Where(r => !r.IsHeader && (r.Value.Length > 0 || r.Cells is not null)).ToList();
+        Assert.Equal(["Noces de Valention", "Avec sa page", "Autre nom"], rows.Select(r => r.Name));
+        Assert.Equal(GameEvents.Page(4), rows[1].Inside);
+    }
 }

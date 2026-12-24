@@ -64,7 +64,12 @@ public static partial class OutfitSources
         ];
     }
 
-    private static QuestInfoRow LineOf(KnownSource source) => (source.Line ?? new QuestInfoRow(string.Empty, string.Empty)) with { Value = string.IsNullOrWhiteSpace(source.Text) ? source.Kind : source.Text.Trim() };
+    private static QuestInfoRow LineOf(KnownSource source)
+    {
+        var said = string.IsNullOrWhiteSpace(source.Text) ? source.Kind : source.Text.Trim();
+        var line = source.Line ?? new QuestInfoRow(string.Empty, string.Empty);
+        return line with { Value = said, Name = line.Name ?? said }; // R-1424
+    }
 
     /// <summary>R-1383: the line of a section that says nothing more than its title, null for any other section.</summary>
     private static QuestInfoRow? Alone(IReadOnlyList<QuestInfoRow> section, Language language)

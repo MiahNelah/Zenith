@@ -96,7 +96,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     private QuestInfoRow LineOf(ToldSource source)
-        => new(string.Empty, source.Source.Label.Trim()) { Place = source.Source.Place, ItemId = source.Item, Icon = source.Item == 0 ? 0 : Single(source.Item)?.Icon ?? 0, Quest = source.Quest, Inside = source.Quest == 0 ? source.Inside : null };
+        => new(string.Empty, source.Source.Label.Trim()) { Name = source.Source.Label.Trim() is { Length: > 0 } told ? told : null /* R-1424 */, Place = source.Source.Place, ItemId = source.Item, Icon = source.Item == 0 ? 0 : Single(source.Item)?.Icon ?? 0, Quest = source.Quest, Inside = source.Quest == 0 ? source.Inside : null };
 
     private static bool IsQuest(Origin way) => way.Kind == OriginKind.Quest && way.Quest != 0;
 

@@ -220,6 +220,10 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
             detailSources.IsVisible = any && ofSources;
             pieceHeadings.IsVisible = any && !ofSources;
             pieces.IsVisible = any && !ofSources;
+            if (detailSources.IsVisible)
+            {
+                detailSources.Reveal(); // R-1424
+            }
         }
     }
 
