@@ -113,4 +113,15 @@ public sealed class F147Tests
         var obtained = AetherCurrents.Obtained(catalog, has.Contains);
         return catalog.Details.Values.All(z => AetherCurrents.Count(z, has.Contains) is var (owned, total) && obtained.Contains(z.Id) == (owned == total));
     }
+
+    [Fact]
+    [Trait("Spec", "R-1405")]
+    [Trait("Category", "Adversarial")]
+    public void The_list_tells_the_count()
+    {
+        var cells = RowCells.Of(CollectibleKind.AetherCurrent);
+        var facts = new RowFacts([], "10 / 15", x => x, s => s.Label) { Id = 5 };
+        Assert.Contains("10 / 15", RowCells.Values(cells, facts));
+        Assert.Equal(10d / 15d, cells.Single(c => c.Value(facts) == "10 / 15").Order!(facts)!.Value, 3);
+    }
 }
