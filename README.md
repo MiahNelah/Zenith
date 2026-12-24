@@ -1,0 +1,372 @@
+# Collection Tracker (plugin Dalamud pour FFXIV)
+
+Suivi des collectables du jeu, en onglets : **tenues** (ensembles de la coiffeuse mirage), **armures**,
+**mascottes**, **montures**, **cartes Triple Triad**, **emotes**, **coiffures**, **orchestrion**,
+**cadres de portrait**, **accessoires de mode**, **accessoires de visage** (lunettes), **magies bleues**,
+**bêtes** (dresseur), **hauts faits** et **titres**.
+
+Navigation (spécifications F20 à F23) : les sections sont des onglets verticaux, à gauche.
+- **Récapitulatif** : barre d'avancement globale (toutes sections cumulées), avancement par section
+  (un clic ouvre la section) et par extension.
+- **Liste de souhaits** (une par personnage, F22 et F25) : l'étoile à côté d'un objet non obtenu (ou
+  d'un ensemble non terminé) l'ajoute ; un objet en sort automatiquement dès qu'il est obtenu.
+- **Titres** (F29) : sources et patch tirés des hauts faits qui les décernent (les titres hérités sont
+  donc exclus avec le contenu Legacy). Comme pour les hauts faits, le jeu ne charge les titres obtenus
+  qu'à l'ouverture de sa fenêtre des titres : l'ouvrir une fois les met à jour.
+- **Notification d'ensemble complété** (F27, option des tenues, désactivée par défaut) : un message
+  système s'affiche localement dans le chat quand un ensemble devient complet (coiffeuse ou bahut). C'est
+  la seule écriture vers le jeu (affichage local, rien n'est envoyé au serveur), vérifiée par l'analyse IL.
+- **Hauts faits** (F26) : 4 001 hauts faits, avec leurs points et leur description. Le jeu ne charge les
+  hauts faits accomplis qu'à l'ouverture de sa fenêtre des hauts faits : l'ouvrir une fois les met à jour
+  (ils restent ensuite en cache). Les hauts faits Legacy peuvent être exclus (paramètres généraux).
+- **Grouper par extension** : option de chaque section (extension déduite du patch d'origine donné par
+  FFXIV Collect ; nom de l'extension tiré du jeu). Les cadres de portrait n'ont pas de patch connu.
+- **Sources** : chaque catégorie peut être incluse ou exclue (deux cases distinctes).
+- **Paramètres généraux** (bouton « Options… » de la barre latérale, ou fenêtre de configuration,
+  spécification F24) : exclure le contenu vendu uniquement en boutique, celui obtenable uniquement lors
+  d'événements saisonniers, le contenu réservé au sexe opposé, et grouper toutes les catégories par
+  extension. Un objet exclu ne compte dans aucun total ; un objet obtenable autrement reste compté.
+
+Langues (spécification F19) : l'interface suit la langue du client du jeu (japonais, anglais, allemand,
+français), avec les termes officiels du jeu. Les noms viennent des données du jeu, donc de la langue du
+client ; les sources FFXIV Collect sont générées dans les quatre langues (FFXIV Collect traduit peu le
+japonais : les libellés manquants restent en anglais, les catégories japonaises sont traduites par le
+plugin).
+
+Accessoires, lunettes, magies bleues, bêtes (spécification F18) : 52 accessoires, 60 modèles de lunettes,
+124 magies bleues (avec leur numéro), 50 bêtes.
+
+Emotes, coiffures, orchestrion, cadres (spécification F15–F16) : 201 emotes, 54 coiffures, 886 rouleaux,
+350 cadres, état lu via `IUnlockState`. Les sources viennent de FFXIV Collect, sauf pour les cadres
+(catégorie et indice d'obtention fournis par le jeu). Onglet Orchestrion : colonne « Partition abîmée »
+qui indique si vous détenez (inventaire, sacoche, servants) les partitions abîmées permettant de
+fabriquer un rouleau non obtenu — « Détenue » si la recette est complète, « Détenue en partie » sinon
+(deux rouleaux en demandent trois) — et filtre « Manquants, partition abîmée détenue ».
+
+Les déblocages lus sont mémorisés par personnage (`unlocks-<id>.json`, spécification F17) : le jeu ne
+fournit l'état des cadres de portrait que lorsque l'éditeur de portrait est ouvert ; il suffit de
+l'ouvrir une fois pour que les cadres restent ensuite comptés. Survoler une miniature affiche un aperçu
+agrandi.
+
+Mascottes, montures et cartes (spécification F12–F14) : liste complète (585 / 356 / 475), état obtenu ou
+manquant lu via le service `IUnlockState` de Dalamud (lecture seule), sources d'obtention (FFXIV Collect),
+recherche, filtre obtenus/manquants, filtre de sources, tri (ordre du jeu, nom, identifiant ; numéro et
+étoiles pour les cartes). Les variantes d'une même mascotte (héros de la Lumière, dirigeant miniature)
+sont regroupées : en débloquer une suffit.
+
+Ensembles de tenues :
+
+- Liste les 1088 ensembles du jeu, avec leur progression et l'état de chaque pièce : enregistrée dans
+  l'ensemble, au bahut, dans la coiffeuse hors ensemble, dans un autre ensemble, inventaire/arsenal,
+  sacoche de chocobo, servant, ou manquante.
+- Filtres : recherche sans tenir compte de la casse ni des accents (sur l'ensemble ou ses pièces), état
+  de complétion, sexe (portables / réservés au sexe opposé), sources (inclure ou exclure : Premium,
+  Événement, Donjon…), tri.
+- Options : pièces au bahut comptées comme acquises ou exclues ; pièces réservées au sexe opposé
+  comptées ou non.
+- **Lecture seule, avec deux exceptions** : le plugin ne modifie pas l'état du jeu, n'envoie aucune
+  commande et ne fait aucun accès réseau. Exceptions demandées : le message de chat local (F27) et la
+  fenêtre native (F28). Ces règles sont vérifiées automatiquement (voir plus bas).
+- **Fenêtre native (pilote, F28)** : `/ctracker native` ouvre une fenêtre du jeu construite avec
+  [KamiToolKit](https://github.com/MidoriKami/KamiToolKit), en parallèle de la fenêtre habituelle, qui
+  reste l'interface par défaut. Barre latérale : Récapitulatif, Liste de souhaits, Tenues
+  et toutes les sections de collectables. Ensembles : liste à gauche (recherche, sexe, extension,
+  options : états, tri, sources, réglages des ensembles) ; un clic sur un ensemble affiche à droite ses
+  sources et la liste de ses pièces (emplacement, état, pièces non comptées grisées).
+  Chaque section : recherche, état, filtre d'extension (à la place du regroupement), décompte obtenus /
+  total, bandeau d'informations (personnage, hauts faits non chargés), colonnes propres
+  (numéro, points, partition abîmée) et étoile de souhait ; le bouton engrenage ouvre une petite
+  fenêtre d'options (tri et sens, sources à inclure ou exclure, paramètres généraux). Filtres et
+  paramètres sont partagés avec la fenêtre habituelle (sauf la recherche et l'extension).
+  Finitions (F30) : infobulle d'objet du jeu au survol des icônes (pièces, ensembles, et collectables
+  débloqués par un objet) ; cadres de portrait sans icône ; liste de souhaits regroupable par source
+  (un objet à plusieurs sources apparaît sous chacune), avec un bouton qui ouvre chaque élément dans
+  son onglet.
+- **Fenêtre native, filtres (F31)** : la barre d'outils ne garde que la recherche, le bouton de filtres
+  (icône différente quand un filtre est actif) et la réinitialisation ; le décompte passe dans le
+  bandeau. La fenêtre de filtres ne montre que ce qui concerne la section : état (ou statut pour les
+  tenues), extension, tri, réglages des tenues, paramètres généraux (contenu hérité, et sexe opposé pour
+  les tenues), puis les sources, chacune avec une liste Indifférent / Inclure / Exclure. Les exclusions
+  « boutique » et « événements » ont disparu (le filtre par source les remplace). Étoile cliquable pour
+  les souhaits ; titres sans icône, au nom du sexe du personnage.
+- **Bardes et mandats (F44)** : bardes de chocobo (sources et patchs de FFXIV Collect) ; 1 757 mandats,
+  avec des filtres par région, par Grande Compagnie (toutes, chacune des trois, ou aucune) et par
+  niveau. Tant qu'un de ces filtres est choisi, l'en-tête donne l'avancement de la sélection.
+- **Quêtes (F52, F54)** : onglet Quêtes, plus de 5 000 quêtes verrouillées, disponibles ou terminées, par
+  catégorie du journal, type, région, niveau ou métier. Groupes repliables, colorés selon l'avancement
+  (vert : tout est fait ; jaune : au moins une quête disponible ; rouge : aucune). Une seule ligne par quête
+  à variantes ; les quêtes des autres villes de départ sont masquées. Un clic sur une quête ouvre son
+  enchaînement : cinq quêtes, celle choisie au milieu, et ce qu'il reste à faire avant elle. La
+  réputation requise est affichée sans être vérifiée.
+- **Sources des quêtes (F55)** : épopée et peuples alliés séparés par extension, événements saisonniers à
+  part (l'exclusion globale des événements s'y applique) ; une seule ligne pour les quêtes propres à
+  chaque Grande Compagnie ou cité. Dans les filtres, l'épopée et les peuples alliés sont deux groupes
+  repliables, chacun ayant son propre choix (F56).
+- **Groupes repliables et quête de déblocage (F57)** : les groupes de la liste de souhaits et des
+  recommandations se replient d'un clic ; le bouton en fin de ligne d'un donjon, défi ou raid ouvre sa quête
+  de déblocage et son enchaînement (ou la dernière quête préalable quand un PNJ l'ouvre : versions sadiques, extrêmes, fatales).
+- **Fiche de la quête (F58)** : sous l'enchaînement, conditions, nature, contenu débloqué, PNJ de départ,
+  récompenses et expérience, en trois pages (prérequis, informations, récompenses) ; la flèche du lieu ouvre la carte du jeu sur le PNJ.
+- **Butin des instances (F63)** : un clic sur un donjon, un défi ou un raid ouvre la fenêtre « Détails », par boss
+  puis par coffres, avec l'état des objets suivis. Un coffre à ouvrir montre combien de ses objets sont obtenus et
+  mène à son contenu. Données : `loot.json` et `supplement.json` (LuminaSupplemental), à régénérer après une
+  mise à jour du jeu avec `dotnet run --project tools/CollectionTracker.DataGen -- --loot`.
+- **Provenance (F64)** : un clic sur une arme, un outil ou une armure montre toutes les façons de l'obtenir (instance,
+  coffre, artisanat, échange, marchand, quête, monstre…) ; filtre « Provenance ». Un clic sur une recette montre ses
+  ingrédients, avec leur quantité ; la flèche de chacun l'ouvre dans son onglet et montre sa provenance.
+- **Utilisations (F69)** : la page d'un objet a deux boutons, « Sources » et « Utilisations » (recettes, atelier de
+  compagnie, mandats, livraisons, collectionnables, échanges, contenu, raffinage, jardinage).
+- **Détail d'une recette (F67)** : difficulté, solidité, qualité, nombre possédé, nombre réalisable avec les sacs, et
+  conditions (livre, quête, habileté, contrôle, équipement, état, spécialiste), en vert ou rouge quand le jeu le dit.
+- **Carte** : tout ce dont la position est connue (ALÉAS, monstres, marchands, récolte, pêche, panoramas, PNJ de quête et de mandat)
+  s'ouvre sur la carte du jeu d'un clic sur sa flèche.
+- **Récompenses des mandats (F66)** : un clic sur un mandat montre son PNJ, son expérience, ses gils, l'objet à livrer et
+  chaque lot de récompenses possibles avec sa probabilité. « Mandat » est aussi une provenance. Données du jeu uniquement.
+- **Onglets d'information (F68)** : sous un séparateur, les ALÉAS, les monstres et huit onglets d'objets sans suivi (matériaux,
+  consommables, mobilier, matérias, teintures, jardinage, aéronefs et sous-marins, autres objets dont les appâts), avec
+  type et provenance ; un clic ouvre la page de l'objet. Les objets désuets sont une source, exclue par défaut.
+- **ALÉAS (F65)** : ceux dont un butin est connu, avec zone et niveau ; un clic montre le butin. Aucun
+  suivi : le jeu ne dit pas lesquels ont été faits.
+- **Donjons et raids ajoutés (F53)** : donjons à embranchements (voies trouvées), donjons sans fond (dernier
+  étage connu par les hauts faits, jamais « fait »), raids de Bozja ; regroupement par type.
+- **Outil de mission et réglages (F51)** : clic droit sur un donjon, défi ou raid débloqué, « Ouvrir dans
+  l'outil de mission » (ouvre la fenêtre du jeu, n'inscrit à rien) ; reliques regroupées par extension ;
+  réglages des recommandations dans une fenêtre ouverte par l'engrenage de leur page.
+- **Défis (F50)** : défis normaux, extrêmes, irréel du moment et raids fatals, dans leur propre onglet.
+  Filtres d'état des donjons, défis et raids : verrouillé, débloqué, fait ; des reliques : manquant, en
+  cours, terminé (état de la ligne entière).
+- **Regroupements (F49)** : par extension, état, classe ou métier, tranche de niveau, Grande Compagnie
+  ou région, selon l'onglet ; ordre des onglets par défaut : équipement, contenu, puis le reste ;
+  une pastille par étape de relique.
+- **Donjons et raids (F45)** : verrouillé, débloqué, fait ; l'en-tête donne le nombre de contenus débloqués.
+- **Barre de progression (F46)** : forme (plate par défaut, arrondie, biseautée, segmentée, fine), couleur
+  de la barre et du fond, avec un aperçu encadré dans l'apparence. Les anciens styles sont retirés.
+- **Ordre des onglets (F48)** : Paramètres, « Onglets » : monter ou descendre chaque onglet ; le
+  récapitulatif suit le même ordre.
+- **Artisanat (F60)** : toutes les recettes, avec le métier, le type d'objet et le niveau. « Fabriqué » ou « À
+  fabriquer » pour le carnet classique ; « Non suivi » pour les autres (livres de maître, exploration cosmique,
+  objets collectionnables…), dont le jeu ne retient pas la réalisation : elles ne comptent dans aucun total.
+- **Armures (F59)** : toutes les armures et tous les accessoires, avec colonne, filtre et regroupement par
+  type (emplacement), métier, niveau ; une flèche mène à la tenue de la pièce. Le total global ne les compte pas.
+  Catégorie « Reliques » (F61) : huit séries (Eurêka, Bozja, Croissant…), une ligne par pièce ;
+  un clic ouvre la fenêtre de ses étapes.
+- **Armes et outils (F47)** : deux onglets, chacun avec deux catégories : armes (ou outils) simples, et
+  reliques, une ligne par métier avec la dernière étape atteinte (un clic
+  ouvre la fenêtre des étapes) et son état (manquant, en cours,
+  terminé). Une étape est acquise si l'objet, ou celui
+  d'une étape suivante, a été possédé depuis l'installation, ou si un haut fait la prouve. Filtres par
+  métier et niveau. Données : `relics.json`, régénéré avec
+  `dotnet run --project tools/CollectionTracker.DataGen -- --new`.
+- **Poissons et carnet d'exploration (F43)** : onglet « Pêche » (1 518 poissons du carnet de pêche
+  et 289 de la chasse sous-marine ; source : pêche à la ligne ou chasse sous-marine, lieu, niveau ;
+  extension de la zone) et onglet « Carnet d'exploration » (340 panoramas, numérotés par extension
+  comme dans le jeu ; filtre par région ; lieu, émote, plage horaire d'Éorzéa). Lecture : passerelle
+  `GameStateReader` pour les poissons (six lectures de `PlayerState` ajoutées à la liste autorisée),
+  `IUnlockState.IsAdventureComplete` de Dalamud pour les panoramas.
+- **Page d'un poisson (F71)** : un clic sur un poisson ouvre trois catégories. « Méthode » : conditions (livre de
+  folklore, heures, météo), appât, chaîne de pêche au vif, touche, ferrage, poissons à prendre avant. « Sources » : ses
+  lieux. « Utilisations » : poissons qu'il sert à prendre, recettes, livraisons, raffinage, aquarium… Données :
+  `fishing.json` (GatherBuddy), à régénérer après une mise à jour du jeu avec
+  `dotnet run --project tools/CollectionTracker.DataGen -- --fish`.
+- **Listes et catégories des détails (F73)** : un clic n'importe où sur une ligne mène à sa page, la loupe est réservée à la
+  carte ; le butin d'une instance a une catégorie par boss, une seule liste s'il n'y en a qu'un ; « Utilisations » n'apparaît
+  que si l'objet en a ; les produits de la pêche hors du carnet sont dans l'onglet « Pêche », non suivis ; une loupe montre
+  le PNJ qui donne une carte Triple Triade.
+- **Monstres (F74)** : tous les noms de monstres du jeu, avec, quand les fichiers le disent, rang de chasse, carnet, zones,
+  instances et butin. Ceux dont seul le nom est connu sont masqués par défaut (filtre des sources).
+- **Détails épurés (F75)** : grande icône et nom en tête de fiche, rien d'« inconnu » ; les catégories vides sont grisées ; un élément sans information
+  n'ouvre pas la fenêtre ; fermer la fenêtre principale ferme les autres. La fiche d'un poisson garde en tête conditions,
+  méthode et lieux de pêche. Matérias et teintures sont groupées par provenance.
+- **Atelier de compagnie (F76)** : statistiques des pièces d'aéronefs et de sous-marins, et recettes de l'atelier par phase.
+- **Mandats et bardes (F77)** : la fiche d'un mandat sépare « Récompenses » et « Livraison » ; une barde fabricable renvoie à sa recette.
+- **Matérias, teintures, pochettes (F80)** : seules les matérias et teintures qui existent encore sont listées ; un échange mène à la fiche de
+  l'objet demandé ; une pochette Triple Triade dit combien de ses cartes sont obtenues.
+- **Tableaux et chiffres (F83)** : les provenances et utilisations sont des tableaux avec en-têtes ; la fiche d'une pièce d'équipement commence par ses statistiques.
+- **Marchands nommés (F81)** : un prix dit chez quel marchand, même quand le jeu ne dit pas où il se trouve.
+- **Cartes, pêche, monstres (F78)** : étoiles, valeurs et type dessinés sur l'image des cartes ; seuls les lieux défilent en tête de la fiche d'un
+  poisson ; position connue de presque tous les monstres, avec leur loupe.
+- **Recyclage et éthérolyse (F72)** : deux catégories des pages d'objets et de poissons : tous les résultats
+  connus, avec quantité et chance (relevés de joueurs), puis les objets qui le donnent, par métier et niveau d'objet. Données : `salvage.json`
+  (LuminaSupplemental), régénéré avec `loot.json`.
+- **Liste de souhaits, filtres des recommandations, libellés (F41)** : bouton « Tout supprimer » dans
+  la liste de souhaits, avec confirmation ; fenêtre de filtres des recommandations (type de
+  recommandation, catégorie, emplacement, progression ; non enregistrés) ; paramètres généraux
+  réorganisés (Tenues, Filtres globaux, Recommandations) avec des libellés positifs (« Compter les pièces
+  au bahut comme acquises », « Équipement de servant », « Pièces appartenant à des tenues ») ; styles de
+  barre nommés par thème (Or, Émeraude, Classique, Jade, Mousse, Braise, Forêt). Depuis F40 : total des
+  entêtes sur la première ligne, option pour masquer les barres des onglets, glyphe des recommandations
+  qui font progresser, noms des servants.
+- **Épopée et anti-spoil (F92, F93)** : page « Épopée » avec une barre par extension sur une ligne, puis chaque patch ;
+  options « Ne pas révéler… » dans les paramètres (Général), toutes activées d'office ; avancement simulé dans le débogage.
+- **Part des filtres (F95)** : avec un filtre, la barre d'un onglet montre d'une autre couleur (réglable) ce qui est listé, obtenu puis
+  manquant, et le nombre d'objets listés s'affiche à gauche du total.
+- **Pied des listes (F96)** : sous la liste d'un onglet, l'avancement du filtre, dans sa couleur, et le nombre d'exclus.
+- **Statistiques en colonnes (F97)** : armes, outils, armures et pièces d'aéronef ou de sous-marin ; à cocher dans les paramètres de l'onglet, avec leurs tris.
+- **Sources d'une tenue (F98)** : au-dessus de ses pièces, présentées comme les récompenses d'une quête ; un clic ouvre la quête, la recette ou la fiche.
+- **Horaire du carnet d'exploration (F99)** : en vert quand l'heure d'Éorzéa est dans la plage.
+- **En-têtes de colonnes (F100)** : un clic trie la liste (croissant, décroissant, sans tri).
+- **Tri de toutes les listes (F101)** : reliques, étapes, pièces, souhaits, recommandations, récapitulatif et épopée aussi.
+- **Marchands et liens exacts (F102)** : la fiche d'un PNJ (lieu, articles, prix) ; un lien ne montre que l'élément visé.
+- **Rouleaux abîmés et rangement (F103)** : un rouleau abîmé suit l'état de son rouleau ; bahut et coiffeuse en colonne, en filtre et dans la fiche de l'équipement.
+- **Donjons au trésor (F104)** : dans l'onglet des donjons, avec leur butin, sans état.
+- **Menu des objets (F105)** : nombre possédé, lien d'objet, recettes associées, matériaux de base, mode de récolte.
+- **Folioles irréelles et étapes (F106)** : les coffres d'échange mènent à leur vendeur ; un clic sur une étape de relique montre son objet.
+- **Liste de souhaits (F107)** : colonnes, regroupement par toute colonne, filtres et recherche.
+- **PNJ (F108)** : un onglet par rôle, lieu et fonction ; articles, quêtes et cartes dans la fiche.
+- **Filtres globaux (F109)** : « Legacy », boutique, événements, genre opposé, GM ; l'infobulle du pied de liste dit ce que chacun retire.
+- **Suivi global (F110)** : ne pas suivre selon la couleur de l'objet, la classe ou l'extension ; l'élément reste listé, sans compter.
+- **PNJ réunis (F111)** : une ligne par personne, avec tous ses lieux ; colonnes articles, échanges, quêtes et cartes ; règles et tarif du Triple Triade.
+- **Fin d'instance et retour (F112)** : récompenses de fin des instances ; bouton « Retour » dans la barre de titre des fenêtres de détail.
+- **Fiche des PNJ allégée (F115)** : prix en icônes, recherche, quêtes colorées selon leur état.
+- **Contenus annexes (F116)** : un onglet pour Eurêka, Bozja, le Diadème, l'île de Lunule, Azurée, Félicité insulaire et l'exploration cosmique, une fiche par zone (collections, articles, lots, récolte, quêtes, PNJ).
+- **Lots et coffres (F118)** : colonne « Lots » des PNJ, et part obtenue du contenu de chaque coffre.
+- **États, horaires et météo (F119)** : l'état par la couleur du nom, les horaires et la météo en vert (maintenant) ou en jaune (bientôt).
+- **Sous-onglets (F120)** : appâts sous Poissons, rouleaux abîmés sous Orchestrion, « Autres objets » et « Contenus annexes » découpés.
+- **Cartes des emplacements (F121)** : monstres, poissons, PNJ, objets et zones des contenus annexes, sur la carte du jeu.
+- **Quêtes et tenues (F122)** : quêtes disponibles qui complètent une tenue, dans les recommandations ; sources et récompenses des cartes aux trésors.
+- **Sous-catégories et cartes (F123)** : sous-onglets en retrait dans la colonne de gauche ; cartes des emplacements agrandissables à la molette.
+- **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
+- **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
+- **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.
+- **Événements (F131)** : chaque édition, ses dates, ses quêtes et ses récompenses.
+- **Liens des sources (F132)** : une source écrite mène à la page du jeu qu'elle cite.
+- **Largeur des fiches (F133)** : plus étroites quand elles ont peu à dire.
+- **Descriptions du jeu (F135)** : appâts, rouleaux, mandats et instances ; sources en tableau ; enchaînement des quêtes dans sa catégorie.
+- **Fiches enrichies (F136)** : techniques des bêtes de dresseur, Choc des mascottes, valeurs des cartes ; descriptions qui défilent ou masquées.
+- **Fiche des quêtes (F137)** : bannière, horaire et réputation gagnée.
+- **Colonnes des mascottes et des bêtes (F138)** : Choc des mascottes, classe et techniques ; tri, filtre et regroupement.
+- **Cartes aux trésors (F117)** : tous les emplacements possibles, sur la carte de chaque zone.
+- **Dates des événements (F114)** : `FestivalPeriod.csv`, une ligne par édition (à compléter à chaque nouvel événement) ; filtre global des événements passés.
+- **Lots des jeux (F113)** : Kupo de la fortune et Roue de la fortune cosmique, par rang.
+- **Tri par colonne (F94)** : dans les filtres d'un onglet, le tri propose toutes ses colonnes, affichées ou non ; les lignes
+  sans valeur restent à la fin.
+- **Page de démarrage et notifications (F40)** : page ouverte avec la fenêtre au choix (paramètres,
+  Général) ; sous-menu Notifications avec, par type (ensembles et chaque onglet), le mode (aucune,
+  message dans le chat sur le canal choisi, bandeau à l'écran, notification Dalamud) et un son de chat
+  (<se.1> à <se.16>) ; boutons « Tester » dans le débogage. Exception R-427 à la lecture seule,
+  limitée au service `Notifier`.
+- **Recommandations (F39)** : onglet « Recommandations (n) » sous la liste de souhaits. Il examine
+  l'inventaire, les sacoches et les servants (pas la coiffeuse ni le bahut, qui sont des destinations) :
+  objets à apprendre, pièces qui complètent une tenue, à ranger au bahut ou à la coiffeuse (avec
+  « pièces possédées / total » de l'ensemble), et objets déjà obtenus à écouler (tableau des ventes,
+  marchand, Grande Compagnie, sinon à jeter). Sources réglables (sacs, arsenal, équipement porté
+  — ignoré par défaut —, sacoche, servants), options pour ignorer les pièces des ensembles d'équipement
+  et l'équipement porté par les servants ; recherche sur une seule ligne d'entête.
+- **Finitions natives (F38)** : la fenêtre des filtres suit la fenêtre principale et a un bouton
+  « Réinitialiser les filtres » ; plus de double titre ; totaux en grande police ; titres de catégorie
+  du jeu partout (liste de souhaits, filtres, récapitulatif, paramètres) ; choix du style des barres
+  (« Or » par défaut) ; données non lues : message à la place du contenu avec un
+  bouton qui ouvre la fenêtre du jeu (hauts faits, liste des titres, éditeur de portrait) ; paramètres
+  en sous-menus (Général, Apparence, Débogage).
+- **Finitions natives (F37)** : séparateurs verticaux visibles ; colonne des numéros prévue pour
+  « 0000 ★★★★★ » ; bandeau sur deux lignes (barre pleine largeur, avertissements en jaune dessous) ;
+  aperçu ouvert dès l'arrivée sur les cadres et les cartes ; avertissement tant qu'aucun cadre n'a été
+  lu ; « Simuler les données non lues » dans les paramètres (débogage) ; décompte des ensembles rangés
+  au bahut corrigé (plus de « 0/0 »).
+- **Actions par type et progression (F36)** : clic droit « Appeler » (mascotte obtenue), « Appeler /
+  Renvoyer » (monture obtenue), « Accéder aux hauts faits » (titres), dans l'exception R-98 ; aperçu des
+  cartes Triple Triad ; la fenêtre d'aperçu suit le survol et reste collée à la fenêtre principale ;
+  barre de progression avec « x / y » en haut de chaque onglet.
+- **Finitions natives (F35)** : onglet « Triple Triad » ; numéro et étoiles dans une seule colonne,
+  mesurée sur les lignes affichées ; aperçu des cadres dans une fenêtre à part (clic ou menu « Aperçu ») ;
+  infobulle d'action sur les magies bleues ; ensembles et pièces sur deux lignes ; bouton rond de
+  paramètres dans la barre de titre (plus d'entrée dans la barre latérale) ; ligne de séparation ;
+  « Équiper » seulement sur un accessoire obtenu.
+- **Finitions natives (F34)** : toute la ligne est surlignée et porte infobulle et menu d'objet ; aperçu
+  des cadres dans un panneau à côté de la ligne ; étoiles des cartes dans leur propre colonne ; filtre
+  par niveau de carte ; regroupement par extension dans chaque onglet de collectables ; ordre du tri en
+  liste déroulante ; « Équiper » seulement si le jeu dit l'accessoire possédé.
+- **Finitions natives (F33)** : infobulle et menu d'objet sur toute la zone icône + nom, partout (y compris
+  pièces d'ensemble et en-tête de l'ensemble choisi) ; aperçu en grand des cadres de portrait au survol ;
+  « Équiper » sur un accessoire de mode possédé, « Essayer » sur les accessoires de visage ; bouton
+  engrenage dans la barre de titre ; fenêtre de filtres accolée à la fenêtre principale et refermée au
+  changement de page ; réglage « Contenu 1.0 » déplacé dans « Paramètres ».
+- **Menu d'objet et paramètres (F32)** : clic droit sur l'icône ou le nom d'un objet dans la fenêtre
+  native : « Essayer », « Comparer », « Chercher la recette », « Copier le nom » (et « Ouvrir dans son onglet » dans la
+  liste de souhaits). Ces deux premières actions ouvrent des fenêtres du jeu : c'est la troisième
+  exception à la lecture seule (R-98), limitée à une seule classe et vérifiée par le scan IL. Page
+  « Paramètres » (notifications, décompte du bahut). Une pièce enregistrée dans un autre ensemble compte
+  comme obtenue : deux ensembles qui ne diffèrent que d'une pièce peuvent être complets ensemble.
+- **Souhaits de pièces (F30)** : on souhaite désormais des pièces de tenue. Cocher un ensemble souhaite
+  ses pièces manquantes ; les ensembles déjà souhaités sont convertis automatiquement en leurs pièces
+  manquantes. Les noms tirés du jeu commencent par une majuscule. KamiToolKit crée ses propres éléments dans l'interface du jeu et installe ses
+  propres hooks : c'est pourquoi le plugin n'est plus strictement en lecture seule.
+
+Commandes en jeu : `/ctracker` (alias `/collectiontracker`) ouvre ou ferme la fenêtre native, `/ctracker config` l'ouvre sur les paramètres (aussi accessible via le bouton ⚙ de `/xlplugins`). Depuis F42, la fenêtre native est la seule fenêtre : les fenêtres ImGui sont désactivées (code conservé, `ImGuiWindows.Enabled`).
+
+## Structure
+
+| Projet | Rôle |
+|---|---|
+| `src/CollectionTracker.Core` | Domaine pur, sans Dalamud : catalogue, résolution, progression, filtres, cache, formats JSON. |
+| `src/CollectionTracker.Plugin` | Adaptateurs Dalamud : `Game/GameStateReader` (seul accès à la mémoire du jeu), `Game/GameDataCatalog` (feuilles Excel), `Services/OwnershipTracker` (cache par personnage), `Ui/MainWindow`. |
+| `tools/CollectionTracker.DataGen` | Génère hors jeu `Resources/*-sources[.fr|.de|.ja].json` et `categories.*.json` (tous les types, quatre langues) depuis FFXIV Collect et LuminaSupplemental ; `loot.json` et `supplement.json`. |
+| `tests/CollectionTracker.Core.Tests` | Tests unitaires, de propriétés (FsCheck) et adverses du domaine. |
+| `tests/CollectionTracker.Plugin.Tests` | Preuve statique de lecture seule : analyse de l'IL de la DLL du plugin et tests de mutation. |
+
+La spécification formelle est dans [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md). Chaque test
+référence la règle (`R-xx`) ou l'invariant (`I-xx`) qu'il vérifie via `[Trait("Spec", …)]`.
+
+## Méthode
+
+- TDD : pour chaque feature, la spécification, puis les tests et un stub (rouge), puis
+  l'implémentation (vert).
+- Les invariants de la spécification sont vérifiés par des tests de propriétés FsCheck.
+- Au moins 6 tests adverses par feature (`[Trait("Category", "Adversarial")]`), de 6 à 10 selon la
+  feature.
+- Garantie de lecture seule (F10) : la DLL compilée du plugin est analysée à chaque exécution des
+  tests. Seul `GameStateReader` peut toucher à FFXIVClientStructs, et uniquement via une liste blanche
+  revue (`tests/.../Safety/PluginPolicy.cs`). Son IL ne doit contenir aucune écriture indirecte. Un
+  faux lecteur délibérément fautif (`Fixtures/FaultyGateway.cs`) prouve que l'analyse détecte bien
+  les violations.
+- Menu d'objet (R-98) : seule la classe `CollectionTracker.Ui.Native.ItemMenu` peut utiliser, en plus de
+  la lecture, le délégué d'événement de l'interface (clic droit), « essayer », « comparer », « chercher la recette » et « équiper » un accessoire de mode (`UseAction`, type Ornament).
+- Interface native (R-97) : seul l'espace de noms `CollectionTracker.Ui.Native` peut référencer
+  KamiToolKit, et ce code ne touche pas FFXIVClientStructs lui-même. Ce que KamiToolKit fait dans son
+  propre assembly échappe à l'analyse.
+
+## Compiler et tester
+
+Prérequis : SDK .NET 10 et XIVLauncher/Dalamud installé (le SDK Dalamud trouve les assemblies dans
+`%APPDATA%\XIVLauncher\addon\Hooks\dev\`).
+
+```powershell
+dotnet build CollectionTracker.slnx
+dotnet test --solution CollectionTracker.slnx
+# uniquement les tests adverses :
+dotnet test --solution CollectionTracker.slnx -- --filter-trait "Category=Adversarial"
+```
+
+## Installer en plugin de développement
+
+1. `dotnet build src/CollectionTracker.Plugin -c Release`
+2. En jeu : `/xlsettings` → *Experimental* → *Dev Plugin Locations*, puis ajouter le chemin complet
+   de `src\CollectionTracker.Plugin\bin\Release\CollectionTracker.dll`.
+3. `/xlplugins` → *Dev Tools* → activer « Collection Tracker », puis `/ctracker`.
+
+La coiffeuse, le bahut, la sacoche et chaque servant ne sont lisibles qu'une fois ouverts en jeu.
+Le plugin garde leur dernier état connu dans un cache par personnage
+(`pluginConfigs/CollectionTracker/ownership-<contentId>.json`) et signale les sources jamais lues.
+
+## Données des sources
+
+`Resources/outfit-sources.json` est généré par :
+
+```powershell
+dotnet run --project tools/CollectionTracker.DataGen
+```
+
+- [KamiToolKit](https://github.com/MidoriKami/KamiToolKit) (AGPL-3.0) : bibliothèque de la fenêtre
+  native, embarquée dans le paquet du plugin. Distribuer le plugin avec elle impose une licence
+  compatible avec l'AGPL-3.0.
+- [LuminaSupplemental](https://github.com/Critical-Impact/LuminaSupplemental) (GPL-3.0, compatible avec
+  l'AGPL-3.0) : butin des instances, extrait dans `loot.json` ; coffres, monstres et ALÉAS, extraits
+  dans `supplement.json` ; recyclage et éthérolyse, dans `salvage.json` ; objets de la boutique en ligne et patch de chaque objet (datation des tenues).
+- [FFXIV Online Wiki](https://ffxiv.consolegameswiki.com) : lots du Kupo de la fortune et de la Roue de la fortune
+  cosmique, relevés dans `MinigamePrize.csv` et `ItemSupplementExtra.csv` ; dates des événements, dans `FestivalPeriod.csv`.
+- [GatherBuddy](https://github.com/Ottermandias/GatherBuddy) (Apache-2.0) : conditions et méthode de pêche de chaque
+  poisson, extraites et converties dans `fishing.json`.
+- [FFXIV Collect](https://ffxivcollect.com) (code sous licence MIT, « Copyright (c) 2019 Matt
+  Antonelli », [dépôt](https://github.com/fae-industries/ffxiv-collect)) : catégories et libellés des
+  sources et patchs de chaque collectable, obtenus par son API publique. Le site ne publie pas de
+  conditions propres à ses données : le plugin le crédite ici.
