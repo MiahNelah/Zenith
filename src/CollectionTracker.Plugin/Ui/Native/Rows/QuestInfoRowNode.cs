@@ -164,6 +164,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         EnableHighlight = leads; // R-750
         ShowClickableCursor = leads;
         IsHovered &= leads;
+        IsSelected = itemData.Chosen; // R-1370
         Arrange();
         title.String = header ? itemData.Label : string.Empty;
         Write(label, parts.Label ? itemData.Label : null);

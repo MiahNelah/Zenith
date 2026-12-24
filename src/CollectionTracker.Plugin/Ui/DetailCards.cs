@@ -31,7 +31,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Duty => LootOf(target),
         InfoKind.Fate => catalog.Fates.Details.TryGetValue(target.Id, out var fate) ? FateOf(fate) : [],
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Rows(sector, catalog.Voyages, Single, i => data.GetExcelSheet<Item>().GetRowOrDefault(i)?.PriceLow ?? 0, L.Language) : [], // R-1331
-        InfoKind.Event => catalog.Events.Details.TryGetValue(target.Id, out var run) ? GameEvents.Rows(run, catalog.Events, Given(run), QuestStateOf, L.Language) : [], // R-1333
+        InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Rows(shown.Line, shown.Run, catalog.Events, Given(shown.Run), QuestStateOf, L.Language) : [], // R-1370
         InfoKind.Container => ItemOf(target.Id) is { } coffer ? Loot.Contents(coffer, L.Language) : [],
         InfoKind.Item when ProjectOf(target.Id) is { } project => WorkshopOf(project), // R-1295
         InfoKind.Item => ItemOf(target.Id) is { } item ? WithTold(item, OriginsOf(target.Id), sheets.LineOf(target.Id)) : [], // R-1322
@@ -192,7 +192,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Area => AreaOf(target) is { } area ? areas.Fixed(area) : [], // R-1182
         InfoKind.Prizes => GameOf(target.Id) is { } game ? KeeperOf(game) : [], // R-1151
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Fixed(sector, catalog.Voyages, L.Language) : [],
-        InfoKind.Event => catalog.Events.Details.TryGetValue(target.Id, out var run) ? GameEvents.Fixed(run, DateOnly.FromDateTime(DateTime.UtcNow), L.Language) : [],
+        InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Fixed(shown.Line, shown.Run, DateOnly.FromDateTime(DateTime.UtcNow), L.Language) : [],
         InfoKind.Sources => [.. sheets.Facts(target), .. QuestsOf(target)], // R-1300, R-1346
         _ => [],
     };

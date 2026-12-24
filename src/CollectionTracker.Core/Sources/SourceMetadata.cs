@@ -28,6 +28,9 @@ public sealed record SourceFacts
 
     public int Level { get; init; }
 
+    /// <summary>R-1369: the years of an event.</summary>
+    public string? Years { get; init; }
+
     public int ItemLevel { get; init; }
 
     public int Stars { get; init; }

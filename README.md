@@ -230,7 +230,7 @@ Ensembles de tenues :
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
 - **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.
-- **Événements (F131)** : chaque édition, ses dates, ses quêtes et ses récompenses.
+- **Événements (F131, F141)** : une ligne par événement ; la fiche liste ses éditions, et montre les quêtes et les récompenses de celle qui est choisie.
 - **Liens des sources (F132)** : une source écrite mène à la page du jeu qu'elle cite.
 - **Largeur des fiches (F133)** : plus étroites quand elles ont peu à dire.
 - **Descriptions du jeu (F135)** : appâts, rouleaux, mandats et instances ; sources en tableau ; enchaînement des quêtes dans sa catégorie.

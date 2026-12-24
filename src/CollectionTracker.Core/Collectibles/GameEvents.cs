@@ -11,10 +11,27 @@ public sealed record FestivalQuests(string? Genre, uint Icon, IReadOnlyList<NpcQ
 /// <summary>R-1332: a run of an event.</summary>
 public sealed record EventRow(uint Id, string Name, string Type, uint Icon, EventPeriod Period);
 
-public sealed record EventCatalog(
-    IReadOnlyList<RawCollectible> Rows, SourceMetadata Sources, IReadOnlyList<Facet> Facets, IReadOnlyDictionary<uint, EventRow> Details, IReadOnlyDictionary<uint, FestivalQuests> Festivals, EventCalendar Calendar);
+/// <summary>R-1368: every run of an event, the last one first. <see cref="Id"/>: that of the first one, which another run does not change.</summary>
+public sealed record EventLine(uint Id, string Name, string Type, uint Icon, IReadOnlyList<EventRow> Runs);
 
-/// <summary>Spec F131: every run of every event, the last one first.</summary>
+/// <param name="Lines">By line.</param>
+public sealed record EventCatalog(
+    IReadOnlyList<RawCollectible> Rows, SourceMetadata Sources, IReadOnlyList<Facet> Facets, IReadOnlyDictionary<uint, EventLine> Lines, IReadOnlyDictionary<uint, FestivalQuests> Festivals, EventCalendar Calendar)
+{
+    private readonly Dictionary<uint, EventLine> byRun = Lines.Values.SelectMany(l => l.Runs.Select(r => (r.Id, Line: l))).ToDictionary(r => r.Id, r => r.Line);
+
+    /// <summary>R-1370: the page of a run, null when no line has it.</summary>
+    public InfoTarget? PageOf(uint run) => byRun.TryGetValue(run, out var line) ? GameEvents.Page(line.Id) with { Part = (int)run } : null;
+
+    /// <summary>R-1370: what a page shows: the run it names, else the last one; null for an unknown event.</summary>
+    public (EventLine Line, EventRow Run)? Shown(InfoTarget page)
+    {
+        ArgumentNullException.ThrowIfNull(page);
+        return Lines.TryGetValue(page.Id, out var line) ? (line, line.Runs.FirstOrDefault(r => r.Id == page.Part) ?? line.Runs[0]) : null;
+    }
+}
+
+/// <summary>Specs F131 and F141: every event with its runs, the last one held first.</summary>
 public static class GameEvents
 {
     public const string Seasonal = "Seasonal";
@@ -46,40 +63,66 @@ public static class GameEvents
 
         // The journal names the events of the seasons, and only tells that the others come from elsewhere.
         var genres = calendar.Periods.Where(p => TypeOf(p) == Seasonal && festivals.GetValueOrDefault(p.Festival)?.Genre is { Length: > 0 })
-            .GroupBy(p => EventCalendar.NameOnly(p.Name), StringComparer.OrdinalIgnoreCase)
+            .GroupBy(p => EventCalendar.EventOf(p.Name), StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.Select(p => festivals[p.Festival]).GroupBy(f => f.Genre).OrderByDescending(f => f.Count()).First().First(), StringComparer.OrdinalIgnoreCase);
 
-        string NameOf(EventPeriod run)
-        {
-            var plain = EventCalendar.NameOnly(run.Name);
-            var year = run.Name[plain.Length..];
-            return language == Language.English ? run.Name
-                : genres.TryGetValue(plain, out var season) ? season.Genre + year
-                : TypeOf(run) == Treasure ? $"{Loc.Get(language, Text.EventTreasure)}{TitleOf(plain)}{year}"
-                : festivals.GetValueOrDefault(run.Festival)?.Quests is [var quest, ..] ? quest.Name + year
-                : run.Name;
-        }
+        // R-1368: the name that the game gives to one of its runs is that of all.
+        string NameOf(string key, IReadOnlyList<EventPeriod> runs)
+            => key == EventCalendar.TreasureTrove ? Loc.Get(language, Text.EventTreasure)
+                : language == Language.English ? EventCalendar.NameOnly(runs[0].Name)
+                : genres.TryGetValue(key, out var season) ? season.Genre!
+                : runs.Select(r => festivals.GetValueOrDefault(r.Festival)?.Quests is [var quest, ..] ? quest.Name : null).FirstOrDefault(n => !string.IsNullOrWhiteSpace(n)) ?? EventCalendar.NameOnly(runs[0].Name);
 
-        static string TitleOf(string plain) => plain.IndexOfAny([':', '-']) is >= 0 and var at ? $" - {plain[(at + 1)..].Trim()}" : string.Empty;
+        uint IconOf(EventPeriod run)
+            => festivals.GetValueOrDefault(run.Festival)?.Icon is > 0 and var own ? own : genres.GetValueOrDefault(EventCalendar.EventOf(run.Name))?.Icon is > 0 and var season ? season : iconOf(run);
 
-        var all = calendar.Periods.Where(p => calendar.IdOf(p) != 0).DistinctBy(calendar.IdOf)
-            .Select(p => new EventRow(calendar.IdOf(p), NameOf(p), TypeOf(p), festivals.GetValueOrDefault(p.Festival)?.Icon is > 0 and var own ? own : genres.GetValueOrDefault(EventCalendar.NameOnly(p.Name))?.Icon is > 0 and var season ? season : iconOf(p), p))
-            .OrderByDescending(e => e.Period.Start).ThenBy(e => e.Id).ToList();
-        IReadOnlyList<string> Year(EventRow e) => [e.Period.Start.Year.ToString(CultureInfo.InvariantCulture)];
+        var all = calendar.Periods.Where(p => calendar.IdOf(p) != 0).DistinctBy(calendar.IdOf).OrderByDescending(p => p.Start).ThenByDescending(calendar.IdOf)
+            .GroupBy(p => EventCalendar.EventOf(p.Name), StringComparer.OrdinalIgnoreCase).Select(g => (Name: NameOf(g.Key, [.. g]), Runs: g.ToList()))
+            .GroupBy(g => g.Name, StringComparer.OrdinalIgnoreCase) // two names of the calendar may be one for the game
+            .Select(g => (Name: g.Key, Runs: g.SelectMany(e => e.Runs).OrderByDescending(p => p.Start).ThenByDescending(calendar.IdOf).ToList()))
+            .Select(g => new EventLine(calendar.IdOf(g.Runs[^1]), g.Name, TypeOf(g.Runs[0]), IconOf(g.Runs[0]), [.. g.Runs.Select(p => new EventRow(calendar.IdOf(p), g.Name, TypeOf(g.Runs[0]), IconOf(p), p))]))
+            .OrderByDescending(e => e.Runs[0].Period.Start).ThenBy(e => e.Id).ToList();
+        static IReadOnlyList<string> YearsOf(EventLine e) => [.. e.Runs.Select(r => EventCalendar.YearOf(r.Period)).Distinct().OrderDescending().Select(y => y.ToString(CultureInfo.InvariantCulture))];
         return new EventCatalog(
             [.. all.Select((e, i) => new RawCollectible(e.Id, e.Name, e.Icon, i + 1))],
-            new SourceMetadata(all.ToDictionary(e => e.Id, e => (IReadOnlyList<SetSource>)[new SetSource(e.Type, Dates(e.Period, language)) { Facts = new SourceFacts { Type = Dates(e.Period, language) } }])),
+            new SourceMetadata(all.ToDictionary(e => e.Id, e => (IReadOnlyList<SetSource>)[new SetSource(e.Type, Dates(e.Runs[0].Period, language)) { Facts = FactsOf(e, language) }])),
             [
                 new Facet(FacetBuilder.TypeFacet, Text.FacetType, [.. Labels.Where(l => all.Exists(e => e.Type == l.Key)).Select(l => new FacetOption(l.Key, Loc.Get(language, l.Value)))], all.ToDictionary(e => e.Id, e => (IReadOnlyList<string>)[e.Type])) { GroupOnly = true },
-                new Facet(YearFacet, Text.EventYear, [.. all.SelectMany(Year).Distinct().Select(y => new FacetOption(y, y))], all.ToDictionary(e => e.Id, Year)),
+                new Facet(YearFacet, Text.EventYear, [.. all.SelectMany(YearsOf).Distinct().OrderDescending().Select(y => new FacetOption(y, y))], all.ToDictionary(e => e.Id, YearsOf)),
             ],
             all.ToDictionary(e => e.Id),
             festivals,
             calendar);
     }
 
+    private static SourceFacts FactsOf(EventLine line, Language language)
+    {
+        var years = line.Runs.Select(r => EventCalendar.YearOf(r.Period)).ToList();
+        return new SourceFacts { Type = Dates(line.Runs[0].Period, language), Years = Years(years), Level = years.Max() };
+    }
+
     /// <summary>R-1332: width over height of an emblem; 1 for any other icon.</summary>
     public static float Shape(uint icon) => icon is > 80100 and < 80200 ? 136f / 168f : 1f;
+
+    /// <summary>R-1369: "2013-2026, 2010", the last ones first.</summary>
+    public static string Years(IEnumerable<int> years)
+    {
+        ArgumentNullException.ThrowIfNull(years);
+        var ranges = new List<(int First, int Last)>();
+        foreach (var year in years.Distinct().OrderDescending())
+        {
+            if (ranges.Count > 0 && ranges[^1].First == year + 1)
+            {
+                ranges[^1] = (year, ranges[^1].Last);
+            }
+            else
+            {
+                ranges.Add((year, year));
+            }
+        }
+
+        return string.Join(", ", ranges.Select(r => r.First == r.Last ? $"{r.First}" : $"{r.First}-{r.Last}"));
+    }
 
     public static InfoTarget Page(uint id) => new(InfoKind.Event, id, CollectibleKind.Event);
 
@@ -92,37 +135,45 @@ public static class GameEvents
     private static string Day(DateOnly day, Language language)
         => day.ToString(language switch { Language.French => "dd/MM/yyyy", Language.German => "dd.MM.yyyy", Language.Japanese => "yyyy/MM/dd", _ => "d MMM yyyy" }, CultureInfo.InvariantCulture);
 
-    /// <summary>R-1333: what stays at the top.</summary>
-    public static IReadOnlyList<QuestInfoRow> Fixed(EventRow run, DateOnly today, Language language)
+    /// <summary>R-1370: what stays at the top: the type, then every run.</summary>
+    public static IReadOnlyList<QuestInfoRow> Fixed(EventLine line, EventRow chosen, DateOnly today, Language language)
     {
-        ArgumentNullException.ThrowIfNull(run);
-        var state = today < run.Period.Start ? Text.EventComing : run.Period.End is not { } end ? (Text?)null : today > end ? Text.EventOver : Text.EventNow;
-        return
-        [
-            new QuestInfoRow(Loc.Get(language, Text.FacetType), Loc.Get(language, Labels[run.Type])),
-            new QuestInfoRow(Loc.Get(language, Text.EventDates), Dates(run.Period, language)),
-            .. state is { } known ? (QuestInfoRow[])[new QuestInfoRow(Loc.Get(language, Text.EventState), Loc.Get(language, known)) { Met = known == Text.EventNow ? true : null, Near = known == Text.EventComing }] : [],
-        ];
+        ArgumentNullException.ThrowIfNull(line);
+        ArgumentNullException.ThrowIfNull(chosen);
+        QuestInfoRow Of(EventRow run)
+        {
+            Text? state = today < run.Period.Start ? Text.EventComing : run.Period.End is { } end && today <= end ? Text.EventNow : null;
+            return new QuestInfoRow(EventCalendar.YearOf(run.Period).ToString(CultureInfo.InvariantCulture), Dates(run.Period, language) + (line.Type == Treasure ? TitleOf(run.Period) : string.Empty))
+            {
+                Scrolls = true,
+                Compact = true,
+                Chosen = run.Id == chosen.Id,
+                Inside = Page(line.Id) with { Part = (int)run.Id },
+                Status = state switch { Text.EventNow => RowStatus.Owned, Text.EventComing => RowStatus.Available, _ => null },
+                StatusText = state is { } known ? Loc.Get(language, known) : null,
+            };
+        }
+
+        return [new QuestInfoRow(Loc.Get(language, Text.FacetType), Loc.Get(language, Labels[line.Type])), .. line.Runs.Select(Of)];
     }
 
-    /// <summary>R-1333: its quests, what the collections say of it, then its other runs.</summary>
+    /// <summary>"Moogle Treasure Trove: The Hunt for Law (2020)" → " · The Hunt for Law".</summary>
+    private static string TitleOf(EventPeriod run)
+        => EventCalendar.NameOnly(run.Name) is var plain && plain.IndexOfAny([':', '-']) is >= 0 and var at ? $" · {plain[(at + 1)..].Trim()}" : string.Empty;
+
+    /// <summary>R-1370: the quests of a run and what the collections say of it.</summary>
     public static IReadOnlyList<QuestInfoRow> Rows(
-        EventRow run, EventCatalog catalog, IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> rewards, Func<uint, QuestState?> stateOf, Language language)
+        EventLine line, EventRow run, EventCatalog catalog, IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> rewards, Func<uint, QuestState?> stateOf, Language language)
     {
+        ArgumentNullException.ThrowIfNull(line);
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(rewards);
         ArgumentNullException.ThrowIfNull(stateOf);
-        var name = EventCalendar.NameOnly(run.Period.Name);
-        return Areas.Sections(
-            run.Name,
-            [
-                (Loc.Get(language, Text.TabQuests), (IReadOnlyList<QuestInfoRow>)[.. (catalog.Festivals.GetValueOrDefault(run.Period.Festival)?.Quests ?? []).Select(q => (Quest: q, State: stateOf(q.Id)))
-                    .Select(q => new QuestInfoRow(string.Empty, q.Quest.Name) { Quest = q.Quest.Id, Icon = q.Quest.Icon, Status = q.State?.Status, StatusText = q.State?.Text })]),
-                .. rewards,
-                (Loc.Get(language, Text.EventOthers), (IReadOnlyList<QuestInfoRow>)[.. catalog.Details.Values
-                    .Where(e => e.Id != run.Id && (run.Type == Treasure ? e.Type == Treasure : string.Equals(EventCalendar.NameOnly(e.Period.Name), name, StringComparison.OrdinalIgnoreCase)))
-                    .OrderByDescending(e => e.Period.Start).Select(e => new QuestInfoRow(string.Empty, e.Name) { Icon = e.Icon, Inside = Page(e.Id), Tooltip = Dates(e.Period, language) })]),
-            ]);
+        IReadOnlyList<QuestInfoRow> quests = [.. (catalog.Festivals.GetValueOrDefault(run.Period.Festival)?.Quests ?? []).Select(q => (Quest: q, State: stateOf(q.Id)))
+            .Select(q => new QuestInfoRow(string.Empty, q.Quest.Name) { Quest = q.Quest.Id, Icon = q.Quest.Icon, Status = q.State?.Status, StatusText = q.State?.Text })];
+        return quests.Count == 0 && rewards.All(r => r.Rows.Count == 0)
+            ? [new QuestInfoRow(line.Name) { IsHeader = true }, new QuestInfoRow(string.Empty, Loc.Get(language, Text.NoDetails))]
+            : Areas.Sections(line.Name, [(Loc.Get(language, Text.TabQuests), quests), .. rewards]);
     }
 }

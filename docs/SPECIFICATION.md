@@ -2836,3 +2836,11 @@ Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
 - **R-1365** Les sous-onglets restent en retrait, sans trait à leur gauche. Une catégorie se replie par un bouton rond du jeu (flèche à droite : repliée ; flèche en bas : dépliée). L'emporte sur R-1250 et R-1261 pour l'aspect.
 - **R-1366** Les contenus annexes sont dans la partie haute de la colonne de gauche et des réglages d'ordre, après les titres : on y suit des récompenses. Ils n'ont pas d'état pour autant : ni progression globale, ni souhaits, ni notifications.
 - **R-1367** Chaque ligne des contenus annexes a une colonne « Récompenses » : obtenues / total, parmi les lignes de collection de sa fiche (R-1183) qui sont suivies. Elle se trie par part obtenue. Vide quand rien n'est suivi ou connu. Complète R-1181.
+
+## F141 — Événements par nom
+
+Demande de l'utilisateur le 2026-12-23, développée le 2026-12-24. L'emporte sur R-1332 à R-1334.
+
+- **R-1368** Une ligne par nom d'événement, toutes ses éditions ensemble, la plus récente en premier ; le nom n'a plus l'année. Les éditions d'une même fête sont réunies même quand le jeu ne nomme pas les plus anciennes. Les Collections Mog Mog sont une seule ligne. Le numéro de la ligne est celui de sa première édition : une nouvelle édition ne le change pas.
+- **R-1369** Colonnes : type, années (« 2013-2026, 2010 », les plus récentes d'abord), dates de la dernière édition. L'année est celle que porte le nom de l'édition (la Nouvelle année qui commence le 31 décembre 2010 est celle de 2011). Le filtre et le regroupement par année trouvent un événement par chacune de ses années.
+- **R-1370** En tête de la fiche : le type, puis toutes les éditions, la dernière d'abord (année, dates, titre d'une Collection Mog Mog, « En cours » ou « À venir »). Un clic en choisit une, sans changer de page ; elle est surlignée, et ce qui est en dessous (quêtes, objets de collection) est le sien. Au départ c'est la dernière, ou celle que nomme la source d'où l'on vient. Une édition dont on ne sait rien le dit.

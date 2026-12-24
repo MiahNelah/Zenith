@@ -249,6 +249,12 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
 
     private void Go(InfoTarget to)
     {
+        if (to.Kind == InfoKind.Event && target is { Kind: InfoKind.Event } asked && asked.Id == to.Id)
+        {
+            parts[asked] = to.Part ?? 0; // R-1370: another run of the same page
+            return;
+        }
+
         if (sources.PageOf(to) is var page && page != target)
         {
             go(page);
@@ -396,7 +402,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         var usable = buttons.Where(b => b.Enabled).ToList();
         var key = InfoPages.On([.. usable.Select(b => b.Key)], ChosenOf(asked));
         var on = usable.Find(b => b.Key == key);
-        var page = on?.Shown ?? asked; // the history keeps the item
+        var page = asked.Kind == InfoKind.Event && parts.TryGetValue(asked, out var run) ? asked with { Part = run } /* R-1370 */ : on?.Shown ?? asked; // the history keeps the item
         if (shown is { } former && former.Page != page && search.Length > 0)
         {
             search = string.Empty;
@@ -436,7 +442,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
             picture?.Show(portrait != 0 ? portrait : Picture, portrait != 0 ? null : sources.CardOf(Picture), portrait != 0);
         }
 
-        var stays = head.Fit(sources.Fixed(asked)); // R-871
+        var stays = head.Fit(sources.Fixed(asked.Kind == InfoKind.Event ? page : asked)); // R-871, R-1370
         var below = buttons.Count == 0 ? rows.Count > 0 || !pictured : on is not null;
         var moving = stays.Where(r => r.Scrolls).ToList();
         var still = stays.Where(r => !r.Scrolls).ToList();

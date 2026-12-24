@@ -328,7 +328,7 @@ internal sealed class SourceLinks
     {
         if (catalog.Events.Calendar.RunOf(original.Label) is not 0 and var run)
         {
-            return GameEvents.Page(run);
+            return catalog.Events.PageOf(run); // R-1370
         }
 
         var parts = text.Cuts.SelectMany(c => new[] { c.Before, c.After, CommunityTexts.WithoutNote(c.After) }).Concat(text.Cuts.Take(1).SelectMany(c => CommunityTexts.Several(c.After))).Where(p => p.Length > 0).Distinct().ToList();

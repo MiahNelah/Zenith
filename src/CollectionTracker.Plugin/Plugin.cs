@@ -331,7 +331,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             TextOf = page => details.TextOf(page) is { } told && spoilers.Page([told with { Inside = page }])[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339
             CardOf = image => cards.GetValueOrDefault(image - Ui.Native.PreviewAddon.FirstCard), // R-800
             RecipeFor = details.RecipeFor, // R-792
-            Fixed = page => QuestTints.Apply(spoilers.Page(details.Fixed(page)), !config.QuestStateText), // R-774
+            Fixed = page => QuestTints.Apply(spoilers.Page(details.Fixed(page)), !config.QuestStateText && page.Kind != InfoKind.Event), // R-774, R-1370: « En cours » stays in words
             StockVersion = () => craftState.Version, // R-711
             HoursOf = details.HoursOf, // R-1137
             ShowOnMap = questMap.Show,

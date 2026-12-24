@@ -88,6 +88,16 @@ public sealed partial class EventCalendar
         return Dated().Match(name) is { Success: true } dated ? dated.Groups[1].Value : name;
     }
 
+    /// <summary>R-1369: the year in its name, else that of its first day.</summary>
+    public static int YearOf(EventPeriod run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        return Dated().Match(run.Name) is { Success: true } dated && Year().Matches(dated.Groups[2].Value) is [.., var last] ? int.Parse(last.Value, CultureInfo.InvariantCulture) : run.Start.Year;
+    }
+
+    /// <summary>R-1368: the same for the names of its runs, which may have an article.</summary>
+    public static string EventOf(string name) => Base(NameOnly(name)) is var plain && plain.StartsWith(TreasureTrove, StringComparison.OrdinalIgnoreCase) ? TreasureTrove : plain;
+
     /// <summary>R-1161: the last day of a festival, all its runs together; null when it may still come or is not known.</summary>
     public DateOnly? LastDay(uint festival) => Last(byFestival[festival]);
 

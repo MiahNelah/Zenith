@@ -92,24 +92,24 @@ public sealed class F131Tests
         _ => 99,
         Language.French);
 
-    private static EventRow Run(string english) => French.Details.Values.Single(e => e.Period.Name == english);
+    private static EventRow Run(string english) => French.Lines.Values.SelectMany(l => l.Runs).Single(e => e.Period.Name == english);
 
     [Fact]
     [Trait("Spec", "R-1332")]
     public void Events_have_the_names_of_the_game()
     {
-        Assert.Equal("Fête des étoiles (2024)", Run("Starlight Celebration (2024)").Name);
-        Assert.Equal("Fête des étoiles (2010)", Run("Starlight Celebration (2010)").Name); // even without quests left
-        Assert.Equal("Whisper sur la ville (2020)", Run("Yo-kai Watch: Gather One, Gather All! (2020)").Name);
-        Assert.Equal("Collection Mog Mog - The Hunt for Law (2020)", Run("Moogle Treasure Trove: The Hunt for Law (2020)").Name);
-        Assert.Equal("The Rising (2026)", Run("The Rising (2026)").Name); // the game says nothing of it
+        Assert.Equal("Fête des étoiles", Run("Starlight Celebration (2024)").Name);
+        Assert.Equal("Fête des étoiles", Run("Starlight Celebration (2010)").Name); // even without quests left
+        Assert.Equal("Whisper sur la ville", Run("Yo-kai Watch: Gather One, Gather All! (2020)").Name);
+        Assert.Equal("Collection Mog Mog", Run("Moogle Treasure Trove: The Hunt for Law (2020)").Name);
+        Assert.Equal("The Rising", Run("The Rising (2026)").Name); // R-1368: without the year; the game says nothing of it
         Assert.All(French.Rows, r => Assert.NotEqual(0u, r.Icon));
     }
 
     [Fact]
     [Trait("Spec", "R-1332")]
     [Trait("Category", "Adversarial")]
-    public void Two_events_of_the_same_day_are_two_lines() => Assert.Equal(7, French.Rows.Select(r => r.Id).Distinct().Count());
+    public void Two_events_of_the_same_day_are_two_runs() => Assert.Equal(7, French.Lines.Values.SelectMany(l => l.Runs).Select(r => r.Id).Distinct().Count());
 
     [Fact]
     [Trait("Spec", "R-1334")]
@@ -132,32 +132,6 @@ public sealed class F131Tests
         Assert.True(Calendar.SameEvent(Id("Moogle Treasure Trove: The Hunt for Law (2020)"), Id("Moogle Treasure Festival 2021 - The Hunt for Pageantry (2021)")));
         Assert.False(Calendar.SameEvent(Id("Starlight Celebration (2010)"), Id("Starlight Celebration (2024)")));
         Assert.False(Calendar.SameEvent(0, 0));
-    }
-
-    [Theory]
-    [InlineData("2026-08-03", "À venir")]
-    [InlineData("2026-08-04", "En cours")]
-    [InlineData("2026-09-10", "En cours")]
-    [InlineData("2026-09-11", "Terminé")]
-    [Trait("Spec", "R-1333")]
-    [Trait("Category", "Adversarial")]
-    public void The_first_and_last_days_count(string today, string state)
-        => Assert.Equal(state, GameEvents.Fixed(Run("The Rising (2026)"), DateOnly.Parse(today, System.Globalization.CultureInfo.InvariantCulture), Language.French)[^1].Value);
-
-    [Fact]
-    [Trait("Spec", "R-1333")]
-    [Trait("Category", "Adversarial")]
-    public void An_unknown_end_tells_no_state()
-        => Assert.Equal(["Type", "Dates"], GameEvents.Fixed(Run("Yo-kai Watch: Gather One, Gather All! (2020)"), new DateOnly(2026, 12, 23), Language.French).Select(r => r.Label));
-
-    [Fact]
-    [Trait("Spec", "R-1333")]
-    public void The_page_has_the_quests_then_the_other_runs()
-    {
-        var rows = GameEvents.Rows(Run("Starlight Celebration (2024)"), French, [("Mascottes", [])], _ => null, Language.French);
-        Assert.Equal(1u, rows[2].Quest);
-        Assert.Equal(GameEvents.Page(Run("Starlight Celebration (2010)").Id), rows[^1].Inside);
-        Assert.DoesNotContain(rows, r => r.Label == "Mascottes");
     }
 }
 

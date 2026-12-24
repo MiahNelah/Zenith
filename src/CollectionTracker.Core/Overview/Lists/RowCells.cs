@@ -76,7 +76,10 @@ public static class RowCells
             Fact(Localization.Text.ColumnBook, 100f, 1f, f => f.Book),
             Fact(Localization.Text.InfoLevel, 84f, 0f, LevelAndStars) with { Order = Lowest(f => f.Level <= 0 ? null : f.Level + (Math.Min(f.Stars, 9) / 10d)) }),
         [CollectibleKind.Voyage] = Numbered(Text(Localization.Text.FacetType, 100f, 1f, Categories, FacetBuilder.TypeFacet), Fact(Localization.Text.VoyageSea, 150f, 2f, f => f.Place, Voyages.SeaFacet), Number(Localization.Text.VoyageRank, 50f, f => f.Level)), // R-1330
-        [CollectibleKind.Event] = Numbered(Text(Localization.Text.FacetType, 120f, 1f, Categories, FacetBuilder.TypeFacet), Fact(Localization.Text.EventDates, 170f, 1f, f => f.Type)), // R-1332
+        [CollectibleKind.Event] = Numbered(
+            Text(Localization.Text.FacetType, 120f, 1f, Categories, FacetBuilder.TypeFacet),
+            Fact(Localization.Text.EventYear, 120f, 1f, f => f.Years, GameEvents.YearFacet) with { Order = Lowest(f => RowSorts.Positive(f.Level)) },
+            Fact(Localization.Text.EventDates, 170f, 1f, f => f.Type)), // R-1332, R-1369
         [CollectibleKind.Fate] = Numbered(Fact(Localization.Text.InfoPlace, 150f, 2f, f => f.Place), Level),
         [CollectibleKind.Monster] = Numbered(Text(Localization.Text.ColumnCategory, 120f, 1f, Categories), Text(Localization.Text.InfoPlace, 150f, 2f, Labels)),
         [CollectibleKind.Npc] = Numbered(

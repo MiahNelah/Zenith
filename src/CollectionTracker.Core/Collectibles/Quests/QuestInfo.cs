@@ -134,6 +134,9 @@ public sealed record QuestInfoRow(string Label, string Value = "")
     /// <summary>R-1362: what is paid, after <see cref="Value"/>; each part leads to its own page.</summary>
     public IReadOnlyList<PriceTag> Paid { get; init; } = [];
 
+    /// <summary>R-1370: the line chosen among its neighbours.</summary>
+    public bool Chosen { get; init; }
+
     /// <summary>R-707: shown before <see cref="Value"/>, in a column; empty: an empty place, null: no column.</summary>
     public string? Quantity { get; init; }
 

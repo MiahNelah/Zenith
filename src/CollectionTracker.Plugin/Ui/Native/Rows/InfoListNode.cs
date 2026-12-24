@@ -47,6 +47,10 @@ internal sealed class InfoListNode : ScrollingNode<ResNode>
         if (another)
         {
             ScrollToStart();
+            if (rows.Index().FirstOrDefault(r => r.Item.Chosen) is { Item: not null } chosen && plan.Tops[chosen.Index] + plan.Heights[chosen.Index] > Height) // R-1370: in sight
+            {
+                ScrollBarNode.ScrollPosition = Math.Clamp(plan.Tops[Math.Max(0, chosen.Index - 2)], 0f, Math.Max(0f, plan.Total - Height));
+            }
         }
 
         Fill();
