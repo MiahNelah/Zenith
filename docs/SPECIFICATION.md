@@ -2945,13 +2945,13 @@ Demande de l'utilisateur du 2026-12-24.
 Demande de l'utilisateur du 2026-12-24 : jouer en français et trouver un objet par son nom anglais.
 
 - **R-1440** La recherche des onglets, des tenues (et de leurs pièces), de la liste de souhaits, des recommandations et des fiches trouve aussi une ligne par son nom dans les trois autres langues du jeu. La ligne garde son nom dans la langue du client. Mêmes règles que la recherche ordinaire (casse, accents, texte vide).
-- **R-1441** Les noms des autres langues ne sont lus qu'à la première recherche, en arrière-plan, une langue après l'autre ; la liste se complète à mesure. Une langue illisible est ignorée. Seuls les noms différents de ceux du client sont gardés.
+- **R-1441** Les noms des autres langues viennent de la table des noms (R-1482), quand l'option est active (R-1490) ; sinon la recherche se fait dans la langue du client. Seuls les noms différents de ceux du client sont gardés.
 
 ## F154 — Fiches dans une autre langue
 
 Demande de l'utilisateur du 2026-12-24.
 
-- **R-1445** La fenêtre des fiches et celle des quêtes ont dans leur barre de titre quatre boutons, J, E, D et F (japonais, anglais, allemand, français). Celui de la langue du client est choisi à l'ouverture. Un clic affiche la fiche dans cette langue : titre, textes du jeu, catégories et libellés du plugin. Les infobulles d'objet dessinées par le jeu restent dans la langue du client.
+- **R-1445** La fenêtre des fiches et celle des quêtes ont dans leur barre de titre quatre boutons, J, E, D et F (japonais, anglais, allemand, français). Celui de la langue du client est choisi à l'ouverture. Un clic affiche dans cette langue les textes de la fiche : titre, noms et descriptions du jeu, sources. L'interface du plugin (libellés, boutons, états, catégories) reste dans la langue du client (R-1491). Les infobulles d'objet dessinées par le jeu restent dans la langue du client.
 - **R-1446** Le choix est ponctuel et n'est pas enregistré. Il reste tant qu'on passe d'une fiche à une autre, et revient à la langue du client quand la fenêtre est fermée. La liste de la fenêtre principale ne change pas de langue.
 - **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte. Les langues lues sont gardées (R-1471). Si la lecture échoue, le choix revient à la langue du client.
 - **R-1448** Les réglages « Divulgâcher » valent dans toutes les langues : les noms des zones cachées sont aussi retirés des textes d'une autre langue.
@@ -2992,3 +2992,11 @@ Demande de l'utilisateur du 2026-12-24 : « identifiant → nom FR, nom JP, nom 
 - **R-1482** Les lignes des onglets se cherchent dans les autres langues par la même table (R-1441), dès qu'elle est prête. Tant qu'elle ne l'est pas, la recherche se fait dans la langue du client.
 - **R-1483** Ce qui ne dépend pas de la langue (origines, marchands, usages, liens des sources) n'existe qu'une fois ; ses textes sont lus par numéro dans la langue de la fiche.
 - **R-1484** Les fiches des trois autres langues sont préparées au lancement, l'une après l'autre, en arrière-plan. Une langue choisie entre-temps passe devant. Une langue qui ne peut pas être lue n'arrête pas les autres et n'est signalée que si elle est choisie.
+
+## F159 — Les autres langues en option
+
+Demande de l'utilisateur du 2026-12-24 : la mémoire utilisée est trop grande pour une fonction toujours active ; l'interface ne doit pas changer de langue, seulement les textes.
+
+- **R-1490** Un réglage général, désactivé par défaut, active les autres langues : boutons J, E, D et F des fiches et recherche par les noms des autres langues. Sous le réglage, un texte dit ce qu'il apporte et ce qu'il coûte (mémoire, préparation à chaque lancement).
+- **R-1491** Les libellés du plugin sont toujours dans la langue du client. Un texte qui est un libellé du plugin n'est pas remplacé, sauf si l'identifiant de sa ligne dit que c'est un nom du jeu.
+- **R-1492** Désactivé, rien n'est lu ni gardé pour les autres langues et les boutons sont cachés. Le réglage agit aussitôt : l'activer lance la préparation (R-1484), le désactiver rend la fiche à la langue du client, abandonne la lecture en cours et libère ce qui a été lu.

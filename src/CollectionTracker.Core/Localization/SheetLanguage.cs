@@ -26,11 +26,16 @@ public sealed class SheetLanguage<T>
     private readonly Queue<Language> ahead = []; // R-1484
 
     /// <param name="own">In the client's language.</param>
-    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load)
+    /// <param name="enabled">R-1490.</param>
+    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load, bool enabled = true)
     {
+        Enabled = enabled;
         (this.client, this.own, this.load) = (client, own, load);
         (Chosen, Current) = (client, own);
     }
+
+    /// <summary>R-1492: false: no other language may be chosen.</summary>
+    public bool Enabled { get; private set; }
 
     /// <summary>What the buttons tell; the sheets follow once it is read.</summary>
     public Language Chosen { get; private set; }
@@ -42,9 +47,21 @@ public sealed class SheetLanguage<T>
 
     public bool IsClient => ReferenceEquals(Current, own);
 
+    /// <summary>R-1492: lets go of everything; what is being read is not waited for.</summary>
+    public void Disable()
+    {
+        Reset();
+        Enabled = false;
+        reading = null;
+        known.Clear();
+        ahead.Clear();
+    }
+
     /// <summary>R-1484: reads the other languages before they are asked for, one after the other.</summary>
     public void Prepare()
     {
+        Enabled = true;
+        ahead.Clear();
         foreach (var language in Enum.GetValues<Language>().Where(l => l != client))
         {
             ahead.Enqueue(language);
@@ -53,7 +70,7 @@ public sealed class SheetLanguage<T>
 
     public void Choose(Language language)
     {
-        if (language == Chosen)
+        if (language == Chosen || !Enabled)
         {
             return;
         }

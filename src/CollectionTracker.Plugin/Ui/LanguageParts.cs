@@ -23,6 +23,7 @@ internal sealed class LanguageParts
         IDataManager data, GameDataCatalog catalog, Core.Sources.SourceMetadata metadata, IReadOnlyDictionary<string, IReadOnlyDictionary<uint, string>> patches,
         Configuration config, UiContext ui, OwnershipTracker tracker, CollectibleTracker collectibles, EpicProgress epic, CraftState craftState, ISeStringEvaluator evaluator, IPluginLog log, LanguageParts? client = null, Core.Localization.Phrases? phrases = null)
     {
+        var suffix = L.SuffixOf(L.Of(data.Language)); // R-1491: the texts in this language, the labels in the client's
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
         L.AddCategoryNames(catalog.AchievementCategoryNames); // R-251
@@ -74,7 +75,7 @@ internal sealed class LanguageParts
         uint? StyleOf(uint item) => catalog.FacewearStyleOfItem.TryGetValue(item, out var style) ? style : null;
 
         var relicStages = catalog.Weapons.Lines.Concat(catalog.Tools.Lines).SelectMany(l => l.Stages).ToHashSet();
-        var cardSources = EmbeddedSources.Load(log, EmbeddedSources.Cards, L.Suffix);
+        var cardSources = EmbeddedSources.Load(log, EmbeddedSources.Cards, suffix);
         cardPlaces = client?.cardPlaces ?? Task.Run(() => CardPlaces.Load(data, catalog.UnlockItems, cardSources)); // R-757: ready before the first page
         var cards = CardReader.Load(data); // F78
         var cardOfItem = catalog.UnlockItems.Where(u => u.Key.Kind == CollectibleKind.TripleTriadCard && u.Value != 0).GroupBy(u => u.Value, u => u.Key.Id).ToDictionary(g => g.Key, g => g.First());
@@ -172,8 +173,8 @@ internal sealed class LanguageParts
         var zones = new ZoneNames(data);
         IReadOnlyList<Core.Overview.Facet> Filters(Func<IDataManager, IReadOnlyList<Core.Overview.Facet>> read) => client is null ? read(data) : [];
         CollectibleTab Embedded(CollectibleKind kind, string file, IReadOnlyList<Core.Overview.Facet>? facets = null)
-            => Tab(kind, zones.Locate(EmbeddedSources.Load(log, file, L.Suffix)), EmbeddedSources.PatchesOf(patches, file), null, facets); // R-706
-        var facewearSources = EmbeddedSources.Load(log, EmbeddedSources.Facewear, L.Suffix).Remap(StyleOf); // R-174
+            => Tab(kind, zones.Locate(EmbeddedSources.Load(log, file, suffix)), EmbeddedSources.PatchesOf(patches, file), null, facets); // R-706
+        var facewearSources = EmbeddedSources.Load(log, EmbeddedSources.Facewear, suffix).Remap(StyleOf); // R-174
         var facewearPatches = Core.Overview.PatchTable.Remap(EmbeddedSources.PatchesOf(patches, EmbeddedSources.Facewear), StyleOf); // R-201
 
         var outfitView = new OutfitView(catalog, metadata, EmbeddedSources.PatchesOf(patches, EmbeddedSources.Outfits), tracker, ui) { Global = rules };
@@ -182,7 +183,7 @@ internal sealed class LanguageParts
             Embedded(CollectibleKind.Minion, EmbeddedSources.Minions, Filters(SheetFacets.Minions)),
             Embedded(CollectibleKind.Mount, EmbeddedSources.Mounts, Filters(SheetFacets.Mounts)),
             Embedded(CollectibleKind.TripleTriadCard, EmbeddedSources.Cards, [Cards.Types(cards.Values, L.T(Core.Localization.Text.CardNormal)), .. Cards.Values(cards.Values)]),
-            Tab(CollectibleKind.Emote, Emotes.WithBase(zones.Locate(EmbeddedSources.Load(log, EmbeddedSources.Emotes, L.Suffix)), baseEmotes), EmbeddedSources.PatchesOf(patches, EmbeddedSources.Emotes)), // R-1358
+            Tab(CollectibleKind.Emote, Emotes.WithBase(zones.Locate(EmbeddedSources.Load(log, EmbeddedSources.Emotes, suffix)), baseEmotes), EmbeddedSources.PatchesOf(patches, EmbeddedSources.Emotes)), // R-1358
             Embedded(CollectibleKind.Hairstyle, EmbeddedSources.Hairstyles),
             Embedded(CollectibleKind.Orchestrion, EmbeddedSources.Orchestrion),
             Tab(CollectibleKind.PortraitFrame, catalog.FrameSources, new Dictionary<uint, string>()),

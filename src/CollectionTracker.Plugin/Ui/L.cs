@@ -37,7 +37,7 @@ internal static class L
     /// <summary>Resource suffix of the current language ("" for English).</summary>
     public static string Suffix => SuffixOf(Language);
 
-    private static string SuffixOf(Language language) => language switch
+    public static string SuffixOf(Language language) => language switch
     {
         Language.French => "fr",
         Language.German => "de",

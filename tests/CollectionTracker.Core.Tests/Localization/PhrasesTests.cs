@@ -50,9 +50,10 @@ public sealed class PhrasesTests
     [Trait("Category", "Adversarial")]
     public void What_is_already_told_in_the_other_language_stays()
     {
-        var phrases = Make(("Raids", "Instanced Raids"), ("Duties", "Raids"), ("Obtained", "wrong"));
+        var phrases = Make(("Raids", "Instanced Raids"), ("Duties", "Raids"), (Loc.Get(Language.French, Text.Owned), "wrong"));
         Assert.Equal("Raids", phrases.Of("Raids"));
-        Assert.Equal("Obtained", phrases.Of(Loc.Get(Language.English, Text.Owned)));
+        var label = Loc.Get(Language.French, Text.Owned);
+        Assert.Equal((label, $"{label} : Middle La Noscea"), (phrases.Of(label), phrases.Of($"{label} : Noscea centrale"))); // R-1491
     }
 
     [Fact]
@@ -64,8 +65,8 @@ public sealed class PhrasesTests
     public void Empty_names_and_German_endings()
     {
         static NameLine Line(uint id, string? from, string? to) => new(new NameKey("x", id), new LanguageNames(null, from, to, null));
-        var phrases = new Phrases(new NameTable(Language.French, [Line(1, null, "x"), Line(2, "a[p]", null), Line(3, "", ""), Line(4, "Loup", ""), Line(5, "wild[a] Dodo", "wilder Dodo"), Line(6, "Marchand", "fliegend[a] Händler[p]")]), Language.German);
-        Assert.Equal(("Loup", "Wilder Dodo", "Fliegend Händler"), (phrases.Of("Loup"), phrases.Of("Wild Dodo"), phrases.Of("Marchand")));
+        var phrases = new Phrases(new NameTable(Language.French, [Line(1, null, "x"), Line(2, "a[p]", null), Line(3, "", ""), Line(4, "Loup", ""), Line(5, "wild[a] Dodo", "wilder Dodo"), Line(6, "Colporteur", "fliegend[a] Händler[p]")]), Language.German);
+        Assert.Equal(("Loup", "Wilder Dodo", "Fliegend Händler"), (phrases.Of("Loup"), phrases.Of("Wild Dodo"), phrases.Of("Colporteur")));
     }
 
     [Fact]

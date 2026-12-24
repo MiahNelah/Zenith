@@ -11,7 +11,7 @@ public sealed class Phrases
 
     private readonly NameTable table;
     private readonly Language language;
-    private readonly HashSet<string> labels; // of the plugin, already in the other language
+    private readonly HashSet<string> labels; // R-1491: those of the plugin stay in the client's language
     private readonly Dictionary<string, string> known = new(StringComparer.Ordinal); // the lines are made again and again
 
     /// <param name="language">The one to tell.</param>
@@ -19,7 +19,7 @@ public sealed class Phrases
     {
         ArgumentNullException.ThrowIfNull(table);
         (this.table, this.language) = (table, language);
-        labels = Enum.GetValues<Text>().Select(t => Loc.Get(language, t)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        labels = Enum.GetValues<Text>().Select(t => Loc.Get(table.Client, t)).ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
     public static bool IsJoined(string text) => Joints.Any(j => text?.IndexOf(j, StringComparison.Ordinal) > 0);

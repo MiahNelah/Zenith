@@ -15,7 +15,7 @@ namespace CollectionTracker.Ui.Native;
 /// Spec R-680, R-693, F75: the loot of a duty or of a FATE, the contents of a coffer, the origins of an item, a recipe;
 /// each page leads to others. A page has its icon and its name (R-770), rows that stay (R-774), category buttons, then the rows of the category.
 /// </summary>
-internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<LanguageSheets> language, Action<WishLink> open, Action<uint> quest, Action<InfoTarget> go, Navigation navigation) : NativeAddon
+internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<NativeSources> language, Action<WishLink> open, Action<uint> quest, Action<InfoTarget> go, Navigation navigation) : NativeAddon
 {
     private const float Bar = 28f;
     private const float Gap = 8f;
@@ -27,7 +27,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
     private int shownLanguage;
 
     /// <summary>F154: in the language chosen for the sheets.</summary>
-    private NativeSources sources => language.Current.Sources;
+    private NativeSources sources => language.Current;
 
     /// <summary>R-1446: the window is closed.</summary>
     public Action? Closed { get; init; }
@@ -91,7 +91,6 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
             parts.Clear();
         }
 
-        using var told = L.Enter(language.Current.Texts);
         target = sources.PageOf(page); // shown at the next update, not inside the event
         if (!IsOpen)
         {
@@ -468,7 +467,6 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         }
 
         language.Update(); // R-1447
-        using var spoken = L.Enter(language.Current.Texts);
         back.Refresh();
         letters?.Refresh();
         if (shownLanguage != language.Version)

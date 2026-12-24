@@ -102,7 +102,7 @@ internal sealed record NativeSources(
 /// Spec F28, R-97: the native window, built with KamiToolKit, in parallel with the ImGui window.
 /// The only type outside this namespace that the plugin uses for it; it exposes no KamiToolKit type.
 /// </summary>
-internal sealed class NativeUi(NativeSources sources, SheetLanguage<LanguageSheets> language) : IAsyncDisposable
+internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSources> language) : IAsyncDisposable
 {
     /// <summary>R-1141: what the three side windows show.</summary>
     private abstract record SidePage;
