@@ -90,4 +90,30 @@ public sealed class F152Tests
         sample.Stop();
         return sample.Playing == 0 && (asked.Count == 0 || asked[^1] == "stop");
     }
+
+    [Fact]
+    [Trait("Spec", "R-1435")]
+    public void One_button_plays_then_stops()
+    {
+        var sample = Make();
+        sample.Switch(5);
+        Assert.Equal(5u, sample.Playing);
+        sample.Switch(5);
+        Assert.Equal(0u, sample.Playing);
+        sample.Switch(5);
+        Assert.Equal(["play 5", "stop", "play 5"], asked);
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1435")]
+    [Trait("Category", "Adversarial")]
+    public void The_button_of_another_roll_plays_that_one()
+    {
+        var sample = Make();
+        sample.Switch(5);
+        sample.Switch(6);
+        Assert.Equal(6u, sample.Playing);
+        sample.Switch(0); // no roll: nothing to start, and what plays is not its own
+        Assert.Equal((6u, "play 6"), (sample.Playing, asked[^1]));
+    }
 }

@@ -15,6 +15,19 @@ public sealed class RollSample(Action<ushort> play, Action stop)
         }
     }
 
+    /// <summary>R-1435: the only button of a page.</summary>
+    public void Switch(uint roll)
+    {
+        if (roll != 0 && roll == Playing)
+        {
+            Stop();
+        }
+        else
+        {
+            Play(roll);
+        }
+    }
+
     public void Stop()
     {
         if (Playing != 0)

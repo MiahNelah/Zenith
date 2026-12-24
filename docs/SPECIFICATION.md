@@ -2936,8 +2936,8 @@ Demande de l'utilisateur du 2026-12-24.
 
 Demande de l'utilisateur du 2026-12-24.
 
-- **R-1435** La fiche d'un rouleau d'orchestrion a deux boutons à droite de son nom : écouter et arrêter. Le second est grisé quand rien n'est joué. Aucune musique ne part sans un clic.
-- **R-1436** La musique s'arrête quand la fenêtre se ferme, quand une autre fiche s'affiche et quand le plugin s'arrête. Le plugin n'arrête que ce qu'il a lancé.
+- **R-1435** La fiche d'un rouleau d'orchestrion a un bouton à droite de son nom : il lance la musique, puis l'arrête. Son icône et son infobulle disent ce que fera le prochain clic. Aucune musique ne part sans un clic.
+- **R-1436** La musique s'arrête dès que la fenêtre se ferme ou se cache, quand une autre fiche s'affiche et quand le plugin s'arrête. Le plugin n'arrête que ce qu'il a lancé.
 - **R-1437** Exception à la lecture seule, limitée à la classe `RollPlayer` et à deux fonctions du jeu, `OrchestrionManager.PlaySample` et `StopSample` : l'extrait que le jeu joue dans sa propre liste, sur le seul poste du joueur. `PlayTrack`, qui peut écrire au serveur, reste interdit partout. Contrôlé par l'analyse de la DLL.
 
 ## F153 — Chercher un nom dans une autre langue

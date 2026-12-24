@@ -38,8 +38,8 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
     private IdNode? id; // R-1423
     private ItemZoneNode? zone;
     private readonly RollSample sample = RollPlayer.Make(); // F152
-    private CircleButtonNode? play;
-    private CircleButtonNode? stop;
+    private CircleButtonNode? play; // R-1435
+    private uint heard; // the roll its icon tells of
     private MenuTarget? menu;
     private TabBarNode? bar; // R-740, R-751
     private IReadOnlyList<InfoButton> inBar = [];
@@ -146,10 +146,9 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         id.AttachNode(this);
         zone = new ItemZoneNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, IconSize), Target = () => menu, IsVisible = false }; // R-330
         zone.AttachNode(this);
-        play = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.Volume, TextTooltip = L.T(Text.RollPlay), IsVisible = false, Position = QuestInfoRowNode.Away, OnClick = () => sample.Play(Roll) };
-        play.AttachNode(this); // R-1435
-        stop = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.Mute, TextTooltip = L.T(Text.RollStop), IsVisible = false, Position = QuestInfoRowNode.Away, OnClick = sample.Stop };
-        stop.AttachNode(this);
+        play = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.Volume, TextTooltip = L.T(Text.RollPlay), IsVisible = false, Position = QuestInfoRowNode.Away, OnClick = () => sample.Switch(Roll) };
+        play.AttachNode(this);
+        heard = 0;
         bar = new TabBarNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, Bar), IsVisible = false };
         bar.AttachNode(this);
         inBar = [];
@@ -184,12 +183,19 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         Refresh();
     }
 
+    /// <summary>R-1436, R-1446: at once, the window is only destroyed later.</summary>
+    protected override void OnHide(AtkUnitBase* addon)
+    {
+        base.OnHide(addon);
+        sample.Stop();
+        Closed?.Invoke();
+    }
+
     protected override void OnFinalize(AtkUnitBase* addon)
     {
         base.OnFinalize(addon);
-        sample.Stop(); // R-1436
+        sample.Stop(); // closed without being hidden first
         play = null;
-        stop = null;
         back = null;
         letters = null;
         framed = null;
@@ -327,18 +333,15 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         var x = icon == 0 ? 0f : IconSize + Gap + 4f;
         name.Position = ContentStartPosition + new Vector2(x, 0f);
         var rolls = Roll != 0;
-        name.Size = new Vector2(ContentSize.X - x - (rolls ? 2f * (Bar + 4f) : 0f), IconSize);
-        foreach (var (button, rank) in new[] { (play, 2), (stop, 1) })
-        {
-            button!.IsVisible = rolls;
-            button.Position = rolls ? ContentStartPosition + new Vector2(ContentSize.X - (rank * (Bar + 4f)), (IconSize - Bar) / 2f) : QuestInfoRowNode.Away;
-        }
+        name.Size = new Vector2(ContentSize.X - x - (rolls ? Bar + 4f : 0f), IconSize);
+        play!.IsVisible = rolls;
+        play.Position = rolls ? ContentStartPosition + new Vector2(ContentSize.X - Bar - 4f, (IconSize - Bar) / 2f) : QuestInfoRowNode.Away;
 
         titled = title;
         NameIt();
         menu = item == 0 ? null : new MenuTarget(item, title!.Name);
         zone.IsVisible = item != 0;
-        zone.Size = new Vector2(x + name.Size.X, IconSize); // not over the buttons
+        zone.Size = new Vector2(x + name.Size.X, IconSize); // not over the button
         zone.SetTooltip(item, string.Empty);
         zone.Click = title?.Inside is { } inside ? () => Go(inside) : null; // the item of a recipe
     }
@@ -470,9 +473,11 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         }
 
         sample.Show(Roll); // R-1436
-        if (stop is not null && stop.IsEnabled != (sample.Playing != 0))
+        if (play is not null && heard != sample.Playing) // R-1435
         {
-            stop.IsEnabled = sample.Playing != 0;
+            heard = sample.Playing;
+            play.Icon = heard != 0 ? CircleButtonIcon.Mute : CircleButtonIcon.Volume;
+            play.TextTooltip = L.T(heard != 0 ? Text.RollStop : Text.RollPlay);
         }
 
         var buttons = sources.ButtonsOf(asked);
