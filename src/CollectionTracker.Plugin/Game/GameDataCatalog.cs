@@ -39,6 +39,7 @@ internal sealed class GameDataCatalog
         Areas = collectibles.Extra.Areas;
         Voyages = collectibles.Extra.Voyages;
         Currents = collectibles.Extra.Currents;
+        KeyItems = collectibles.Extra.KeyItems;
         Events = collectibles.Extra.Events;
         Places = collectibles.Extra.Places;
         RelicSeries = collectibles.Extra.Series;
@@ -145,6 +146,8 @@ internal sealed class GameDataCatalog
 
     public CurrentCatalog Currents { get; } // F147
 
+    public KeyItemCatalog KeyItems { get; } // F148
+
     public EventCatalog Events { get; } // F131
 
     /// <summary>R-1183: the quests that start in each zone.</summary>
@@ -238,7 +241,7 @@ internal sealed class GameDataCatalog
     private sealed record ExtraData(
         LeveCatalog Leves, DutyCatalog Dungeons, DutyCatalog Trials, DutyCatalog Raids, RelicCatalog Weapons, RelicCatalog Tools, IReadOnlyList<RelicSeries> Series, Dictionary<string, string> Names, QuestCatalog Quests, ArmourCatalog Armours, CraftCatalog Crafts, FateCatalog Fates, ItemOrigins Origins,
         IReadOnlyDictionary<(CollectibleKind Kind, uint Id), QuestPlace> Places,
-        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents);
+        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, KeyItemCatalog KeyItems);
 
     private static CollectibleData LoadCollectibles(IDataManager data, IReadOnlyList<OutfitSet> sets)
     {
@@ -385,6 +388,8 @@ internal sealed class GameDataCatalog
         catalogs[CollectibleKind.Craft] = Build(CollectibleKind.Craft, crafts.Rows);
         var quests = LoadQuests(data, names);
         catalogs[CollectibleKind.Quest] = Build(CollectibleKind.Quest, quests.Rows);
+        var keyItems = LoadKeyItems(data, quests);
+        catalogs[CollectibleKind.KeyItem] = Build(CollectibleKind.KeyItem, keyItems.Rows); // F148
 
         // R-302: the item that unlocks each collectible.
         var emotesOfLink = data.GetExcelSheet<Emote>()
@@ -437,7 +442,7 @@ internal sealed class GameDataCatalog
             catalogs[kind] = Build(kind, area.Rows);
         }
 
-        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents);
+        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, keyItems);
 
         return new CollectibleData(catalogs, hairRows, new SourceMetadata(frameSources), styleOfItem, achievementSources, achievementNames, titles, unlockItems, fish, vistas, extra);
     }
@@ -541,6 +546,17 @@ internal sealed class GameDataCatalog
 
         return quests;
     }
+
+    /// <summary>R-1410, R-1412: a quest of no line of the journal is no quest here.</summary>
+    private static KeyItemCatalog LoadKeyItems(IDataManager data, QuestCatalog quests)
+        => Core.Collectibles.KeyItems.Build(
+            data.GetExcelSheet<EventItem>().Select(e =>
+            {
+                var line = e.Quest.RowId == 0 ? null : quests.LineOf(e.Quest.RowId);
+                var section = line is null ? null : e.Quest.ValueNullable?.JournalGenre.ValueNullable?.JournalCategory.ValueNullable?.JournalSection.ValueNullable;
+                return new KeyItemRow(e.RowId, e.Name.ExtractText(), e.Icon, line?.Id ?? 0, line?.Name, section?.RowId ?? 0, section?.Name.ExtractText(), (int?)e.Quest.ValueNullable?.Expansion.RowId);
+            }),
+            Ui.L.Language);
 
     /// <summary>R-480: duties that are one instance.</summary>
     private static List<DutyRow> LoadDuties(IDataManager data)

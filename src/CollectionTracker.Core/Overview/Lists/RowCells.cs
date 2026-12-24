@@ -87,6 +87,7 @@ public static class RowCells
             Hidden(Text(Localization.Text.ColumnCategory, 120f, 1f, Categories, FacetBuilder.TypeFacet)), // R-1136: the four columns say it
             Fact(Localization.Text.NpcTitle, 120f, 1f, f => f.Type),
             Fact(Localization.Text.InfoPlace, 150f, 2f, f => f.Place)),
+        [CollectibleKind.KeyItem] = Numbered(Text(Localization.Text.ColumnCategory, 130f, 1f, Categories), Text(Localization.Text.OriginQuest, 170f, 3f, Labels)), // R-1410
         [CollectibleKind.Gardening] = [.. Items.Select(Hidden)], // R-1379
         [CollectibleKind.Beast] = Aside,
         [CollectibleKind.TripleTriadCard] = Aside,

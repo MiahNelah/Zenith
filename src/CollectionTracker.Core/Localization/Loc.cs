@@ -847,6 +847,8 @@ public enum Text
     VoyageSea,
     VoyageSector,
     VoyageAirship,
+    TabKeyItems,
+    KeyItemNoQuest,
     TabCurrents,
     CurrentsField,
     CurrentName,
@@ -1667,6 +1669,8 @@ public static class Loc
         [Text.SheetHint] = ["Hint", "Indice", "Hinweis", "ヒント"],
         [Text.TabVoyages] = ["Voyages", "Expéditions", "Erkundungen", "ボイジャー"],
         [Text.TabEvents] = ["Events", "Événements", "Events", "イベント"],
+        [Text.TabKeyItems] = ["Key items", "Objets précieux", "Wichtige Gegenstände", "だいじなもの"], // F148
+        [Text.KeyItemNoQuest] = ["Without quest", "Sans quête", "Ohne Auftrag", "クエストなし"],
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gebiet", "フィールド"],
         [Text.CurrentName] = ["Current {0}", "Vent {0}", "Quelle {0}", "風脈{0}"],

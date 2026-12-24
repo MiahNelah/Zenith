@@ -22,7 +22,7 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
     private CardFacts? CardOf(uint card) => cards.Value.GetValueOrDefault(card);
 
     /// <summary>Their sources are the facts.</summary>
-    public static bool Factual(CollectibleKind kind) => kind is CollectibleKind.Achievement or CollectibleKind.Title or CollectibleKind.Vista;
+    public static bool Factual(CollectibleKind kind) => kind is CollectibleKind.Achievement or CollectibleKind.Title or CollectibleKind.Vista or CollectibleKind.KeyItem;
 
     /// <summary>The item that unlocks the line, 0 for none.</summary>
     public uint ItemOf(InfoTarget line)
@@ -130,6 +130,7 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
             CollectibleKind.Achievement => data.GetExcelSheet<Achievement>().GetRowOrDefault(id)?.Description.ExtractText(),
             CollectibleKind.Title => AchievementsOf(id).Select(a => a.Description.ExtractText()).FirstOrDefault(),
             CollectibleKind.Vista => data.GetExcelSheet<Adventure>().GetRowOrDefault(id)?.Impression.ExtractText(),
+            CollectibleKind.KeyItem => data.GetExcelSheet<EventItemHelp>().GetRowOrDefault(id)?.Description.ExtractText(), // R-1411
             CollectibleKind.Mount => data.GetExcelSheet<MountTransient>().GetRowOrDefault(id) is { } mount ? $"{mount.DescriptionEnhanced.ExtractText()}\n{mount.Tooltip.ExtractText()}" : null,
             CollectibleKind.TripleTriadCard => data.GetExcelSheet<TripleTriadCard>().GetRowOrDefault(id)?.Description.ExtractText(),
             CollectibleKind.BlueMagic => data.GetExcelSheet<AozActionTransient>().GetRowOrDefault(id)?.Description.ExtractText(),
@@ -192,6 +193,9 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
                 Add(Text.ColumnEmote, vista.Facts?.Emote, r => data.GetExcelSheet<Adventure>().GetRowOrDefault(id)?.Emote is { RowId: > 0 } asked ? r with { Icon = asked.ValueNullable?.Icon ?? 0, Inside = new InfoTarget(InfoKind.Sources, asked.RowId, CollectibleKind.Emote) } : r); // R-1346
                 var now = HoursOf(id); // R-1326
                 Add(Text.ColumnHours, vista.Facts?.Hours, r => r with { Met = now == HoursState.Open ? true : null, Near = now == HoursState.Soon });
+                break;
+            case CollectibleKind.KeyItem:
+                Add(Text.OriginQuest, catalog.KeyItems.Quests.TryGetValue(id, out var lent) ? catalog.Quests.LineOf(lent)?.Name : null, r => r with { Quest = lent }); // R-1411
                 break;
             case CollectibleKind.Orchestrion:
                 Add(Text.ColumnCategory, data.GetExcelSheet<OrchestrionUiparam>().GetRowOrDefault(id)?.OrchestrionCategory.ValueNullable?.Name.ExtractText());

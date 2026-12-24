@@ -95,7 +95,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         CollectibleKind.Monster => InfoKind.Monster, // R-763
         CollectibleKind.Npc => InfoKind.Merchant, // R-1102
         _ when Areas.Kinds.Contains(kind) => InfoKind.Area, // R-1182
-        CollectibleKind.BlueMagic or CollectibleKind.Beast or CollectibleKind.Achievement or CollectibleKind.Title or CollectibleKind.Vista or CollectibleKind.Orchestrion or CollectibleKind.Emote
+        CollectibleKind.KeyItem or CollectibleKind.BlueMagic or CollectibleKind.Beast or CollectibleKind.Achievement or CollectibleKind.Title or CollectibleKind.Vista or CollectibleKind.Orchestrion or CollectibleKind.Emote
             or CollectibleKind.Hairstyle or CollectibleKind.Facewear or CollectibleKind.FashionAccessory or CollectibleKind.Barding or CollectibleKind.Minion or CollectibleKind.PortraitFrame or CollectibleKind.Mount or CollectibleKind.TripleTriadCard => InfoKind.Sources, // R-706, R-1300
         CollectibleKind.Weapon or CollectibleKind.Tool or CollectibleKind.Armour => InfoKind.Item,
         _ when MiscItems.Kinds.Contains(kind) => InfoKind.Item, // R-694, R-722

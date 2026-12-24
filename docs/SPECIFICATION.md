@@ -2897,3 +2897,11 @@ Demande de l'utilisateur notée le 2026-12-23 : un onglet, une ligne par carte, 
 - **R-1405** Une ligne par zone de `AetherCurrentCompFlgSet` qui a au moins un vent, par extension puis dans l'ordre du jeu ; région, extension, et nombre de vents débloqués sur le total. La ligne est obtenue quand tous ses vents le sont. L'onglet est suivi et compte dans l'avancement global.
 - **R-1406** La fiche a deux pages. « Détails » : les vents de terrain avec leurs coordonnées, puis les quêtes qui en donnent un ; chacun dit s'il est débloqué. « Emplacements » : la carte, avec un cristal vert pour un vent de terrain, un point de quête au départ d'une quête, et une coche pour ceux déjà débloqués.
 - **R-1407** L'état vient de `IUnlockState.IsAetherCurrentUnlocked`, rien d'autre n'est lu en mémoire. Sans personnage, les vents sont listés sans état et sans coche. La place d'un vent de terrain vient des fichiers de zone du jeu (`EObj` dont `Data` est le vent) ; un vent sans place connue reste dans la liste, sans coordonnées.
+
+## F148 — Objets précieux
+
+Demande de l'utilisateur notée le 2026-12-23 : un onglet pour les objets précieux.
+
+- **R-1410** Onglet d'information « Objets précieux » (nom du jeu), après les PNJ : les lignes nommées de `EventItem`, une seule pour les objets de même nom et de même quête, par rubrique du journal puis dans l'ordre du jeu. Colonnes : rubrique du journal (« Sans quête » sinon) et quête ; extension, icône et recherche comme ailleurs. Rien à suivre : le jeu les reprend.
+- **R-1411** La fiche donne la quête, cliquable, et la description du jeu.
+- **R-1412** Un objet dont la quête est masquée par « Ne pas révéler » est masqué aussi. Une quête absente du journal n'est pas citée.
