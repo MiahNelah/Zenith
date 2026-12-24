@@ -235,6 +235,11 @@ Ensembles de tenues :
 - **Vents éthérés (F147)** : une ligne par zone ; la fiche montre les vents et les quêtes, et leur place sur la carte.
 - **Objets précieux (F148)** : les souvenirs du menu du jeu.
 - **Bestiaire (F149)** : les pages des classes et des grandes compagnies, avec le nombre tué et la carte des monstres.
+- **Retouches des fiches et des cartes (F150)** : section « Récompenses » avant les listes d'objets des instances, « ALEAs » à la place de « Lots » à Eurêka et Bozja, icône 60403 pour les personnes, numéro seul en petit et en gris, infobulles et clics dans les sources des tenues, et plus de tenues de l'autre genre dans les récompenses quand le réglage les exclut.
+- **Événements obtenus (F151)** : nom vert quand toutes les récompenses de toutes les éditions sont obtenues, jaune quand certaines le sont ; pareil pour chaque année dans la fiche.
+- **Rouleaux d'orchestrion (F152)** : écouter et arrêter la musique depuis la fiche. Seule exception de ce genre à la lecture seule : l'extrait que le jeu joue dans sa propre liste.
+- **Recherche dans les autres langues (F153)** : un objet se trouve aussi par son nom anglais, français, allemand ou japonais.
+- **Fiches dans une autre langue (F154)** : boutons J, E, D et F dans la barre de titre ; le choix n'est pas enregistré.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
 - **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.
