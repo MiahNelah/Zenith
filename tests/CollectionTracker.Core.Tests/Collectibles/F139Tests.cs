@@ -92,7 +92,9 @@ public sealed class F139Tests
         Seller = new InfoTarget(InfoKind.Merchant, 4),
     };
 
-    private static QuestInfoRow Outfit(params Origin[] pieces) => Assert.Single(OutfitSources.Rows([.. pieces.Select((o, i) => new SourcedPiece($"p{i}", (uint)i + 1, 1, [o]))], [], Language.French));
+    private static QuestInfoRow Outfit(params Origin[] pieces) => Assert.Single(OutfitSources.Rows([.. pieces.Select((o, i) => new SourcedPiece($"p{i}", (uint)i + 1, 1, [o]))], [], [], Language.French), r => !r.IsHeader);
+
+    private static IReadOnlyList<PriceTag> Paid(QuestInfoRow row) => [.. (row.Cells ?? []).SelectMany(c => c.Tags)];
 
     [Fact]
     [Trait("Spec", "R-1362")]
@@ -100,9 +102,9 @@ public sealed class F139Tests
     {
         var row = Outfit(Traded((28, "Mémoquartz", 495)), Traded((28, "Mémoquartz", 825)));
         Assert.Equal(("Auriana", 0u, 4u), (row.Value, row.Icon, row.Inside!.Id));
-        var tag = Assert.Single(row.Paid);
+        var tag = Assert.Single(Paid(row));
         Assert.Equal((28u, 1028u, "Mémoquartz"), (tag.Item, tag.Icon, tag.Name));
-        Assert.Equal($"{QuestInfo.Number(1320, Language.French)}x Mémoquartz", tag.Count);
+        Assert.Equal(QuestInfo.Number(1320, Language.French), tag.Count); // R-1382
     }
 
     [Fact]
@@ -111,38 +113,26 @@ public sealed class F139Tests
     public void Without_seller_there_is_only_the_price()
     {
         var row = Outfit(Traded((28, "Mémoquartz", 495)) with { SellerUnknown = true });
-        Assert.Equal(string.Empty, row.Value);
-        Assert.Single(row.Paid);
+        Assert.Equal(Loc.Get(Language.French, Text.OriginNoSeller), row.Value);
+        Assert.Single(Paid(row));
     }
 
     [Fact]
     [Trait("Spec", "R-1362")]
     [Trait("Category", "Adversarial")]
-    public void A_price_that_is_not_all_known_stays_a_text()
+    public void A_currency_without_page_is_written()
     {
         var row = Outfit(Traded((28, "Mémoquartz", 495)) with { Costs = [("Mémoquartz", 495), ("Gils", 3)] });
-        Assert.Empty(row.Paid);
-        Assert.Equal("Auriana — 495x Mémoquartz + 3x Gils", row.Value);
-        Assert.Empty(Outfit(Traded((1, "a", 1), (2, "b", 1), (3, "c", 1))).Paid); // R-994
+        Assert.Equal([("495", 28u, 1028u), ("3x Gils", 0u, 0u)], Paid(row).Select(t => (t.Count, t.Item, t.Icon)));
+        Assert.Empty(Paid(Outfit(Traded((1, "a", 1), (2, "b", 1), (3, "c", 1), (4, "d", 1), (5, "e", 1)))));
     }
 
     [Property]
     [Trait("Spec", "R-1362")]
     [Trait("Category", "Adversarial")]
     public bool Nothing_paid_is_lost(ushort first, ushort second)
-        => Outfit(Traded((28, "a", first + 1u)), Traded((29, "b", 5), (28, "a", second + 1u))).Paid is { Count: 2 } paid
-           && paid.Single(p => p.Item == 28).Count == $"{QuestInfo.Number(first + second + 2, Language.French)}x a";
-
-    [Fact]
-    [Trait("Spec", "R-1362")]
-    [Trait("Category", "Adversarial")]
-    public void Tags_follow_each_other_without_covering()
-    {
-        var tags = InfoTable.Aligned([new PriceTag(1, "a", 2, "12x a"), new PriceTag(2, "b", 0, "3x b")], t => t.Length * 7f, 40f);
-        Assert.Equal(40f, tags[0].Left);
-        Assert.True(tags[1].Left >= tags[0].Left + tags[0].Width);
-        Assert.All(tags, t => Assert.True(t.Width > t.Count.Length * 7f));
-    }
+        => Paid(Outfit(Traded((28, "a", first + 1u)), Traded((29, "b", 5), (28, "a", second + 1u)))) is { Count: 2 } paid
+           && paid.Single(p => p.Item == 28).Count == QuestInfo.Number(first + second + 2, Language.French);
 
     private static readonly Dictionary<uint, IReadOnlyList<uint>> Garden = new() { [1] = [50], [2] = [50, 51], [3] = [99], [4] = [] };
 

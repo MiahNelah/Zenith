@@ -35,6 +35,7 @@ internal sealed class SourceLinks
     private readonly IDataManager data;
     private readonly GameDataCatalog catalog;
     private readonly Dictionary<CollectibleKind, SourceMetadata> originals;
+    private readonly SourceMetadata outfits; // R-1383
     private readonly Dictionary<string, uint> monsters;
     private readonly Dictionary<string, uint> quests;
     private readonly Dictionary<string, uint> fates;
@@ -55,7 +56,8 @@ internal sealed class SourceLinks
         var zones = new ZoneNames(data);
         originals = EmbeddedSources.Written.ToDictionary(k => k, k => zones.Locate(EmbeddedSources.Original(k)) is var read && k == CollectibleKind.Facewear
             ? read.Remap(i => catalog.FacewearStyleOfItem.TryGetValue(i, out var style) ? style : null) : read);
-        var wanted = originals.Values.SelectMany(o => o.Sets.Values).SelectMany(s => s).SelectMany(Names).Select(CommunityTexts.Key).Where(k => k.Length > 0).ToHashSet(StringComparer.Ordinal);
+        outfits = zones.Locate(EmbeddedSources.OriginalOutfits);
+        var wanted = originals.Values.Append(outfits).SelectMany(o => o.Sets.Values).SelectMany(s => s).SelectMany(Names).Select(CommunityTexts.Key).Where(k => k.Length > 0).ToHashSet(StringComparer.Ordinal);
 
         Dictionary<string, uint> Index(IEnumerable<(uint Id, string Name)> rows, Func<uint, bool>? better = null)
         {
@@ -124,12 +126,18 @@ internal sealed class SourceLinks
         zonesOf = catalog.Areas.SelectMany(a => a.Value.Details.Values.Select(z => (a.Key, z: z with { Name = territories.GetRowOrDefault(z.Id) is { } zone ? data.GetExcelSheet<PlaceName>(English).GetRowOrDefault(zone.PlaceName.RowId)?.Name.ExtractText() ?? z.Name : z.Name }))).ToLookup(a => a.z.Group, Core.Sources.SourceCategories.Comparer);
     }
 
+    /// <summary>R-1383: the same for the known sources of an outfit.</summary>
+    /// <param name="known">The ways to get its pieces.</param>
+    public (IReadOnlyList<Origin> Ways, IReadOnlyList<ToldSource> Told) OfOutfit(uint set, IReadOnlyList<SetSource> sources, IReadOnlyList<Origin> known) => Of(null, set, outfits.For(set), sources, known);
+
     /// <summary>R-1321: what the game knows, and what is only told.</summary>
     /// <param name="sources">In the language of the game.</param>
     /// <param name="known">The ways the page already has.</param>
     public (IReadOnlyList<Origin> Ways, IReadOnlyList<ToldSource> Told) Of(CollectibleKind kind, uint id, IReadOnlyList<SetSource> sources, IReadOnlyList<Origin> known)
+        => Of(kind, id, originals.GetValueOrDefault(kind)?.For(id) ?? [], sources, known);
+
+    private (IReadOnlyList<Origin> Ways, IReadOnlyList<ToldSource> Told) Of(CollectibleKind? kind, uint id, IReadOnlyList<SetSource> english, IReadOnlyList<SetSource> sources, IReadOnlyList<Origin> known)
     {
-        var english = originals.GetValueOrDefault(kind)?.For(id) ?? [];
         var paired = english.Count == sources.Count && english.Zip(sources).All(p => SourceCategories.Comparer.Equals(p.First.Category, p.Second.Category)); // the same list in another language
         var ways = new List<Origin>();
         var told = new List<ToldSource>();
@@ -231,6 +239,7 @@ internal sealed class SourceLinks
         return new Origin(gil ? OriginKind.Shop : OriginKind.Exchange, gil ? sale.Count.ToString("N0", CultureInfo.CurrentCulture) : $"{count} {name}")
         {
             Icon = gil ? QuestInfo.GilIcon : item.Icon,
+            Costs = [(gil ? string.Empty : name, (uint)sale.Count)],
             Paid = gil ? [] : [new PriceTag(paid, name, item.Icon, count)],
             Second = seller?.Name ?? Core.Collectibles.Names.Capitalize(data.GetExcelSheet<ENpcResident>().GetRowOrDefault(person)?.Singular.ExtractText()),
             Third = seller?.Zone,
@@ -274,7 +283,7 @@ internal sealed class SourceLinks
     private static string? Before(CommunityText text) => text.Cuts.Skip(1).Select(c => c.Before).FirstOrDefault(b => b.Length > 0);
 
     /// <summary>What a text is about, when that is all the game knows.</summary>
-    private ToldSource About(CollectibleKind kind, uint id, SetSource original, SetSource shown)
+    private ToldSource About(CollectibleKind? kind, uint id, SetSource original, SetSource shown)
     {
         var told = new ToldSource(shown);
         var text = CommunityTexts.Read(original.Label);

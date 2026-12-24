@@ -14,12 +14,34 @@ public sealed class F98Tests
     private static Origin Traded(uint price, string seller = "Comptable", bool unknown = false) => new(OriginKind.Exchange, $"{price}x {Scrip}") { Second = seller, Icon = 65, Costs = [(Scrip, price)], SellerUnknown = unknown };
 
     private static IReadOnlyList<QuestInfoRow> With(KnownSource known, params IReadOnlyList<Origin>[] pieces)
-        => OutfitSources.Rows([.. pieces.Select((p, i) => new SourcedPiece($"p{i}", (uint)i + 100, 1, p))], [known], Language.French);
+        => [.. Lines(OutfitSources.Rows([.. pieces.Select((p, i) => new SourcedPiece($"p{i}", (uint)i + 100, 1, p))], [], [known], Language.French)).Select(l => l.Row with { Label = l.Title })];
 
     private static readonly Origin Quest = new(OriginKind.Quest, "Le chant") { Quest = 7, Icon = 71, Second = "Niv. 50" };
 
     private static IReadOnlyList<QuestInfoRow> Of(params (string Name, IReadOnlyList<Origin> Origins)[] pieces)
-        => OutfitSources.Rows([.. pieces.Select((p, i) => new SourcedPiece(p.Name, (uint)i + 100, (uint)i + 500, p.Origins))], [], Language.French);
+        => [.. Lines(OutfitSources.Rows([.. pieces.Select((p, i) => new SourcedPiece(p.Name, (uint)i + 100, (uint)i + 500, p.Origins))], [], [], Language.French)).Select(l => l.Row with { Label = l.Title })];
+
+    /// <summary>R-1382: without the titles, each line with the title it is under.</summary>
+    internal static List<(string Title, QuestInfoRow Row)> Lines(IReadOnlyList<QuestInfoRow> rows)
+    {
+        var title = string.Empty;
+        var lines = new List<(string, QuestInfoRow)>();
+        foreach (var row in rows)
+        {
+            if (row.IsHeader)
+            {
+                title = row.Label;
+            }
+            else
+            {
+                lines.Add((title, row));
+            }
+        }
+
+        return lines;
+    }
+
+    internal static string Price(QuestInfoRow row) => string.Join(" + ", (row.Cells ?? []).SelectMany(c => c.Tags).Select(t => t.Icon == 0 ? t.Count : $"{t.Count}x {t.Name}"));
 
     private static string Kind(OriginKind kind) => Loc.Get(Language.French, Origins.Label(kind));
 
@@ -32,7 +54,6 @@ public sealed class F98Tests
         var row = Assert.Single(Of(("Tunique", [Quest]), ("Gants", [Quest])));
         Assert.Equal((Kind(OriginKind.Quest), "Le chant", 71u, 7u), (row.Label, row.Value, row.Icon, row.Quest));
         Assert.False(row.IsHeader);
-        Assert.Null(row.Cells);
     }
 
     [Fact]
@@ -65,7 +86,7 @@ public sealed class F98Tests
     [Trait("Spec", "R-993")]
     [Trait("Category", "Adversarial")]
     public void Without_known_way_those_of_the_outfit()
-        => Assert.Equal(Outfit.Select(k => (k.Kind, k.Text)), OutfitSources.Rows([new SourcedPiece("Tunique", 1, 2, [new Origin(OriginKind.Shop, " ")])], Outfit, Language.French).Select(r => (r.Label, r.Value)));
+        => Assert.Equal(Outfit.Select(k => (k.Kind, k.Text)), Lines(OutfitSources.Rows([new SourcedPiece("Tunique", 1, 2, [new Origin(OriginKind.Shop, " ")])], [], Outfit, Language.French)).Select(l => (l.Title, l.Row.Value)));
 
     [Fact]
     [Trait("Spec", "R-993")]
@@ -90,14 +111,18 @@ public sealed class F98Tests
     public void A_seller_asks_for_the_whole_outfit()
     {
         var row = Assert.Single(Of(("Tunique", [Traded(150), Traded(150)]), ("Gants", [Traded(325)])));
-        Assert.Equal(($"Comptable — 475x {Scrip}", 65u, "Comptable"), (row.Value, row.Icon, row.Name));
+        Assert.Equal(("Comptable", $"475x {Scrip}"), (row.Value, Price(row)));
     }
 
     [Fact]
     [Trait("Spec", "R-994")]
     [Trait("Category", "Adversarial")]
     public void Without_seller_the_price_of_the_outfit_is_one_line()
-        => Assert.Equal($"475x {Scrip}", Assert.Single(Of(("Tunique", [Traded(150, unknown: true)]), ("Gants", [Traded(325, unknown: true)]))).Value);
+        
+    {
+        var row = Assert.Single(Of(("Tunique", [Traded(150, unknown: true)]), ("Gants", [Traded(325, unknown: true)])));
+        Assert.Equal((Loc.Get(Language.French, Text.OriginNoSeller), $"475x {Scrip}"), (row.Value, Price(row)));
+    }
 
     [Fact]
     [Trait("Spec", "R-994")]
@@ -105,8 +130,8 @@ public sealed class F98Tests
     public void Too_many_currencies_are_not_told()
     {
         static Origin By(string currency) => new(OriginKind.Exchange, "1x") { Second = "Troqueur", Costs = [(currency, 1)] };
-        Assert.Equal("Troqueur", Assert.Single(Of(("a", [By("x")]), ("b", [By("y")]), ("c", [By("z")]))).Value);
-        Assert.Equal("Troqueur — 1x x + 1x y", Assert.Single(Of(("a", [By("x")]), ("b", [By("y")]))).Value);
+        Assert.Equal(string.Empty, Price(Assert.Single(Of(("a", [By("v")]), ("b", [By("w")]), ("c", [By("x")]), ("d", [By("y")]), ("e", [By("z")])))));
+        Assert.Equal("1x x + 1x y", Price(Assert.Single(Of(("a", [By("x")]), ("b", [By("y")])))));
     }
 
     [Theory]
@@ -152,6 +177,6 @@ public sealed class F98Tests
     {
         var values = Enum.GetValues<OriginKind>();
         SourcedPiece[] pieces = [.. (kinds ?? []).Select((k, i) => new SourcedPiece($"p{i}", (uint)i, 1, [new Origin(values[k % values.Length], $"x{k}") { Quest = (uint)(k % 3) }]))];
-        return Enum.GetValues<Language>().All(l => OutfitSources.Rows(pieces, [], l) is { Count: > 0 and <= 13 } rows && rows.All(r => r.Value.Length > 0 && !r.IsHeader));
+        return Enum.GetValues<Language>().All(l => Lines(OutfitSources.Rows(pieces, [], [], l)) is { Count: > 0 and <= 13 } rows && rows.All(r => r.Row.Value.Length > 0));
     }
 }

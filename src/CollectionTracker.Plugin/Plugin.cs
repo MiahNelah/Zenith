@@ -327,6 +327,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             PageOf = details.PageOf, // R-736
             ButtonsOf = details.ButtonsOf, // R-740, R-751
             OriginsOf = details.OriginsOf, // R-990
+            OutfitSources = entry => spoilers.Page(details.OutfitRows(entry.Set, entry.Sources, id => spoilers.Ways(details.OriginsOf(id)))), // R-1382
             TabOf = questCards.TabOf, // R-725, R-770
             ShowsIds = () => keys[VirtualKey.CONTROL] || keys[VirtualKey.MENU] || keys[VirtualKey.SHIFT], // R-1381
             HidesDescriptions = () => config.HideDescriptions, // R-1344

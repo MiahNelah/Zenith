@@ -41,14 +41,14 @@ public sealed class F106Tests
 
     private static SourcedPiece Piece(uint id, params Origin[] origins) => new($"Pièce {id}", id, id, origins);
 
-    private static string[] Told(params SourcedPiece[] pieces) => [.. OutfitSources.Rows(pieces, [new KnownSource("Exchange", "Aventures imaginaires", "250 folioles irréelles")], Language.French).Select(r => r.Value)];
+    private static string[] Told(params SourcedPiece[] pieces) => [.. Overview.F98Tests.Lines(OutfitSources.Rows(pieces, [], [new KnownSource("Exchange", "Aventures imaginaires", "250 folioles irréelles")], Language.French)).Select(l => $"{l.Row.Value} — {Overview.F98Tests.Price(l.Row)}")];
 
     [Fact]
     [Trait("Spec", "R-1081")]
     public void One_coffer_for_all_its_pieces()
     {
         Assert.Equal(["Président — 250x Foliole"], Told(Piece(1, Leaves(9)), Piece(2, Leaves(9)), Piece(3, Leaves(9))));
-        Assert.Equal(new InfoTarget(InfoKind.Merchant, 1033921), OutfitSources.Rows([Piece(1, Leaves(9))], [], Language.French)[0].Inside);
+        Assert.Equal(new InfoTarget(InfoKind.Merchant, 1033921), OutfitSources.Rows([Piece(1, Leaves(9))], [], [], Language.French)[1].Inside);
     }
 
     [Fact]

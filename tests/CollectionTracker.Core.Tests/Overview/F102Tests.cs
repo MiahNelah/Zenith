@@ -62,7 +62,7 @@ public sealed class F102Tests
     [Trait("Spec", "R-1031")]
     public void A_piece_leads_to_who_sells_it()
     {
-        Assert.Equal(Seller, Assert.Single(OutfitSources.Rows([new SourcedPiece("Tunique", 1, 1, [Asks(5, 28)])], [], Language.French)).Inside);
+        Assert.Equal(Seller, OutfitSources.Rows([new SourcedPiece("Tunique", 1, 1, [Asks(5, 28)])], [], [], Language.French)[^1].Inside);
         Assert.Equal(Seller, Origins.Rows(Item(1), [Asks(5, 28)], _ => null, Language.French)[^1].Inside);
     }
 
@@ -72,7 +72,7 @@ public sealed class F102Tests
     public void Without_seller_the_currency()
     {
         var alone = Asks(5, 28) with { Seller = null, Second = null, SellerUnknown = true };
-        Assert.Equal(28u, Assert.Single(OutfitSources.Rows([new SourcedPiece("Tunique", 1, 1, [alone])], [], Language.French)).Inside!.Id);
+        Assert.Equal(28u, OutfitSources.Rows([new SourcedPiece("Tunique", 1, 1, [alone])], [], [], Language.French)[^1].Inside!.Id);
         Assert.Equal(28u, Origins.Rows(Item(1), [alone], _ => null, Language.French)[^1].Inside!.Id);
     }
 

@@ -46,6 +46,9 @@ internal sealed record NativeSources(
     /// <summary>R-990: every way to get an item.</summary>
     public Func<uint, IReadOnlyList<Core.Collectibles.Origin>> OriginsOf { get; init; } = _ => [];
 
+    /// <summary>R-1382.</summary>
+    public Func<Core.Outfits.SetEntry, IReadOnlyList<Core.Collectibles.QuestInfoRow>> OutfitSources { get; init; } = _ => [];
+
     /// <summary>R-725, R-770: where a page is shown; null for nowhere.</summary>
     public Func<Core.Collectibles.InfoTarget, WishLink?> TabOf { get; init; } = _ => null;
 

@@ -84,6 +84,15 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     private IEnumerable<QuestInfoRow> ObtainedOf(InfoTarget line)
         => HasTold(line) && states.Told(line.Tab, line.Id)?.Sources is { Count: > 0 } sources && Obtained(links.GetAwaiter().GetResult().Of(line.Tab, line.Id, sources, []).Told) is { } row ? [row] : [];
 
+    /// <summary>R-1382: where an outfit comes from.</summary>
+    /// <param name="waysOf">Every way to get a piece, without what is hidden.</param>
+    public IReadOnlyList<QuestInfoRow> OutfitRows(Core.Outfits.OutfitSet set, IReadOnlyList<Core.Sources.SetSource> sources, Func<uint, IReadOnlyList<Origin>> waysOf)
+    {
+        IReadOnlyList<SourcedPiece> pieces = [.. set.Pieces.Select(p => new SourcedPiece(p.Name, p.ItemId, Outfits?.IconOf(p.ItemId) ?? 0, waysOf(p.ItemId)))];
+        var (found, told) = links.GetAwaiter().GetResult().OfOutfit(set.SetId, sources, [.. pieces.SelectMany(p => p.Origins)]);
+        return OutfitSources.Rows(pieces, found, [.. told.Select(t => new KnownSource(t.Source.Category, Labels.Category(t.Source.Category), Labels.OfSource(t.Source)) { Line = LineOf(t) })], L.Language);
+    }
+
     private QuestInfoRow LineOf(ToldSource source)
         => new(string.Empty, source.Source.Label.Trim()) { Place = source.Source.Place, ItemId = source.Item, Icon = source.Item == 0 ? 0 : Single(source.Item)?.Icon ?? 0, Quest = source.Quest, Inside = source.Quest == 0 ? source.Inside : null };
 

@@ -426,11 +426,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         detailHeader.TextColor = entry.Followed ? Labels.ColorOf(entry.Progress.Completion) : Labels.Grey;
         detailStore.String = detail.ToStore ?? string.Empty;
         detailStore.TextTooltip = detail.ToStore is null ? string.Empty : L.F(Text.ToStoreTooltip, entry.Progress.ToStore);
-        var ways = OutfitSources.Rows(
-            [.. entry.Set.Pieces.Select(p => new SourcedPiece(p.Name, p.ItemId, Outfits.IconOf(p.ItemId), sources.Spoilers.Ways(sources.OriginsOf(p.ItemId))))],
-            [.. entry.Sources.Select(s => new KnownSource(s.Category, Labels.Category(s.Category), Labels.OfSource(s)))],
-            L.Language); // R-990
-        detailSources.Show(ways, shownSources != entry.Set.SetId);
+        detailSources.Show(sources.OutfitSources(entry), shownSources != entry.Set.SetId);
         shownSources = entry.Set.SetId;
         var columns = OutfitColumns.For(OutfitColumns.Pieces, Followed);
         pieceHeadings.Show(TwoLines.Columns(columns, pieceHeadings.LineWidth), pieceSort.Now); // R-1020

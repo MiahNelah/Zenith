@@ -66,6 +66,9 @@ internal static class EmbeddedSources
     /// <summary>R-1321: the collections whose sources are texts.</summary>
     public static IReadOnlyCollection<Core.Collectibles.CollectibleKind> Written => Files.Keys;
 
+    /// <summary>R-1383.</summary>
+    public static SourceMetadata OriginalOutfits => Read($"{Outfits}.json") is { } json ? SourceMetadataSerializer.Parse(json).Metadata : SourceMetadata.Empty;
+
     /// <summary>R-1321: in English, with the names of the English game.</summary>
     public static SourceMetadata Original(Core.Collectibles.CollectibleKind kind)
         => Files.TryGetValue(kind, out var file) && Read($"{file}.json") is { } json ? SourceMetadataSerializer.Parse(json).Metadata : SourceMetadata.Empty;
