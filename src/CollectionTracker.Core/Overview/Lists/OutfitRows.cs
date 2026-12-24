@@ -28,13 +28,7 @@ public sealed record PieceRow(uint ItemId, uint Icon, string Name, EquipSlot Slo
 {
     /// <summary>R-303.</summary>
     public WishState Wish { get; init; }
-
-    /// <summary>R-921: false to hide its state.</summary>
-    public bool Followed { get; init; } = true;
 }
-
-/// <summary>Spec R-286: header of the selected set. <see cref="ToStore"/>: null when nothing is to store.</summary>
-public sealed record SetDetail(string Name, uint Icon, string Header, string? ToStore, string Sources);
 
 /// <summary>Expansion filter (R-277) and wish box (R-303, <see cref="IsWished"/> takes piece item ids) of the outfit list.</summary>
 public sealed record SetRowOptions(Func<uint, int?>? ExpansionOf = null, ExpansionChoice? Expansion = null, Func<uint, bool>? IsWished = null, uint Selected = 0);
@@ -144,20 +138,6 @@ public static class OutfitRows
     {
         ArgumentNullException.ThrowIfNull(view);
         return setId == 0 ? null : view.Entries.FirstOrDefault(e => e.Set.SetId == setId);
-    }
-
-    /// <summary>R-286.</summary>
-    public static SetDetail Detail(SetEntry entry, bool known, Func<uint, uint> icon, Func<CompletionState, string> stateLabel, Func<SetSource, string> describe, Language language)
-    {
-        ArgumentNullException.ThrowIfNull(entry);
-        ArgumentNullException.ThrowIfNull(icon);
-        ArgumentNullException.ThrowIfNull(stateLabel);
-        ArgumentNullException.ThrowIfNull(describe);
-        var p = entry.Progress;
-        var stored = p.Pieces.Count(piece => piece.Counting == PieceCounting.ExcludedArmoire);
-        var toStore = known && p.ToStore > 0 ? Loc.Format(language, Text.ToStoreCount, p.ToStore) : null;
-        var sources = string.Join("; ", entry.Sources.Select(describe));
-        return new SetDetail(entry.Set.Name, icon(entry.Set.SetId), Loc.Format(language, Text.SetDetail, stateLabel(p.Completion), p.Acquired + stored, p.Total + stored), toStore, sources); // R-376
     }
 
     /// <summary>R-286, I-273: one line per piece, in the set order.</summary>

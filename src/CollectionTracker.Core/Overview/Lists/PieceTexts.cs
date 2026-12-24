@@ -15,7 +15,7 @@ public static class PieceTexts
     });
 }
 
-/// <summary>Spec R-904: the columns of the outfits and of their pieces.</summary>
+/// <summary>Spec R-904: the columns of the outfits.</summary>
 public static class OutfitColumns
 {
     /// <summary>R-921: without state when the outfits are not followed.</summary>
@@ -27,12 +27,5 @@ public static class OutfitColumns
         new(ListColumnKind.Name, Text.ColumnOutfit, 110f, 1f),
         new(ListColumnKind.Cell, Text.ColumnPieces, 46f) { Cell = 0 },
         new(ListColumnKind.Status, Text.ColumnStatus, 84f),
-    ];
-
-    public static IReadOnlyList<ListColumn> Pieces { get; } =
-    [
-        new(ListColumnKind.Name, Text.ColumnPiece, 100f, 3f),
-        new(ListColumnKind.Cell, Text.ColumnSlot, 78f) { Cell = 0 },
-        new(ListColumnKind.Status, Text.ColumnStatus, 66f),
     ];
 }

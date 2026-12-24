@@ -119,6 +119,11 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     /// <summary>R-725, R-770: what a page shows, in its tab; null when no tab has it.</summary>
     public WishLink? TabOf(InfoTarget page)
     {
+        if (page.Kind == InfoKind.Outfit)
+        {
+            return new WishLink(Sections.Outfit, page.Id, null) { KeepsDetails = true }; // R-1464
+        }
+
         (CollectibleKind Kind, uint Id)? OfItem(uint item) => catalog.ItemTabs.TryGetValue(item, out var line) ? line : null;
         var key = page.Kind switch
         {

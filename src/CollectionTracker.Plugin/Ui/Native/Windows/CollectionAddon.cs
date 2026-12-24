@@ -63,7 +63,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         pages[EpicId] = new EpicPage(sources); // F93
         pages[MainWindow.WishlistId] = new WishlistPage(sources, openOptions, Open, preview); // F107
         pages[AdviceId] = new AdvicePage(sources, openOptions, Open); // F39, R-442
-        pages[Sections.Outfit] = new OutfitPage(sources, openOptions, preview, Open);
+        pages[Sections.Outfit] = new OutfitPage(sources, openOptions, preview);
         foreach (var tab in sources.Tabs)
         {
             pages[tab.Section] = new SectionPage(tab, sources, openOptions, preview, Open);
@@ -260,7 +260,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         switch (pages.GetValueOrDefault(link.Section))
         {
             case OutfitPage outfits:
-                outfits.Select(link.SetId);
+                outfits.Select(link.SetId, !link.KeepsDetails);
                 break;
             case SectionPage section:
                 section.Open(link);

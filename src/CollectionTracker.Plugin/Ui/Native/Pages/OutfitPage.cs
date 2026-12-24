@@ -17,13 +17,12 @@ using KamiToolKit.UI.Nodes.Layout;
 namespace CollectionTracker.Ui.Native;
 
 /// <summary>
-/// Spec R-283 to R-287, R-310 to R-312: outfit sets. Toolbar (search, filters, reset), banner, then the list of
-/// sets (left) and the selected set with its pieces (right).
+/// Spec R-283 to R-287, R-310 to R-312, F156: outfit sets. Toolbar (search, filters, reset), banner, then the list;
+/// a click opens the sheet of an outfit.
 /// </summary>
-internal sealed class OutfitPage(NativeSources sources, Action<string, Func<SectionOptions>> openOptions, PreviewLinks preview, Action<WishLink> open) : NativePage
+internal sealed class OutfitPage(NativeSources sources, Action<string, Func<SectionOptions>> openOptions, PreviewLinks preview) : NativePage
 {
     private const float SearchWidth = 320f;
-    private const float DetailHeader = (2 * Line) + 4f;
 
     private static readonly CompletionState[] States = Enum.GetValues<CompletionState>();
 
@@ -31,6 +30,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
     private ExpansionChoice expansion = ExpansionChoice.Any;
     private IReadOnlyList<ExpansionChoice> expansionChoices = [ExpansionChoice.Any];
     private uint selected;
+    private bool opens; // R-1464: at the next update, once the change of tab has closed the side windows
     private string grouping = Groupings.None; // R-531, not saved
 
     private TextInputNode? searchInput;
@@ -39,27 +39,11 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
     private ProgressBanner? banner;
     private ListNode<SetRow, SetRowNode>? sets;
     private FooterLine? footer; // R-971
-    private IconImageNode? detailIcon;
-    private ItemZoneNode? detailZone;
-    private MenuTarget? detailTarget;
-    private TextNode? detailName;
-    private IdNode? detailId; // R-1423
-    private TextNode? detailHeader;
-    private TextNode? detailCount;
-    private InfoListNode? detailSources; // R-990
-    private uint shownSources; // the outfit
-    private TabBarNode? detailBar; // R-1032
-    private bool sourcesShown; // R-1032, not saved
-    private readonly LocalSort pieceSort = new(); // R-1020
-    private ColumnHeadings? pieceHeadings;
     private ColumnHeadings? setHeadings;
-    private TextNode? detailStore;
-    private TextNode? placeholder;
-    private ListNode<PieceRow, PieceRowNode>? pieces;
     private ResNode? body;
     private WarningPanel? warning;
     private CollectionView? shownView;
-    private (string Search, int Filters, ExpansionChoice Expansion, int Wishes, uint Selected, Gender? Character, string? Unread, string Grouping, int Spoilers, int PieceSort, int Names)? shownFilters;
+    private (string Search, int Filters, ExpansionChoice Expansion, int Wishes, uint Selected, Gender? Character, string? Unread, string Grouping, int Spoilers, bool Coloured, int Names)? shownFilters;
 
     private OutfitView Outfits => sources.Outfits;
 
@@ -87,28 +71,6 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         var next = HeadingSorts.Next(Sorting, column.Id, string.Empty);
         Outfits.Sort = next.Column.Length == 0 ? SetSortOrder.SetId : HeadingSorts.OutfitSort(column, Followed) ?? SetSortOrder.SetId;
         Outfits.Descending = next.Descending;
-    }
-
-    /// <summary>R-840: a piece in its tab, with its page.</summary>
-    private void ShowPiece(uint item) => ShowPage(new InfoTarget(InfoKind.Item, item));
-
-    /// <summary>R-992.</summary>
-    private void ShowQuest(uint id)
-    {
-        if (sources.Tabs.First(t => t.Kind == CollectibleKind.Quest).QuestLine?.Invoke(id) is { } quest)
-        {
-            QuestLinks.Show(sources, quest, open, preview);
-        }
-    }
-
-    private void ShowPage(InfoTarget page)
-    {
-        if (sources.TabOf(page) is { } link)
-        {
-            open(link);
-        }
-
-        preview.Details(page);
     }
 
     protected override void Build(ResNode root, Vector2 size)
@@ -143,18 +105,24 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         body = new ResNode { Size = size }; // R-390: everything below the header, hidden behind a reading warning
         body.AttachNode(root);
         warning = new WarningPanel(root, new Vector2(0f, top), new Vector2(size.X, height)); // R-393: nothing to open from here
-        var listWidth = MathF.Floor(size.X * 0.44f);
-        setHeadings = new ColumnHeadings(body, new Vector2(0f, top), listWidth) { OnSort = SortBy, Sorts = c => HeadingSorts.OutfitSort(c, Followed) is not null }; // R-903, R-1011
+        setHeadings = new ColumnHeadings(body, new Vector2(0f, top), size.X) { OnSort = SortBy, Sorts = c => HeadingSorts.OutfitSort(c, Followed) is not null }; // R-903, R-1011
         ShowSetHeadings();
         var bottom = size.Y - FooterLine.Height; // R-972
         footer = new FooterLine(body, new Vector2(0f, bottom), size.X);
         sets = new ListNode<SetRow, SetRowNode>
         {
             Position = new Vector2(0f, top + ColumnHeadings.Height),
-            Size = new Vector2(listWidth, bottom - top - ColumnHeadings.Height),
+            Size = new Vector2(size.X, bottom - top - ColumnHeadings.Height),
             AllowReselection = true,
             AutoResetScroll = false, // R-316: only when the filters change
-            OnOptionSelected = row => selected = row.IsHeader || row.Masked ? selected : row.SetId, // R-286, R-933
+            OnOptionSelected = row =>
+            {
+                if (row is { IsHeader: false, Masked: false }) // R-933
+                {
+                    selected = row.SetId;
+                    preview.Details(new InfoTarget(InfoKind.Outfit, row.SetId)); // R-1460
+                }
+            },
             NodeReferenceData = (Action<SetRow, bool>)((row, on) =>
             {
                 if (OutfitRows.Selected(Outfits.View, row.SetId) is { } entry)
@@ -164,67 +132,6 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
             }),
         };
         sets.AttachNode(body);
-
-        NativeSeparator.Vertical(body, listWidth + Gap, top, bottom - top); // R-370
-        var dx = listWidth + (2 * Gap);
-        var dw = size.X - dx;
-        detailIcon = new IconImageNode { Position = new Vector2(dx, top), Size = new Vector2(40f, 40f), FitTexture = true };
-        detailIcon.AttachNode(body);
-        detailName = AddText(body, new Vector2(dx + 48f, top), new Vector2(dw - 48f, Line));
-        detailName.FontSize = 14;
-        detailId = new IdNode();
-        detailId.AttachNode(body);
-        detailHeader = AddText(body, new Vector2(dx + 48f, top + Line), new Vector2((dw - 48f) * 0.3f, Line)); // R-900: state, pieces, to store
-        detailCount = AddText(body, new Vector2(dx + 48f + ((dw - 48f) * 0.3f), top + Line), new Vector2((dw - 48f) * 0.35f, Line));
-        detailStore = AddText(body, new Vector2(dx + 48f + ((dw - 48f) * 0.65f), top + Line), new Vector2((dw - 48f) * 0.35f, Line), color: Labels.Yellow);
-        placeholder = AddText(body, new Vector2(dx, top), new Vector2(dw, Line), L.T(Text.SelectSet), Labels.Grey);
-        detailZone = new ItemZoneNode { Position = new Vector2(dx, top), Size = new Vector2(dw, 40f), Target = () => detailTarget }; // R-330
-        detailZone.AttachNode(body);
-        detailSources = new InfoListNode(new QuestInfoActions(open, sources.ShowOnMap, ShowQuest) { Inside = ShowPage }) // R-990, R-992
-        {
-            Position = new Vector2(dx, top + DetailHeader + Bar + Gap),
-            Size = new Vector2(dw, bottom - top - DetailHeader - Bar - Gap),
-            IsVisible = false,
-        };
-        detailSources.AttachNode(body);
-        var piecesTop = top + DetailHeader + Bar + Gap;
-        pieceHeadings = pieceSort.Headings(body, new Vector2(dx, piecesTop), dw); // R-903
-        piecesTop += ColumnHeadings.Height;
-        pieces = new ListNode<PieceRow, PieceRowNode>
-        {
-            Position = new Vector2(dx, piecesTop),
-            Size = new Vector2(dw, bottom - piecesTop),
-            EnableSelection = false,
-            ShowPlaceholderString = false,
-            NodeReferenceData = new PieceActions(
-                (row, _) => sources.Ui.ToggleWish(Sections.OutfitPiece, row.ItemId, row.State != PieceState.Missing), // R-303
-                row => ShowPiece(row.ItemId)),
-        };
-        pieces.AttachNode(body);
-        var onSources = sourcesShown; // a bar may choose its first button
-        detailBar = new TabBarNode { Position = new Vector2(dx, top + DetailHeader), Size = new Vector2(dw, Bar), IsVisible = false };
-        detailBar.AttachNode(body);
-        detailBar.AddTab(L.T(Text.PagePieces), () => ShowPart(false));
-        detailBar.AddTab(L.T(Text.PageSources), () => ShowPart(true));
-        detailBar.SelectTab(L.T(onSources ? Text.PageSources : Text.PagePieces));
-        ShowPart(onSources);
-    }
-
-    /// <summary>R-1032: the pieces or the sources of the outfit, when there is one.</summary>
-    private void ShowPart(bool ofSources)
-    {
-        sourcesShown = ofSources;
-        var any = detailBar?.IsVisible == true;
-        if (detailSources is not null && pieceHeadings is not null && pieces is not null)
-        {
-            detailSources.IsVisible = any && ofSources;
-            pieceHeadings.IsVisible = any && !ofSources;
-            pieces.IsVisible = any && !ofSources;
-            if (detailSources.IsVisible)
-            {
-                detailSources.Reveal(); // R-1424
-            }
-        }
     }
 
     protected override void ReleaseNodes()
@@ -235,20 +142,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         banner = null;
         sets = null;
         footer = null;
-        detailIcon = null;
-        detailZone = null;
-        detailName = null;
-        detailId = null;
-        detailHeader = null;
-        detailStore = null;
-        detailCount = null;
-        detailBar = null;
-        detailSources = null;
-        shownSources = 0;
-        pieceHeadings = null;
         setHeadings = null;
-        placeholder = null;
-        pieces = null;
         body = null;
         warning = null;
         shownView = null;
@@ -305,8 +199,8 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         }
     }
 
-    /// <summary>R-307: selects a set, filtered out or not.</summary>
-    public void Select(uint setId) => selected = setId;
+    /// <summary>R-307: selects a set, filtered out or not. <paramref name="sheet"/>: R-1464, with its sheet.</summary>
+    public void Select(uint setId, bool sheet) => (selected, opens) = (setId, sheet && setId != 0);
 
     private void ResetFilters()
     {
@@ -318,16 +212,16 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
 
     public override void Refresh()
     {
-        if (filtersButton is null || banner is null || sets is null || pieces is null)
+        if (filtersButton is null || banner is null || sets is null)
         {
             return;
         }
 
         NativeLists.Guard(sets); // R-316
-        detailSources?.Tick();
-        if (numbered != sources.ShowsIds())
+        if (opens)
         {
-            NameIt();
+            opens = false;
+            preview.Details(new InfoTarget(InfoKind.Outfit, selected));
         }
 
         banner.Sync(); // R-388
@@ -343,7 +237,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         var unread = sources.Ui.SimulateUnread && character is not null
             ? string.Join(", ", Enum.GetValues<OwnershipSource>().Select(Labels.Of)) // R-375
             : Outfits.UnreadSources;
-        var filters = (search, Outfits.FilterVersion, expansion, sources.Ui.WishlistVersion, selected, character, unread, grouping, sources.Spoilers.Version, (pieceSort.Version * 2) + (Coloured ? 1 : 0), sources.Ui.NamesFor(search).Version);
+        var filters = (search, Outfits.FilterVersion, expansion, sources.Ui.WishlistVersion, selected, character, unread, grouping, sources.Spoilers.Version, Coloured, sources.Ui.NamesFor(search).Version);
         if (ReferenceEquals(view, shownView) && filters == shownFilters)
         {
             return;
@@ -379,68 +273,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
             known && Followed ? L.F(Text.OutfitSummary, s.CompleteSets, s.Sets, s.AcquiredPieces, s.Pieces) : string.Empty); // R-283, R-310, R-365: pieces in the tooltip
         footer?.Show(DisplayRows.Footer(share ?? (narrowed ? DisplayRows.Listed(setRows.Count(r => !r.IsHeader), CultureInfo.CurrentCulture) : null), view.Effects, L.Language)); // R-961, R-971, R-1114
         filtersButton.Icon = filtering ? CircleButtonIcon.ActiveFilter : CircleButtonIcon.Filter;
-
-        ShowDetail(OutfitRows.Selected(view, selected) is { } chosen && !sources.Spoilers.Hides(chosen, Outfits.ExpansionOf(chosen.Set.SetId)) ? chosen : null, known);
         shownView = view;
         shownFilters = filters;
-    }
-
-    private (string Name, uint Set) named;
-    private bool numbered;
-
-    /// <summary>R-1381.</summary>
-    private void NameIt()
-    {
-        numbered = sources.ShowsIds();
-        detailName?.String = named.Name;
-        detailId?.Show(detailName, InfoIds.Told(named.Set), numbered);
-    }
-
-    /// <summary>R-286.</summary>
-    private void ShowDetail(SetEntry? entry, bool known)
-    {
-        if (detailIcon is null || detailName is null || detailHeader is null || detailCount is null || detailSources is null || pieceHeadings is null || detailStore is null || placeholder is null || pieces is null || detailBar is null)
-        {
-            return;
-        }
-
-        var shown = entry is not null;
-        detailIcon.IsVisible = shown;
-        detailName.IsVisible = shown;
-        detailHeader.IsVisible = shown && Followed; // R-921
-        detailStore.IsVisible = shown && Followed;
-        detailCount.IsVisible = shown && Followed;
-        detailBar.IsVisible = shown;
-        ShowPart(sourcesShown);
-        placeholder.IsVisible = !shown;
-        detailTarget = entry is null ? null : new MenuTarget(entry.Set.SetId, entry.Set.Name);
-        if (detailZone is not null)
-        {
-            detailZone.IsVisible = shown;
-            detailZone.SetTooltip(entry?.Set.SetId ?? 0, string.Empty); // R-302, R-330
-        }
-
-        if (entry is null)
-        {
-            detailId?.Show(null, string.Empty, false);
-            pieces.Options = [];
-            return;
-        }
-
-        var detail = OutfitRows.Detail(entry, known, Outfits.IconOf, Labels.Of, Labels.Describe, L.Language);
-        detailIcon.IconId = detail.Icon;
-        named = (detail.Name, entry.Set.SetId);
-        NameIt();
-        detailHeader.String = entry.Followed ? Labels.Of(entry.Progress.Completion) : L.T(Text.CraftUntracked); // R-900, R-1121
-        detailCount.String = L.F(Text.PiecesObtained, OutfitRows.PieceCount(entry.Progress));
-        detailHeader.TextColor = entry.Followed ? Labels.ColorOf(entry.Progress.Completion) : Labels.Grey;
-        detailStore.String = detail.ToStore ?? string.Empty;
-        detailStore.TextTooltip = detail.ToStore is null ? string.Empty : L.F(Text.ToStoreTooltip, entry.Progress.ToStore);
-        detailSources.Show(sources.OutfitSources(entry), shownSources != entry.Set.SetId);
-        shownSources = entry.Set.SetId;
-        var columns = OutfitColumns.For(OutfitColumns.Pieces, Followed);
-        pieceHeadings.Show(TwoLines.Columns(columns, pieceHeadings.LineWidth), pieceSort.Now); // R-1020
-        var pieceRows = OutfitRows.Pieces(entry, Outfits.IconOf, sources.Ui.CurrentWishlist is null ? null : id => sources.Ui.IsWished(Sections.OutfitPiece, id));
-        pieces.Options = [.. RowOrder.Pieces(pieceRows, columns, pieceSort.Now).Select(r => r with { Followed = Followed })];
     }
 }

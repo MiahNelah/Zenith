@@ -42,6 +42,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
     private readonly IconImageNode besideIcon;
     private readonly TextNode besideValue;
     private readonly CircleButtonNode open;
+    private readonly WishStarNode wish; // R-1463
     private readonly List<(IconImageNode Icon, TextNode Text)> cells = []; // R-843, created when needed
     private readonly List<(IconImageNode Icon, TextNode Text, ItemZoneNode Zone)> tags = []; // R-1170, created when needed
     private QuestInfoRow? shown; // ItemData still holds the former line while the new one is set
@@ -87,6 +88,18 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
             },
         };
         open.AttachNode(this);
+        wish = new WishStarNode
+        {
+            IsVisible = false,
+            OnToggle = on =>
+            {
+                if (shown is { } row)
+                {
+                    (ReferenceData as QuestInfoActions)?.Wish?.Invoke(row, on);
+                }
+            },
+        };
+        wish.AttachNode(this);
     }
 
     /// <summary>R-866.</summary>
@@ -158,6 +171,8 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         var toPage = header && itemData.Inside is not null; // R-1296: the magnifying glass is for the map
         open.Icon = toPage ? CircleButtonIcon.RightArrow : CircleButtonIcon.MagnifyingGlass;
         open.TextTooltip = L.T(toPage ? Text.InfoInside : Text.InfoMap);
+        wish.SetValueSilent(itemData.Wish == WishState.On);
+        wish.TextTooltip = itemData.Wish == WishState.None ? string.Empty : L.T(itemData.Wish == WishState.On ? Text.RemoveFromWishlist : Text.AddToWishlist);
         ShowCells(itemData.Cells ?? [], header ? Labels.Grey : Labels.White);
         ShowTags(itemData);
         EnableSelection = false; // R-778: the list gives its lines another value
@@ -321,6 +336,14 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
             right -= Side + 6f;
         }
 
+        var starred = row is { Wish: not WishState.None };
+        if (starred)
+        {
+            wish.Size = new Vector2(Side, Height);
+            wish.Position = new Vector2(right - Side, 0f);
+            right -= Side + 6f;
+        }
+
         if (row?.Status is not (null or RowStatus.Unknown))
         {
             var stateEnd = row.Cells is [.., { End: true } last] ? Before + last.Left - 8f : right; // R-1134
@@ -376,6 +399,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         Keep(besideValue, parts.Beside);
         Keep(besideIcon, parts.BesideIcon);
         Keep(open, parts.Place);
+        Keep(wish, starred);
         for (var i = 0; i < cells.Count; i++)
         {
             Keep(cells[i].Text, i < (row?.Cells?.Count ?? 0));

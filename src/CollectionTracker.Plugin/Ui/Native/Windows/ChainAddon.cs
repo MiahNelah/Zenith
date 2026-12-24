@@ -354,4 +354,7 @@ internal sealed record QuestInfoActions(Action<WishLink> Open, Action<QuestPlace
 {
     /// <summary>R-693: another page of the details window.</summary>
     public Action<InfoTarget>? Inside { get; init; }
+
+    /// <summary>R-1463.</summary>
+    public Action<QuestInfoRow, bool>? Wish { get; init; }
 }

@@ -87,7 +87,7 @@ public sealed class NativeOutfitsTests
 
     [Fact]
     [Trait("Spec", "R-286")]
-    public void Detail_and_pieces_of_the_selected_set()
+    public void Pieces_of_the_selected_set()
     {
         var entry = OutfitData.Set(2, "B", false,
             OutfitData.Piece(20, PieceState.InDresser, slot: EquipSlot.Head),
@@ -97,8 +97,6 @@ public sealed class NativeOutfitsTests
 
         var selected = OutfitRows.Selected(view, 2);
         Assert.Same(entry, selected);
-        var detail = OutfitRows.Detail(selected!, true, OutfitData.Icon, OutfitData.State, DisplayData.Describe, Language.English);
-        Assert.Equal(new SetDetail("B", 1002, Loc.Format(Language.English, Text.SetDetail, "InProgress", 1, 2), Loc.Format(Language.English, Text.ToStoreCount, 1), "Quest:q2"), detail);
         Assert.Equal(
             [
                 new PieceRow(20, 1020, "Piece20", EquipSlot.Head, PieceState.InDresser, PieceCounting.Counted),
@@ -157,9 +155,9 @@ public sealed class NativeOutfitsAdversarialTests
     public void No_store_line_without_character_or_without_pieces_to_store()
     {
         var entry = OutfitData.Set(1, "A", false, OutfitData.Piece(10, PieceState.InInventory));
-        Assert.Null(OutfitRows.Detail(entry, false, OutfitData.Icon, OutfitData.State, DisplayData.Describe, Language.English).ToStore);
+        Assert.Empty(OutfitSheet.Fixed(entry, false, OutfitData.State, Language.English));
         var stored = OutfitData.Set(3, "C", false, OutfitData.Piece(30, PieceState.InDresser));
-        Assert.Null(OutfitRows.Detail(stored, true, OutfitData.Icon, OutfitData.State, DisplayData.Describe, Language.English).ToStore);
+        Assert.Single(OutfitSheet.Fixed(stored, true, OutfitData.State, Language.English));
     }
 
     [Fact]
@@ -167,7 +165,7 @@ public sealed class NativeOutfitsAdversarialTests
     public void Excluded_pieces_are_not_to_store()
     {
         var entry = OutfitData.Set(1, "A", false, OutfitData.Piece(10, PieceState.InInventory, PieceCounting.ExcludedArmoire), OutfitData.Piece(11, PieceState.Missing));
-        Assert.Null(OutfitRows.Detail(entry, true, OutfitData.Icon, OutfitData.State, DisplayData.Describe, Language.English).ToStore);
+        Assert.Single(OutfitSheet.Fixed(entry, true, OutfitData.State, Language.English));
         Assert.Equal(0, Assert.Single(OutfitData.Rows(OutfitData.View(entry), Gender.Male)).ToStore);
     }
 

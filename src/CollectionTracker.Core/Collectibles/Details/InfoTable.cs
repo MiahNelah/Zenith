@@ -209,7 +209,7 @@ public static class InfoTable
     private static bool HasState(QuestInfoRow row) => row.Status is not (null or RowStatus.Unknown);
 
     /// <summary>R-1134: the state is before a column that ends the line.</summary>
-    private static float Right(QuestInfoRow row, float width) => width - (row.Place is null ? 0f : IconRoom) - (HasState(row) && row.Cells is not [.., { End: true }] ? StatusRoom : 0f);
+    private static float Right(QuestInfoRow row, float width) => width - (row.Place is null ? 0f : IconRoom) - (row.Wish == WishState.None ? 0f : IconRoom) - (HasState(row) && row.Cells is not [.., { End: true }] ? StatusRoom : 0f);
 
     /// <summary>The usual places when every text fits, else the short columns keep what they need and the long ones share the rest.</summary>
     private static float[] Starts(float[] usual, float[] needs, float right)

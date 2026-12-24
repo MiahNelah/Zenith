@@ -72,6 +72,9 @@ public enum InfoKind
 
     /// <summary>F149.</summary>
     HuntingLog,
+
+    /// <summary>F156.</summary>
+    Outfit,
 }
 
 /// <summary>R-691: in the order of the filter.</summary>

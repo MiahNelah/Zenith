@@ -101,8 +101,7 @@ public sealed class F91Tests
     public void Outfits_keep_what_is_not_a_state()
     {
         Assert.Equal([Text.ColumnOutfit, Text.ColumnPieces], OutfitColumns.For(OutfitColumns.Sets, false).Select(c => c.Heading));
-        Assert.Equal([Text.ColumnPiece, Text.ColumnSlot], OutfitColumns.For(OutfitColumns.Pieces, false).Select(c => c.Heading));
-        Assert.Equal(OutfitColumns.Pieces, OutfitColumns.For(OutfitColumns.Pieces, true));
+        Assert.Equal(OutfitColumns.Sets, OutfitColumns.For(OutfitColumns.Sets, true));
     }
 
     [Theory]

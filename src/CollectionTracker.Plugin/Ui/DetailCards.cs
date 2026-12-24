@@ -53,6 +53,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Area => AreaOf(target) is { } area ? areas.Rows(area, (AreaPage)(target.Part ?? 0)) : [], // R-1183
         InfoKind.Hunt => HuntOf(target.Id), // R-1242
         InfoKind.Spots => SpotsOf(target), // R-1190, R-1230
+        InfoKind.Outfit => EntryOf(target.Id) is { } entry ? OutfitOf(entry, (OutfitPart)(target.Part ?? 0)) : [], // F156
         InfoKind.Prizes => GameOf(target.Id) is { } game ? Prizes.Rows(catalog.Origins.NameOf(game), game, target.Part, Won, L.Language) : [], // R-1151
         _ => RecipeOf(target.Id),
     };
@@ -91,11 +92,23 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     private IEnumerable<QuestInfoRow> ObtainedOf(InfoTarget line)
         => HasTold(line) && states.Told(line.Tab, line.Id)?.Sources is { Count: > 0 } sources && Obtained(links.GetAwaiter().GetResult().Of(line.Tab, line.Id, sources, []).Told) is { } row ? [row] : [];
 
+    private Core.Outfits.SetEntry? EntryOf(uint outfit) => Outfits is { } all ? OutfitRows.Selected(all.View, outfit) : null;
+
+    /// <summary>R-934: the ways to get an item, without what is hidden.</summary>
+    public Func<IReadOnlyList<Origin>, IReadOnlyList<Origin>> Shown { get; init; } = ways => ways;
+
+    /// <summary>R-303: whether a piece is wished, null without wishlist.</summary>
+    public Func<Func<uint, bool>?> Wished { get; init; } = () => null;
+
+    /// <summary>F156.</summary>
+    private IReadOnlyList<QuestInfoRow> OutfitOf(Core.Outfits.SetEntry entry, OutfitPart part)
+        => part == OutfitPart.Sources ? [new QuestInfoRow(entry.Set.Name) { IsHeader = true }, .. SourcesOf(entry.Set, entry.Sources)]
+            : OutfitSheet.Pieces(entry.Set.Name, OutfitRows.Pieces(entry, Outfits!.IconOf, Wished()), Outfits is { Known: true, Follows: true }, L.Language);
+
     /// <summary>R-1382: where an outfit comes from.</summary>
-    /// <param name="waysOf">Every way to get a piece, without what is hidden.</param>
-    public IReadOnlyList<QuestInfoRow> OutfitRows(Core.Outfits.OutfitSet set, IReadOnlyList<Core.Sources.SetSource> sources, Func<uint, IReadOnlyList<Origin>> waysOf)
+    private IReadOnlyList<QuestInfoRow> SourcesOf(Core.Outfits.OutfitSet set, IReadOnlyList<Core.Sources.SetSource> sources)
     {
-        IReadOnlyList<SourcedPiece> pieces = [.. set.Pieces.Select(p => new SourcedPiece(p.Name, p.ItemId, Outfits?.IconOf(p.ItemId) ?? 0, waysOf(p.ItemId)))];
+        IReadOnlyList<SourcedPiece> pieces = [.. set.Pieces.Select(p => new SourcedPiece(p.Name, p.ItemId, Outfits?.IconOf(p.ItemId) ?? 0, Shown(OriginsOf(p.ItemId))))];
         var (found, told) = links.GetAwaiter().GetResult().OfOutfit(set.SetId, sources, [.. pieces.SelectMany(p => p.Origins)]);
         return OutfitSources.Rows(pieces, found, [.. told.Select(t => new KnownSource(t.Source.Category, Labels.Category(t.Source.Category), Labels.OfSource(t.Source)) { Line = LineOf(t) })], L.Language);
     }
@@ -216,6 +229,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     private IReadOnlyList<QuestInfoRow> FixedOf(InfoTarget target) => target.Kind switch
     {
         InfoKind.Fish => [.. FishOf(target.Id).Skip(1)],
+        InfoKind.Outfit => EntryOf(target.Id) is { } outfit ? OutfitSheet.Fixed(outfit, Outfits is { Known: true, Follows: true }, Labels.Of, L.Language) : [], // R-1461
         InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Fixed(catalog.Monsters.Details[line], L.Language) : [],
         InfoKind.Item => [.. OutfitsOf(target.Id), .. GearOf(target.Id), .. VesselOf(target.Id), .. PackOf(target.Id)],
         InfoKind.Leve => LeveOf(target.Id) is { } leve ? LeveInfo.Fixed(leve, L.Language) : [], // R-790
@@ -657,6 +671,8 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                     Loot.Elsewhere => L.T(end ? Text.LootCompletion : Text.LootOther),
                     _ => null,
                 }))];
+            case InfoKind.Outfit:
+                return EntryOf(target.Id) is null ? [] : [Button((int)OutfitPart.Pieces, L.T(Text.PagePieces), target with { Part = (int)OutfitPart.Pieces }), Button((int)OutfitPart.Sources, L.T(Text.PageSources), target with { Part = (int)OutfitPart.Sources })]; // R-1462
             case InfoKind.Prizes:
                 return [.. (GameOf(target.Id)?.Tiers ?? []).Select(t => Button(t.Rank, Prizes.RankLabel(t.Rank, L.Language), target with { Part = t.Rank }))]; // R-1151
             case InfoKind.Leve:

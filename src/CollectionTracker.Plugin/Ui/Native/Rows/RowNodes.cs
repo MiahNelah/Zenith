@@ -138,9 +138,6 @@ internal sealed class NavRowNode : ListItemNode<NavEntry>, IListItemNode
     }
 }
 
-/// <summary>R-303, R-840: what a piece of an outfit does.</summary>
-internal sealed record PieceActions(Action<PieceRow, bool> Wish, Action<PieceRow> Show);
-
 /// <summary>Spec R-904: the high lines of outfit sets and pieces, whose texts may take two lines.</summary>
 internal static class TwoLines
 {

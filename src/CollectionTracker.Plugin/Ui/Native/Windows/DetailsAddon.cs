@@ -46,6 +46,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
     private readonly Dictionary<InfoTarget, int> parts = []; // R-751: until another line is opened
     private bool selecting; // a bar follows the choice, it does not make it
     private InfoPage itemPage = InfoPage.Sources; // R-726, not saved
+    private int outfitPart; // R-1462, not saved
     private InsetNode? inset; // R-1324
     private InsetNode? wayInset; // R-1343
     private PictureNode? picture; // R-1325
@@ -218,7 +219,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         Closed?.Invoke();
     }
 
-    private int ChosenOf(InfoTarget page) => page.Kind is InfoKind.Item or InfoKind.Fish ? (int)itemPage : parts.GetValueOrDefault(page);
+    private int ChosenOf(InfoTarget page) => page.Kind is InfoKind.Item or InfoKind.Fish ? (int)itemPage : page.Kind == InfoKind.Outfit ? outfitPart : parts.GetValueOrDefault(page);
 
     /// <summary>Shown at the next update, not inside the event.</summary>
     private void Choose(int key)
@@ -231,6 +232,10 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         if (page.Kind is InfoKind.Item or InfoKind.Fish)
         {
             itemPage = (InfoPage)key;
+        }
+        else if (page.Kind == InfoKind.Outfit)
+        {
+            outfitPart = key;
         }
         else
         {
@@ -279,7 +284,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
 
     private InfoListNode List()
     {
-        var node = new InfoListNode(new QuestInfoActions(open, client.ShowOnMap, quest) { Inside = Go }) { Position = ContentStartPosition, Size = ContentSize };
+        var node = new InfoListNode(new QuestInfoActions(open, client.ShowOnMap, quest) { Inside = Go, Wish = (row, _) => client.Ui.ToggleWish(Sections.OutfitPiece, row.ItemId, false) }) { Position = ContentStartPosition, Size = ContentSize };
         node.AttachNode(this);
         return node;
     }
@@ -492,7 +497,8 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<La
         }
 
         var searched = page is { Kind: InfoKind.Merchant, Part: (int)MerchantPage.Goods or (int)MerchantPage.Quests or (int)MerchantPage.Prizes } or { Kind: InfoKind.Area } && on is not null || on?.Searched == true; // R-1171, R-1294
-        var now = (asked, page, sources.UnlockVersion(), page.Kind == InfoKind.Recipe ? sources.StockVersion() : HashCode.Combine(sources.HoursOf(page), sources.HoursOf(asked), sources.Ui.NamesFor(search).Version), search); // R-711, R-1137
+        var now = (asked, page, sources.UnlockVersion(), page.Kind == InfoKind.Recipe ? sources.StockVersion()
+            : asked.Kind == InfoKind.Outfit ? HashCode.Combine(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(sources.Outfits.View), sources.Ui.WishlistVersion) : HashCode.Combine(sources.HoursOf(page), sources.HoursOf(asked), sources.Ui.NamesFor(search).Version), search); // R-711, R-1137
         if (shown == now)
         {
             if (numbered != sources.ShowsIds())

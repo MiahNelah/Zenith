@@ -131,20 +131,4 @@ public sealed class F101Tests
     [Trait("Category", "Adversarial")]
     public void What_is_not_known_is_last_in_the_summary()
         => Assert.Equal(["b", "a"], RowOrder.Progress([new("a", 0f, "?", "? / 9", null), new("b", 0.5f, "50 %", "1 / 2", null)], Bars, new HeadingSort(Bars[1].Id, false), false).Select(r => r.Label));
-
-    [Theory]
-    [Trait("Spec", "R-1021")]
-    [Trait("Category", "Adversarial")]
-    [InlineData(Text.ColumnSlot, false, new uint[] { 2, 3, 1 })]
-    [InlineData(Text.ColumnStatus, false, new uint[] { 3, 1, 2 })]
-    [InlineData(Text.ColumnPiece, true, new uint[] { 1, 3, 2 })]
-    public void Pieces_by_slot_state_or_name(Text column, bool descending, uint[] expected)
-    {
-        PieceRow[] rows =
-        [
-            new(1, 0, "Zori", EquipSlot.Feet, PieceState.InInventory, PieceCounting.Counted), new(2, 0, "Armet", EquipSlot.Head, PieceState.Missing, PieceCounting.Counted),
-            new(3, 0, "Gilet", EquipSlot.Body, PieceState.Registered, PieceCounting.Counted),
-        ];
-        Assert.Equal(expected, RowOrder.Pieces(rows, OutfitColumns.Pieces, new HeadingSort(OutfitColumns.Pieces.Single(c => c.Heading == column).Id, descending)).Select(r => r.ItemId));
-    }
 }

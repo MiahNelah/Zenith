@@ -57,9 +57,6 @@ internal sealed class InfoListNode : ScrollingNode<ResNode>
         Tick();
     }
 
-    /// <summary>R-1424: once visible again: the window does not look by itself for what can be clicked in it.</summary>
-    public void Reveal() => Fill();
-
     /// <summary>At every update: the bar may have moved.</summary>
     public void Tick()
     {

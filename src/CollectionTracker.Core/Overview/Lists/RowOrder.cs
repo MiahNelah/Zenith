@@ -89,16 +89,6 @@ public static partial class RowOrder
         return [.. Sorted(blocks, b => Of(b.Head), sort.Descending).SelectMany(b => Sorted(b.Steps, Of, sort.Descending).Prepend(b.Head)).Select(r => r.Row)];
     }
 
-    public static IReadOnlyList<PieceRow> Pieces(IReadOnlyList<PieceRow> rows, IReadOnlyList<ListColumn> columns, HeadingSort sort)
-    {
-        ArgumentNullException.ThrowIfNull(rows);
-        ArgumentNullException.ThrowIfNull(columns);
-        ArgumentNullException.ThrowIfNull(sort);
-        return Find(columns, sort) is { } column
-            ? [.. Sorted(rows, r => column.Kind switch { ListColumnKind.Name => new Key(r.Name), ListColumnKind.Status => new Key((double)r.State), _ => new Key((double)r.Slot) }, sort.Descending)]
-            : rows;
-    }
-
     private sealed record Ranked(ProgressRow Row, int Rank);
 
     /// <summary>A number, or else a text; neither when there is nothing to compare.</summary>

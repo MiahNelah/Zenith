@@ -218,7 +218,7 @@ internal sealed class LanguageParts
         var defaultOrder = Core.Overview.Sections.DefaultOrder.ToList(); // R-530
         ordered = [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))];
         questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut }; // F58
-        var details = new DetailCards(data, catalog, questCards, craftState) { KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
         linesOf = details.AreaLinesOf;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
@@ -230,11 +230,9 @@ internal sealed class LanguageParts
             Chain = id => spoilers.Chain(Core.Collectibles.Quests.Chain(
                 catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone)), // R-565
             QuestCard = id => spoilers.Card(id, questCards.For(id)) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
-            Details = page => QuestTints.Apply(page.Kind == InfoKind.Sources ? Core.Overview.Spoilers.WithoutSomeMasked(spoilers.Page(details.For(page))) /* R-1337 */ : details.OmitsHidden(page) ? Core.Overview.Spoilers.WithoutMasked(spoilers.Page(details.For(page))) : spoilers.Page(details.For(page)), !config.QuestStateText), // R-1297
+            Details = page => page is { Kind: InfoKind.Outfit, Part: not (int)Core.Overview.OutfitPart.Sources } ? details.For(page) /* R-934: an outfit that is shown shows its pieces */ : QuestTints.Apply(page.Kind == InfoKind.Sources ? Core.Overview.Spoilers.WithoutSomeMasked(spoilers.Page(details.For(page))) /* R-1337 */ : details.OmitsHidden(page) ? Core.Overview.Spoilers.WithoutMasked(spoilers.Page(details.For(page))) : spoilers.Page(details.For(page)), !config.QuestStateText), // R-1297
             PageOf = details.PageOf, // R-736
             ButtonsOf = details.ButtonsOf, // R-740, R-751
-            OriginsOf = details.OriginsOf, // R-990
-            OutfitSources = entry => spoilers.Page(details.OutfitRows(entry.Set, entry.Sources, id => spoilers.Ways(details.OriginsOf(id)))), // R-1382
             TabOf = questCards.TabOf, // R-725, R-770
             Title = details.Title, // R-770
             RollOf = details.RollOf, // R-1435

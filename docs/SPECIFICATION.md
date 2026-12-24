@@ -2002,7 +2002,7 @@ ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, i
   extension sans changer l'ordre. `⟨id, icône, nom, pièces « acquises/total »,
   à ranger (R-36, 0 sans personnage), état d'achèvement, souhait⟩`. Souhait
   comme R-280, un ensemble étant obtenu s'il est `Complete` avec personnage.
-- R-286 Sélection : un clic sur une ligne sélectionne l'ensemble (propre à la
+- R-286 (panneau remplacé par la fiche, F156) Sélection : un clic sur une ligne sélectionne l'ensemble (propre à la
   fenêtre native, non sauvegardée). Le détail montre l'ensemble sélectionné
   tant qu'il existe dans la vue, même s'il sort de la liste filtrée ; sinon
   `Text.SelectSet`. Détail : icône, nom, `Text.SetDetail(état, acquises,
@@ -2370,7 +2370,7 @@ Demande de l'utilisateur le 2026-12-23 : des colonnes, et leurs tris, pour les s
 
 Demandes de l'utilisateur le 2026-12-23 : des sources lisibles et cliquables ; puis une seule fois pour la tenue, pas à chaque pièce.
 
-- R-990 (revue le 2026-12-23) Entre le nom de la tenue et la liste de ses pièces, les sources sont présentées comme les récompenses au choix d'une quête
+- R-990 (revue le 2026-12-23 ; dans la fiche depuis F156) Entre le nom de la tenue et la liste de ses pièces, les sources sont présentées comme les récompenses au choix d'une quête
   (R-623), sous le bouton « Sources » (R-1032) : une ligne chacune, avec la nature, l'icône et le nom. Le nom est celui de la quête, de l'instance, du vendeur… et, pour l'artisanat, de la
   pièce, avec son icône et son infobulle. Au-delà de douze lignes, « n autres ».
 - R-991 D'abord la nature qui donne le plus de pièces, puis ce qui mène quelque part, puis l'ordre de R-691. Désynthèse, réduction et extraction ne servent
@@ -2427,7 +2427,7 @@ Demandes de l'utilisateur le 2026-12-23 : aller au PNJ plutôt qu'à sa monnaie 
   même prix n'est écrit qu'une fois. Monnaies : les objets qu'il demande, le plus demandé d'abord ; un clic mène à leur fiche. Une catégorie vide est grisée. « Monnaies » est retirée le 2026-12-23 à la demande de l'utilisateur : la colonne « Prix » le dit déjà.
 - R-1031 Partout où une provenance nomme un vendeur, un clic mène à cette fiche et non à la monnaie. Vendeur inconnu : la monnaie. L'anti-spoil d'un lieu
   (R-935) vaut pour la fiche de qui s'y trouve.
-- R-1032 Le détail d'une tenue a deux catégories-boutons, « Pièces » et « Sources », chacune sur toute la hauteur. Le choix reste d'une tenue à l'autre et
+- R-1032 (dans la fiche depuis F156) Le détail d'une tenue a deux catégories-boutons, « Pièces » et « Sources », chacune sur toute la hauteur. Le choix reste d'une tenue à l'autre et
   n'est pas enregistré.
 - R-1040 Un lien vers un élément ne montre que lui, par son identifiant ; sans identifiant connu, ceux qui ont exactement son nom. « Bahamut I » ne montre
   pas « Bahamut II ». Dès que le texte de la recherche change, ou que les filtres sont réinitialisés, la recherche redevient ordinaire.
@@ -2922,7 +2922,7 @@ Demandes de l'utilisateur du 2026-12-24.
 - **R-1421** Dans les fiches d'Eurêka et de Bozja, la page « Lots » s'appelle « ALEAs » : ce sont eux qui donnent tout ce qu'elle montre. Les autres contenus gardent « Lots ».
 - **R-1422** Sur les cartes du plugin, une personne a l'icône 60403 et un monstre l'icône 60401, choisies par l'utilisateur ; un marchand garde la sienne (60412). Le drapeau (60561) ne reste que pour un lieu qui n'est ni une personne ni une chose connue.
 - **R-1423** Tant que Ctrl, Alt ou Maj est enfoncé (R-1381), le numéro est seul, sans le nom technique de son type, en plus petit et en gris. C'est celui de l'objet quand la fiche est celle d'un objet, sinon celui de la fiche. Il suit le nom ; quand il n'a pas la place, il va en bas à droite du titre.
-- **R-1424** Dans la page « Sources » d'une tenue, chaque ligne a les interactions des autres fiches : infobulle, clic, menu du clic droit avec « Copier le nom ». La liste est remplie de nouveau quand elle devient visible : le jeu ne cherche qu'à ce moment ce qui peut être survolé ou cliqué.
+- **R-1424** (dans la fiche depuis F156) Dans la page « Sources » d'une tenue, chaque ligne a les interactions des autres fiches : infobulle, clic, menu du clic droit avec « Copier le nom ». La liste est remplie de nouveau quand elle devient visible : le jeu ne cherche qu'à ce moment ce qui peut être survolé ou cliqué.
 - **R-1425** Quand le réglage « Toujours exclure les contenus liés au genre opposé » est actif, les tenues et les pièces réservées à ce genre ne sont plus dans les listes de récompenses : instances, ALEAs, coffres, cartes au trésor, événements, contenus annexes, mandats, monstres, lots et quêtes. Elles ne comptent pas non plus dans « Obtenus ». Une tenue n'est retirée que si toutes ses pièces sont réservées. Sans personnage, rien n'est retiré. Les marchands et les sources gardent tout.
 
 ## F151 — Événements : ce qui est obtenu
@@ -2963,3 +2963,13 @@ Demande de l'utilisateur du 2026-12-24.
 
 - **R-1450** Une quête sans lieu (`Quest.IssuerLocation` à 0) a été retirée du jeu : jamais « Disponible », ni comptée, ni listée, sauf si elle est faite. Elle ne vaut plus comme prérequis à faire.
 - **R-1451** Une quête non faite dont l'événement est terminé (R-1161, dès le lendemain du dernier jour, UTC) est dite « Plus accessible » au lieu de « Verrouillée », dans l'onglet, les fiches et les enchaînements. Une quête dont la fin de l'événement est inconnue, ou qui reste dans le jeu, garde son état.
+
+## F156 — Fiche d'une tenue
+
+Demande de l'utilisateur du 2026-12-24. Remplace le panneau de droite de l'onglet Tenues (R-286, R-990, R-1032, R-1424) ; ses pièces ne se trient plus (R-1020).
+
+- **R-1460** Une tenue a une fiche, dans la fenêtre des autres fiches : icône, nom, infobulle, numéro, retour, boutons de langue. La liste des tenues prend toute la largeur ; un clic sur une ligne ouvre sa fiche et la ligne reste en surbrillance.
+- **R-1461** En haut de la fiche : l'état et les pièces obtenues (R-376), puis ce qui reste à ranger. Rien de cela quand les tenues ne sont pas suivies ou sans personnage ; « Non suivi » pour une tenue écartée du suivi (R-1121).
+- **R-1462** Deux boutons, « Pièces » et « Sources ». Le choix reste d'une tenue à l'autre et n'est pas enregistré.
+- **R-1463** Les pièces sont un tableau : nom, emplacement, où elle est. Le nom est vert (obtenue), jaune (à ranger, ou dans une autre tenue) ou rouge (manquante) ; une pièce qui ne compte pas n'a pas de couleur. Un clic ouvre la fiche de la pièce. L'étoile de souhait est au bout de la ligne, aux conditions de R-303.
+- **R-1464** Tout lien vers une tenue ouvre sa fiche : souhaits, recommandations, quêtes, zones, événements, étapes. Depuis une autre fiche, le retour y ramène.

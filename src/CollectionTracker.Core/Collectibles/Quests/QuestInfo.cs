@@ -137,6 +137,9 @@ public sealed record QuestInfoRow(string Label, string Value = "")
     /// <summary>R-1370: the line chosen among its neighbours.</summary>
     public bool Chosen { get; init; }
 
+    /// <summary>R-1463: a star at the end of the line.</summary>
+    public WishState Wish { get; init; }
+
     /// <summary>R-707: shown before <see cref="Value"/>, in a column; empty: an empty place, null: no column.</summary>
     public string? Quantity { get; init; }
 
