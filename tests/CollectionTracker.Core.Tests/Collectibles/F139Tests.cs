@@ -180,10 +180,10 @@ public sealed class F139Tests
     {
         var catalog = CollectibleCatalogBuilder.Build(CollectibleKind.Coffer, [new RawCollectible(1, "Coffre", 1, 1), new RawCollectible(2, "Sac", 1, 2)]);
         var view = CollectibleViewBuilder.Build(catalog, null, SourceMetadata.Empty, isTracked: _ => false);
-        var rows = DisplayRows.Items(view, new CollectibleQuery(), s => s.Label, Language.French, new ItemRowOptions { Complete = id => id == 1 });
+        var rows = DisplayRows.Items(view, new CollectibleQuery(), s => s.Label, Language.French, new ItemRowOptions { Holds = id => id == 1 ? RowStatus.Owned : null });
         Assert.Equal([true, false], rows.Select(r => r.Complete));
         Assert.All(rows, r => Assert.Equal(RowStatus.Unknown, r.Status));
-        Assert.NotEqual(rows[0], rows[0] with { Complete = false }); // else the list keeps the old colour
+        Assert.NotEqual(rows[0], rows[0] with { Holds = null }); // else the list keeps the old colour
     }
 }
 

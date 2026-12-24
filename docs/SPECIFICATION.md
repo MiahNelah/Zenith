@@ -2924,3 +2924,10 @@ Demandes de l'utilisateur du 2026-12-24.
 - **R-1423** Tant que Ctrl, Alt ou Maj est enfoncé (R-1381), le numéro est seul, sans le nom technique de son type, en plus petit et en gris. C'est celui de l'objet quand la fiche est celle d'un objet, sinon celui de la fiche. Il suit le nom ; quand il n'a pas la place, il va en bas à droite du titre.
 - **R-1424** Dans la page « Sources » d'une tenue, chaque ligne a les interactions des autres fiches : infobulle, clic, menu du clic droit avec « Copier le nom ». La liste est remplie de nouveau quand elle devient visible : le jeu ne cherche qu'à ce moment ce qui peut être survolé ou cliqué.
 - **R-1425** Quand le réglage « Toujours exclure les contenus liés au genre opposé » est actif, les tenues et les pièces réservées à ce genre ne sont plus dans les listes de récompenses : instances, ALEAs, coffres, cartes au trésor, événements, contenus annexes, mandats, monstres, lots et quêtes. Elles ne comptent pas non plus dans « Obtenus ». Une tenue n'est retirée que si toutes ses pièces sont réservées. Sans personnage, rien n'est retiré. Les marchands et les sources gardent tout.
+
+## F151 — Événements : ce qui est obtenu
+
+Demande de l'utilisateur du 2026-12-24.
+
+- **R-1430** Dans l'onglet « Événements », le nom est vert quand toutes les récompenses suivies de toutes les éditions sont obtenues, jaune quand certaines le sont, et garde sa couleur sinon. Une édition sans récompense connue ne compte pas ; un événement sans aucune récompense connue n'a pas de couleur.
+- **R-1431** Dans la fiche, chaque édition de la liste suit la même règle avec ses seules récompenses. Une récompense dont la source ne dit pas l'année compte pour chaque édition où la fiche la montre. « En cours » et « À venir » restent écrits.

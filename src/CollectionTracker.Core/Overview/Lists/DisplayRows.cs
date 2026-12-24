@@ -73,7 +73,10 @@ public sealed record ItemRow(uint Id, uint Icon, string Name, RowStatus Status, 
     public string? FoldKey { get; init; }
 
     /// <summary>R-1364: all that it holds is obtained; the name is green, whatever its state.</summary>
-    public bool Complete { get; init; }
+    public bool Complete => Holds == RowStatus.Owned;
+
+    /// <summary>R-1364, R-1430: how much of what it holds is obtained: all, a part, or null for nothing to say.</summary>
+    public RowStatus? Holds { get; init; }
 
     /// <summary>R-1121: left out of what its group counts.</summary>
     public bool Untracked { get; init; }
@@ -89,7 +92,7 @@ public sealed record ItemRow(uint Id, uint Icon, string Name, RowStatus Status, 
            && Id == other.Id && Icon == other.Icon && Name == other.Name && Status == other.Status && Sources == other.Sources && Tooltip == other.Tooltip
            && Number == other.Number && Stars == other.Stars && Points == other.Points && Restoration == other.Restoration && Wish == other.Wish
            && Section == other.Section && SectionLabel == other.SectionLabel && ItemId == other.ItemId && IsHeader == other.IsHeader && Masked == other.Masked && FoldKey == other.FoldKey && Advances == other.Advances
-           && StatusText == other.StatusText && Expandable == other.Expandable && Complete == other.Complete && Steps.SequenceEqual(other.Steps) && Cells.SequenceEqual(other.Cells)
+           && StatusText == other.StatusText && Expandable == other.Expandable && Holds == other.Holds && Steps.SequenceEqual(other.Steps) && Cells.SequenceEqual(other.Cells)
            && SourceList.SequenceEqual(other.SourceList);
 
     public override int GetHashCode() => HashCode.Combine(Id, Name, Status, Section, ItemId, IsHeader, SourceList.Count);
@@ -123,7 +126,7 @@ public sealed record ItemRowOptions(
     public Func<uint, Collectibles.RowExtra?>? Extra { get; init; }
 
     /// <summary>R-1364.</summary>
-    public Func<uint, bool>? Complete { get; init; }
+    public Func<uint, RowStatus?>? Holds { get; init; }
 
     /// <summary>R-641: the type column.</summary>
     public Func<uint, string?>? TypeOf { get; init; }
@@ -544,7 +547,7 @@ public static class DisplayRows
             SectionLabel = options.TypeOf?.Invoke(item.Id), // R-641
             Cells = options.Cells.Count == 0 ? [] : RowCells.Values(options.Cells, Facts(e, extra?.Detail, options)), // R-900
             Untracked = !e.Followed,
-            Complete = options.Complete?.Invoke(item.Id) ?? false, // R-1364
+            Holds = options.Holds?.Invoke(item.Id), // R-1364
             StatusText = !e.Followed ? Loc.Get(language, Text.CraftUntracked) : StatusLabel(item.Kind, status) is { } text ? Loc.Get(language, text) : null, // R-477
         };
     }

@@ -217,7 +217,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Fixed(log, L.Language) : [],
         InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Fixed(zone, OwnedCurrents(), L.Language) : [],
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Fixed(sector, catalog.Voyages, L.Language) : [],
-        InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Fixed(shown.Line, shown.Run, DateOnly.FromDateTime(DateTime.UtcNow), L.Language) : [],
+        InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Fixed(shown.Line, shown.Run, DateOnly.FromDateTime(DateTime.UtcNow), L.Language, r => GameEvents.Obtained([RunCount(r)])) : [],
         InfoKind.Sources => [.. sheets.Facts(target), .. QuestsOf(target), .. ObtainedOf(target)], // R-1300, R-1346, R-1375
         _ => [],
     };
@@ -262,6 +262,24 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
         return counts.TryGetValue(line, out var known) ? known : counts[line] = count();
     }
+
+    /// <summary>R-1430: what each run gives; the sources never change.</summary>
+    private readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<(uint Outfit, (CollectibleKind Kind, uint Id) Line, uint Item)>>> eventRewards = new(() =>
+    {
+        List<(uint Event, (uint Outfit, (CollectibleKind Kind, uint Id) Line, uint Item) Reward)> all =
+        [
+            .. states.FromEvents().Select(r => (r.Event, (0u, r.Line, r.Item))),
+            .. (states.Outfits?.View.Entries ?? []).SelectMany(e => e.Sources.Where(s => s.Event != 0).Select(s => (s.Event, (e.Set.SetId, default((CollectibleKind, uint)), e.Set.SetId)))),
+        ];
+        return catalog.Events.Lines.Values.SelectMany(l => l.Runs).ToDictionary(r => r.Id, r => (IReadOnlyList<(uint, (CollectibleKind, uint), uint)>)[.. all.Where(a => catalog.Events.Calendar.SameEvent(a.Event, r.Id)).Select(a => a.Reward).Distinct()]);
+    });
+
+    private (int Owned, int Total)? RunCount(EventRow run)
+        => Counted((CollectibleKind.Event, run.Id), () => CraftRecipes.Opened(eventRewards.Value.GetValueOrDefault(run.Id, []).Where(r => !states.LeavesOut(r.Item))
+            .Select(r => r.Outfit != 0 ? AreaCards.OutfitState(states.Outfits!, r.Outfit) : states.State(r.Line))));
+
+    /// <summary>R-1430.</summary>
+    public RowStatus? EventState(uint id) => catalog.Events.Lines.TryGetValue(id, out var line) ? GameEvents.Obtained(line.Runs.Select(RunCount)) : null;
 
     /// <summary>R-1364: how much of the rewards of a treasure map is obtained, null when nothing is followed.</summary>
     public (int Owned, int Total)? HuntCount(uint map)

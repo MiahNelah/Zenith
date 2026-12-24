@@ -230,7 +230,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
     }
 
     private void TintName(ItemRow row)
-        => name.TextColor = row is { Complete: true, Masked: false } ? Labels.Green // R-1364
+        => name.TextColor = row is { Holds: { } held, Masked: false } ? Labels.OfState(held) // R-1364, R-1430
             : Layout?.Coloured == true && !row.Masked && row.Status != RowStatus.Unknown ? Labels.OfState(row.Status) // R-1172
             : nameColor ?? Labels.White;
 

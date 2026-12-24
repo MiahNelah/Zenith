@@ -108,6 +108,10 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
                 State = State((t.Kind, e.Item.Id)) ?? new QuestState(RowStatus.Unknown, string.Empty, new WishLink(t.Section, 0, t.NameOf(e.Item)) { Item = e.Item.Id }),
             })]))];
 
+    /// <summary>R-1430: the lines of the collections that an event gives, once for each event their sources name.</summary>
+    public IEnumerable<(uint Event, (CollectibleKind Kind, uint Id) Line, uint Item)> FromEvents()
+        => tabs.Where(t => Fates.HasState(t.Kind)).SelectMany(t => t.View.Entries.SelectMany(e => e.Sources.Where(s => s.Event != 0).Select(s => (s.Event, (t.Kind, e.Item.Id), t.ItemOf(e.Item.Id)))));
+
     /// <summary>R-725, R-770: what a page shows, in its tab; null when no tab has it.</summary>
     public WishLink? TabOf(InfoTarget page)
     {

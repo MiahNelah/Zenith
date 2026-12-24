@@ -215,8 +215,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 }, // F53
                 FacetList = [.. facets ?? [], .. Core.Overview.ItemFilters.Build(catalog.Collectibles[kind].Select(c => c.Id), itemOf, catalog.Properties, catalog.Waters, L.Language, Core.Overview.ColumnChoices.Gear(kind))], // R-474, R-884
                 Note = kind == CollectibleKind.AetherCurrent || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? id => NoteOf(kind, id) : null,
-                NoteVersion = kind == CollectibleKind.AetherCurrent || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? StateVersion : null,
-                Complete = MiscItems.Kinds.Contains(kind) ? id => CraftRecipes.IsWhole(Held(kind, id)) : null, // R-1364
+                NoteVersion = kind is CollectibleKind.AetherCurrent or CollectibleKind.Event || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? StateVersion : null,
+                Holds = kind == CollectibleKind.Event ? id => sheets?.EventState(id) : MiscItems.Kinds.Contains(kind) ? id => CraftRecipes.IsWhole(Held(kind, id)) ? Core.Overview.RowStatus.Owned : null : null, // R-1364, R-1430
                 Lines = kind switch { CollectibleKind.Weapon => catalog.Weapons.Lines, CollectibleKind.Tool => catalog.Tools.Lines, CollectibleKind.Armour => catalog.Armours.Lines, _ => [] }, // R-505
                 Counted = kind switch
                 {

@@ -143,8 +143,16 @@ public static class GameEvents
     private static string Day(DateOnly day, Language language)
         => day.ToString(language switch { Language.French => "dd/MM/yyyy", Language.German => "dd.MM.yyyy", Language.Japanese => "yyyy/MM/dd", _ => "d MMM yyyy" }, CultureInfo.InvariantCulture);
 
+    /// <summary>R-1430: green when every known reward of these runs is obtained, yellow when some are; null for nothing obtained or nothing known.</summary>
+    public static RowStatus? Obtained(IEnumerable<(int Owned, int Total)?> runs)
+    {
+        ArgumentNullException.ThrowIfNull(runs);
+        var known = runs.OfType<(int Owned, int Total)>().Where(r => r.Total > 0).ToList();
+        return known.Count == 0 || known.TrueForAll(r => r.Owned == 0) ? null : known.TrueForAll(r => r.Owned >= r.Total) ? RowStatus.Owned : RowStatus.Available;
+    }
+
     /// <summary>R-1370: what stays at the top: the type, then every run.</summary>
-    public static IReadOnlyList<QuestInfoRow> Fixed(EventLine line, EventRow chosen, DateOnly today, Language language)
+    public static IReadOnlyList<QuestInfoRow> Fixed(EventLine line, EventRow chosen, DateOnly today, Language language, Func<EventRow, RowStatus?>? obtained = null)
     {
         ArgumentNullException.ThrowIfNull(line);
         ArgumentNullException.ThrowIfNull(chosen);
@@ -155,6 +163,7 @@ public static class GameEvents
             {
                 Scrolls = true,
                 Compact = true,
+                Tint = obtained?.Invoke(run), // R-1431
                 Chosen = run.Id == chosen.Id,
                 Inside = Page(line.Id) with { Part = (int)run.Id },
                 Status = state switch { Text.EventNow or Text.EventLasting => RowStatus.Owned, Text.EventComing => RowStatus.Available, _ => null },
