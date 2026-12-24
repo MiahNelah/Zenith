@@ -375,10 +375,10 @@ public sealed class F141Tests
     [Fact]
     [Trait("Spec", "R-1370")]
     [Trait("Category", "Adversarial")]
-    public void An_unknown_end_is_never_now()
+    public void An_unknown_end_goes_on_once_started() // R-1380
     {
         var line = Build(EventCalendar.Parse("a\n0,Starlight Celebration (2027),2027-12-16,")).Lines.Values.Single();
-        Assert.Null(GameEvents.Fixed(line, line.Runs[0], new DateOnly(2027, 12, 20), Language.French)[1].Status);
+        Assert.Equal(RowStatus.Owned, GameEvents.Fixed(line, line.Runs[0], new DateOnly(2027, 12, 20), Language.French)[1].Status);
         Assert.Equal(RowStatus.Available, GameEvents.Fixed(line, line.Runs[0], new DateOnly(2027, 12, 1), Language.French)[1].Status);
     }
 

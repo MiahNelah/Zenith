@@ -2863,3 +2863,4 @@ Demandes de l'utilisateur le 2026-12-24.
 - **R-1376** L'image d'une coiffure est toujours en dernier dans sa fiche, sous les sources s'il y en a.
 - **R-1377** Ni une arme, ni un outil, ni une armure n'a la catégorie « Lieux » : elle ne montrait que les marchands, dont la fiche a déjà la place. L'emporte sur R-1190 et R-1230.
 - **R-1379** Dans Jardinage, les colonnes « Type » et « Obtention » sont masquées au départ, toujours proposées dans le choix des colonnes. Ce que le joueur a déjà choisi ne change pas.
+- **R-1380** Un événement sans dernier jour connu le dit : « 28/10/2026 - fin non annoncée », et il est « En cours » dès qu'il a commencé. Les trois collaborations dont le contenu est resté dans le jeu (Rathalos, GARO de 2022, Arkveld) n'ont pas de fin : « Depuis le 07/08/2018 », « Permanent ». Aucune date n'est supposée.

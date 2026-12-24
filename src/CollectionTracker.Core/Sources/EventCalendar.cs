@@ -26,6 +26,8 @@ public sealed partial class EventCalendar
     /// <summary>R-1332: how the names of its runs start.</summary>
     public const string TreasureTrove = "Moogle Treasure";
 
+    private static readonly HashSet<string> Lasting = new(StringComparer.OrdinalIgnoreCase) { "The Hunt for Rathalos (2018)", "GARO (2022)", "Guardian Arkveld Descends! (2025)" };
+
     private const uint RunsOfDay = 10;
 
     private readonly ILookup<uint, EventPeriod> byFestival;
@@ -45,6 +47,13 @@ public sealed partial class EventCalendar
                 byId[id] = run;
             }
         }
+    }
+
+    /// <summary>R-1380: whether what it brought is still in the game, without a last day.</summary>
+    public static bool Lasts(EventPeriod run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        return run.End is null && Lasting.Contains(run.Name);
     }
 
     public static EventCalendar Empty { get; } = new([]);

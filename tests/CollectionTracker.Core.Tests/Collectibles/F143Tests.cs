@@ -74,4 +74,37 @@ public sealed class F143Tests
     [Trait("Spec", "R-1379")]
     [Trait("Category", "Adversarial")]
     public void Only_gardening_hides_its_type() => Assert.Equal([CollectibleKind.Gardening], Enum.GetValues<CollectibleKind>().Where(ColumnChoices.HidesType));
+
+    private static Core.Sources.EventPeriod Run(string name, DateOnly start, DateOnly? end = null) => new(0, name, start, end);
+
+    private static readonly DateOnly Autumn = new(2026, 10, 28);
+
+    [Fact]
+    [Trait("Spec", "R-1380")]
+    public void An_unknown_end_is_said()
+    {
+        Assert.Equal("28/10/2026 - fin non annoncée", GameEvents.Dates(Run("Keybound Brawler (2026)", Autumn), Language.French));
+        Assert.Equal("Depuis le 07/08/2018", GameEvents.Dates(Run("The Hunt for Rathalos (2018)", new DateOnly(2018, 8, 7)), Language.French));
+        Assert.Equal("28/10/2026 - 29/10/2026", GameEvents.Dates(Run("x", Autumn, Autumn.AddDays(1)), Language.French));
+    }
+
+    [Theory]
+    [Trait("Spec", "R-1380")]
+    [Trait("Category", "Adversarial")]
+    [InlineData("Keybound Brawler (2026)", -1, Text.EventComing)]
+    [InlineData("Keybound Brawler (2026)", 0, Text.EventNow)]
+    [InlineData("Keybound Brawler (2026)", 60, Text.EventNow)]
+    [InlineData("GARO (2022)", 60, Text.EventLasting)]
+    [InlineData("GARO (2022)", -1, Text.EventComing)]
+    public void Without_end_it_goes_on(string name, int days, Text expected) => Assert.Equal(expected, GameEvents.StateOf(Run(name, Autumn), Autumn.AddDays(days)));
+
+    [Fact]
+    [Trait("Spec", "R-1380")]
+    [Trait("Category", "Adversarial")]
+    public void Only_what_is_known_to_stay_is_permanent()
+    {
+        Assert.False(Core.Sources.EventCalendar.Lasts(Run("GARO (2017)", Autumn, Autumn)));
+        Assert.False(Core.Sources.EventCalendar.Lasts(Run("Heavensturn (2027)", Autumn)));
+        Assert.Null(GameEvents.StateOf(Run("x", Autumn, Autumn), Autumn.AddDays(1)));
+    }
 }

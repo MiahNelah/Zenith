@@ -129,7 +129,15 @@ public static class GameEvents
     public static string Dates(EventPeriod run, Language language)
     {
         ArgumentNullException.ThrowIfNull(run);
-        return $"{Day(run.Start, language)} - {(run.End is { } end ? Day(end, language) : "?")}";
+        var first = Day(run.Start, language);
+        return run.End is { } end ? $"{first} - {Day(end, language)}" : Loc.Format(language, EventCalendar.Lasts(run) ? Text.EventSince : Text.EventOpen, first); // R-1380
+    }
+
+    /// <summary>R-1370, R-1380: null when it is over.</summary>
+    public static Text? StateOf(EventPeriod run, DateOnly today)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        return today < run.Start ? Text.EventComing : run.End is { } end ? today <= end ? Text.EventNow : null : EventCalendar.Lasts(run) ? Text.EventLasting : Text.EventNow;
     }
 
     private static string Day(DateOnly day, Language language)
@@ -142,14 +150,14 @@ public static class GameEvents
         ArgumentNullException.ThrowIfNull(chosen);
         QuestInfoRow Of(EventRow run)
         {
-            Text? state = today < run.Period.Start ? Text.EventComing : run.Period.End is { } end && today <= end ? Text.EventNow : null;
+            var state = StateOf(run.Period, today);
             return new QuestInfoRow(EventCalendar.YearOf(run.Period).ToString(CultureInfo.InvariantCulture), Dates(run.Period, language) + (line.Type == Treasure ? TitleOf(run.Period) : string.Empty))
             {
                 Scrolls = true,
                 Compact = true,
                 Chosen = run.Id == chosen.Id,
                 Inside = Page(line.Id) with { Part = (int)run.Id },
-                Status = state switch { Text.EventNow => RowStatus.Owned, Text.EventComing => RowStatus.Available, _ => null },
+                Status = state switch { Text.EventNow or Text.EventLasting => RowStatus.Owned, Text.EventComing => RowStatus.Available, _ => null },
                 StatusText = state is { } known ? Loc.Get(language, known) : null,
             };
         }
