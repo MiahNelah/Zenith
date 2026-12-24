@@ -9,7 +9,8 @@ namespace CollectionTracker.Game;
 internal static class ItemPropertyReader
 {
     /// <summary>R-884.</summary>
-    public static IReadOnlyDictionary<uint, ItemProperties> Load(IDataManager data)
+    /// <param name="salvage">R-1361: what is known to come from a reduction.</param>
+    public static IReadOnlyDictionary<uint, ItemProperties> Load(IDataManager data, Core.Collectibles.Salvage salvage)
     {
         var armoire = data.GetExcelSheet<Cabinet>().Select(c => c.Item.RowId).ToHashSet();
         var fish = data.GetExcelSheet<AquariumFish>().Where(f => f.Item.RowId != 0).GroupBy(f => f.Item.RowId).ToDictionary(g => g.Key, g => ((int)g.First().Size, (int)g.First().AquariumWater.RowId));
@@ -21,7 +22,7 @@ internal static class ItemPropertyReader
             ItemTraits If(bool has, ItemTraits trait) => has ? trait : ItemTraits.None;
             all[item.RowId] = new ItemProperties(
                 If(item.Desynth > 0, ItemTraits.Desynthesis)
-                | If(item.AetherialReduce > 0, ItemTraits.Reduction)
+                | If(salvage.Reduces(item.RowId, item.AetherialReduce), ItemTraits.Reduction)
                 | If(item.ItemRepair.RowId != 0, ItemTraits.Repair)
                 | If(item.CanBeHq, ItemTraits.HighQuality)
                 | If(item.DyeCount > 0, ItemTraits.Dye)

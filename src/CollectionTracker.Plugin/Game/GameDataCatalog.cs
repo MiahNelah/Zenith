@@ -211,14 +211,15 @@ internal sealed class GameDataCatalog
 
         const uint FirstCrafter = 8;
         var (_, _, jobs) = LoadJobs(data);
-        return new GameDataCatalog(sets, cabinet, icons, LoadCollectibles(data, sets))
+        var loaded = LoadCollectibles(data, sets);
+        return new GameDataCatalog(sets, cabinet, icons, loaded)
         {
             Reserved = ItemPropertyReader.Reserved(data),
             AreaQuests = NpcReader.QuestsIn(data, Core.Collectibles.Areas.All),
             JobsOfCategory = jobs,
             LeveJobs = data.GetExcelSheet<Leve>().ToDictionary(l => l.RowId, l => jobs.GetValueOrDefault(l.ClassJobCategory.RowId) ?? []),
             Crafters = data.GetExcelSheet<Recipe>().ToDictionary(r => r.RowId, r => r.CraftType.RowId + FirstCrafter),
-            OutfitFacets = LoadOutfitFacets(data, sets), Properties = ItemPropertyReader.Load(data), Stats = ItemStatReader.Load(data), Waters = ItemPropertyReader.Waters(data),
+            OutfitFacets = LoadOutfitFacets(data, sets), Properties = ItemPropertyReader.Load(data, loaded.Extra.Origins.Salvage), Stats = ItemStatReader.Load(data), Waters = ItemPropertyReader.Waters(data),
         };
     }
 

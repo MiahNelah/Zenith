@@ -577,7 +577,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                 var grows = MiscItems.KindOf(type) == CollectibleKind.Gardening && InfoPages.Useful(UsePage(target.Id)); // R-1291
                 return
                 [
-                    .. InfoPages.Of(target.Kind, type, InfoPages.Useful(SpotsOf(target)), IsHunt(target.Id), coffer, grows)
+                    .. InfoPages.Of(target.Kind, type, InfoPages.Useful(SpotsOf(target)), IsHunt(target.Id), coffer, grows, data.GetExcelSheet<Item>().GetRowOrDefault(target.Id)?.EquipSlotCategory.RowId is > 0)
                         .Select(p => Button((int)p, coffer && p == InfoPage.Uses ? L.T(Text.PageContents) : PageLabel(p), InfoPages.Shown(target, p)) with
                         {
                             Searched = p == InfoPage.Rewards || (p == InfoPage.Uses && (coffer || MiscItems.KindOf(type) == CollectibleKind.Currency)), // R-1294
@@ -712,7 +712,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
         var salvage = catalog.Origins.Salvage;
         var results = (desynthesis ? salvage.Desynthesis : salvage.Reduction).GetValueOrDefault(id) ?? [];
-        var allowed = desynthesis ? item.Desynth > 0 : item.AetherialReduce > 0;
+        var allowed = desynthesis ? item.Desynth > 0 : salvage.Reduces(id, item.AetherialReduce); // R-1361
         return SalvageInfo.Rows(
             new SalvageFacts(named.Name)
             {

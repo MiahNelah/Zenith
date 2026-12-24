@@ -37,6 +37,10 @@ public sealed record Salvage
 
     public IReadOnlyDictionary<uint, IReadOnlyList<SalvageResult>> Reduction { get; init; } = Nothing;
 
+    /// <summary>R-1361: what the game marks and whose results are known.</summary>
+    /// <param name="mark">What the game says of the item, 0 for nothing.</param>
+    public bool Reduces(uint item, uint mark) => mark > 0 && Reduction.GetValueOrDefault(item) is { Count: > 0 };
+
     /// <summary>The file ItemSupplement.csv of LuminaSupplemental.</summary>
     public static Salvage FromCsv(string itemSupplement)
     {

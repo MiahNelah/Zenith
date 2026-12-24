@@ -55,4 +55,31 @@ public sealed class F139Tests
         Assert.Equal("Event", Assert.Single(told.For(7)).Category);
         Assert.Empty(known.For(2));
     }
+
+    [Fact]
+    [Trait("Spec", "R-1360")]
+    [Trait("Category", "Adversarial")]
+    public void What_is_worn_is_never_reduced()
+    {
+        const uint Sword = 2; // ItemUICategory
+        Assert.DoesNotContain(InfoPage.Reduction, InfoPages.Of(InfoKind.Item, Sword, worn: true));
+        Assert.Contains(InfoPage.Desynthesis, InfoPages.Of(InfoKind.Item, Sword, worn: true));
+        Assert.DoesNotContain(InfoPage.Reduction, InfoPages.Of(InfoKind.Item, Sword, spots: true, worn: true)); // the other branch
+        Assert.Contains(InfoPage.Reduction, InfoPages.Of(InfoKind.Item, 48)); // a stone
+        Assert.Contains(InfoPage.Reduction, InfoPages.Of(InfoKind.Fish));
+    }
+
+    [Theory]
+    [InlineData(5214u, 1u, true)]
+    [InlineData(12971u, 19u, false)] // Origan: marked, without any result
+    [InlineData(5214u, 0u, false)] // a result, but not marked
+    [InlineData(7u, 1u, false)] // an empty list
+    [Trait("Spec", "R-1361")]
+    [Trait("Category", "Adversarial")]
+    public void Reducible_only_with_a_result(uint item, uint mark, bool expected)
+    {
+        var salvage = new Salvage { Reduction = new Dictionary<uint, IReadOnlyList<SalvageResult>> { [5214] = [new SalvageResult(8, 1000, 1, 62)], [7] = [] } };
+        Assert.Equal(expected, salvage.Reduces(item, mark));
+        Assert.False(Salvage.Empty.Reduces(item, mark));
+    }
 }

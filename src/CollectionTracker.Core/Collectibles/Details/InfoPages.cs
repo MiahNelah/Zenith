@@ -34,11 +34,12 @@ public static class InfoPages
     /// <param name="coffer">Something that holds other items.</param>
     /// <param name="grows">Something that can be planted.</param>
     /// <param name="spots">Its spots are known.</param>
-    public static IReadOnlyList<InfoPage> Of(InfoKind kind, uint type = 0, bool spots = false, bool hunt = false, bool coffer = false, bool grows = false) => kind switch
+    /// <param name="worn">A weapon, a tool, an armour.</param>
+    public static IReadOnlyList<InfoPage> Of(InfoKind kind, uint type = 0, bool spots = false, bool hunt = false, bool coffer = false, bool grows = false, bool worn = false) => kind switch
     {
         InfoKind.Item when hunt => spots ? [InfoPage.Sources, InfoPage.Rewards, InfoPage.Spots] : [InfoPage.Sources, InfoPage.Rewards], // R-1242, R-1270
         InfoKind.Item when MiscItems.KindOf(type) == CollectibleKind.Vessel => [], // R-1295: only how it is made
-        InfoKind.Item when spots && !coffer && MiscItems.HasSpots(type) => [InfoPage.Sources, InfoPage.Spots, .. Of(kind, type, coffer: coffer, grows: grows).Skip(1)], // R-1190, R-1290
+        InfoKind.Item when spots && !coffer && MiscItems.HasSpots(type) => [InfoPage.Sources, InfoPage.Spots, .. Of(kind, type, coffer: coffer, grows: grows, worn: worn).Skip(1)], // R-1190, R-1290
         InfoKind.Fish when spots => [InfoPage.Spots, .. Of(kind, type)], // R-1231
         InfoKind.Fish => [InfoPage.Uses, InfoPage.Desynthesis, InfoPage.Reduction],
         InfoKind.Item =>
@@ -46,7 +47,7 @@ public static class InfoPages
             InfoPage.Sources,
             .. MiscItems.HasUses(type) ? [InfoPage.Uses] : grows ? [InfoPage.Harvest] : Array.Empty<InfoPage>(), // R-753, R-1291
             .. coffer || !MiscItems.IsDesynthesized(type) ? Array.Empty<InfoPage>() : [InfoPage.Desynthesis], // R-1280
-            .. coffer || !MiscItems.IsReduced(type) ? Array.Empty<InfoPage>() : [InfoPage.Reduction],
+            .. coffer || worn || !MiscItems.IsReduced(type) ? Array.Empty<InfoPage>() : [InfoPage.Reduction], // R-1360
         ],
         _ => [],
     };
