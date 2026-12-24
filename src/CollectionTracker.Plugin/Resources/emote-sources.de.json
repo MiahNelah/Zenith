@@ -1,0 +1,1495 @@
+{
+  "version": 1,
+  "sets": {
+    "59": [
+      {
+        "category": "Quest",
+        "label": "Kenne deinen Feind"
+      }
+    ],
+    "62": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "63": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "64": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (Abanisches Grenzland) - 5 Ananta-Traumst\u00E4be (Rang 5)"
+      }
+    ],
+    "65": [
+      {
+        "category": "Event",
+        "label": "Das Prinzessinnenfest (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "66": [
+      {
+        "category": "Event",
+        "label": "Das Prinzessinnenfest (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "67": [
+      {
+        "category": "Event",
+        "label": "Das Prinzessinnenfest (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "81": [
+      {
+        "category": "Gold Saucer",
+        "label": "20.000 MGP"
+      }
+    ],
+    "82": [
+      {
+        "category": "Purchase",
+        "label": "10.000 Staatstaler"
+      }
+    ],
+    "85": [
+      {
+        "category": "Quest",
+        "label": "Der Weg des Schneeballwerfers"
+      }
+    ],
+    "101": [
+      {
+        "category": "Quest",
+        "label": "Halb getanzt ist ganz verheimlicht"
+      }
+    ],
+    "102": [
+      {
+        "category": "Quest",
+        "label": "Steif wie ein Brett"
+      }
+    ],
+    "103": [
+      {
+        "category": "Quest",
+        "label": "Die Supert\u00E4nzer-Abenteurerin"
+      }
+    ],
+    "104": [
+      {
+        "category": "Quest",
+        "label": "Der Teufel mit dem wei\u00DFen Haar"
+      }
+    ],
+    "109": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "110": [
+      {
+        "category": "Event",
+        "label": "Fest der Wiedergeburt (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "113": [
+      {
+        "category": "Premium",
+        "label": "Zeremonie des Ewigen Bundes"
+      }
+    ],
+    "114": [
+      {
+        "category": "Quest",
+        "label": "Ruin\u00F6se Revanche"
+      }
+    ],
+    "115": [
+      {
+        "category": "Other",
+        "label": "Lade einen Freund ein Kampagne"
+      }
+    ],
+    "118": [
+      {
+        "category": "Gold Saucer",
+        "label": "80.000 MGP"
+      }
+    ],
+    "119": [
+      {
+        "category": "Gold Saucer",
+        "label": "80.000 MGP"
+      }
+    ],
+    "120": [
+      {
+        "category": "Quest",
+        "label": "Aufgeflogen"
+      }
+    ],
+    "121": [
+      {
+        "category": "Quest",
+        "label": "Der Preis der Ver\u00E4nderung"
+      }
+    ],
+    "122": [
+      {
+        "category": "Quest",
+        "label": "Truppen\u00FCbung der Eorz\u00E4ischen Allianz"
+      }
+    ],
+    "123": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "124": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "125": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer-Festival (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "126": [
+      {
+        "category": "Quest",
+        "label": "In Gedenken an wahre Freund\u00ADschaft"
+      }
+    ],
+    "127": [
+      {
+        "category": "Quest",
+        "label": "Im Gedenken an einen Freund"
+      }
+    ],
+    "128": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "129": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "130": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "131": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "132": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "134": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "135": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "136": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "138": [
+      {
+        "category": "Premium",
+        "label": "Bonus-Gegenstandscode inkludiert bei Meister Quality Figure Odin"
+      }
+    ],
+    "142": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "143": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "144": [
+      {
+        "category": "Premium",
+        "label": "Bonus-Gegenstandscode inkludiert bei Meister Quality Figure Shiva"
+      }
+    ],
+    "145": [
+      {
+        "category": "Quest",
+        "label": "Sieg der Freund\u00ADschaft"
+      }
+    ],
+    "146": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "148": [
+      {
+        "category": "Quest",
+        "label": "Schm\u00E4hung mit Sch\u00F6nheitsfehlern"
+      }
+    ],
+    "149": [
+      {
+        "category": "Event",
+        "label": "Das Prinzessinnenfest (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "151": [
+      {
+        "category": "Quest",
+        "label": "Eintauchen in die Unterwasserwelt"
+      }
+    ],
+    "153": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "154": [
+      {
+        "category": "Quest",
+        "label": "Verhandlung mit Rasho"
+      }
+    ],
+    "155": [
+      {
+        "category": "Achievement",
+        "label": "Operation erfolgreich, Patient tot I"
+      }
+    ],
+    "156": [
+      {
+        "category": "Achievement",
+        "label": "Operation erfolgreich, Patient tot I"
+      }
+    ],
+    "157": [
+      {
+        "category": "Achievement",
+        "label": "Operation erfolgreich, Patient tot I"
+      }
+    ],
+    "158": [
+      {
+        "category": "Achievement",
+        "label": "Operation erfolgreich, Patient tot I"
+      }
+    ],
+    "164": [
+      {
+        "category": "Purchase",
+        "label": "40.000 Staatstaler"
+      }
+    ],
+    "165": [
+      {
+        "category": "Purchase",
+        "label": "40.000 Staatstaler"
+      }
+    ],
+    "166": [
+      {
+        "category": "Quest",
+        "label": "Ein neues Abenteuer"
+      }
+    ],
+    "167": [
+      {
+        "category": "Allied Society",
+        "label": "Shikitahe - Tamamizu (Rubinsee) - 3 Kojin-Korallen (Rang 8)"
+      }
+    ],
+    "169": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - Rhalgrs Wacht - 6 Clan-Mythenj\u00E4ger-Tageb\u00FCcher"
+      }
+    ],
+    "170": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - Rhalgrs Wacht - 6 Clan-Mythenj\u00E4ger-Tageb\u00FCcher"
+      }
+    ],
+    "171": [
+      {
+        "category": "Purchase",
+        "label": "Kasumi - Gold Saucer - 5.000 Gil"
+      }
+    ],
+    "172": [
+      {
+        "category": "Quest",
+        "label": "Eilmeldung aus Kugane"
+      }
+    ],
+    "173": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "174": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "175": [
+      {
+        "category": "Premium",
+        "label": "Bonus-Gegenstandscode inkludiert bei Meister Quality Figure Ultima, the High Seraph"
+      }
+    ],
+    "176": [
+      {
+        "category": "Allied Society",
+        "label": "Gyosho - Dhoro Iloh (Azim-Steppe) - 8 Namazuo-Koban (Rang 6)"
+      }
+    ],
+    "178": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "180": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Materialh\u00FCterin - Halskehre (Rubinsee) - 10 Empyreum-Scherben"
+      }
+    ],
+    "181": [
+      {
+        "category": "Eureka",
+        "label": "Eureka Pagos - Frostverbeulte Schlie\u00DFkassette"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Silberne Schatztruhe"
+      }
+    ],
+    "182": [
+      {
+        "category": "PvP",
+        "label": "15.000 Wolfsmarken"
+      }
+    ],
+    "183": [
+      {
+        "category": "Quest",
+        "label": "Der Knabe der Morgenr\u00F6te"
+      }
+    ],
+    "185": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "186": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "187": [
+      {
+        "category": "Quest",
+        "label": "Eine Liebe \u00FCber den Tod hinaus"
+      }
+    ],
+    "188": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Kan\u00E4le von Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vergessene Kan\u00E4le von Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Gl\u00FCcksalt\u00E4re von Uznair"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Silver Coffer"
+      }
+    ],
+    "189": [
+      {
+        "category": "Eureka",
+        "label": "Eureka Pyros - Feuerversengte Schlie\u00DFkassette"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene Schatztruhe"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Silver Coffer"
+      }
+    ],
+    "190": [
+      {
+        "category": "Quest",
+        "label": "Stimme aus der Ferne"
+      }
+    ],
+    "191": [
+      {
+        "category": "Other",
+        "label": "Verf\u00FCgbar, falls der Charakter in der Companion App registriert ist"
+      }
+    ],
+    "192": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "193": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "194": [
+      {
+        "category": "Quest",
+        "label": "Der wahre Schatz"
+      }
+    ],
+    "195": [
+      {
+        "category": "Eureka",
+        "label": "Eureka Hydatos - Wassergeschliffene Schlie\u00DFkassette"
+      }
+    ],
+    "196": [
+      {
+        "category": "PvP",
+        "label": "15.000 Wolfsmarken"
+      }
+    ],
+    "197": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer-Festival (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "198": [
+      {
+        "category": "Quest",
+        "label": "Ein Goldschmied r\u00E4umt auf"
+      }
+    ],
+    "199": [
+      {
+        "category": "Quest",
+        "label": "Holladrio!!!"
+      }
+    ],
+    "200": [
+      {
+        "category": "Premium",
+        "label": "Bonus-Gegenstandscode inkludiert bei Meister Quality Figure Omega"
+      }
+    ],
+    "201": [
+      {
+        "category": "Premium",
+        "label": "Bonus-Gegenstandscode inkludiert bei Meister Quality Figure Omega"
+      }
+    ],
+    "202": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "203": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene/Silberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "204": [
+      {
+        "category": "Quest",
+        "label": "Blauer Todesschrei"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 400 Jagdabzeichen"
+      }
+    ],
+    "205": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "206": [
+      {
+        "category": "Skybuilders",
+        "label": "900 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene/Silberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "207": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Saphirsilberne/Smaragdgoldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "208": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene/Silberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "209": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer-Festival (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "210": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "211": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "212": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "213": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "214": [
+      {
+        "category": "Bozja",
+        "label": "50 Bozja-Polykristalle"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene Schatztruhe"
+      }
+    ],
+    "215": [
+      {
+        "category": "Bozja",
+        "label": "50 Bozja-Polykristalle"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Silver Coffer"
+      }
+    ],
+    "216": [
+      {
+        "category": "Gold Saucer",
+        "label": "80.000 MGP"
+      }
+    ],
+    "217": [
+      {
+        "category": "Allied Society",
+        "label": "Mizutt - Watts-Werkstatt f\u00FCr Hammerprojekte (Seenland) - 8 Zwergenm\u00FCnzen (Rang 8)"
+      }
+    ],
+    "220": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Wei\u00DFkupferne/Saphirsilberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "221": [
+      {
+        "category": "Skybuilders",
+        "label": "Gl\u00FCcks-Kupo"
+      }
+    ],
+    "222": [
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene Schatztruhe"
+      }
+    ],
+    "223": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Wei\u00DFkupferne/Saphirsilberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "224": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Verliese von Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Das Karussell von Lyhe Ghiah"
+      }
+    ],
+    "225": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Verliese von Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Das Karussell von Lyhe Ghiah"
+      }
+    ],
+    "226": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Verliese von Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Das Karussell von Lyhe Ghiah"
+      }
+    ],
+    "227": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Verliese von Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Das Karussell von Lyhe Ghiah"
+      }
+    ],
+    "229": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "230": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer-Festival (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "231": [
+      {
+        "category": "Quest",
+        "label": "Kampf im Morgengrauen"
+      }
+    ],
+    "232": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "234": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "235": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "237": [
+      {
+        "category": "Gold Saucer",
+        "label": "100.000 MGP"
+      }
+    ],
+    "238": [
+      {
+        "category": "Gold Saucer",
+        "label": "100.000 MGP"
+      }
+    ],
+    "239": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "240": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 1 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "241": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer-Festival (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "242": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer-Festival (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "245": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "246": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 9 Sil\u0027dih-Reliquien"
+      }
+    ],
+    "247": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (Okt 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "248": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 2 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "249": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "250": [
+      {
+        "category": "Event",
+        "label": "Das Prinzessinnenfest (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "251": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 3 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "252": [
+      {
+        "category": "Allied Society",
+        "label": "Quest \u0022H\u00F6r niemals auf zu tr\u00E4umen\u0022 (ben\u00F6tigt Rang 8 bei den Loporrits)"
+      }
+    ],
+    "256": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "257": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "258": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "259": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "260": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "261": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "262": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "263": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 4 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "264": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "265": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "266": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "267": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "269": [
+      {
+        "category": "Quest",
+        "label": "Ein Rennen zwischen den Sternen"
+      }
+    ],
+    "270": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 9 Rokkon-Reliquien"
+      }
+    ],
+    "271": [
+      {
+        "category": "Premium",
+        "label": "KFC Promotion (nur in Japan)"
+      },
+      {
+        "category": "Premium",
+        "label": "Jollibee Promotion (nur in Nordamerika)"
+      }
+    ],
+    "272": [
+      {
+        "category": "Premium",
+        "label": "Bonus-Gegenstandscode inkludiert bei Meister Quality Figure Hydaelyn \u0026 Zodiark"
+      }
+    ],
+    "273": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 5 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "274": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "275": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 9 Aloalo-Reliquien"
+      }
+    ],
+    "276": [
+      {
+        "category": "Event",
+        "label": "410 MGR (Fall Guys Collaboration)"
+      }
+    ],
+    "277": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "278": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "279": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 7 - Level 5"
+      }
+    ],
+    "280": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 2 Errungen\u00ADschafts\u00ADzerti\u00ADfikate"
+      }
+    ],
+    "281": [
+      {
+        "category": "Gold Saucer",
+        "label": "50.000 MGP"
+      }
+    ],
+    "282": [
+      {
+        "category": "Quest",
+        "label": "Beeindruckende Ansichten"
+      }
+    ],
+    "283": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "284": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "285": [
+      {
+        "category": "Quest",
+        "label": "Die Reiseagentur Tural"
+      }
+    ],
+    "286": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Sinus Ardorum"
+      }
+    ],
+    "291": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer Festival (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "292": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 Blutsteine"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Wunderpott/Bunny Schatzkiste"
+      }
+    ],
+    "293": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 8 - Level 5"
+      }
+    ],
+    "294": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "9.600 Kosmo-Kohle"
+      }
+    ],
+    "295": [
+      {
+        "category": "Other",
+        "label": "Verf\u00FCgbar, falls der Charakter in der Companion App registriert ist"
+      }
+    ],
+    "296": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      }
+    ],
+    "297": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "298": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "299": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "300": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "301": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "302": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "303": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "304": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Phaenna"
+      }
+    ],
+    "305": [
+      {
+        "category": "Deep Dungeon",
+        "label": "50 Wallfahrt-Scherben"
+      }
+    ],
+    "306": [
+      {
+        "category": "Deep Dungeon",
+        "label": "50 Wallfahrt-Scherben"
+      }
+    ],
+    "307": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 9 - Level 5"
+      }
+    ],
+    "308": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "309": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Goldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "310": [
+      {
+        "category": "Event",
+        "label": "Prinzessinnenfest (2026)"
+      }
+    ],
+    "311": [
+      {
+        "category": "Event",
+        "label": "Prinzessinnenfest (2026)"
+      }
+    ],
+    "312": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "9 Corvos-Reliquien"
+      }
+    ],
+    "313": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "314": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "315": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "316": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "317": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 10 - Level 5"
+      }
+    ],
+    "318": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "319": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "320": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "321": [
+      {
+        "category": "Event",
+        "label": "Prinzessinnenfest (2026)"
+      }
+    ],
+    "322": [
+      {
+        "category": "Event",
+        "label": "1 K\u00F6nigliches Zertifikat"
+      }
+    ],
+    "323": [
+      {
+        "category": "Event",
+        "label": "Prinzessinnenfest (2026)"
+      }
+    ],
+    "324": [
+      {
+        "category": "Event",
+        "label": "1 K\u00F6nigliches Zertifikat"
+      }
+    ],
+    "326": [
+      {
+        "category": "Quest",
+        "label": "Ein Moment der Entspannung, ein Moment des Gl\u00FCcks"
+      }
+    ],
+    "327": [
+      {
+        "category": "Gold Saucer",
+        "label": "260 Manderville-Goldmarken"
+      }
+    ],
+    "328": [
+      {
+        "category": "Raid",
+        "label": "Windurst: Die dritte Etappe"
+      }
+    ],
+    "329": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 11 - Level 5"
+      }
+    ],
+    "330": [
+      {
+        "category": "Quest",
+        "label": "Ein erf\u00FCllter Traum"
+      }
+    ],
+    "331": [
+      {
+        "category": "Quest",
+        "label": "Ein erf\u00FCllter Traum"
+      }
+    ],
+    "332": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 Talismane der Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Pot/Bunny Coffer"
+      }
+    ]
+  }
+}

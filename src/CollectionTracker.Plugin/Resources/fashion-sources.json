@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Oizys"
+      }
+    ],
+    "2": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 900 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Oizys"
+      }
+    ],
+    "3": [
+      {
+        "category": "Purchase",
+        "label": "Tokohana - Kugane - 100,000 Gil"
+      }
+    ],
+    "4": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sea of Jade (F/P), Sirensong Sea (F), South Indigo Deep (G)"
+      }
+    ],
+    "5": [
+      {
+        "category": "Gold Saucer",
+        "label": "200,000 MGP"
+      }
+    ],
+    "6": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 900 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze Ancient Record - Oizys or Auxesia"
+      }
+    ],
+    "7": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Oizys"
+      }
+    ],
+    "8": [
+      {
+        "category": "Bozja",
+        "label": "Southern Front Lockbox"
+      }
+    ],
+    "9": [
+      {
+        "category": "Gold Saucer",
+        "label": "500,000 MGP"
+      }
+    ],
+    "10": [
+      {
+        "category": "Achievement",
+        "label": "Open to Victory III"
+      }
+    ],
+    "11": [
+      {
+        "category": "Bozja",
+        "label": "25 Bozjan Clusters"
+      }
+    ],
+    "12": [
+      {
+        "category": "Purchase",
+        "label": "Pixie Hoarder - Lydha Lran (Il Mheg) - 100,000 Gil"
+      }
+    ],
+    "13": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze Ancient Record - Oizys or Auxesia"
+      }
+    ],
+    "14": [
+      {
+        "category": "Event",
+        "label": "Moogle Treasure Trove Event"
+      }
+    ],
+    "15": [
+      {
+        "category": "Other",
+        "label": "Community Events Reward"
+      }
+    ],
+    "16": [
+      {
+        "category": "Event",
+        "label": "The Rising (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "17": [
+      {
+        "category": "FATE",
+        "label": "Edelina - Mor Dhona - 500 Bicolor Gemstone Vouchers"
+      }
+    ],
+    "18": [
+      {
+        "category": "Treasure Hunt",
+        "label": "The Excitatron 6000"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Shifting Gymnasion Agonon"
+      }
+    ],
+    "19": [
+      {
+        "category": "Hunts",
+        "label": "J\u0027lakshai (Old Sharlayan) / Wilmetta (Radz-at-Han) - 800 Sacks Of Nuts"
+      }
+    ],
+    "20": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Timeworn Kumbhiraskin/Ophiotauroskin Map"
+      }
+    ],
+    "23": [
+      {
+        "category": "Treasure Hunt",
+        "label": "The Excitatron 6000"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Shifting Gymnasion Agonon"
+      }
+    ],
+    "24": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sirensong Sea (F/I/N), The Lilac Sea (B), South Indigo Deep (B)"
+      }
+    ],
+    "27": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "The Sil\u0027dihn Subterrane"
+      }
+    ],
+    "28": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "30": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "31": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "33": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Mount Rokkon"
+      }
+    ],
+    "34": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "35": [
+      {
+        "category": "Quest",
+        "label": "The Coming Dawn"
+      }
+    ],
+    "36": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 3 Aloalo Potsherds"
+      }
+    ],
+    "37": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Aloalo Island"
+      }
+    ],
+    "38": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "39": [
+      {
+        "category": "FATE",
+        "label": "Beryl - Solution Nine - 500 Bicolor Gemstones"
+      }
+    ],
+    "40": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vault Oneiron"
+      }
+    ],
+    "41": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 6 - Level 5"
+      }
+    ],
+    "43": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "44": [
+      {
+        "category": "Allied Society",
+        "label": "Pavli - Dock Poga (Kozama\u0027uka) - 10 Pelu Pelplumes (Rank 6)"
+      }
+    ],
+    "45": [
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - South Horn - 30 Chunks of Sanguinite"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Pot/Bunny Coffer"
+      }
+    ],
+    "46": [
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - South Horn - 30 Chunks of Sanguinite"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Pot/Bunny Coffer"
+      }
+    ],
+    "47": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Sinus Ardonum"
+      }
+    ],
+    "48": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vault Oneiron"
+      }
+    ],
+    "49": [
+      {
+        "category": "Trial",
+        "label": "Smithy - Tuliyollal - 3 Guardian Scales"
+      }
+    ],
+    "50": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Silver/Platinum Sack"
+      }
+    ],
+    "51": [
+      {
+        "category": "Deep Dungeon",
+        "label": "30 First Light Relics"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Sack of First Light"
+      }
+    ],
+    "52": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2026)"
+      }
+    ],
+    "53": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "*The Merchant\u0027s Tale*"
+      }
+    ],
+    "54": [
+      {
+        "category": "Other",
+        "label": "Fan Festival 2026 Art \u0026 Video Contests"
+      }
+    ],
+    "55": [
+      {
+        "category": "Gold Saucer",
+        "label": "430 MGC"
+      }
+    ],
+    "56": [
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 100 Faded Remnants of Resilience"
+      }
+    ],
+    "57": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silver Ancient Record - Auxesia"
+      }
+    ],
+    "58": [
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - North Horn - 40 Arcane Amulets "
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Pot/Bunny Coffer"
+      }
+    ]
+  }
+}

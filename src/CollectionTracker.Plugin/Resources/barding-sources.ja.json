@@ -1,0 +1,871 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Other",
+        "label": "Enlist in the Maelstrom Grand Company"
+      }
+    ],
+    "2": [
+      {
+        "category": "Purchase",
+        "label": "4,000 Storm Seals"
+      }
+    ],
+    "3": [
+      {
+        "category": "Purchase",
+        "label": "6,000 Storm Seals"
+      }
+    ],
+    "4": [
+      {
+        "category": "Purchase",
+        "label": "8,000 Storm Seals"
+      }
+    ],
+    "5": [
+      {
+        "category": "Other",
+        "label": "Enlist in the Order of the Twin Adder Grand Company"
+      }
+    ],
+    "6": [
+      {
+        "category": "Purchase",
+        "label": "4,000 Serpent Seals"
+      }
+    ],
+    "7": [
+      {
+        "category": "Purchase",
+        "label": "6,000 Serpent Seals"
+      }
+    ],
+    "8": [
+      {
+        "category": "Purchase",
+        "label": "8,000 Serpent Seals"
+      }
+    ],
+    "9": [
+      {
+        "category": "Other",
+        "label": "Enlist in the Immortal Flames Grand Company"
+      }
+    ],
+    "10": [
+      {
+        "category": "Purchase",
+        "label": "4,000 Flame Seals"
+      }
+    ],
+    "11": [
+      {
+        "category": "Purchase",
+        "label": "6,000 Flame Seals"
+      }
+    ],
+    "12": [
+      {
+        "category": "Purchase",
+        "label": "8,000 Flame Seals"
+      }
+    ],
+    "13": [
+      {
+        "category": "Other",
+        "label": "Chocobo Ability - Choco Strike"
+      }
+    ],
+    "14": [
+      {
+        "category": "Other",
+        "label": "Chocobo Ability - Choco Blast"
+      }
+    ],
+    "15": [
+      {
+        "category": "Other",
+        "label": "Chocobo Ability - Choco Medica"
+      }
+    ],
+    "16": [
+      {
+        "category": "FATE",
+        "label": "Aelina - Mor Dhona - 5 Odin\u0027s Mantles (FATE \u0022Steel Reign\u0022)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Premium",
+        "label": "A Realm Reborn Collector\u0027s Edition"
+      }
+    ],
+    "18": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 3 Achievement Certificates (Requires Quest \u0022The Ultimate Weapon\u0022)"
+      }
+    ],
+    "19": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 3 Achievement Certificates"
+      }
+    ],
+    "20": [
+      {
+        "category": "Achievement",
+        "label": "\u611F\u9298\u3092\u4E0E\u3048\u3057\u8005\uFF1A\u30E9\u30F3\u30AF4"
+      }
+    ],
+    "21": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "22": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Whorleater (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      }
+    ],
+    "23": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 3 Achievement Certificates"
+      }
+    ],
+    "24": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "25": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Leatherworker - The Striking Tree (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      }
+    ],
+    "26": [
+      {
+        "category": "Achievement",
+        "label": "\u30C1\u30E7\u30B3\u30DC\u8A13\u7DF4\u58EB"
+      }
+    ],
+    "27": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "28": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Leatherworker - The Akh Afah Amphitheatre (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      }
+    ],
+    "29": [
+      {
+        "category": "Gold Saucer",
+        "label": "20,000 MGP"
+      }
+    ],
+    "30": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "31": [
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Vedrfolnir Devoteth\u0022 - The Churning Mists"
+      }
+    ],
+    "32": [
+      {
+        "category": "Hunts",
+        "label": "Ardolain - The Forgotten Knight (Ishgard) - 350 Centurio Seals"
+      }
+    ],
+    "34": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Limitless Blue (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "35": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Thok ast Thok (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "36": [
+      {
+        "category": "Other",
+        "label": "Community Events Reward"
+      }
+    ],
+    "37": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Weaver"
+      }
+    ],
+    "38": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Leatherworker"
+      }
+    ],
+    "39": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 3 Achievement Certificates"
+      }
+    ],
+    "40": [
+      {
+        "category": "Trial",
+        "label": "Bertana - Idyllshire - 15 Heavens\u0027 Ward Helm Fragments"
+      }
+    ],
+    "41": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Leatherworker - Containment Bay S1T7 (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "42": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "43": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "44": [
+      {
+        "category": "Achievement",
+        "label": "\u30C1\u30E7\u30B3\u30DC\u30C1\u30E3\u30EC\u30F3\u30B8\u30E3\u30FC\uFF1A\u30E9\u30F3\u30AF1"
+      }
+    ],
+    "45": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Leatherworker - The Minstrel\u0027s Ballad: Nidhogg\u0027s Rage"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "46": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "47": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Goldsmith - Containment Bay P1T6 (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "48": [
+      {
+        "category": "Deep Dungeon",
+        "label": "The Palace of the Dead - Silver/Gold Sack"
+      }
+    ],
+    "49": [
+      {
+        "category": "Gold Saucer",
+        "label": "150,000 MGP"
+      }
+    ],
+    "50": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "51": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "52": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Containment Bay Z1T9 (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "53": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Pool of Tribute (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "54": [
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Rattle and Humbaba\u0022 - The Peaks"
+      }
+    ],
+    "55": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Goldsmith - Emanation (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "56": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - Rhalgr\u0027s Reach - 4 Veteran\u0027s Clan Mark Logs"
+      }
+    ],
+    "57": [
+      {
+        "category": "Premium",
+        "label": "Online Store (China Only)"
+      }
+    ],
+    "58": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "59": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Minstrel\u0027s Ballad: Shinryu\u0027s Domain"
+      },
+      {
+        "category": "Bozja",
+        "label": "Southern Front Lockbox / Zadnor Lockbox"
+      }
+    ],
+    "60": [
+      {
+        "category": "FATE",
+        "label": "Eschina - Rhalgr\u0027s Reach - 5 Ixion Horns (FATE \u0022A Horse Outside\u0022 - The Lochs)"
+      }
+    ],
+    "61": [
+      {
+        "category": "Eureka",
+        "label": "Anemos Lockbox"
+      }
+    ],
+    "62": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Goldsmith - The Jade Stoa (Extreme)"
+      },
+      {
+        "category": "Bozja",
+        "label": "Southern Front Lockbox / Zadnor Lockbox"
+      }
+    ],
+    "63": [
+      {
+        "category": "Gathering",
+        "label": "Scrip Exchange - 800 Purple Gatherers\u0027 Scrips"
+      }
+    ],
+    "64": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Weaver - The Minstrel\u0027s Ballad: Tsukuyomi\u0027s Pain"
+      },
+      {
+        "category": "Bozja",
+        "label": "Southern Front Lockbox / Zadnor Lockbox"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "65": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Hells\u0027 Kier (Extreme)"
+      },
+      {
+        "category": "Bozja",
+        "label": "Southern Front Lockbox / Zadnor Lockbox"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "66": [
+      {
+        "category": "Eureka",
+        "label": "Heat-warped Lockbox - Eureka Pyros"
+      }
+    ],
+    "67": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Wreath of Snakes (Extreme)"
+      },
+      {
+        "category": "Bozja",
+        "label": "Southern Front Lockbox / Zadnor Lockbox"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "68": [
+      {
+        "category": "Trial",
+        "label": "\u771F\u30E8\u30A6\u30B8\u30F3\u30DC\u30A6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "69": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Dancing Plague (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "70": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Crown of the Immaculate (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "71": [
+      {
+        "category": "FATE",
+        "label": "Pedronille - Eulmore - 350 Bicolor Gemstones"
+      }
+    ],
+    "72": [
+      {
+        "category": "FATE",
+        "label": "Siulmet - Fort Jobb (Lakeland) - 350 Bicolor Gemstones (Rank 3)"
+      }
+    ],
+    "73": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Minstrel\u0027s Ballad: Hades\u0027s Elegy"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Platinum Sack"
+      }
+    ],
+    "74": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "75": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Cinder Drift (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "76": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,200 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      }
+    ],
+    "77": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Seat of Sacrifice (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "78": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Castrum Marinum (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "79": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      }
+    ],
+    "80": [
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      }
+    ],
+    "81": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Cloud Deck (Extreme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "82": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Minstrel\u0027s Ballad: Zodiark\u0027s Fall"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "83": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Weaver - The Minstrel\u0027s Ballad: Hydaelyn\u0027s Call"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Platinum Sack"
+      }
+    ],
+    "84": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "85": [
+      {
+        "category": "FATE",
+        "label": "Nesvaaz - Radz-at-Han - 3 Daivadipa\u0027s Beads (FATE \u0022Devout Pilgrims vs. Daivadipa\u0022 - Thavnair)"
+      }
+    ],
+    "86": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Minstrel\u0027s Ballad: Endsinger\u0027s Aria"
+      }
+    ],
+    "87": [
+      {
+        "category": "PvP",
+        "label": "1,000 \u30C8\u30ED\u30D5\u30A3\u30FC\u30AF\u30EA\u30B9\u30BF\u30EB"
+      }
+    ],
+    "88": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Leatherworker - Storm\u0027s Crown (Extreme)"
+      }
+    ],
+    "89": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "90": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Weaver - Mount Ordeals (Extreme)"
+      }
+    ],
+    "91": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Gold Sack"
+      }
+    ],
+    "92": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Voidcast Dais (Extreme)"
+      }
+    ],
+    "93": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "94": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Abyssal Fracture (Extreme)"
+      }
+    ],
+    "95": [
+      {
+        "category": "Quest",
+        "label": "\u5927\u7E41\u76DB\u306E\u8F2A\u3088\u3001\u6C38\u9060\u306B"
+      }
+    ],
+    "96": [
+      {
+        "category": "FATE",
+        "label": "Mitepe - Shaaloani - 450 Bicolor Gemstones (Rank 4)"
+      }
+    ],
+    "97": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Goldsmith - Worqor Lar Dor (Extreme)"
+      }
+    ],
+    "98": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Everkeep (Extreme)"
+      }
+    ],
+    "99": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja - Tuliyollal - 640 Sacks of Nuts"
+      }
+    ],
+    "100": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Minstrel\u0027s Ballad: Sphene\u0027s Burden"
+      }
+    ],
+    "101": [
+      {
+        "category": "Event",
+        "label": "\u661F\u8292\u796D\u3068\u5C0F\u3055\u306A\u5F93\u8005\u305F\u3061"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "102": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Recollection (Extreme)"
+      }
+    ],
+    "103": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Minstrel\u0027s Ballad: Necron\u0027s Embrace"
+      }
+    ],
+    "104": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Gold/Platinum Sack"
+      }
+    ],
+    "105": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - Hell on Rails (Extreme)"
+      }
+    ],
+    "106": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Oizys"
+      }
+    ],
+    "107": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Armorer - The Unmaking (Extreme)"
+      }
+    ],
+    "108": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 \u9B54\u306E\u8B77\u7B26"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2409 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Quest",
+        "label": "\u5FF5\u9858\u306E\u30DE\u30A4\u30C1\u30E7\u30B3\u30DC\uFF08\u4E0D\u6EC5\u968A\uFF09"
+      },
+      {
+        "category": "Quest",
+        "label": "\u5FF5\u9858\u306E\u30DE\u30A4\u30C1\u30E7\u30B3\u30DC\uFF08\u9ED2\u6E26\u56E3\uFF09"
+      },
+      {
+        "category": "Quest",
+        "label": "\u5FF5\u9858\u306E\u30DE\u30A4\u30C1\u30E7\u30B3\u30DC\uFF08\u53CC\u86C7\u515A\uFF09"
+      }
+    ],
+    "4": [
+      {
+        "category": "Other",
+        "label": "At level 30 or above, speak with the Wandering Minstrel in Eastern La Noscea (Final Fantasy XIV 1.0)"
+      }
+    ],
+    "5": [
+      {
+        "category": "Other",
+        "label": "Legacy Campaign"
+      }
+    ],
+    "6": [
+      {
+        "category": "Quest",
+        "label": "\u7A76\u6975\u5E7B\u60F3\u30A2\u30EB\u30C6\u30DE\u30A6\u30A7\u30DD\u30F3"
+      }
+    ],
+    "8": [
+      {
+        "category": "Premium",
+        "label": "A Realm Reborn Collector\u0027s Edition"
+      }
+    ],
+    "9": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 6 Achievement Certificates"
+      }
+    ],
+    "15": [
+      {
+        "category": "Quest",
+        "label": "\u6211\u304C\u552F\u4E00\u3064\u306E\u671B\u307F"
+      }
+    ],
+    "18": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 6 Achievement Certificates"
+      }
+    ],
+    "19": [
+      {
+        "category": "Allied Society",
+        "label": "Amalj\u0027aa Vendor - Ring of Ash (Southern Thanalan) - 120,000 Gil (Rank 4)"
+      }
+    ],
+    "20": [
+      {
+        "category": "Allied Society",
+        "label": "Sylphic Vendor - Little Solace (East Shroud) - 120,000 Gil (Rank 4)"
+      }
+    ],
+    "21": [
+      {
+        "category": "Achievement",
+        "label": "\u6211\u3089\u304CMIP"
+      }
+    ],
+    "22": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A4\u30D5\u30EA\u30FC\u30C8\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30AC\u30EB\u30FC\u30C0\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BF\u30A4\u30BF\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "25": [
+      {
+        "category": "Premium",
+        "label": "A Realm Reborn Collector\u0027s Edition"
+      }
+    ],
+    "26": [
+      {
+        "category": "Allied Society",
+        "label": "Sahagin Vendor - Novv\u0027s Nursery (Western La Noscea) - 120,000 Gil (Rank 4)"
+      }
+    ],
+    "27": [
+      {
+        "category": "Allied Society",
+        "label": "Kobold Vendor - 789th Order Dig (Outer La Noscea) - 120,000 Gil (Rank 4)"
+      }
+    ],
+    "28": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A4\u30D5\u30EA\u30FC\u30C8\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "29": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30AC\u30EB\u30FC\u30C0\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "30": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BF\u30A4\u30BF\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "31": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30EA\u30F4\u30A1\u30A4\u30A2\u30B5\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "32": [
+      {
+        "category": "Achievement",
+        "label": "\u5805\u56FA\u306A\u308B\u30CA\u30A4\u30C8"
+      }
+    ],
+    "33": [
+      {
+        "category": "Achievement",
+        "label": "\u5F37\u56FA\u306A\u308B\u6226\u58EB"
+      }
+    ],
+    "34": [
+      {
+        "category": "Premium",
+        "label": "Recruit a Friend Campaign reward"
+      }
+    ],
+    "35": [
+      {
+        "category": "Allied Society",
+        "label": "Ixali Vendor - Ehcatl (North Shroud) - 120,000 Gil (Rank 7)"
+      }
+    ],
+    "36": [
+      {
+        "category": "Achievement",
+        "label": "\u6D77\u90FD\u3078\u306E\u51F1\u65CB\uFF1A\u30E9\u30F3\u30AF4"
+      }
+    ],
+    "37": [
+      {
+        "category": "Achievement",
+        "label": "\u68EE\u90FD\u3078\u306E\u51F1\u65CB\uFF1A\u30E9\u30F3\u30AF4"
+      }
+    ],
+    "38": [
+      {
+        "category": "Achievement",
+        "label": "\u7802\u90FD\u3078\u306E\u51F1\u65CB\uFF1A\u30E9\u30F3\u30AF4"
+      }
+    ],
+    "40": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30E9\u30E0\u30A6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "41": [
+      {
+        "category": "Premium",
+        "label": "Ceremony of Eternal Bonding (Gold/Platinum)"
+      }
+    ],
+    "42": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "43": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B7\u30F4\u30A1\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "44": [
+      {
+        "category": "Achievement",
+        "label": "\u3055\u3089\u306B\u611F\u9298\u3092\u4E0E\u3048\u3057\u8005\uFF1A\u30E9\u30F3\u30AF2"
+      }
+    ],
+    "45": [
+      {
+        "category": "Quest",
+        "label": "\u84BC\u5929\u306E\u9A0E\u58EB"
+      }
+    ],
+    "46": [
+      {
+        "category": "Gold Saucer",
+        "label": "200,000 MGP"
+      }
+    ],
+    "47": [
+      {
+        "category": "Quest",
+        "label": "\u9E92\u9E9F\u3001\u73FE\u4E16\u306B\u964D\u308A\u7ACB\u305F\u3093"
+      }
+    ],
+    "48": [
+      {
+        "category": "Achievement",
+        "label": "\u82F1\u96C4\u306E\u51F1\u65CB"
+      }
+    ],
+    "49": [
+      {
+        "category": "Gold Saucer",
+        "label": "1,000,000 MGP"
+      }
+    ],
+    "50": [
+      {
+        "category": "Quest",
+        "label": "\u7FFC\u3001\u5E83\u3052\u3066"
+      }
+    ],
+    "52": [
+      {
+        "category": "Premium",
+        "label": "Calamity Salvager - 8 Gold Chocobo Feathers (Recruit a Friend Campaign)"
+      }
+    ],
+    "53": [
+      {
+        "category": "Allied Society",
+        "label": "Luna Vanu - Ok\u0027 Gundu Nakki (The Sea of Clouds) - 200,000 Gil (Rank 7)"
+      }
+    ],
+    "54": [
+      {
+        "category": "Premium",
+        "label": "Heavensward Collector\u0027s Edition"
+      }
+    ],
+    "55": [
+      {
+        "category": "Quest",
+        "label": "\u90AA\u7ADC\u72E9\u308A"
+      }
+    ],
+    "56": [
+      {
+        "category": "Achievement",
+        "label": "\u6BC5\u7136\u305F\u308B\u6697\u9ED2\u9A0E\u58EB"
+      }
+    ],
+    "58": [
+      {
+        "category": "Raid",
+        "label": "\u6A5F\u5DE5\u57CE\u30A2\u30EC\u30AD\u30B5\u30F3\u30C0\u30FC\u96F6\u5F0F\uFF1A\u8D77\u52D5\u7DE84"
+      }
+    ],
+    "59": [
+      {
+        "category": "Premium",
+        "label": "Calamity Salvager - 15 Gold Chocobo Feathers (Recruit a Friend Campaign)"
+      }
+    ],
+    "62": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "67": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 4,200 Skybuilders\u0027 Scrips"
+      }
+    ],
+    "68": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "69": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "70": [
+      {
+        "category": "Hunts",
+        "label": "Bertana - Idyllshire - 6 Clan Mark Logs"
+      }
+    ],
+    "71": [
+      {
+        "category": "Premium",
+        "label": "Fan Festival 2018-19"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "72": [
+      {
+        "category": "Allied Society",
+        "label": "Vath Stickpeddler - Loth ast Vath (The Dravanian Forelands) - 200,000 Gil (Rank 7)"
+      }
+    ],
+    "73": [
+      {
+        "category": "Voyages",
+        "label": "Spoils Collector - 1 Iron Voyage Spoil (Sea of Clouds Sector 24)"
+      }
+    ],
+    "74": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "75": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30D3\u30B9\u30DE\u30EB\u30AF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "76": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30E9\u30FC\u30F4\u30A1\u30CA\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "77": [
+      {
+        "category": "Trial",
+        "label": "\u84BC\u5929\u5E7B\u60F3 \u30CA\u30A4\u30C4\u30FB\u30AA\u30D6\u30FB\u30E9\u30A6\u30F3\u30C9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "78": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u9B54\u795E\u30BB\u30D5\u30A3\u30ED\u30C8\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "80": [
+      {
+        "category": "Achievement",
+        "label": "\u722A\u3092\u7814\u3050\u8005\uFF1A\u30E9\u30F3\u30AF4"
+      }
+    ],
+    "81": [
+      {
+        "category": "Premium",
+        "label": "In-Game Item Campaign"
+      }
+    ],
+    "82": [
+      {
+        "category": "Premium",
+        "label": "In-Game Item Campaign"
+      }
+    ],
+    "83": [
+      {
+        "category": "Achievement",
+        "label": "\u983C\u308C\u308B\u5148\u8F29\uFF1A\u30E9\u30F3\u30AF6"
+      }
+    ],
+    "84": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "86": [
+      {
+        "category": "Allied Society",
+        "label": "Mogmul Mogbelly - Bahrr Lehs (The Churning Mists) - 200,000 Gil (Rank 7)"
+      }
+    ],
+    "87": [
+      {
+        "category": "Event",
+        "label": "Yo-kai Watch Collaboration - Obtain 13 Yo-kai Minions"
+      }
+    ],
+    "90": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30CB\u30FC\u30BA\u30D8\u30C3\u30B0\u5F81\u7ADC\u6226"
+      }
+    ],
+    "91": [
+      {
+        "category": "Achievement",
+        "label": "\u30D5\u30A3\u30FC\u30EB\u30C9\u30FB\u30AA\u30D6\u30FB\u30B0\u30ED\u30FC\u30EA\u30FC\uFF1A\u30E9\u30F3\u30AF5"
+      }
+    ],
+    "92": [
+      {
+        "category": "Deep Dungeon",
+        "label": "E-Una-Kotor - Quarrymill (South Shroud) - 10 Gelmorran Potsherds"
+      }
+    ],
+    "93": [
+      {
+        "category": "Premium",
+        "label": "Calamity Salvager - 8 Gold Chocobo Feathers (Recruit a Friend Campaign)"
+      }
+    ],
+    "94": [
+      {
+        "category": "Event",
+        "label": "Yo-kai Watch Collaboration - Obtain 13 Yo-kai Weapons"
+      }
+    ],
+    "95": [
+      {
+        "category": "Achievement",
+        "label": "\u8F5F\u5929"
+      }
+    ],
+    "96": [
+      {
+        "category": "Achievement",
+        "label": "\u9280\u7259"
+      }
+    ],
+    "97": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "98": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u5973\u795E\u30BD\u30D5\u30A3\u30A2\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "99": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "100": [
+      {
+        "category": "Deep Dungeon",
+        "label": "The Palace of the Dead - Gold Sack"
+      }
+    ],
+    "101": [
+      {
+        "category": "Raid",
+        "label": "\u6A5F\u5DE5\u57CE\u30A2\u30EC\u30AD\u30B5\u30F3\u30C0\u30FC\u96F6\u5F0F\uFF1A\u5929\u52D5\u7DE84"
+      }
+    ],
+    "102": [
+      {
+        "category": "Achievement",
+        "label": "\u96F7\u525B"
+      }
+    ],
+    "104": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u9B3C\u795E\u30BA\u30EB\u30EF\u30FC\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "105": [
+      {
+        "category": "Quest",
+        "label": "\u9CF3\u51F0\u3001\u73FE\u4E16\u306B\u98DB\u6765\u305B\u308A"
+      }
+    ],
+    "106": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "108": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 3"
+      }
+    ],
+    "109": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 3"
+      }
+    ],
+    "110": [
+      {
+        "category": "Gold Saucer",
+        "label": "750,000 MGP"
+      }
+    ],
+    "111": [
+      {
+        "category": "Premium",
+        "label": "Stormblood Collector\u0027s Edition"
+      }
+    ],
+    "112": [
+      {
+        "category": "Premium",
+        "label": "Fly the Falcon Mount Campaign"
+      },
+      {
+        "category": "Event",
+        "label": "Moogle Treasure Trove Event"
+      }
+    ],
+    "113": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 4"
+      }
+    ],
+    "114": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 4"
+      }
+    ],
+    "115": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30E9\u30AF\u30B7\u30E5\u30DF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "116": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B9\u30B5\u30CE\u30AA\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "121": [
+      {
+        "category": "Dungeon",
+        "label": "\u7D05\u84EE\u6C7A\u6226 \u30A2\u30E9\u30DF\u30B4"
+      }
+    ],
+    "122": [
+      {
+        "category": "Achievement",
+        "label": "\u307F\u3093\u306A\u306E\u30CA\u30A4\u30C8\uFF1A\u30E9\u30F3\u30AF3"
+      }
+    ],
+    "123": [
+      {
+        "category": "Achievement",
+        "label": "\u307F\u3093\u306A\u306E\u6226\u58EB\uFF1A\u30E9\u30F3\u30AF3"
+      }
+    ],
+    "124": [
+      {
+        "category": "Achievement",
+        "label": "\u307F\u3093\u306A\u306E\u6697\u9ED2\u9A0E\u58EB\uFF1A\u30E9\u30F3\u30AF3"
+      }
+    ],
+    "125": [
+      {
+        "category": "Quest",
+        "label": "\u8A66\u7DF4\u306E\u30D0\u30EB\u30C0\u30E0\u8987\u9053"
+      }
+    ],
+    "126": [
+      {
+        "category": "Raid",
+        "label": "\u6B21\u5143\u306E\u72ED\u9593\u30AA\u30E1\u30AC\u96F6\u5F0F\uFF1A\u30C7\u30EB\u30BF\u7DE84"
+      }
+    ],
+    "127": [
+      {
+        "category": "Achievement",
+        "label": "\u4F1D\u8AAC\u30E2\u30D6\u30CF\u30F3\u30BF\u30FC"
+      }
+    ],
+    "130": [
+      {
+        "category": "FATE",
+        "label": "Eschina - Rhalgr\u0027s Reach - 12 Ixion Horns (FATE \u0022A Horse Outside\u0022 - The Lochs)"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "300 Faux Leaves"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe\u0027s Silver Certificate of Commendation"
+      }
+    ],
+    "133": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u795E\u9F8D\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "135": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "136": [
+      {
+        "category": "Allied Society",
+        "label": "Shikitahe - Tamamizu (The Ruby Sea) - 12 Kojin Sango (Rank 8)"
+      }
+    ],
+    "138": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "139": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "140": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Alchemist"
+      }
+    ],
+    "141": [
+      {
+        "category": "Achievement",
+        "label": "\u51F1\u65CB\u305B\u3057\u7FFC\uFF1A\u30E9\u30F3\u30AF3"
+      }
+    ],
+    "142": [
+      {
+        "category": "Gold Saucer",
+        "label": "750,000 MGP"
+      }
+    ],
+    "143": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "144": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u767D\u864E\u5F81\u9B42\u6226"
+      }
+    ],
+    "145": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 6 Achievement Certificates"
+      }
+    ],
+    "146": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (The Fringes) - 18 Ananta Dreamstaves (Rank 7)"
+      }
+    ],
+    "148": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (The Fringes) - 18 Ananta Dreamstaves (Rank 8)"
+      }
+    ],
+    "150": [
+      {
+        "category": "Eureka",
+        "label": "Anemos Lockbox"
+      }
+    ],
+    "151": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XV Collaboration"
+      }
+    ],
+    "152": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "153": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "154": [
+      {
+        "category": "Gold Saucer",
+        "label": "750,000 MGP"
+      }
+    ],
+    "156": [
+      {
+        "category": "Raid",
+        "label": "\u6B21\u5143\u306E\u72ED\u9593\u30AA\u30E1\u30AC\u96F6\u5F0F\uFF1A\u30B7\u30B0\u30DE\u7DE84"
+      }
+    ],
+    "158": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30C4\u30AF\u30E8\u30DF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "159": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Platinum Sack"
+      }
+    ],
+    "160": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "161": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30EA\u30AA\u30EC\u30A6\u30B9\u72E9\u731F\u6226"
+      }
+    ],
+    "162": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 7"
+      }
+    ],
+    "163": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 8"
+      }
+    ],
+    "164": [
+      {
+        "category": "Allied Society",
+        "label": "Gyosho - Dhoro Iloh (The Azim Steppe) - 20 Namazu Koban (Rank 8)"
+      }
+    ],
+    "166": [
+      {
+        "category": "Achievement",
+        "label": "\u771F\u306A\u308B\u82F1\u96C4\u306E\u8A3C"
+      }
+    ],
+    "167": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 3 - Level 15"
+      },
+      {
+        "category": "PvP",
+        "label": "5,000 Trophy Crystals"
+      }
+    ],
+    "168": [
+      {
+        "category": "Achievement",
+        "label": "\u5E38\u5728\u6226\u5834\uFF1A\u30E9\u30F3\u30AF5"
+      }
+    ],
+    "170": [
+      {
+        "category": "Premium",
+        "label": "Shadowbringers Collector\u0027s Edition"
+      }
+    ],
+    "171": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "172": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u6731\u96C0\u5F81\u9B42\u6226"
+      }
+    ],
+    "173": [
+      {
+        "category": "Raid",
+        "label": "\u6B21\u5143\u306E\u72ED\u9593\u30AA\u30E1\u30AC\u96F6\u5F0F\uFF1A\u30A2\u30EB\u30D5\u30A1\u7DE84"
+      }
+    ],
+    "174": [
+      {
+        "category": "PvP",
+        "label": "20,000 Wolf Marks"
+      }
+    ],
+    "175": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "176": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 11"
+      }
+    ],
+    "177": [
+      {
+        "category": "Premium",
+        "label": "In-Game Item Campaign"
+      },
+      {
+        "category": "Premium",
+        "label": "Twitch Campaign (2021)"
+      }
+    ],
+    "178": [
+      {
+        "category": "Eureka",
+        "label": "Happy Bunny Lockbox - Eureka Pyros"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Silver Coffer"
+      }
+    ],
+    "179": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 12"
+      }
+    ],
+    "180": [
+      {
+        "category": "Gold Saucer",
+        "label": "2,000,000 MGP"
+      }
+    ],
+    "181": [
+      {
+        "category": "Quest",
+        "label": "\u4E5D\u5C3E\u3001\u73FE\u4E16\u306B\u821E\u3044\u964D\u308A\u3093"
+      }
+    ],
+    "182": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u9752\u9F8D\u5F81\u9B42\u6226"
+      }
+    ],
+    "183": [
+      {
+        "category": "Achievement",
+        "label": "\u307F\u3093\u306A\u306E\u30AC\u30F3\u30D6\u30EC\u30A4\u30AB\u30FC\uFF1A\u30E9\u30F3\u30AF2"
+      }
+    ],
+    "184": [
+      {
+        "category": "Eureka",
+        "label": "Happy Bunny Lockbox - Eureka Hydatos"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "185": [
+      {
+        "category": "Achievement",
+        "label": "\u96A0\u585E\u306E\u7FFC"
+      }
+    ],
+    "186": [
+      {
+        "category": "Achievement",
+        "label": "\u30D0\u30EB\u30C7\u30B7\u30AA\u30F3\u30A2\u30FC\u30BB\u30CA\u30EB\u306E\u8987\u8005\uFF1A\u30E9\u30F3\u30AF1"
+      }
+    ],
+    "187": [
+      {
+        "category": "Achievement",
+        "label": "\u5341\u516D\u306E\u9053\u306B\u611B\u3055\u308C\u3057\u8005"
+      }
+    ],
+    "188": [
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u306E\u5712\u30A8\u30C7\u30F3\u96F6\u5F0F\uFF1A\u899A\u9192\u7DE84"
+      }
+    ],
+    "189": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30C6\u30A3\u30BF\u30FC\u30CB\u30A2\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "190": [
+      {
+        "category": "Achievement",
+        "label": "\u30CA\u30C3\u30C4\u30E2\u30D6\u30CF\u30F3\u30BF\u30FC"
+      }
+    ],
+    "191": [
+      {
+        "category": "FATE",
+        "label": "Fathard - Eulmore - 12 Formidable Cog (FATE \u0022A Finale Most Formidable\u0022 - Kholusia)"
+      }
+    ],
+    "192": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A4\u30CE\u30BB\u30F3\u30B9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "193": [
+      {
+        "category": "Crafting",
+        "label": "Crafted by Carpenter - The Dungeons of Lyhe Ghiah"
+      }
+    ],
+    "194": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "195": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "197": [
+      {
+        "category": "Achievement",
+        "label": "\u307F\u3093\u306A\u306E\u30AC\u30F3\u30D6\u30EC\u30A4\u30AB\u30FC\uFF1A\u30E9\u30F3\u30AF3"
+      }
+    ],
+    "200": [
+      {
+        "category": "Achievement",
+        "label": "\u8C6A\u5091\u306E\u9752\u9B54\u9053\u58EB"
+      }
+    ],
+    "201": [
+      {
+        "category": "Allied Society",
+        "label": "Jul Oul - Lydha Lran (Il Mheg) - 18 Fae Fancies (Rank 7)"
+      }
+    ],
+    "202": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 14"
+      }
+    ],
+    "203": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 15"
+      }
+    ],
+    "204": [
+      {
+        "category": "Achievement",
+        "label": "\u30AA\u30F3\u30B5\u30EB\u30FB\u30CF\u30AB\u30A4\u30EB\uFF1A\u30E9\u30F3\u30AF5"
+      }
+    ],
+    "205": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30CF\u30FC\u30C7\u30B9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "206": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "207": [
+      {
+        "category": "Hunts",
+        "label": "Xylle (The Crystarium) / Ilfroy (Eulmore) - 3,200 Sacks of Nuts"
+      }
+    ],
+    "208": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo of Fortune"
+      }
+    ],
+    "209": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 8,400 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Auxesia"
+      }
+    ],
+    "211": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 8,400 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Oizys"
+      }
+    ],
+    "212": [
+      {
+        "category": "Bozja",
+        "label": "Dalriada - Final Boss Chest"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "213": [
+      {
+        "category": "Bozja",
+        "label": "180 Bozjan Clusters"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze Coffer"
+      }
+    ],
+    "214": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "215": [
+      {
+        "category": "Allied Society",
+        "label": "Yuqurl Manl - Hopl\u0027s Stopple (The Rak\u0027tika Greatwood) - 18 Qitari Compliments (Rank 7)"
+      }
+    ],
+    "216": [
+      {
+        "category": "Achievement",
+        "label": "\u84BC\u5929\u8857\u306E\u5FA9\u8208\u738B"
+      }
+    ],
+    "217": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30EB\u30D3\u30FC\u30A6\u30A7\u30DD\u30F3\u7834\u58CA\u4F5C\u6226"
+      }
+    ],
+    "218": [
+      {
+        "category": "Achievement",
+        "label": "\u30AA\u30FC\u30B7\u30E3\u30F3\u30D5\u30A3\u30C3\u30B7\u30E3\u30FC\uFF1A\u30E9\u30F3\u30AF2"
+      }
+    ],
+    "219": [
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u306E\u5712\u30A8\u30C7\u30F3\u96F6\u5F0F\uFF1A\u5171\u9CF4\u7DE84"
+      }
+    ],
+    "220": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "222": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "223": [
+      {
+        "category": "Allied Society",
+        "label": "Mizutt - Watts\u0027s Anvil (Lakeland) - 18 Hammered Frogments (Rank 7)"
+      }
+    ],
+    "224": [
+      {
+        "category": "Bozja",
+        "label": "Southern Front Lockbox"
+      }
+    ],
+    "225": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 8,400 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Oizys"
+      }
+    ],
+    "226": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A6\u30A9\u30FC\u30EA\u30A2\u30FB\u30AA\u30D6\u30FB\u30E9\u30A4\u30C8\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "228": [
+      {
+        "category": "Event",
+        "label": "Yo-kai Watch Collaboration - Obtain 17 Yo-kai Weapons"
+      }
+    ],
+    "229": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 16"
+      }
+    ],
+    "230": [
+      {
+        "category": "Quest",
+        "label": "\u3042\u306A\u305F\u306E\u7FFC\u306B"
+      }
+    ],
+    "231": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 Faux Leaves"
+      }
+    ],
+    "232": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "233": [
+      {
+        "category": "Premium",
+        "label": "Digital Fan Festival (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "234": [
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u306E\u5712\u30A8\u30C7\u30F3\u96F6\u5F0F\uFF1A\u518D\u751F\u7DE84"
+      }
+    ],
+    "235": [
+      {
+        "category": "Achievement",
+        "label": "\u30B0\u30F3\u30D2\u30EB\u30C9\u30FB\u30C7\u30A3\u30EB\u30FC\u30D6\u30E9\u30E0\u3092\u5B8C\u5168\u5236\u8987\u305B\u3057\u8005\uFF1A\u30E9\u30F3\u30AF1"
+      }
+    ],
+    "236": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 8,400 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Auxesia"
+      }
+    ],
+    "237": [
+      {
+        "category": "Premium",
+        "label": "Endwalker Collector\u0027s Edition"
+      }
+    ],
+    "238": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A8\u30E1\u30E9\u30EB\u30C9\u30A6\u30A7\u30DD\u30F3\u7834\u58CA\u4F5C\u6226"
+      }
+    ],
+    "239": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 17"
+      }
+    ],
+    "240": [
+      {
+        "category": "Premium",
+        "label": "Butterfinger Promotion (NA Only)"
+      },
+      {
+        "category": "Premium",
+        "label": "Lawson Promotion (Japan Only)"
+      },
+      {
+        "category": "Premium",
+        "label": "Twitch Campaign (July 2024)"
+      }
+    ],
+    "241": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae - Final Boss Chests"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Silver Coffer"
+      }
+    ],
+    "242": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 8,400 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Auxesia"
+      }
+    ],
+    "243": [
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 30 F\u00EAte Tokens"
+      }
+    ],
+    "245": [
+      {
+        "category": "Quest",
+        "label": "\u6F06\u9ED2\u306E\u6A5F\u7ADC\u3001\u73FE\u4E16\u306B\u5486\u54EE\u3059"
+      }
+    ],
+    "246": [
+      {
+        "category": "Achievement",
+        "label": "\u30DC\u30BA\u30E4\u306E\u8A18\u9332\u54E1"
+      }
+    ],
+    "247": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "248": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 Faux Leaves"
+      }
+    ],
+    "249": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30C0\u30A4\u30E4\u30A6\u30A7\u30DD\u30F3\u6355\u7372\u4F5C\u6226"
+      }
+    ],
+    "250": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "252": [
+      {
+        "category": "Purchase",
+        "label": "Edelina - Mor Dhona - 50,000,000 Gil"
+      }
+    ],
+    "253": [
+      {
+        "category": "Purchase",
+        "label": "Tabeth - Eulmore - 25,000,000 Gil"
+      }
+    ],
+    "254": [
+      {
+        "category": "Quest",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\u3078\u306E\u8D08\u308A\u7269"
+      }
+    ],
+    "255": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "256": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "257": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "258": [
+      {
+        "category": "Island Sanctuary",
+        "label": "18,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "259": [
+      {
+        "category": "Island Sanctuary",
+        "label": "18,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "260": [
+      {
+        "category": "Island Sanctuary",
+        "label": "18,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "261": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BE\u30C7\u30A3\u30A2\u30FC\u30AF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "262": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30CF\u30A4\u30C7\u30EA\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "263": [
+      {
+        "category": "Quest",
+        "label": "\u6681\u6708\u306E\u30D5\u30A3\u30CA\u30FC\u30EC"
+      }
+    ],
+    "264": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Season 20"
+      }
+    ],
+    "265": [
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\u96F6\u5F0F\uFF1A\u8FBA\u7344\u7DE84"
+      }
+    ],
+    "266": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe\u0027s Gold Certificate of Commendation"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "267": [
+      {
+        "category": "Achievement",
+        "label": "\u30EC\u30B8\u30A7\u30F3\u30C9\u30E2\u30D6\u30CF\u30F3\u30BF\u30FC"
+      }
+    ],
+    "268": [
+      {
+        "category": "FATE",
+        "label": "Nesvaaz - Radz-at-Han - 12 Chi Bolts (FATE \u0022Omicron Recall: Killing Order\u0022 - Ultima Thule)"
+      }
+    ],
+    "269": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "273": [
+      {
+        "category": "FATE",
+        "label": "Edelina - Mor Dhona - 500 Bicolor Gemstone Vouchers"
+      }
+    ],
+    "274": [
+      {
+        "category": "Premium",
+        "label": "Lawson Promotion (Japan Only)"
+      },
+      {
+        "category": "Premium",
+        "label": "Gong Cha Promotion"
+      }
+    ],
+    "277": [
+      {
+        "category": "Island Sanctuary",
+        "label": "24,000 Seafarer\u0027s Cowries (Sanctuary Rank 10)"
+      }
+    ],
+    "279": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "280": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 2 - Level 25"
+      },
+      {
+        "category": "PvP",
+        "label": "5,000 Trophy Crystals"
+      }
+    ],
+    "281": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Nesvaaz - Radz-at-Han - 3 Resplendent Feathers (The Excitatron 6000 or The Shifting Gymnasion Agonon)"
+      }
+    ],
+    "282": [
+      {
+        "category": "Island Sanctuary",
+        "label": "50,000 Seafarer\u0027s Cowries (Sanctuary Rank 16)"
+      }
+    ],
+    "283": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja - Tuliyollal - 3,200 Sacks of Nuts"
+      }
+    ],
+    "284": [
+      {
+        "category": "Gold Saucer",
+        "label": "300,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u9855\u73FE\u3059\u308B\u6575"
+      }
+    ],
+    "285": [
+      {
+        "category": "Allied Society",
+        "label": "Coiningway - Hoper\u0027s Hold (Mare Lamentorum) - 18 Loporrit Carats (Rank 7)"
+      }
+    ],
+    "286": [
+      {
+        "category": "Island Sanctuary",
+        "label": "35,000 Seafarer\u0027s Cowries (Sanctuary Rank 12)"
+      }
+    ],
+    "287": [
+      {
+        "category": "Allied Society",
+        "label": "Ghanta - Svarna (Thavnair) - 18 Arkasodara Pana (Rank 7)"
+      }
+    ],
+    "288": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe\u0027s Gold Certificate of Commendation"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "290": [
+      {
+        "category": "Quest",
+        "label": "\u30DE\u30F3\u30C0\u30F4\u30A3\u30EB\u5BB6\u306E\u8B0E"
+      }
+    ],
+    "291": [
+      {
+        "category": "Hunts",
+        "label": "J\u0027lakshai (Old Sharlayan) / Wilmetta (Radz-at-Han) - 3,200 Sacks Of Nuts"
+      }
+    ],
+    "292": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Gold Sack"
+      }
+    ],
+    "293": [
+      {
+        "category": "Trial",
+        "label": "\u7D42\u6975\u306E\u6226\u3044"
+      }
+    ],
+    "294": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "297": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 4 - Level 25"
+      },
+      {
+        "category": "PvP",
+        "label": "5,000 Trophy Crystals"
+      }
+    ],
+    "298": [
+      {
+        "category": "Allied Society",
+        "label": "N-0598 - A-4 Research (Ultima Thule) - 18 Omicron Omnitokens (Rank 7)"
+      }
+    ],
+    "299": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe\u0027s Gold Certificate of Commendation"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "300": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "301": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "302": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "303": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30A2\u30CA\u30B6\u30FC\u30C0\u30F3\u30B8\u30E7\u30F3 \u7570\u805E\u30B7\u30E9\u30C7\u30A3\u30CF\u6C34\u9053"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 100 Sil\u0027dihn Silvers"
+      }
+    ],
+    "304": [
+      {
+        "category": "Achievement",
+        "label": "\u30B7\u30E9\u30C7\u30A3\u30CF\u6C34\u9053 \u63A2\u7D22\u8A18"
+      }
+    ],
+    "305": [
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\u96F6\u5F0F\uFF1A\u7149\u7344\u7DE84"
+      }
+    ],
+    "306": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30D0\u30EB\u30D0\u30EA\u30B7\u30A2\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "308": [
+      {
+        "category": "Achievement",
+        "label": "\u5D07\u9AD8\u306A\u308B\u82F1\u96C4\u306E\u8A3C"
+      }
+    ],
+    "310": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "311": [
+      {
+        "category": "Quest",
+        "label": "\u7D20\u6575\u306A\u30D2\u30C8\u306E\u8449\u3092\u7D21\u304E"
+      }
+    ],
+    "312": [
+      {
+        "category": "Gold Saucer",
+        "label": "4,000,000 MGP"
+      }
+    ],
+    "313": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Nesvaaz - Radz-at-Han - 3 Burning Horns (The Shifting Gymnasion Agonon - Gold Chests)"
+      }
+    ],
+    "314": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Nesvaaz - Radz-at-Han - 3 Bottles Of Exciting Tonic (The Excitatron 6000 - Gold Chests)"
+      }
+    ],
+    "315": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30EB\u30D3\u30AB\u30F3\u30C6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "316": [
+      {
+        "category": "Purchase",
+        "label": "Edelina - Mor Dhona - 50,000,000 Gil"
+      }
+    ],
+    "317": [
+      {
+        "category": "Purchase",
+        "label": "Edelina - Mor Dhona - 50,000,000 Gil"
+      }
+    ],
+    "318": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "319": [
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\u96F6\u5F0F\uFF1A\u5929\u7344\u7DE84"
+      }
+    ],
+    "320": [
+      {
+        "category": "Event",
+        "label": "The Rising (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "321": [
+      {
+        "category": "Achievement",
+        "label": "\u516D\u6839\u5C71 \u63A2\u7D22\u8A18"
+      }
+    ],
+    "322": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30A2\u30CA\u30B6\u30FC\u30C0\u30F3\u30B8\u30E7\u30F3 \u7570\u805E\u516D\u6839\u5C71"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 100 Shishu Coins"
+      }
+    ],
+    "323": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "324": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe\u0027s Gold Certificate of Commendation"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "325": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B4\u30EB\u30D9\u30FC\u30B6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "326": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XVI Collaboration"
+      }
+    ],
+    "327": [
+      {
+        "category": "Premium",
+        "label": "Dawntrail Collector\u0027s Edition"
+      }
+    ],
+    "328": [
+      {
+        "category": "Quest",
+        "label": "\u7121\u7AAE\u306E\u7FFC\u3001\u73FE\u4E16\u306B\u98DB\u7FD4\u305B\u3093"
+      }
+    ],
+    "329": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "330": [
+      {
+        "category": "Event",
+        "label": "410 MGF (Fall Guys Collaboration)"
+      }
+    ],
+    "331": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 6 - Level 25"
+      }
+    ],
+    "332": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BC\u30ED\u30E0\u30B9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "333": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe\u0027s Gold Certificate of Commendation"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "334": [
+      {
+        "category": "Achievement",
+        "label": "\u30A2\u30ED\u30A2\u30ED\u5CF6 \u63A2\u7D22\u8A18"
+      }
+    ],
+    "335": [
+      {
+        "category": "Island Sanctuary",
+        "label": "100,000 Seafarer\u0027s Cowries (Sanctuary Rank 20)"
+      }
+    ],
+    "336": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day \u0026 Hatching-tide (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "337": [
+      {
+        "category": "Premium",
+        "label": "Twitch Campaign (August 2026)"
+      }
+    ],
+    "338": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30A2\u30CA\u30B6\u30FC\u30C0\u30F3\u30B8\u30E7\u30F3 \u7570\u805E\u30A2\u30ED\u30A2\u30ED\u5CF6"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 100 Aloalo Coins"
+      }
+    ],
+    "339": [
+      {
+        "category": "Island Sanctuary",
+        "label": "Sanctuary Materiel Container"
+      }
+    ],
+    "340": [
+      {
+        "category": "Island Sanctuary",
+        "label": "200 Vegetal Vouchers"
+      },
+      {
+        "category": "Island Sanctuary",
+        "label": "Sanctuary Materiel Container"
+      }
+    ],
+    "342": [
+      {
+        "category": "FATE",
+        "label": "Edelina - Mor Dhona - 500 Turali Bicolor Gemstone Vouchers"
+      }
+    ],
+    "343": [
+      {
+        "category": "Purchase",
+        "label": "7,500,000 Gil"
+      }
+    ],
+    "344": [
+      {
+        "category": "Quest",
+        "label": "\u9EC4\u91D1\u306E\u30EC\u30AC\u30B7\u30FC"
+      }
+    ],
+    "345": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30F4\u30A1\u30EA\u30AC\u30EB\u30DE\u30F3\u30C0\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "346": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BE\u30E9\u30FC\u30B8\u30E3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "347": [
+      {
+        "category": "Achievement",
+        "label": "\u4E8C\u5341\u306E\u9053\u3092\u89E3\u3057\u8005"
+      }
+    ],
+    "348": [
+      {
+        "category": "FATE",
+        "label": "Uah\u0027shepya - Solution Nine - 12 Ttokrrone Scales (FATE \u0022The Serpentlord Seethes\u0022 - Shaaloani)"
+      }
+    ],
+    "349": [
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\u96F6\u5F0F\uFF1A\u30E9\u30A4\u30C8\u30D8\u30D3\u30FC\u7D1A4"
+      }
+    ],
+    "350": [
+      {
+        "category": "Gathering",
+        "label": "Splendors Vendor - Solution Nine - 100 Mount Tokens (100,000 Orange Gatherer\u0027s Scrips)"
+      }
+    ],
+    "351": [
+      {
+        "category": "Achievement",
+        "label": "\u30B4\u30FC\u30EB\u30C7\u30F3\u30E2\u30D6\u30CF\u30F3\u30BF\u30FC"
+      }
+    ],
+    "352": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Uah\u0027shepya - Solution Nine - 3 Twilight Gemstones (Cenote Ja Ja Gural or Vault Oneiron)"
+      }
+    ],
+    "353": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja - Tuliyollal - 3,200 Sacks of Nuts"
+      }
+    ],
+    "354": [
+      {
+        "category": "Premium",
+        "label": "Mountain Dew Promotion (NA Only)"
+      }
+    ],
+    "356": [
+      {
+        "category": "Gathering",
+        "label": "Splendors Vendor - Solution Nine - 100 Mount Tokens (100,000 Orange Gatherer\u0027s Scrips)"
+      }
+    ],
+    "357": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "358": [
+      {
+        "category": "Allied Society",
+        "label": "Pavli - Dock Poga (Kozama\u0027uka) - 18 Pelu Pelplumes (Rank 5)"
+      }
+    ],
+    "359": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "360": [
+      {
+        "category": "Chaotic Raid",
+        "label": "Uah\u0027shepya - Solution Nine - 99 Clouddark Demimateria I"
+      },
+      {
+        "category": "Chaotic Raid",
+        "label": "\u6EC5\u6697\u95C7\u306E\u96F2\u6FC0\u95D8\u6226"
+      }
+    ],
+    "361": [
+      {
+        "category": "Chaotic Raid",
+        "label": "Uah\u0027shepya - Solution Nine - 75 Clouddark Demimateria II"
+      },
+      {
+        "category": "Chaotic Raid",
+        "label": "\u6EC5\u6697\u95C7\u306E\u96F2\u6FC0\u95D8\u6226"
+      }
+    ],
+    "362": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "363": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A8\u30BF\u30FC\u30CA\u30EB\u30AF\u30A4\u30FC\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "364": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Sinus Ardonum"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mech Pilot Reward - Sinus Ardonum"
+      }
+    ],
+    "365": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 \u30AF\u30ED\u306E\u8CDE\u72B6:\u91D1\u8CDE"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "367": [
+      {
+        "category": "Achievement",
+        "label": "\u95D8\u7363\u7DF4\u306E\u5165\u8CDE\u8005"
+      }
+    ],
+    "371": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Oizys"
+      }
+    ],
+    "372": [
+      {
+        "category": "Achievement",
+        "label": "\u529B\u306E\u5854\u3092\u5236\u8987\u305B\u3057\u8005\uFF1A\u30E9\u30F3\u30AF1"
+      }
+    ],
+    "373": [
+      {
+        "category": "Occult Crescent",
+        "label": "99 Chunks of Sanguinite"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "374": [
+      {
+        "category": "Premium",
+        "label": "Twitch Campaign (December 2024)"
+      }
+    ],
+    "379": [
+      {
+        "category": "Deep Dungeon",
+        "label": "99 First Light Relics"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Sack of First Light"
+      }
+    ],
+    "381": [
+      {
+        "category": "Allied Society",
+        "label": "Veerul Ja - Gok Golma (Yak T\u0027el) - 18 Mamool Ja Nanook (Rank 4)"
+      }
+    ],
+    "382": [
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\u96F6\u5F0F\uFF1A\u30AF\u30EB\u30FC\u30B6\u30FC\u7D1A4"
+      }
+    ],
+    "383": [
+      {
+        "category": "Occult Crescent",
+        "label": "5,000 Enlightenment Silver Pieces"
+      }
+    ],
+    "385": [
+      {
+        "category": "Achievement",
+        "label": "\u661F\u6E21\u308B\u63A2\u7D22\u738B"
+      }
+    ],
+    "386": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Phaenna"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mech Pilot Reward - Phaenna"
+      }
+    ],
+    "388": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "389": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BC\u30EC\u30CB\u30A2\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "390": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 8 - Level 25"
+      }
+    ],
+    "393": [
+      {
+        "category": "Allied Society",
+        "label": "Rarkorgor - Shelter (Urqopacha) - 18 Yok Huy Wards (Rank 7)"
+      }
+    ],
+    "394": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 10 - Level 25"
+      }
+    ],
+    "395": [
+      {
+        "category": "Deep Dungeon",
+        "label": "99 First Light Relics"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Sack of First Light"
+      }
+    ],
+    "396": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "397": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "398": [
+      {
+        "category": "Quest",
+        "label": "\u767D\u304D\u6765\u8A2A\u8005"
+      }
+    ],
+    "399": [
+      {
+        "category": "Trial",
+        "label": "Smithy - Tuliyollal - 99 Guardian Arkveld Certificates"
+      },
+      {
+        "category": "Trial",
+        "label": "\u8B77\u7ADC\u30A2\u30EB\u30B7\u30E5\u30D9\u30EB\u30C9\u72E9\u731F\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u8B77\u7ADC\u30A2\u30EB\u30B7\u30E5\u30D9\u30EB\u30C9\u72E9\u731F\u6226"
+      }
+    ],
+    "400": [
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30DC\u30EB\u30C8\u30FB\u30AA\u30CD\u30A4\u30ED\u30F3"
+      }
+    ],
+    "401": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mesouaidonque - 29,000 Cosmocredits"
+      }
+    ],
+    "402": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mesouaidonque - 60 Phaenna Token Booklets"
+      }
+    ],
+    "403": [
+      {
+        "category": "Achievement",
+        "label": "\u81F3\u9AD8\u306A\u308B\u82F1\u96C4\u306E\u8A3C"
+      }
+    ],
+    "407": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u6C38\u9060\u306E\u95C7\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "408": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Silver Sack"
+      }
+    ],
+    "409": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Auxesia"
+      }
+    ],
+    "411": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 \u5E7B\u306E\u8449"
+      }
+    ],
+    "412": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30A2\u30CA\u30B6\u30FC\u30C0\u30F3\u30B8\u30E7\u30F3 \u7570\u805E\u5546\u5BA2\u7269\u8A9E"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 100 Corvosi Manuscripts"
+      }
+    ],
+    "413": [
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\u96F6\u5F0F\uFF1A\u30D8\u30D3\u30FC\u7D1A4"
+      }
+    ],
+    "414": [
+      {
+        "category": "Event",
+        "label": "Moogle Treasure Trove Event"
+      }
+    ],
+    "415": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Oizys"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mech Pilot Reward - Oizys"
+      }
+    ],
+    "416": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mesouaidonque - 60 Oizys Token Booklets"
+      }
+    ],
+    "417": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2026)"
+      }
+    ],
+    "419": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2026)"
+      }
+    ],
+    "420": [
+      {
+        "category": "Quest",
+        "label": "\u767D\u304D\u970A\u7FFC\u3001\u73FE\u4E16\u306B\u9855\u73FE\u305B\u308A"
+      }
+    ],
+    "421": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "422": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B0\u30E9\u30B7\u30E3\u30E9\u30DC\u30E9\u30B9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "425": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "426": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "427": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 100 Pieces of Corvosi Brass"
+      }
+    ],
+    "428": [
+      {
+        "category": "Achievement",
+        "label": "\u30A6\u30A9\u30FC\u30B3\u30FC\u30FB\u30C1\u30FC\u30C6\uFF1A\u30E9\u30F3\u30AF5"
+      }
+    ],
+    "429": [
+      {
+        "category": "Quest",
+        "label": "\u3064\u308F\u3082\u306E\u3075\u305F\u308A"
+      }
+    ],
+    "430": [
+      {
+        "category": "Gold Saucer",
+        "label": "430 \u30DE\u30F3\u30C0\u30F4\u30A3\u30EB\u30FB\u30B4\u30FC\u30EB\u30C9\u30BD\u30FC\u30B5\u30FC\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "432": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 12 - Level 25"
+      }
+    ],
+    "434": [
+      {
+        "category": "Quest",
+        "label": "\u4EBA\u3068\u7363\u304C\u7D50\u3076\u7D46"
+      }
+    ],
+    "435": [
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Pot/Bunny Coffer"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "436": [
+      {
+        "category": "Achievement",
+        "label": "Kornago Merchant - Bentbranch Meadows (Requires Achievement \u0022A Beast in the Hand V\u0022)"
+      }
+    ],
+    "437": [
+      {
+        "category": "Occult Crescent",
+        "label": "500 \u9B54\u306E\u8B77\u7B26"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "The Forked Tower: Magic"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "The Forked Tower: Magic (Extreme)"
+      }
+    ],
+    "438": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "\u60D1\u661F\u30A2\u30A6\u30AF\u30BB\u30B7\u30A2\u306E\u300C\u30B3\u30B9\u30E2\u30D5\u30A9\u30FC\u30C1\u30E5\u30F3\u300D\u306B\u3066\u5165\u624B"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mech Pilot Reward - Auxesia"
+      }
+    ],
+    "440": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "60 \u60D1\u661F\u30A2\u30A6\u30AF\u30BB\u30B7\u30A2\u63A2\u7D22\u8A08\u753B\u306E\u8A3C\u66F8"
+      }
+    ],
+    "444": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A8\u30CC\u30AA\u30FC\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "445": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "446": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ]
+  }
+}

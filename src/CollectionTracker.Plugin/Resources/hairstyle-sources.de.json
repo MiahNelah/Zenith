@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "sets": {
+    "66": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      },
+      {
+        "category": "Bozja",
+        "label": "Technischer Offizier - Zadnor - 5 Bozja-Goldm\u00FCnzen und 30 Bozja-Platinm\u00FCnzen"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Silberne Schatztruhe"
+      }
+    ],
+    "67": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "72": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silberne/Goldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "79": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silberne/Goldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "227": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "228": [
+      {
+        "category": "Premium",
+        "label": "Zeremonie des Ewigen Bundes"
+      }
+    ],
+    "230": [
+      {
+        "category": "Gold Saucer",
+        "label": "50.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Das Kloster von Orbonne"
+      }
+    ],
+    "231": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XV Collaboration"
+      }
+    ],
+    "239": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (Jan 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "243": [
+      {
+        "category": "Gold Saucer",
+        "label": "8.000 MGP"
+      }
+    ],
+    "267": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      }
+    ],
+    "268": [
+      {
+        "category": "PvP",
+        "label": "18.000 Wolfsmarken"
+      }
+    ],
+    "280": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Saphirsilberne/Smaragdgoldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "281": [
+      {
+        "category": "Bozja",
+        "label": "150 Bozja-Polykristalle"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Silberne Schatztruhe"
+      }
+    ],
+    "286": [
+      {
+        "category": "Gold Saucer",
+        "label": "14 MGP"
+      }
+    ],
+    "287": [
+      {
+        "category": "Gold Saucer",
+        "label": "9.600 MGP"
+      }
+    ],
+    "290": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "302": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Palast der Toten - Gefundener Schatz I, II und III"
+      }
+    ],
+    "303": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XIII Collaboration"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "321": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "322": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "337": [
+      {
+        "category": "Gold Saucer",
+        "label": "5.000 MGP"
+      }
+    ],
+    "338": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "397": [
+      {
+        "category": "Eureka",
+        "label": "Eureka Pyros: Gl\u00FCckshasen Schatztruhe"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene Schatztruhe"
+      }
+    ],
+    "398": [
+      {
+        "category": "PvP",
+        "label": "18.000 Wolfsmarken"
+      }
+    ],
+    "399": [
+      {
+        "category": "Other",
+        "label": "Community Event Belohnung"
+      }
+    ],
+    "413": [
+      {
+        "category": "Gold Saucer",
+        "label": "30.000 MGP"
+      }
+    ],
+    "419": [
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Silberne Schatztruhe"
+      }
+    ],
+    "420": [
+      {
+        "category": "Raid",
+        "label": "Der Turm, Paradigmenbrecher"
+      }
+    ],
+    "421": [
+      {
+        "category": "Raid",
+        "label": "Der Turm, Paradigmenbrecher"
+      }
+    ],
+    "435": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "441": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "442": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "447": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "448": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "460": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 6 Rokkon-Reliquien"
+      }
+    ],
+    "476": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 6 Aloalo-Reliquien"
+      }
+    ],
+    "483": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Vergilbte Br\u0027aaxleder-Schatzkarte"
+      }
+    ],
+    "485": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      }
+    ],
+    "486": [
+      {
+        "category": "Chaotic Raid",
+        "label": "49 Nichtsk\u00F6niginnen-Demimateria"
+      },
+      {
+        "category": "Chaotic Raid",
+        "label": "Die Wolke der Dunkelheit (chaotisch)"
+      }
+    ],
+    "487": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "488": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "489": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "538": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "539": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 Blutsteine"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "Silberne Schatztruhe"
+      }
+    ],
+    "550": [
+      {
+        "category": "Deep Dungeon",
+        "label": "99 Phiolen Strahlender Essenz"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Bronzenes/Silbernes/Goldenes Kleinod"
+      }
+    ],
+    "551": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "552": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "573": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "574": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "575": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "576": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "20 Corvos-Messingm\u00FCnzen"
+      }
+    ],
+    "637": [
+      {
+        "category": "Beastmaster",
+        "label": "500 matte Bestienkerne"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Crucible of the Unbroken - Apex/Legendary"
+      }
+    ],
+    "638": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 Talismane der Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7409 @@
+{
+  "version": 1,
+  "sets": {
+    "45094": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2010 \u0026 2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45095": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45102": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45103": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45104": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45105": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45106": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45107": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45108": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45109": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45110": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45111": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45112": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45113": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45114": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45115": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45116": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45117": [
+      {
+        "category": "Achievement",
+        "label": "Aelina - Mor Dhona - 1 coupon pour \u00E9quipement anti-chaleur"
+      }
+    ],
+    "45118": [
+      {
+        "category": "Achievement",
+        "label": "Aelina - Mor Dhona - 1 coupon pour \u00E9quipement anti-chaleur"
+      }
+    ],
+    "45119": [
+      {
+        "category": "Quest",
+        "label": "La panoplie du parfait petit soldat"
+      }
+    ],
+    "45120": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45121": [
+      {
+        "category": "Event",
+        "label": "La Valention (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45122": [
+      {
+        "category": "Event",
+        "label": "La Valention (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45123": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45124": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45125": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45126": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45127": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45128": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45129": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45130": [
+      {
+        "category": "Gathering",
+        "label": "Recycler Requin frang\u00E9 et Barbe palpitante"
+      }
+    ],
+    "45131": [
+      {
+        "category": "Gathering",
+        "label": "Recycler Giga requin et M\u00E9galopoulpe"
+      }
+    ],
+    "45132": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 folioles irr\u00E9elles"
+      }
+    ],
+    "45133": [
+      {
+        "category": "Gathering",
+        "label": "Recycler Requin frang\u00E9 et Barbe palpitante"
+      }
+    ],
+    "45134": [
+      {
+        "category": "Gathering",
+        "label": "Recycler Giga requin et M\u00E9galopoulpe"
+      }
+    ],
+    "45135": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 folioles irr\u00E9elles"
+      }
+    ],
+    "45136": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 folioles irr\u00E9elles"
+      }
+    ],
+    "45137": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45138": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45139": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel (formule Argent)"
+      }
+    ],
+    "45140": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel (formule Or)"
+      }
+    ],
+    "45141": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel (formule Platine)"
+      }
+    ],
+    "45142": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel (formule Argent)"
+      }
+    ],
+    "45143": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel (formule Or)"
+      }
+    ],
+    "45144": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel (formule Platine)"
+      }
+    ],
+    "45145": [
+      {
+        "category": "Premium",
+        "label": "Fan Festival 2014"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45146": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45147": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45148": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Purchase",
+        "label": "Rianne - Ul\u0027dah - 36 000 gils"
+      }
+    ],
+    "45149": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Purchase",
+        "label": "Rianne - Ul\u0027dah - 36 000 gils"
+      }
+    ],
+    "45150": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45151": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45152": [
+      {
+        "category": "Gold Saucer",
+        "label": "4 000 PGS"
+      }
+    ],
+    "45153": [
+      {
+        "category": "Gold Saucer",
+        "label": "4 000 PGS"
+      }
+    ],
+    "45154": [
+      {
+        "category": "Gold Saucer",
+        "label": "4 000 PGS"
+      }
+    ],
+    "45155": [
+      {
+        "category": "Gold Saucer",
+        "label": "5 000 PGS"
+      }
+    ],
+    "45156": [
+      {
+        "category": "Purchase",
+        "label": "Goberin - Baie des V\u00EApres (Thanalan occidental) - 504 gils"
+      },
+      {
+        "category": "Purchase",
+        "label": "Tataroga - Mor Dhona - 504 gils"
+      }
+    ],
+    "45157": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense d\u0027anciennet\u00E9"
+      }
+    ],
+    "45158": [
+      {
+        "category": "Quest",
+        "label": "Boucler la boucle"
+      }
+    ],
+    "45159": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45160": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45161": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45162": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45163": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45164": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45165": [
+      {
+        "category": "FATE",
+        "label": "12 cornes de Regina coeurl"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "300 folioles irr\u00E9elles"
+      }
+    ],
+    "45166": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense d\u0027anciennet\u00E9"
+      }
+    ],
+    "45167": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45170": [
+      {
+        "category": "Gold Saucer",
+        "label": "240 000 PGS"
+      }
+    ],
+    "45171": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45172": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45173": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45174": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45175": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45176": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45177": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45178": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45179": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45180": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XI"
+      }
+    ],
+    "45181": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45182": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45183": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45184": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45185": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense d\u0027anciennet\u00E9"
+      }
+    ],
+    "45186": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45188": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45190": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45191": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45192": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45193": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45194": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45195": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45196": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45197": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45198": [
+      {
+        "category": "Premium",
+        "label": "Campagne promotionnelle en jeu"
+      }
+    ],
+    "45199": [
+      {
+        "category": "Premium",
+        "label": "Campagne promotionnelle en jeu"
+      }
+    ],
+    "45222": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 1 (solo)"
+      }
+    ],
+    "45223": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 1 (en \u00E9quipe)"
+      }
+    ],
+    "45224": [
+      {
+        "category": "Allied Society",
+        "label": "30 Pi\u00E8ces D\u0027os Blanc Vanu Vanu"
+      }
+    ],
+    "45225": [
+      {
+        "category": "Allied Society",
+        "label": "30 Gils De Cuivre Noir"
+      }
+    ],
+    "45226": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45227": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45228": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45229": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45230": [
+      {
+        "category": "Gold Saucer",
+        "label": "144 000 PGS"
+      }
+    ],
+    "45231": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45232": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45233": [
+      {
+        "category": "Premium",
+        "label": "Campagne promotionnelle en jeu"
+      }
+    ],
+    "45234": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45235": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45236": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45237": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45238": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45239": [
+      {
+        "category": "Premium",
+        "label": "Fan Festival 2016-17"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45240": [
+      {
+        "category": "Premium",
+        "label": "Fan Festival 2016-17"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45241": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45242": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45243": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45244": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45245": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45246": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 folioles irr\u00E9elles"
+      }
+    ],
+    "45247": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 2 (en \u00E9quipe)"
+      }
+    ],
+    "45248": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 2 (Solo)"
+      }
+    ],
+    "45249": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45250": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45251": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45252": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45253": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45254": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45255": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45256": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45257": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45258": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45259": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45260": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45261": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45262": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45263": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45264": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45265": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45266": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45267": [
+      {
+        "category": "Allied Society",
+        "label": "30 Pi\u00E8ces D\u0027os Blanc Vanu Vanu"
+      }
+    ],
+    "45268": [
+      {
+        "category": "Allied Society",
+        "label": "30 Gils De Cuivre Noir"
+      }
+    ],
+    "45269": [
+      {
+        "category": "Quest",
+        "label": "Loyaut\u00E9 domienne"
+      }
+    ],
+    "45270": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense d\u0027anciennet\u00E9"
+      }
+    ],
+    "45271": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45272": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45273": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45274": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45275": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45276": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45277": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45278": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45279": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45280": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45281": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45282": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45283": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45284": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45285": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45286": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45287": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45288": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45289": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 5"
+      }
+    ],
+    "45290": [
+      {
+        "category": "Allied Society",
+        "label": "30 Sango Kojin"
+      }
+    ],
+    "45291": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45292": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45293": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45294": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45297": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45298": [
+      {
+        "category": "Purchase",
+        "label": "Kasumi - Gold Saucer - 23 166 gils"
+      }
+    ],
+    "45299": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45300": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45301": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45302": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45303": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45304": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45305": [
+      {
+        "category": "PvP",
+        "label": "10 500 marques de loup"
+      }
+    ],
+    "45306": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 6"
+      }
+    ],
+    "45307": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45308": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45309": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45310": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 d\u0027Anemos"
+      }
+    ],
+    "45311": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 d\u0027Anemos"
+      }
+    ],
+    "45312": [
+      {
+        "category": "Trial",
+        "label": "Tenue de Rathalos \u2642 \u0026 14 \u00E9cailles Rathalos \u002B"
+      }
+    ],
+    "45313": [
+      {
+        "category": "Trial",
+        "label": "Tenue de Rathalos \u2640 \u0026 14 \u00E9cailles Rathalos \u002B"
+      }
+    ],
+    "45314": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45315": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45316": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45317": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45318": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45319": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45320": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 9"
+      }
+    ],
+    "45321": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 de Pagos"
+      }
+    ],
+    "45322": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 de Pagos"
+      }
+    ],
+    "45323": [
+      {
+        "category": "Trial",
+        "label": "28 \u00E9cailles Rathalos"
+      }
+    ],
+    "45324": [
+      {
+        "category": "Trial",
+        "label": "28 \u00E9cailles Rathalos"
+      }
+    ],
+    "45325": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45326": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45327": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45328": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45329": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45330": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 10"
+      }
+    ],
+    "45331": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45332": [
+      {
+        "category": "Quest",
+        "label": "Un requiem pour les h\u00E9ros"
+      }
+    ],
+    "45333": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45334": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45335": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45336": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "45337": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45338": [
+      {
+        "category": "Quest",
+        "label": "\u00C0 l\u0027assaut du fort"
+      }
+    ],
+    "45339": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 13"
+      }
+    ],
+    "45340": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison en \u00E9quipe (Mai-Juin 2019)"
+      }
+    ],
+    "45341": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45342": [
+      {
+        "category": "FATE",
+        "label": "Fathard - Eulmore - 12 cornes d\u0027Archaeotania"
+      }
+    ],
+    "45343": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45344": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45345": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45357": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "45358": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "45359": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "45360": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "45361": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "45362": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "45363": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "45364": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45365": [
+      {
+        "category": "Event",
+        "label": "La Valention (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45366": [
+      {
+        "category": "Event",
+        "label": "La Valention (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45367": [
+      {
+        "category": "Event",
+        "label": "La Valention (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45368": [
+      {
+        "category": "Event",
+        "label": "La Valention (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45369": [
+      {
+        "category": "Event",
+        "label": "La Valention (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45370": [
+      {
+        "category": "Event",
+        "label": "La Valention (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45371": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45372": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45373": [
+      {
+        "category": "Skybuilders",
+        "label": "4 200 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45374": [
+      {
+        "category": "Skybuilders",
+        "label": "4 200 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45375": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45376": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45377": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45378": [
+      {
+        "category": "Raid",
+        "label": "La r\u00E9plique de l\u0027usine d\u00E9saffect\u00E9e"
+      }
+    ],
+    "45379": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45380": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45381": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45382": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45383": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45384": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45385": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45386": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45387": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45388": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45389": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45390": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45391": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45392": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45393": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45394": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45395": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      }
+    ],
+    "45396": [
+      {
+        "category": "Skybuilders",
+        "label": "5 400 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45397": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45398": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45399": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45400": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45401": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45402": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45403": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45404": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      }
+    ],
+    "45405": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      }
+    ],
+    "45406": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45407": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45408": [
+      {
+        "category": "Skybuilders",
+        "label": "7 800 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45409": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45410": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45411": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45412": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45413": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45414": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45415": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45416": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45417": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45418": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45419": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45420": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45421": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45422": [
+      {
+        "category": "Skybuilders",
+        "label": "3 000 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "45423": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 18"
+      }
+    ],
+    "45424": [
+      {
+        "category": "PvP",
+        "label": "The Feast : Saison 19"
+      }
+    ],
+    "45425": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45426": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45427": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45428": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45429": [
+      {
+        "category": "Skybuilders",
+        "label": "50 coupons de feste"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "45430": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45431": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la transition (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45432": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (Jan 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45433": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45434": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45435": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45436": [
+      {
+        "category": "FATE",
+        "label": "Nesvaaz - Radz-at-Han - 10 orbes sacr\u00E9s de Daivadipa"
+      }
+    ],
+    "45437": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 1 du JcJ - Niveau 25"
+      },
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45438": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45439": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45440": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45441": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45442": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45443": [
+      {
+        "category": "Quest",
+        "label": "Un cadeau des Leveilleur"
+      }
+    ],
+    "45444": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45445": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45446": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45447": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45448": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45449": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45450": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45451": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45452": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45453": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45454": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45455": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45456": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45457": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45458": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45459": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45460": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45461": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45462": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45463": [
+      {
+        "category": "Quest",
+        "label": "Vers de nouvelles aventures"
+      }
+    ],
+    "45464": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45465": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45466": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45467": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "45479": [
+      {
+        "category": "Quest",
+        "label": "Bien profiter de ses cong\u00E9s"
+      }
+    ],
+    "45480": [
+      {
+        "category": "Quest",
+        "label": "Bien profiter de ses cong\u00E9s"
+      }
+    ],
+    "45481": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12 000 assignats insulaires azur"
+      }
+    ],
+    "45482": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12 000 assignats insulaires azur"
+      }
+    ],
+    "45483": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "72 reliques sildiennes"
+      }
+    ],
+    "45484": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (Oct 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45485": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45486": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45487": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45488": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45489": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45490": [
+      {
+        "category": "Event",
+        "label": "La Valention (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45491": [
+      {
+        "category": "Event",
+        "label": "La Valention (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45492": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45493": [
+      {
+        "category": "Quest",
+        "label": "Des invit\u00E9es venues de loin"
+      }
+    ],
+    "45494": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12 000 assignats insulaires azur"
+      }
+    ],
+    "45495": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12 000 assignats insulaires azur"
+      }
+    ],
+    "45496": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45497": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45498": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45499": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45500": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45501": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45502": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45503": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45504": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45505": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45506": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45507": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45508": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 3 du JcJ - Niveau 25"
+      },
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45509": [
+      {
+        "category": "Quest",
+        "label": "Arnaque, couture et boutique"
+      }
+    ],
+    "45510": [
+      {
+        "category": "Quest",
+        "label": "Arnaque, couture et boutique"
+      }
+    ],
+    "45511": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45512": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45513": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45514": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45515": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45516": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45517": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45518": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45519": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45520": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45521": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45522": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45523": [
+      {
+        "category": "Quest",
+        "label": "Petite balade entre amis"
+      }
+    ],
+    "45524": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12 000 assignats insulaires azur"
+      }
+    ],
+    "45525": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "45 reliques du mont Rokkon"
+      }
+    ],
+    "45526": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "45 reliques du mont Rokkon"
+      }
+    ],
+    "45527": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45528": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45529": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 5 du JcJ - Niveau 25"
+      },
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45530": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45531": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45532": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45533": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45534": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45535": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "45536": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XVI"
+      }
+    ],
+    "45537": [
+      {
+        "category": "Event",
+        "label": "1 640 CGS (Collaboration Fall Guys)"
+      }
+    ],
+    "45538": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45539": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45540": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45541": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45542": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12 000 assignats insulaires azur"
+      }
+    ],
+    "45543": [
+      {
+        "category": "Quest",
+        "label": "Un final flan-tastique\u00A0!"
+      }
+    ],
+    "45544": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "72 reliques de l\u0027\u00EEle d\u0027Aloalo"
+      }
+    ],
+    "45545": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45546": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45547": [
+      {
+        "category": "Quest",
+        "label": "L\u0027idole du Labyrinthos"
+      }
+    ],
+    "45559": [
+      {
+        "category": "FATE",
+        "label": "Uah\u0027shepya - Solution Neuf - 10 rouages de Mica le mu"
+      }
+    ],
+    "45560": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45561": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45562": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45563": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45564": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 7 du JcJ - Niveau 25"
+      }
+    ],
+    "45565": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45566": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45567": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "45568": [
+      {
+        "category": "Quest",
+        "label": "La ferveur de Zawpya"
+      }
+    ],
+    "45569": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45570": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45571": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45572": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45573": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45574": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45575": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45576": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "45590": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 folioles irr\u00E9elles"
+      }
+    ],
+    "47704": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 9 du JcJ - Niveau 25"
+      }
+    ],
+    "47705": [
+      {
+        "category": "Deep Dungeon",
+        "label": "50 fragments de substrat magique de l\u0027Aurore"
+      }
+    ],
+    "47706": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "47707": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "47708": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "47709": [
+      {
+        "category": "PvP",
+        "label": "7 500 cristaux-troph\u00E9es"
+      }
+    ],
+    "47710": [
+      {
+        "category": "PvP",
+        "label": "6 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "47711": [
+      {
+        "category": "PvP",
+        "label": "6 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "47712": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "47713": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "47714": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "47715": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "47718": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "30 000 cr\u00E9dits cosmiques"
+      }
+    ],
+    "47720": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Phaenna"
+      }
+    ],
+    "47722": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 14 \u00E9cailles Gardien"
+      }
+    ],
+    "47724": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 14 \u00E9cailles Gardien"
+      }
+    ],
+    "47725": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "47726": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "47727": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "48737": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "48738": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "48739": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "48740": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "48741": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "48742": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "48743": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "25 200 cr\u00E9dits cosmiques"
+      }
+    ],
+    "48744": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Sinus Ardorum"
+      }
+    ],
+    "48745": [
+      {
+        "category": "Occult Crescent",
+        "label": "5 000 pi\u00E8ces d\u0027argent des douze cit\u00E9s"
+      }
+    ],
+    "48746": [
+      {
+        "category": "Occult Crescent",
+        "label": "8 000 pi\u00E8ces d\u0027or des douze cit\u00E9s"
+      }
+    ],
+    "48747": [
+      {
+        "category": "Occult Crescent",
+        "label": "8 000 pi\u00E8ces d\u0027or des douze cit\u00E9s"
+      }
+    ],
+    "50467": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50468": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50469": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50470": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50471": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50472": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50473": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50474": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50475": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50476": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50477": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50478": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50479": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50480": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50481": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50482": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta / Roarich / Bango Zango - 194 Gil"
+      }
+    ],
+    "50483": [
+      {
+        "category": "Quest",
+        "label": "Mascarade au castrum"
+      }
+    ],
+    "50484": [
+      {
+        "category": "Quest",
+        "label": "Chasse aux papillons"
+      }
+    ],
+    "50486": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XIII"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50487": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XIII"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50488": [
+      {
+        "category": "Achievement",
+        "label": "Solide comme un rocher V"
+      }
+    ],
+    "50489": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50490": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50491": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50492": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50493": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50494": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50495": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50496": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50497": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50498": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50499": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50500": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50501": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50502": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50503": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50504": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50505": [
+      {
+        "category": "PvP",
+        "label": "14 000 marques de loup"
+      }
+    ],
+    "50506": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50507": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50508": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50509": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50510": [
+      {
+        "category": "Quest",
+        "label": "\u00C0 chacun son chemin"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour armure du preux"
+      }
+    ],
+    "50511": [
+      {
+        "category": "Quest",
+        "label": "Le v\u00E9ritable courage"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour tenue du temple"
+      }
+    ],
+    "50512": [
+      {
+        "category": "Quest",
+        "label": "Le Ma\u00EEtre de guerre"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour armure du combattant"
+      }
+    ],
+    "50513": [
+      {
+        "category": "Quest",
+        "label": "La fureur d\u0027un dragon"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour armure Drachen"
+      }
+    ],
+    "50514": [
+      {
+        "category": "Quest",
+        "label": "L\u0027hymne \u00E0 la vie"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour tenue du chantre"
+      }
+    ],
+    "50515": [
+      {
+        "category": "Quest",
+        "label": "Devoir de gu\u00E9rison"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour tenue du gu\u00E9risseur"
+      }
+    ],
+    "50516": [
+      {
+        "category": "Quest",
+        "label": "La voie de la magie noire"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour tenue du sorcier"
+      }
+    ],
+    "50517": [
+      {
+        "category": "Quest",
+        "label": "La fin ne justifie pas toujours les moyens"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour tenue du l\u0027adjurateur"
+      }
+    ],
+    "50518": [
+      {
+        "category": "Quest",
+        "label": "Le pass\u00E9 cach\u00E9 de Nym"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour tenue de l\u0027\u00E9rudit"
+      }
+    ],
+    "50519": [
+      {
+        "category": "Quest",
+        "label": "\u00C9couter son c\u0153ur"
+      },
+      {
+        "category": "Crafting",
+        "label": "Kakalan - Mor Dhona - \u00C9quipement de job \u002B 7 \u00E9l\u00E9ments pour tenue de ninja"
+      }
+    ],
+    "50520": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "\u00C0 chacun son chemin"
+      }
+    ],
+    "50521": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "Le Ma\u00EEtre de guerre"
+      }
+    ],
+    "50522": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "Le v\u00E9ritable courage"
+      }
+    ],
+    "50523": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "La fureur d\u0027un dragon"
+      }
+    ],
+    "50524": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "L\u0027hymne \u00E0 la vie"
+      }
+    ],
+    "50525": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "Devoir de gu\u00E9rison"
+      }
+    ],
+    "50526": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "La voie de la magie noire"
+      }
+    ],
+    "50527": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "La fin ne justifie pas toujours les moyens"
+      }
+    ],
+    "50528": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "Le pass\u00E9 cach\u00E9 de Nym"
+      }
+    ],
+    "50529": [
+      {
+        "category": "Dungeon",
+        "label": "Kakalan - Mor Dhona - 5 \u00E9l\u00E9ments d\u0027armure archa\u00EFque (un de chaque)"
+      },
+      {
+        "category": "Quest",
+        "label": "\u00C9couter son c\u0153ur"
+      }
+    ],
+    "50530": [
+      {
+        "category": "Quest",
+        "label": "Un vrai paladin"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50531": [
+      {
+        "category": "Quest",
+        "label": "Plus rien ne sera comme avant"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50532": [
+      {
+        "category": "Quest",
+        "label": "Jusqu\u0027au bout de ses r\u00EAves"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50533": [
+      {
+        "category": "Quest",
+        "label": "Le sang du dragon"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50534": [
+      {
+        "category": "Quest",
+        "label": "Le voyage en septentrion"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50535": [
+      {
+        "category": "Quest",
+        "label": "Soigner le monde"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50536": [
+      {
+        "category": "Quest",
+        "label": "Un mariage explosif"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50537": [
+      {
+        "category": "Quest",
+        "label": "Du brasier na\u00EEt la paix"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50538": [
+      {
+        "category": "Quest",
+        "label": "\u00C9radication \u00E9rudite"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50539": [
+      {
+        "category": "Quest",
+        "label": "Unis pour Inokuni"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50540": [
+      {
+        "category": "Quest",
+        "label": "Le triomphe de la flamme"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50541": [
+      {
+        "category": "Quest",
+        "label": "Une belle d\u00E9\u00ADmon\u00ADstra\u00ADtion d\u0027all\u00E9geance"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50542": [
+      {
+        "category": "Quest",
+        "label": "Pr\u00E9destination"
+      },
+      {
+        "category": "Hunts",
+        "label": "Yolaine - Ishgard - 450 insignes Centurio"
+      }
+    ],
+    "50543": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50544": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50545": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50546": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50547": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50548": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50549": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50550": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50551": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50552": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50553": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50554": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50555": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50556": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50557": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - Armure de job \u002B 250 Cristaux instables"
+      }
+    ],
+    "50558": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50559": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50560": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50561": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50562": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50563": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50564": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50565": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50566": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50567": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50568": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50569": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50570": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50571": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50572": [
+      {
+        "category": "Eureka",
+        "label": "Gerolt - Eur\u00EAka Anemos - 3 000 Cristaux instables \u002B 750 Cristaux Anemos"
+      }
+    ],
+    "50573": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50574": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50575": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50576": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50577": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50578": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50579": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50580": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50581": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50582": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50583": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50584": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50585": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50586": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50587": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50588": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50589": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 19 Totems du grand g\u00E9n\u00E9ral des arm\u00E9es imp\u00E9riales"
+      }
+    ],
+    "50590": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50591": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50592": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50593": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50594": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50595": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50596": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50597": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50598": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50599": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50600": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50601": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50602": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50603": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50604": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50605": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50606": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50607": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50608": [
+      {
+        "category": "Purchase",
+        "label": "Varsarudh - Vieille Sharlayan (N\u00E9cessite la qu\u00EAte \u0022Le poids des espoirs\u0022)"
+      }
+    ],
+    "50609": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50610": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50611": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50612": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50613": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50614": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50615": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50616": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50617": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50618": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50619": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50620": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50621": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50622": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50623": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50624": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50625": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50626": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50627": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50628": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50629": [
+      {
+        "category": "Purchase",
+        "label": "Mewazunte - Tuliyollal (N\u00E9cessite la qu\u00EAte \u0022\u00C0 la poursuite de Sphene\u0022)"
+      }
+    ],
+    "50630": [
+      {
+        "category": "Quest",
+        "label": "Combat d\u0027id\u00E9es et combat de coqs"
+      }
+    ],
+    "50631": [
+      {
+        "category": "Quest",
+        "label": "Le mime martial"
+      },
+      {
+        "category": "Hunts",
+        "label": "1 600 insignes alli\u00E9s (seulement pour les accessoires)"
+      }
+    ],
+    "50632": [
+      {
+        "category": "Quest",
+        "label": "Martyn d\u00E9fend son honneur"
+      },
+      {
+        "category": "Hunts",
+        "label": "1 600 insignes alli\u00E9s (seulement pour les accessoires)"
+      }
+    ],
+    "50633": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50634": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50635": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50636": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50637": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50638": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50639": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50640": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50641": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50642": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50643": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50644": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50645": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50646": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50647": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50648": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50649": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50650": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50651": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50652": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50653": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50654": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50655": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50656": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50657": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50658": [
+      {
+        "category": "PvP",
+        "label": "3 500 marques de loup"
+      }
+    ],
+    "50659": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50660": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50661": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50662": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50663": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50664": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50665": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50666": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Crafting",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 179 Assignats mauve d\u0027artisan"
+      }
+    ],
+    "50667": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Gathering",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 204 Assignats mauve de r\u00E9colteur"
+      }
+    ],
+    "50668": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Gathering",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 204 Assignats mauve de r\u00E9colteur"
+      }
+    ],
+    "50669": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      },
+      {
+        "category": "Gathering",
+        "label": "Commise de Rowena - Cit\u00E9s-\u00E9tats d\u0027ARR - 204 Assignats mauve de r\u00E9colteur"
+      }
+    ],
+    "50670": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50671": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50672": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50673": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50674": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50675": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50676": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50677": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50678": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50679": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50680": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50681": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50682": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50683": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50684": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50685": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50686": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50687": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50688": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50689": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50690": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50691": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50692": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50693": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50694": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50695": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50696": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50697": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50698": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50699": [
+      {
+        "category": "Crafting",
+        "label": "525 assignats mauves d\u0027artisan"
+      }
+    ],
+    "50700": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50701": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50702": [
+      {
+        "category": "Gathering",
+        "label": "475 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "50703": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50704": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50705": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50706": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50707": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50708": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50709": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50710": [
+      {
+        "category": "Crafting",
+        "label": "700 assignats orange d\u0027artisan"
+      }
+    ],
+    "50711": [
+      {
+        "category": "Gathering",
+        "label": "700 assignats orange de r\u00E9colteur"
+      }
+    ],
+    "50712": [
+      {
+        "category": "Gathering",
+        "label": "700 assignats orange de r\u00E9colteur"
+      }
+    ],
+    "50713": [
+      {
+        "category": "Gathering",
+        "label": "700 assignats orange de r\u00E9colteur"
+      }
+    ],
+    "50714": [
+      {
+        "category": "Event",
+        "label": "La Valention (2026)"
+      }
+    ],
+    "50715": [
+      {
+        "category": "Event",
+        "label": "La Valention (2026)"
+      }
+    ],
+    "50716": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un artisan"
+      }
+    ],
+    "50717": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50718": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50719": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50720": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50721": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50722": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "50723": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "42 reliques corvosiennes"
+      }
+    ],
+    "50724": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "42 reliques corvosiennes"
+      }
+    ],
+    "50725": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Oizys"
+      }
+    ],
+    "50726": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "30 000 cr\u00E9dits cosmiques"
+      }
+    ],
+    "50822": [
+      {
+        "category": "PvP",
+        "label": "14 Cristaux-insignes"
+      }
+    ],
+    "50823": [
+      {
+        "category": "PvP",
+        "label": "4 Cristaux-insignes"
+      }
+    ],
+    "51327": [
+      {
+        "category": "Dungeon",
+        "label": "Sastasha"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hypog\u00E9e de Tam-Tara"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Mines de Clochecuivre"
+      }
+    ],
+    "51328": [
+      {
+        "category": "Dungeon",
+        "label": "Sastasha"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hypog\u00E9e de Tam-Tara"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Mines de Clochecuivre"
+      }
+    ],
+    "51329": [
+      {
+        "category": "Dungeon",
+        "label": "Le Bivouac de Brayflox"
+      }
+    ],
+    "51330": [
+      {
+        "category": "Dungeon",
+        "label": "Le Bivouac de Brayflox"
+      }
+    ],
+    "51331": [
+      {
+        "category": "Dungeon",
+        "label": "Le Bivouac de Brayflox"
+      }
+    ],
+    "51332": [
+      {
+        "category": "Dungeon",
+        "label": "La Forteresse de Dzemael"
+      }
+    ],
+    "51333": [
+      {
+        "category": "Dungeon",
+        "label": "La Forteresse de Dzemael"
+      }
+    ],
+    "51334": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51335": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51336": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51337": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51338": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51339": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51340": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51341": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "51342": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "51343": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "51344": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "51345": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "51346": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "51347": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "51348": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "51349": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "51350": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "51351": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "51352": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "51353": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "51354": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "51355": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "51356": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "51357": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "51358": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "51359": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "51360": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "51361": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "51362": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "51363": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "51364": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "51365": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "51366": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "51367": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "51368": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "51369": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "51370": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "51371": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "51372": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "51373": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "51374": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "51375": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "51376": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      }
+    ],
+    "51377": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      }
+    ],
+    "51378": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      }
+    ],
+    "51379": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      }
+    ],
+    "51380": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      }
+    ],
+    "51381": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      }
+    ],
+    "51382": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      }
+    ],
+    "51383": [
+      {
+        "category": "Other",
+        "label": "Salle des novices"
+      }
+    ],
+    "51384": [
+      {
+        "category": "Other",
+        "label": "Salle des novices"
+      }
+    ],
+    "51385": [
+      {
+        "category": "Other",
+        "label": "Salle des novices"
+      }
+    ],
+    "51386": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "51387": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "51388": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "51389": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "51390": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "51391": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "51392": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "51393": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "51394": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "51395": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "51396": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "51397": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "51398": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "51399": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "51400": [
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      },
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "51401": [
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      },
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "51402": [
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      },
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "51403": [
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      },
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "51404": [
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      },
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "51405": [
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      },
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "51406": [
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      },
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "51407": [
+      {
+        "category": "Dungeon",
+        "label": "La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (brutal)"
+      }
+    ],
+    "51408": [
+      {
+        "category": "Dungeon",
+        "label": "La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (brutal)"
+      }
+    ],
+    "51409": [
+      {
+        "category": "Dungeon",
+        "label": "La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (brutal)"
+      }
+    ],
+    "51410": [
+      {
+        "category": "Dungeon",
+        "label": "La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (brutal)"
+      }
+    ],
+    "51411": [
+      {
+        "category": "Dungeon",
+        "label": "La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (brutal)"
+      }
+    ],
+    "51412": [
+      {
+        "category": "Dungeon",
+        "label": "La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (brutal)"
+      }
+    ],
+    "51413": [
+      {
+        "category": "Dungeon",
+        "label": "La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (brutal)"
+      }
+    ],
+    "51414": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "51415": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "51416": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "51417": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "51418": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "51419": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "51420": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "51421": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "51422": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "51423": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "51424": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "51425": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "51426": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "51427": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "51428": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "51429": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "51430": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "51431": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "51432": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "51433": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "51434": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "51435": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "51436": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "51437": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "51438": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "51439": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "51440": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "51441": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "51442": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "51443": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "51444": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "51445": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "51446": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "51447": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "51448": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "51449": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      }
+    ],
+    "51450": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      }
+    ],
+    "51451": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      }
+    ],
+    "51452": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      }
+    ],
+    "51453": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      }
+    ],
+    "51454": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      }
+    ],
+    "51455": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      }
+    ],
+    "51456": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "51457": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "51458": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "51459": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "51460": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "51461": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "51462": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "51463": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      }
+    ],
+    "51464": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      }
+    ],
+    "51465": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      }
+    ],
+    "51466": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      }
+    ],
+    "51467": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      }
+    ],
+    "51468": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      }
+    ],
+    "51469": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      }
+    ],
+    "51470": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "51471": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "51472": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "51473": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "51474": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "51475": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "51476": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "51477": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "51478": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "51479": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "51480": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "51481": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "51482": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "51483": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "51484": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      }
+    ],
+    "51485": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      }
+    ],
+    "51486": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      }
+    ],
+    "51487": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      }
+    ],
+    "51488": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      }
+    ],
+    "51489": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      }
+    ],
+    "51490": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      }
+    ],
+    "51491": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      }
+    ],
+    "51492": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      }
+    ],
+    "51493": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      }
+    ],
+    "51494": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      }
+    ],
+    "51495": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      }
+    ],
+    "51496": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      }
+    ],
+    "51497": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      }
+    ],
+    "51498": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      }
+    ],
+    "51499": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      }
+    ],
+    "51500": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      }
+    ],
+    "51501": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      }
+    ],
+    "51502": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      }
+    ],
+    "51503": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      }
+    ],
+    "51504": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      }
+    ],
+    "51505": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      }
+    ],
+    "51506": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      }
+    ],
+    "51507": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      }
+    ],
+    "51508": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      }
+    ],
+    "51509": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      }
+    ],
+    "51510": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      }
+    ],
+    "51511": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      }
+    ],
+    "51512": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      }
+    ],
+    "51513": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      }
+    ],
+    "51514": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      }
+    ],
+    "51515": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      }
+    ],
+    "51516": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      }
+    ],
+    "51517": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      }
+    ],
+    "51518": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      }
+    ],
+    "51519": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      }
+    ],
+    "51520": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      }
+    ],
+    "51521": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      }
+    ],
+    "51522": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      }
+    ],
+    "51523": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      }
+    ],
+    "51524": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      }
+    ],
+    "51525": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      }
+    ],
+    "51526": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      }
+    ],
+    "51527": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      }
+    ],
+    "51528": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      }
+    ],
+    "51529": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      }
+    ],
+    "51530": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      }
+    ],
+    "51531": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      }
+    ],
+    "51532": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      }
+    ],
+    "51533": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      }
+    ],
+    "51534": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      }
+    ],
+    "51535": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      }
+    ],
+    "51536": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      }
+    ],
+    "51537": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      }
+    ],
+    "51538": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      }
+    ],
+    "51539": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      }
+    ],
+    "51540": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "51541": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "51542": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "51543": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "51544": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "51545": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "51546": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "51547": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "51548": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "51549": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "51550": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "51551": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "51552": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "51553": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "51554": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      }
+    ],
+    "51555": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      }
+    ],
+    "51556": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      }
+    ],
+    "51557": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      }
+    ],
+    "51558": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      }
+    ],
+    "51559": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      }
+    ],
+    "51560": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      }
+    ],
+    "51561": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      }
+    ],
+    "51562": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      }
+    ],
+    "51563": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      }
+    ],
+    "51564": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      }
+    ],
+    "51565": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      }
+    ],
+    "51566": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      }
+    ],
+    "51567": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      }
+    ],
+    "51568": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      }
+    ],
+    "51569": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      }
+    ],
+    "51570": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      }
+    ],
+    "51571": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      }
+    ],
+    "51572": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      }
+    ],
+    "51573": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      }
+    ],
+    "51574": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      }
+    ],
+    "51575": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      }
+    ],
+    "51576": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      }
+    ],
+    "51577": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      }
+    ],
+    "51578": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      }
+    ],
+    "51579": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      }
+    ],
+    "51580": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      }
+    ],
+    "51581": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      }
+    ],
+    "51582": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      }
+    ],
+    "51583": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      }
+    ],
+    "51584": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      }
+    ],
+    "51585": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      }
+    ],
+    "51586": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      }
+    ],
+    "51587": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      }
+    ],
+    "51588": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      }
+    ],
+    "51589": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      }
+    ],
+    "51590": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      }
+    ],
+    "51591": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      }
+    ],
+    "51592": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      }
+    ],
+    "51593": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      }
+    ],
+    "51594": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      }
+    ],
+    "51595": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      }
+    ],
+    "51596": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "51597": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "51598": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "51599": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "51600": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "51601": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "51602": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "51603": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "51604": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "51605": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "51606": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "51607": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "51608": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "51609": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "51610": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "51611": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "51612": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "51613": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "51614": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "51615": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "51616": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "51617": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "51618": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "51619": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "51620": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "51621": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "51622": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "51623": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "51624": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "51625": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "51626": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "51627": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "51628": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "51629": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "51630": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "51631": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "51632": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "51633": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "51634": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "51635": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "51636": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "51637": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "51638": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "51639": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "51640": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "51641": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "51642": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "51643": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "51644": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "51645": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "51646": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "51647": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "51648": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "51649": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "51650": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "51651": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "51652": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "51653": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "51654": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "51655": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "51656": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "51657": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "51658": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "51659": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "51660": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "51661": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "51662": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "51663": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "51664": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "51665": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "51666": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "51667": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "51668": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "51669": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "51670": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "51671": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "51672": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "51673": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "51674": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "51675": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "51676": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "51677": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "51678": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "51679": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "51680": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "51681": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "51682": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "51683": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "51684": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "51685": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "51686": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "52586": [
+      {
+        "category": "Occult Crescent",
+        "label": "28 talismans de la Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - North Horn - 4,000 Enlightenment Silver Obol"
+      }
+    ],
+    "52587": [
+      {
+        "category": "Occult Crescent",
+        "label": "21 talismans de la Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - North Horn - 4,800 Enlightenment Gold Obol"
+      }
+    ],
+    "52588": [
+      {
+        "category": "Occult Crescent",
+        "label": "35 talismans de la Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - North Horn - 8,000 Enlightenment Gold Obol"
+      }
+    ],
+    "52589": [
+      {
+        "category": "Gold Saucer",
+        "label": "1,570 MGC"
+      }
+    ],
+    "52590": [
+      {
+        "category": "Gold Saucer",
+        "label": "1,760 MGC"
+      }
+    ],
+    "52591": [
+      {
+        "category": "PvP",
+        "label": "10 cristaux-insignes"
+      }
+    ],
+    "52592": [
+      {
+        "category": "PvP",
+        "label": "10 cristaux-insignes"
+      }
+    ],
+    "52593": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 11 du JcJ - Niveau 25"
+      }
+    ],
+    "52594": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2026)"
+      }
+    ],
+    "52595": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "52596": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "52597": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "52598": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "52599": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "30 000 cr\u00E9dits cosmiques"
+      }
+    ],
+    "52600": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "La Roue de la fortune cosmique sur Auxesia"
+      }
+    ],
+    "52601": [
+      {
+        "category": "Quest",
+        "label": "Port\u00E9s par le vent"
+      }
+    ],
+    "52602": [
+      {
+        "category": "Quest",
+        "label": "La gardienne affam\u00E9e"
+      }
+    ],
+    "52603": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "30 000 cr\u00E9dits cosmiques"
+      }
+    ],
+    "52653": [
+      {
+        "category": "Quest",
+        "label": "Instant de d\u00E9tente, instant de bonheur"
+      }
+    ],
+    "52660": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ]
+  }
+}

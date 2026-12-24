@@ -1,0 +1,3831 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Quest",
+        "label": "\u300C\u30C8\u30EA\u30D7\u30EB\u30C8\u30E9\u30A4\u30A2\u30C9\u300D\u306E\u624B\u5F15\u304D"
+      }
+    ],
+    "2": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30E1\u30EB\u30F3"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u65C5\u795E\u8056\u57DF \u30EF\u30F3\u30C0\u30E9\u30FC\u30D1\u30EC\u30B9"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u6B66\u88C5\u8056\u57DF \u30EF\u30F3\u30C0\u30E9\u30FC\u30D1\u30EC\u30B9 (Hard)"
+      }
+    ],
+    "3": [
+      {
+        "category": "Quest",
+        "label": "\u300C\u30C8\u30EA\u30D7\u30EB\u30C8\u30E9\u30A4\u30A2\u30C9\u300D\u306E\u624B\u5F15\u304D"
+      }
+    ],
+    "4": [
+      {
+        "category": "NPC",
+        "label": "\u30C8\u30EA\u30D7\u30EB\u30C8\u30E9\u30A4\u30A2\u30C9\u30DE\u30B9\u30BF\u30FC"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "5": [
+      {
+        "category": "NPC",
+        "label": "\u30ED\u30B8\u30E3\u30FC"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "6": [
+      {
+        "category": "Quest",
+        "label": "\u300C\u30C8\u30EA\u30D7\u30EB\u30C8\u30E9\u30A4\u30A2\u30C9\u300D\u306E\u624B\u5F15\u304D"
+      }
+    ],
+    "7": [
+      {
+        "category": "Quest",
+        "label": "\u300C\u30C8\u30EA\u30D7\u30EB\u30C8\u30E9\u30A4\u30A2\u30C9\u300D\u306E\u624B\u5F15\u304D"
+      }
+    ],
+    "8": [
+      {
+        "category": "NPC",
+        "label": "\u9ED2\u514E\u5802 \u30DE\u30A4\u30BB\u30F3\u30BF"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30EF\u30A4\u30E2\u30F3\u30C9"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "9": [
+      {
+        "category": "NPC",
+        "label": "\u30ED\u30B8\u30E3\u30FC"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u9727\u4E2D\u884C\u8ECD \u30AA\u30FC\u30E9\u30E0\u30F4\u30A7\u30A4\u30EB"
+      }
+    ],
+    "10": [
+      {
+        "category": "Quest",
+        "label": "\u300C\u30C8\u30EA\u30D7\u30EB\u30C8\u30E9\u30A4\u30A2\u30C9\u300D\u306E\u624B\u5F15\u304D"
+      }
+    ],
+    "11": [
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30EB\u30C7\u30A3\u30EA\u30AF"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u6383\u8A0E\u4F5C\u6226 \u30BC\u30FC\u30E1\u30EB\u8981\u585E"
+      }
+    ],
+    "12": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30E5\u30FC\u30CC"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30AF\u30E9\u30D6\u306E\u30AA\u30EA\u30D5\u30A9\u30EB"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "13": [
+      {
+        "category": "NPC",
+        "label": "\u30C0\u30A4\u30E4\u306E\u30B0\u30FC\u30C8\u30A6\u30A3\u30F3\u30C8"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "600 MGP"
+      }
+    ],
+    "14": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30E1\u30EB\u30F3"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      }
+    ],
+    "15": [
+      {
+        "category": "NPC",
+        "label": "\u30B8\u30E7\u30A8\u30ED\u30FC"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30DA\u30FC\u30C9\u306E\u30B8\u30E7\u30CA\u30B9"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      }
+    ],
+    "16": [
+      {
+        "category": "NPC",
+        "label": "\u9ED2\u514E\u5802 \u30DE\u30A4\u30BB\u30F3\u30BF"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      }
+    ],
+    "17": [
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      }
+    ],
+    "18": [
+      {
+        "category": "NPC",
+        "label": "\u30D0\u30C7\u30ED\u30F3"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u5929\u7136\u8981\u5BB3 \u30B5\u30B9\u30BF\u30B7\u30E3\u6D78\u98DF\u6D1E"
+      }
+    ],
+    "19": [
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      }
+    ],
+    "20": [
+      {
+        "category": "NPC",
+        "label": "\u30C8\u30E9\u30C3\u30CF\u30C8\u30A5\u30FC\u30E0"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30DA\u30FC\u30C9\u306E\u30B8\u30E7\u30CA\u30B9"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "840 MGP"
+      }
+    ],
+    "21": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30DF\u30C9\u30A2"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u602A\u9CE5\u5DE8\u5854 \u30B7\u30EA\u30A6\u30B9\u5927\u706F\u53F0"
+      }
+    ],
+    "22": [
+      {
+        "category": "NPC",
+        "label": "\u30D8\u30EB\u30E0\u30CF\u30FC\u30C8"
+      },
+      {
+        "category": "Trial",
+        "label": "\u30A2\u30DE\u30B8\u30CA\u676F\u95D8\u6280\u4F1A\u6C7A\u52DD\u6226"
+      }
+    ],
+    "23": [
+      {
+        "category": "NPC",
+        "label": "\u30D0\u30B9\u30AB\u30ED\u30F3"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u90AA\u6559\u6392\u6483 \u53E4\u57CE\u30A2\u30E0\u30C0\u30D7\u30FC\u30EB"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u90AA\u5FF5\u6392\u6483 \u53E4\u57CE\u30A2\u30E0\u30C0\u30D7\u30FC\u30EB (Hard)"
+      }
+    ],
+    "24": [
+      {
+        "category": "NPC",
+        "label": "\u30D4\u30E9\u30EB\u30CE\u30FC"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u540D\u9580\u5C4B\u6577 \u30CF\u30A6\u30B1\u30BF\u5FA1\u7528\u90B8"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u5996\u7570\u5C4B\u6577 \u30CF\u30A6\u30B1\u30BF\u5FA1\u7528\u90B8 (Hard)"
+      }
+    ],
+    "25": [
+      {
+        "category": "NPC",
+        "label": "\u30D5\u30D5\u30EB\u30D1"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u6D41\u7802\u8FF7\u5BAE \u30AB\u30C3\u30BF\u30FC\u30BA\u30AF\u30E9\u30A4"
+      }
+    ],
+    "26": [
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30EB\u30C7\u30A3\u30EA\u30AF"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u57CE\u585E\u653B\u7565 \u30B9\u30C8\u30FC\u30F3\u30F4\u30A3\u30B8\u30EB"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u57CE\u585E\u596A\u56DE \u30B9\u30C8\u30FC\u30F3\u30F4\u30A3\u30B8\u30EB (Hard)"
+      }
+    ],
+    "27": [
+      {
+        "category": "NPC",
+        "label": "\u30AF\u30E9\u30D6\u306E\u30AA\u30EA\u30D5\u30A9\u30EB"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30C0\u30A4\u30E4\u306E\u30B0\u30FC\u30C8\u30A6\u30A3\u30F3\u30C8"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "28": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30E2\u30C7\u30A3"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "29": [
+      {
+        "category": "NPC",
+        "label": "\u30D0\u30C7\u30ED\u30F3"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "30": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30E5\u30FC\u30CC"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "31": [
+      {
+        "category": "NPC",
+        "label": "\u6C17\u3060\u308B\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u5916\u90ED\u653B\u7565 \u30AB\u30B9\u30C8\u30EB\u30E0\u30FB\u30E1\u30EA\u30C7\u30A3\u30A2\u30CC\u30E0"
+      }
+    ],
+    "32": [
+      {
+        "category": "NPC",
+        "label": "\u6C17\u3060\u308B\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      }
+    ],
+    "33": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30DF\u30C9\u30A2"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30BA\u30EB\u30FB\u30C8\u30C8\u30ED\u30C3\u30AF"
+      }
+    ],
+    "34": [
+      {
+        "category": "NPC",
+        "label": "\u30ED\u30A6\u30A7\u30CA"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30D8\u30EB\u30E0\u30CF\u30FC\u30C8"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "35": [
+      {
+        "category": "NPC",
+        "label": "\u30D4\u30E9\u30EB\u30CE\u30FC"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EB\u30BB\u30C3\u30C8"
+      }
+    ],
+    "36": [
+      {
+        "category": "NPC",
+        "label": "\u30D5\u30FB\u30DB\u30D0\u30B9"
+      }
+    ],
+    "37": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30E1\u30EB\u30F3"
+      }
+    ],
+    "38": [
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30EB\u30C7\u30A3\u30EA\u30AF"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30BA\u30EB\u30FB\u30C8\u30C8\u30ED\u30C3\u30AF"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "39": [
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u30AE\u30EB\u30AC\u30E1\u30C3\u30B7\u30E5\u8A0E\u4F10\u6226"
+      }
+    ],
+    "40": [
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30A6\u30A3\u30D5\u30C8\u5927\u95D8\u4F50"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30A4\u30D5\u30EA\u30FC\u30C8\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A4\u30D5\u30EA\u30FC\u30C8\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "41": [
+      {
+        "category": "NPC",
+        "label": "\u30C8\u30E9\u30C3\u30CF\u30C8\u30A5\u30FC\u30E0"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30E9\u30F3\u30C9\u30A5\u30CD\u30EB"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30BF\u30A4\u30BF\u30F3\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BF\u30A4\u30BF\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "42": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EB\u30BB\u30C3\u30C8"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30AC\u30EB\u30FC\u30C0\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30AC\u30EB\u30FC\u30C0\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "43": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30EB\u30BB\u30EB\u5927\u7259\u4F50"
+      },
+      {
+        "category": "NPC",
+        "label": "\u56E3\u9577\u306E\u30E2\u30B0\u30B8\u30F3"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u5584\u738B\u30E2\u30B0\u30EB\u30FB\u30E2\u30B0XII\u4E16\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u738B\u30E2\u30B0\u30EB\u30FB\u30E2\u30B0XII\u4E16\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "44": [
+      {
+        "category": "NPC",
+        "label": "\u30D0\u30B9\u30AB\u30ED\u30F3"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "4,800 MGP"
+      }
+    ],
+    "45": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30D6"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30AD\u30F3\u30B0\u306E\u30A8\u30EB\u30DE\u30FC"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30FC\u30C8\u306E\u30EB\u30D2\u30C8\u30A6\u30A3\u30C0"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "9,600 MGP"
+      }
+    ],
+    "46": [
+      {
+        "category": "NPC",
+        "label": "\u30D5\u30D5\u30EB\u30D1"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30D6"
+      }
+    ],
+    "47": [
+      {
+        "category": "NPC",
+        "label": "\u6C17\u3060\u308B\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      }
+    ],
+    "48": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30EB\u30BB\u30EB\u5927\u7259\u4F50"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30D0\u30B9\u30AB\u30ED\u30F3"
+      }
+    ],
+    "49": [
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30FB\u30A2\u30B7\u30E3\u5927\u7532\u4F50"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30B2\u30B2\u30EB\u30B8\u30E5"
+      }
+    ],
+    "50": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30FC\u30C8\u306E\u30EB\u30D2\u30C8\u30A6\u30A3\u30C0"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      }
+    ],
+    "51": [
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u7A76\u6975\u5E7B\u60F3 \u30A2\u30EB\u30C6\u30DE\u30A6\u30A7\u30DD\u30F3\u7834\u58CA\u4F5C\u6226"
+      }
+    ],
+    "52": [
+      {
+        "category": "NPC",
+        "label": "\u30E9\u30F3\u30C9\u30A5\u30CD\u30EB"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u95D8\u795E\u30AA\u30FC\u30C7\u30A3\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "53": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30EB\u30BB\u30EB\u5927\u7259\u4F50"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30E9\u30E0\u30A6\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30E9\u30E0\u30A6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "54": [
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30FB\u30A2\u30B7\u30E3\u5927\u7532\u4F50"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30EA\u30F4\u30A1\u30A4\u30A2\u30B5\u30F3\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30EA\u30F4\u30A1\u30A4\u30A2\u30B5\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "55": [
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30B7\u30F4\u30A1\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B7\u30F4\u30A1\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "56": [
+      {
+        "category": "NPC",
+        "label": "\u30B2\u30B2\u30EB\u30B8\u30E5"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      }
+    ],
+    "57": [
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "58": [
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30BA\u30EB\u30FB\u30C8\u30C8\u30ED\u30C3\u30AF"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "59": [
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30A6\u30A3\u30D5\u30C8\u5927\u95D8\u4F50"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30B8\u30E7\u30A8\u30ED\u30FC"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "60": [
+      {
+        "category": "NPC",
+        "label": "\u30ED\u30A6\u30A7\u30CA"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "61": [
+      {
+        "category": "NPC",
+        "label": "\u30AD\u30F3\u30B0\u306E\u30A8\u30EB\u30DE\u30FC"
+      }
+    ],
+    "62": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30D6"
+      }
+    ],
+    "63": [
+      {
+        "category": "Gold Saucer",
+        "label": "400,000 MGP"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "64": [
+      {
+        "category": "NPC",
+        "label": "\u6C17\u3060\u308B\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u6700\u7D42\u6C7A\u6226 \u9B54\u5C0E\u57CE\u30D7\u30E9\u30A8\u30C8\u30EA\u30A6\u30E0"
+      }
+    ],
+    "65": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30FC\u30C7\u30A3\u30F3"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30FB\u30AB\u30EB\u30AB\u30E4"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30FB\u30A2\u30B7\u30E3\u5927\u7532\u4F50"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "66": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30EB\u30BB\u30EB\u5927\u7259\u4F50"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "67": [
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30A6\u30A3\u30D5\u30C8\u5927\u95D8\u4F50"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "68": [
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "69": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Tournament"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "70": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30A6\u30A7\u30CA"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      },
+      {
+        "category": "Raid",
+        "label": "\u30AF\u30EA\u30B9\u30BF\u30EB\u30BF\u30EF\u30FC\uFF1A\u95C7\u306E\u4E16\u754C"
+      }
+    ],
+    "71": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Tournament"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "72": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30A6\u30A7\u30CA"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30AE\u30EB\u30AC\u30E1\u30C3\u30B7\u30E5\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "73": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30A6\u30A7\u30CA"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30FC\u30E0\u30DE\u30B9\u30BF\u30FC"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      },
+      {
+        "category": "Trial",
+        "label": "\u30A2\u30DE\u30B8\u30CA\u676F\u95D8\u6280\u4F1A\u6C7A\u52DD\u6226"
+      }
+    ],
+    "74": [
+      {
+        "category": "Gold Saucer",
+        "label": "1,000,000 MGP"
+      }
+    ],
+    "75": [
+      {
+        "category": "Achievement",
+        "label": "\u8857\u89D2\u306E\u30C7\u30E5\u30A8\u30EA\u30B9\u30C8\uFF1A\u30E9\u30F3\u30AF2"
+      }
+    ],
+    "76": [
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "77": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Tournament"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "78": [
+      {
+        "category": "Achievement",
+        "label": "\u5927\u4F1A\u306E\u52DD\u8005\uFF1A\u30E9\u30F3\u30AF3"
+      }
+    ],
+    "79": [
+      {
+        "category": "Achievement",
+        "label": "\u52DD\u8CA0\u306F\u6642\u306E\u904B\uFF1A\u30E9\u30F3\u30AF5"
+      }
+    ],
+    "80": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Tournament"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "81": [
+      {
+        "category": "NPC",
+        "label": "\u30CE\u30A8\u30B9"
+      }
+    ],
+    "82": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30B0\u30DF\u30EB"
+      }
+    ],
+    "83": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30B0\u30DF\u30EB"
+      }
+    ],
+    "84": [
+      {
+        "category": "NPC",
+        "label": "\u30A4\u30A8\u30ED\u30FC\u30FB\u30E0\u30FC\u30F3"
+      }
+    ],
+    "85": [
+      {
+        "category": "NPC",
+        "label": "\u30A6\u30C7\u30AD\u30AD"
+      },
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Special Tarasque Force\u0022 - The Dravanian Forelands"
+      }
+    ],
+    "86": [
+      {
+        "category": "NPC",
+        "label": "\u30C9\u30DF\u30CB\u30A2\u30AF"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30A2\u30FC\u30AB\u30F3\u30D0\u30EB\u30C9"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u5EC3\u7826\u635C\u7D22 \u30C0\u30B9\u30AF\u30F4\u30A3\u30B8\u30EB"
+      }
+    ],
+    "87": [
+      {
+        "category": "Dungeon",
+        "label": "\u970A\u5CF0\u8E0F\u7834 \u30BD\u30FC\u30E0\u30FB\u30A2\u30EB"
+      }
+    ],
+    "88": [
+      {
+        "category": "NPC",
+        "label": "\u30B8\u30D6\u30EA\u30AA\u30F3"
+      }
+    ],
+    "89": [
+      {
+        "category": "NPC",
+        "label": "\u30EF\u30EF\u30E9\u30B4"
+      }
+    ],
+    "90": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EB\u30B9\u30B7\u30E3\u30F3"
+      }
+    ],
+    "91": [
+      {
+        "category": "NPC",
+        "label": "\u9000\u5C48\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      }
+    ],
+    "92": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30C3\u30C9\u30CA\u30A4\u30C8\u30FB\u30C7\u30E5\u30FC"
+      }
+    ],
+    "93": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EA\u30A8\u30EB"
+      }
+    ],
+    "94": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30ED\u30FB\u30ED\u30C3\u30B4"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u7981\u66F8\u56DE\u53CE \u30B0\u30D6\u30E9\u5E7B\u60F3\u56F3\u66F8\u9928"
+      }
+    ],
+    "95": [
+      {
+        "category": "Achievement",
+        "label": "\u8857\u89D2\u306E\u30C7\u30E5\u30A8\u30EA\u30B9\u30C8\uFF1A\u30E9\u30F3\u30AF3"
+      }
+    ],
+    "96": [
+      {
+        "category": "NPC",
+        "label": "\u546A\u8853\u58EB\u30AE\u30EB\u30C9\u53D7\u4ED8 \u30E4\u30E4\u30B1"
+      }
+    ],
+    "97": [
+      {
+        "category": "NPC",
+        "label": "\u30A6\u30C7\u30AD\u30AD"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30E9\u30FC\u30F4\u30A1\u30CA\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30E9\u30FC\u30F4\u30A1\u30CA\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "98": [
+      {
+        "category": "NPC",
+        "label": "\u30EA\u30CC\u30D0\u30EA"
+      },
+      {
+        "category": "Trial",
+        "label": "\u771F\u30D3\u30B9\u30DE\u30EB\u30AF\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30D3\u30B9\u30DE\u30EB\u30AF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "99": [
+      {
+        "category": "Dungeon",
+        "label": "\u90AA\u7ADC\u8840\u6226 \u30C9\u30E9\u30B4\u30F3\u30BA\u30A8\u30A2\u30EA\u30FC"
+      },
+      {
+        "category": "Trial",
+        "label": "\u30CB\u30FC\u30BA\u30D8\u30C3\u30B0\u5F81\u7ADC\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30CB\u30FC\u30BA\u30D8\u30C3\u30B0\u5F81\u7ADC\u6226"
+      }
+    ],
+    "100": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF4"
+      }
+    ],
+    "101": [
+      {
+        "category": "NPC",
+        "label": "\u30C9\u30DF\u30CB\u30A2\u30AF"
+      }
+    ],
+    "102": [
+      {
+        "category": "NPC",
+        "label": "\u30A8\u30EC\u30A4\u30BA"
+      }
+    ],
+    "103": [
+      {
+        "category": "NPC",
+        "label": "\u30E9\u30CB\u30A8\u30C3\u30C8"
+      }
+    ],
+    "104": [
+      {
+        "category": "NPC",
+        "label": "\u30E9\u30CB\u30A8\u30C3\u30C8"
+      }
+    ],
+    "105": [
+      {
+        "category": "NPC",
+        "label": "\u30CA\u30F3\u30AB\u30A4\u30FC\u30BF\u30FC"
+      }
+    ],
+    "106": [
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30A4\u30AB"
+      }
+    ],
+    "107": [
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30A4\u30AB"
+      }
+    ],
+    "108": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30B0\u30DF\u30EB"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      }
+    ],
+    "109": [
+      {
+        "category": "NPC",
+        "label": "\u30CA\u30F3\u30AB\u30A4\u30FC\u30BF\u30FC"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30A6\u30C7\u30AD\u30AD"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      }
+    ],
+    "110": [
+      {
+        "category": "Dungeon",
+        "label": "\u5236\u5727\u5DE8\u5854 \u30B7\u30EA\u30A6\u30B9\u5927\u706F\u53F0 (Hard)"
+      }
+    ],
+    "111": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30C3\u30C9\u30CA\u30A4\u30C8\u30FB\u30C7\u30E5\u30FC"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u8349\u6728\u5EAD\u5712 \u8056\u30E2\u30B7\u30E3\u30FC\u30CC\u690D\u7269\u5712"
+      }
+    ],
+    "112": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30C3\u30C9\u30D3\u30EB\u306E\u8CC7\u6750\u4FC2"
+      },
+      {
+        "category": "Raid",
+        "label": "\u9B54\u822A\u8239\u30F4\u30A9\u30A4\u30C9\u30A2\u30FC\u30AF"
+      }
+    ],
+    "113": [
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30A6\u30A3\u30D5\u30C8\u5927\u95D8\u4F50"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      }
+    ],
+    "114": [
+      {
+        "category": "Gold Saucer",
+        "label": "14,400 MGP"
+      }
+    ],
+    "115": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30B0\u30DF\u30EB"
+      }
+    ],
+    "116": [
+      {
+        "category": "Dungeon",
+        "label": "\u5F37\u786C\u7A81\u5165 \u30A4\u30B7\u30E5\u30AC\u30EB\u30C9\u6559\u7687\u5E81"
+      }
+    ],
+    "117": [
+      {
+        "category": "NPC",
+        "label": "\u30BF\u30C3\u30D7\u30AF\u30EA\u30AF\u30B9"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30A4\u30AB"
+      }
+    ],
+    "118": [
+      {
+        "category": "Gold Saucer",
+        "label": "200,000 MGP"
+      }
+    ],
+    "119": [
+      {
+        "category": "NPC",
+        "label": "\u9000\u5C48\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Imperial Triad Card"
+      }
+    ],
+    "120": [
+      {
+        "category": "Trial",
+        "label": "\u84BC\u5929\u5E7B\u60F3 \u30CA\u30A4\u30C4\u30FB\u30AA\u30D6\u30FB\u30E9\u30A6\u30F3\u30C9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "121": [
+      {
+        "category": "NPC",
+        "label": "\u30D5\u30A9\u30EB\u30BF\u30F3\u5BB6\u306E\u57F7\u4E8B"
+      }
+    ],
+    "122": [
+      {
+        "category": "Gold Saucer",
+        "label": "Gold Triad Card"
+      }
+    ],
+    "123": [
+      {
+        "category": "NPC",
+        "label": "\u30EA\u30CC\u30D0\u30EA"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Mythril Triad Card"
+      }
+    ],
+    "124": [
+      {
+        "category": "NPC",
+        "label": "\u56E3\u9577\u306E\u30E2\u30B0\u30B8\u30F3"
+      },
+      {
+        "category": "FATE",
+        "label": "FATEs \u0022Mogicide\u0022 / \u0022Rastaban Vibration\u0022 / \u0022End of the Rainbow\u0022 - The Churning Mists"
+      }
+    ],
+    "125": [
+      {
+        "category": "Gold Saucer",
+        "label": "72,000 MGP"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u6C37\u7D50\u6F5C\u7A9F \u30B9\u30CE\u30FC\u30AF\u30ED\u30FC\u30AF\u5927\u6C37\u58C1"
+      },
+      {
+        "category": "Quest",
+        "label": "\u30A4\u30B7\u30E5\u30AC\u30EB\u30C9\u3078"
+      }
+    ],
+    "126": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30FC\u30C7\u30A3\u30F3"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u9006\u8972\u8981\u5BB3 \u30B5\u30B9\u30BF\u30B7\u30E3\u6D78\u98DF\u6D1E (Hard)"
+      }
+    ],
+    "127": [
+      {
+        "category": "NPC",
+        "label": "\u546A\u8853\u58EB\u30AE\u30EB\u30C9\u53D7\u4ED8 \u30E4\u30E4\u30B1"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u907A\u8DE1\u6551\u63F4 \u30AB\u30EB\u30F3\u57CB\u6CA1\u5BFA\u9662 (Hard)"
+      }
+    ],
+    "128": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30E1\u30EB\u30F3"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u6B66\u88C5\u8056\u57DF \u30EF\u30F3\u30C0\u30E9\u30FC\u30D1\u30EC\u30B9 (Hard)"
+      }
+    ],
+    "129": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30C3\u30C9\u30D3\u30EB\u306E\u8CC7\u6750\u4FC2"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Silver Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u90AA\u5FF5\u6392\u6483 \u53E4\u57CE\u30A2\u30E0\u30C0\u30D7\u30FC\u30EB (Hard)"
+      }
+    ],
+    "130": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30ED\u30FB\u30ED\u30C3\u30B4"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u661F\u6D77\u89B3\u6E2C \u9006\u3055\u306E\u5854"
+      }
+    ],
+    "131": [
+      {
+        "category": "NPC",
+        "label": "\u30CE\u30A8\u30B9"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u795E\u8056\u907A\u8DE1 \u53E4\u30A2\u30E0\u30C0\u30D7\u30FC\u30EB\u5E02\u8857 (Hard)"
+      }
+    ],
+    "132": [
+      {
+        "category": "NPC",
+        "label": "\u30AF\u30EA\u30F3\u30C8\u30FC\u30BF"
+      },
+      {
+        "category": "Raid",
+        "label": "\u30AF\u30EA\u30B9\u30BF\u30EB\u30BF\u30EF\u30FC\uFF1A\u53E4\u4EE3\u306E\u6C11\u306E\u8FF7\u5BAE"
+      }
+    ],
+    "133": [
+      {
+        "category": "NPC",
+        "label": "\u30D5\u30A9\u30EB\u30BF\u30F3\u5BB6\u306E\u57F7\u4E8B"
+      }
+    ],
+    "134": [
+      {
+        "category": "NPC",
+        "label": "\u30D5\u30A9\u30EB\u30BF\u30F3\u5BB6\u306E\u57F7\u4E8B"
+      }
+    ],
+    "135": [
+      {
+        "category": "NPC",
+        "label": "\u30AF\u30EA\u30F3\u30C8\u30FC\u30BF"
+      },
+      {
+        "category": "Raid",
+        "label": "\u30AF\u30EA\u30B9\u30BF\u30EB\u30BF\u30EF\u30FC\uFF1A\u30B7\u30EB\u30AF\u30B9\u306E\u5854"
+      }
+    ],
+    "136": [
+      {
+        "category": "NPC",
+        "label": "\u30BF\u30C3\u30D7\u30AF\u30EA\u30AF\u30B9"
+      },
+      {
+        "category": "Raid",
+        "label": "\u6A5F\u5DE5\u57CE\u30A2\u30EC\u30AD\u30B5\u30F3\u30C0\u30FC\uFF1A\u5F8B\u52D5\u7DE84"
+      }
+    ],
+    "137": [
+      {
+        "category": "Trial",
+        "label": "\u9B54\u795E\u30BB\u30D5\u30A3\u30ED\u30C8\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u9B54\u795E\u30BB\u30D5\u30A3\u30ED\u30C8\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "138": [
+      {
+        "category": "Gold Saucer",
+        "label": "20,000 MGP"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      }
+    ],
+    "139": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF5"
+      }
+    ],
+    "140": [
+      {
+        "category": "NPC",
+        "label": "\u30AF\u30EA\u30F3\u30C8\u30FC\u30BF"
+      },
+      {
+        "category": "Raid",
+        "label": "\u30AF\u30EA\u30B9\u30BF\u30EB\u30BF\u30EF\u30FC\uFF1A\u95C7\u306E\u4E16\u754C"
+      }
+    ],
+    "141": [
+      {
+        "category": "NPC",
+        "label": "\u30EF\u30A4\u30E2\u30F3\u30C9"
+      }
+    ],
+    "142": [
+      {
+        "category": "NPC",
+        "label": "\u30A8\u30EC\u30A4\u30BA"
+      }
+    ],
+    "143": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EA\u30A8\u30EB"
+      }
+    ],
+    "144": [
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30FB\u30AB\u30EB\u30AB\u30E4"
+      }
+    ],
+    "145": [
+      {
+        "category": "NPC",
+        "label": "\u30E2\u30FC\u30C7\u30A3\u30F3"
+      }
+    ],
+    "146": [
+      {
+        "category": "NPC",
+        "label": "\u56E3\u9577\u306E\u30E2\u30B0\u30B8\u30F3"
+      }
+    ],
+    "147": [
+      {
+        "category": "NPC",
+        "label": "\u30EA\u30CC\u30D0\u30EA"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u795E\u57DF\u6D6E\u5CF6 \u30CD\u30D0\u30FC\u30EA\u30FC\u30D7"
+      }
+    ],
+    "148": [
+      {
+        "category": "NPC",
+        "label": "\u9000\u5C48\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u535A\u7269\u6226\u8266 \u30D5\u30E9\u30AF\u30BF\u30EB\u30FB\u30B3\u30F3\u30C6\u30A3\u30CB\u30A2\u30E0"
+      }
+    ],
+    "149": [
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30FB\u30AB\u30EB\u30AB\u30E4"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u9ED2\u6E26\u4F1D\u8AAC \u30CF\u30EB\u30D6\u30EC\u30FC\u30AB\u30FC\u30FB\u30A2\u30A4\u30EB (Hard)"
+      }
+    ],
+    "150": [
+      {
+        "category": "NPC",
+        "label": "\u30AF\u30EA\u30F3\u30C8\u30FC\u30BF"
+      }
+    ],
+    "151": [
+      {
+        "category": "NPC",
+        "label": "\u9000\u5C48\u305D\u3046\u306A\u5E1D\u56FD\u5175"
+      }
+    ],
+    "152": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30C3\u30C9\u30D3\u30EB\u306E\u8CC7\u6750\u4FC2"
+      },
+      {
+        "category": "Raid",
+        "label": "\u7981\u5FCC\u90FD\u5E02\u30DE\u30CF"
+      }
+    ],
+    "153": [
+      {
+        "category": "NPC",
+        "label": "\u56E3\u9577\u306E\u30E2\u30B0\u30B8\u30F3"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Platinum Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u5929\u7ADC\u5BAE\u6BBF \u30BD\u30FC\u30EB\u30FB\u30AB\u30A4"
+      }
+    ],
+    "154": [
+      {
+        "category": "NPC",
+        "label": "\u7DD1\u306E\u624B\u306E\u30A6\u30A3\u30E9\u30FB\u30EA\u30A8\u30FC\u30AC"
+      }
+    ],
+    "155": [
+      {
+        "category": "NPC",
+        "label": "\u9AD8\u8CB4\u306A\u308B\u30D5\u30EA\u30B7\u30E7\u30EF\u30EC\u30EB"
+      }
+    ],
+    "156": [
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "157": [
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "158": [
+      {
+        "category": "NPC",
+        "label": "\u6210\u91D1\u306E\u30D7\u30E9\u30A4\u30C9\u30FB\u30D5\u30EB\u30B9\u30BF\u30B0"
+      }
+    ],
+    "159": [
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      }
+    ],
+    "160": [
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30FC\u30E0\u30DE\u30B9\u30BF\u30FC"
+      }
+    ],
+    "161": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30ED\u30FB\u30ED\u30C3\u30B4"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u7A00\u66F8\u56DE\u53CE \u30B0\u30D6\u30E9\u5E7B\u60F3\u56F3\u66F8\u9928 (Hard)"
+      }
+    ],
+    "162": [
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30BA\u30EB\u30FB\u30C8\u30C8\u30ED\u30C3\u30AF"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Bronze Triad Card"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u5CFB\u53B3\u6E13\u8C37 \u30BC\u30EB\u30D5\u30A1\u30C8\u30EB"
+      }
+    ],
+    "163": [
+      {
+        "category": "NPC",
+        "label": "\u30BF\u30C3\u30D7\u30AF\u30EA\u30AF\u30B9"
+      },
+      {
+        "category": "Raid",
+        "label": "\u6A5F\u5DE5\u57CE\u30A2\u30EC\u30AD\u30B5\u30F3\u30C0\u30FC\uFF1A\u5929\u52D5\u7DE84"
+      }
+    ],
+    "164": [
+      {
+        "category": "NPC",
+        "label": "\u9154\u3044\u3069\u308C\u306E\u30CD\u30EB"
+      }
+    ],
+    "165": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF6"
+      }
+    ],
+    "166": [
+      {
+        "category": "Achievement",
+        "label": "\u8857\u89D2\u306E\u30C7\u30E5\u30A8\u30EA\u30B9\u30C8\uFF1A\u30E9\u30F3\u30AF5"
+      }
+    ],
+    "167": [
+      {
+        "category": "NPC",
+        "label": "\u9AD8\u8CB4\u306A\u308B\u30D5\u30EA\u30B7\u30E7\u30EF\u30EC\u30EB"
+      }
+    ],
+    "168": [
+      {
+        "category": "Trial",
+        "label": "\u5973\u795E\u30BD\u30D5\u30A3\u30A2\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u5973\u795E\u30BD\u30D5\u30A3\u30A2\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "169": [
+      {
+        "category": "Gold Saucer",
+        "label": "600 MGP"
+      }
+    ],
+    "170": [
+      {
+        "category": "Gold Saucer",
+        "label": "840 MGP"
+      }
+    ],
+    "171": [
+      {
+        "category": "Gold Saucer",
+        "label": "Imperial Triad Card"
+      }
+    ],
+    "172": [
+      {
+        "category": "Gold Saucer",
+        "label": "Imperial Triad Card"
+      }
+    ],
+    "173": [
+      {
+        "category": "Gold Saucer",
+        "label": "5,000 MGP"
+      }
+    ],
+    "174": [
+      {
+        "category": "Dungeon",
+        "label": "\u970A\u5CF0\u6D44\u5316 \u30BD\u30FC\u30E0\u30FB\u30A2\u30EB (Hard)"
+      }
+    ],
+    "175": [
+      {
+        "category": "Gold Saucer",
+        "label": "Imperial Triad Card"
+      }
+    ],
+    "176": [
+      {
+        "category": "Gold Saucer",
+        "label": "Imperial Triad Card"
+      }
+    ],
+    "177": [
+      {
+        "category": "Dungeon",
+        "label": "\u5DE8\u5927\u9632\u58C1 \u30D0\u30A8\u30B5\u30EB\u306E\u9577\u57CE"
+      }
+    ],
+    "178": [
+      {
+        "category": "Gold Saucer",
+        "label": "10,000 MGP"
+      }
+    ],
+    "179": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30C3\u30C9\u30D3\u30EB\u306E\u8CC7\u6750\u4FC2"
+      },
+      {
+        "category": "Raid",
+        "label": "\u5F71\u306E\u56FD\u30C0\u30F3\u30FB\u30B9\u30AB\u30FC"
+      }
+    ],
+    "180": [
+      {
+        "category": "Gold Saucer",
+        "label": "Imperial Triad Card"
+      }
+    ],
+    "181": [
+      {
+        "category": "Gold Saucer",
+        "label": "90,000 MGP"
+      }
+    ],
+    "182": [
+      {
+        "category": "Trial",
+        "label": "\u9B3C\u795E\u30BA\u30EB\u30EF\u30FC\u30F3\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u9B3C\u795E\u30BA\u30EB\u30EF\u30FC\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "183": [
+      {
+        "category": "NPC",
+        "label": "\u30AE\u30E7\u30A8\u30A4"
+      }
+    ],
+    "184": [
+      {
+        "category": "NPC",
+        "label": "\u30C4\u30C5\u30E9"
+      }
+    ],
+    "185": [
+      {
+        "category": "NPC",
+        "label": "\u30AC\u30EA\u30DE"
+      }
+    ],
+    "186": [
+      {
+        "category": "NPC",
+        "label": "\u30A2\u30FC\u30AB\u30F3\u30D0\u30EB\u30C9"
+      }
+    ],
+    "187": [
+      {
+        "category": "NPC",
+        "label": "\u30B3\u30C8\u30AB\u30BC"
+      }
+    ],
+    "188": [
+      {
+        "category": "NPC",
+        "label": "\u30E0\u30F3\u30B0\u30EA\u30B0"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30CB\u30B2\u30F3"
+      },
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30B4\u30C7\u30A4"
+      },
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Wham, Bam, Thank You, Mammoth\u0022 - The Azim Steppe"
+      }
+    ],
+    "189": [
+      {
+        "category": "NPC",
+        "label": "\u30A2\u30F3\u30D0\u30FC\u30FB\u30C8\u30EC\u30F3\u30C8"
+      },
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Tall Tale\u0022 - The Lochs"
+      }
+    ],
+    "190": [
+      {
+        "category": "Trial",
+        "label": "\u30B9\u30B5\u30CE\u30AA\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B9\u30B5\u30CE\u30AA\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "191": [
+      {
+        "category": "Trial",
+        "label": "\u30E9\u30AF\u30B7\u30E5\u30DF\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30E9\u30AF\u30B7\u30E5\u30DF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "192": [
+      {
+        "category": "NPC",
+        "label": "\u5E1D\u56FD\u8ECD\u306E\u8131\u8D70\u5175"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u89E3\u653E\u6C7A\u6226 \u30C9\u30DE\u57CE"
+      }
+    ],
+    "193": [
+      {
+        "category": "NPC",
+        "label": "\u30AB\u30A4\u30B6\u30F3"
+      }
+    ],
+    "194": [
+      {
+        "category": "NPC",
+        "label": "\u30CB\u30B2\u30F3"
+      }
+    ],
+    "195": [
+      {
+        "category": "NPC",
+        "label": "\u30AA\u30B4\u30C7\u30A4"
+      }
+    ],
+    "196": [
+      {
+        "category": "NPC",
+        "label": "\u30E0\u30F3\u30B0\u30EA\u30B0"
+      }
+    ],
+    "197": [
+      {
+        "category": "NPC",
+        "label": "\u30AC\u30FC\u30ED\u30F3\u30C9\u793E\u306E\u8ABF\u67FB\u54E1"
+      },
+      {
+        "category": "Trial",
+        "label": "\u795E\u9F8D\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u795E\u9F8D\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "198": [
+      {
+        "category": "NPC",
+        "label": "\u5E1D\u56FD\u8ECD\u306E\u8131\u8D70\u5175"
+      }
+    ],
+    "199": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF7"
+      }
+    ],
+    "200": [
+      {
+        "category": "Achievement",
+        "label": "\u8857\u89D2\u306E\u30C7\u30E5\u30A8\u30EA\u30B9\u30C8\uFF1A\u30E9\u30F3\u30AF6"
+      }
+    ],
+    "201": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30C1\u30CA\u30F3"
+      },
+      {
+        "category": "Dungeon",
+        "label": "\u7D05\u84EE\u6C7A\u6226 \u30A2\u30E9\u30DF\u30B4"
+      }
+    ],
+    "202": [
+      {
+        "category": "NPC",
+        "label": "\u30AD\u30A6\u30AB"
+      }
+    ],
+    "203": [
+      {
+        "category": "Gold Saucer",
+        "label": "840 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u9577\u57CE\u3092\u8D8A\u3048\u3066"
+      }
+    ],
+    "204": [
+      {
+        "category": "Gold Saucer",
+        "label": "1,200 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u30E1\u30C3\u30D5\u30EA\u30C3\u30C9\u306E\u4EFB\u52D9"
+      }
+    ],
+    "205": [
+      {
+        "category": "NPC",
+        "label": "\u30AC\u30EA\u30DE"
+      }
+    ],
+    "206": [
+      {
+        "category": "Dungeon",
+        "label": "\u6C34\u6CA1\u907A\u69CB \u30B9\u30AB\u30E9"
+      }
+    ],
+    "207": [
+      {
+        "category": "NPC",
+        "label": "\u5E1D\u56FD\u8ECD\u306E\u8131\u8D70\u5175"
+      }
+    ],
+    "208": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30CA\u30AC\u30B5"
+      },
+      {
+        "category": "Raid",
+        "label": "\u5931\u308F\u308C\u305F\u90FD \u30E9\u30D0\u30CA\u30B9\u30BF"
+      }
+    ],
+    "209": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30CA\u30AC\u30B5"
+      },
+      {
+        "category": "Raid",
+        "label": "\u5931\u308F\u308C\u305F\u90FD \u30E9\u30D0\u30CA\u30B9\u30BF"
+      }
+    ],
+    "210": [
+      {
+        "category": "Gold Saucer",
+        "label": "400,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u82F1\u96C4\u306E\u5E30\u9084"
+      }
+    ],
+    "211": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30B5\u30C4\u30C1"
+      }
+    ],
+    "212": [
+      {
+        "category": "NPC",
+        "label": "\u30A4\u30BD\u30D9"
+      }
+    ],
+    "213": [
+      {
+        "category": "Dungeon",
+        "label": "\u66B4\u8D70\u6226\u8266 \u30D5\u30E9\u30AF\u30BF\u30EB\u30FB\u30B3\u30F3\u30C6\u30A3\u30CB\u30A2\u30E0 (Hard)"
+      }
+    ],
+    "214": [
+      {
+        "category": "NPC",
+        "label": "\u30E6\u30A6\u30B9\u30A4"
+      }
+    ],
+    "215": [
+      {
+        "category": "Dungeon",
+        "label": "\u7D05\u7389\u706B\u5C71 \u7344\u4E4B\u84CB"
+      }
+    ],
+    "216": [
+      {
+        "category": "Trial",
+        "label": "\u767D\u864E\u5F81\u9B42\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u767D\u864E\u5F81\u9B42\u6226"
+      }
+    ],
+    "217": [
+      {
+        "category": "NPC",
+        "label": "\u30A2\u30F3\u30D0\u30FC\u30FB\u30C8\u30EC\u30F3\u30C8"
+      }
+    ],
+    "218": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30B5\u30C4\u30C1"
+      }
+    ],
+    "219": [
+      {
+        "category": "NPC",
+        "label": "\u30AD\u30AD\u30E2"
+      }
+    ],
+    "220": [
+      {
+        "category": "NPC",
+        "label": "\u30A4\u30BD\u30D9"
+      }
+    ],
+    "221": [
+      {
+        "category": "NPC",
+        "label": "\u30A6\u30B7\u30AA\u30AE"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver/Gold Sack"
+      }
+    ],
+    "222": [
+      {
+        "category": "NPC",
+        "label": "\u30A6\u30B7\u30AA\u30AE"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver/Gold Sack"
+      }
+    ],
+    "223": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30BF\u30F3"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Eternity\u0022 - Eureka Pagos"
+      }
+    ],
+    "224": [
+      {
+        "category": "Dungeon",
+        "label": "\u98A8\u6C34\u970A\u6BBF \u30AC\u30F3\u30A8\u30F3\u5EDF"
+      }
+    ],
+    "225": [
+      {
+        "category": "NPC",
+        "label": "\u30A6\u30B7\u30AA\u30AE"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Gold Sack"
+      }
+    ],
+    "226": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30BF\u30F3"
+      },
+      {
+        "category": "Eureka",
+        "label": "Eureka Pagos/Pyros/Hydatos: Bunny Silver Coffer"
+      }
+    ],
+    "227": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30BF\u30F3"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Louhi on Ice\u0022 - Eureka Pagos"
+      }
+    ],
+    "228": [
+      {
+        "category": "Trial",
+        "label": "\u30C4\u30AF\u30E8\u30DF\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30C4\u30AF\u30E8\u30DF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "229": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30CA\u30AC\u30B5"
+      },
+      {
+        "category": "Raid",
+        "label": "\u5C01\u3058\u3089\u308C\u305F\u8056\u5854 \u30EA\u30C9\u30EB\u30A2\u30CA"
+      }
+    ],
+    "230": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF8"
+      }
+    ],
+    "231": [
+      {
+        "category": "NPC",
+        "label": "\u30DB\u30AF\u30B7\u30F3"
+      }
+    ],
+    "232": [
+      {
+        "category": "Gold Saucer",
+        "label": "1,500 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u3044\u3056\u5C71\u5CB3\u5730\u5E2F\u3078"
+      }
+    ],
+    "233": [
+      {
+        "category": "Dungeon",
+        "label": "\u8349\u6728\u6C5A\u67D3 \u8056\u30E2\u30B7\u30E3\u30FC\u30CC\u690D\u7269\u5712 (Hard)"
+      }
+    ],
+    "234": [
+      {
+        "category": "Dungeon",
+        "label": "\u6C38\u4E45\u7126\u571F \u30B6\u30FB\u30D0\u30FC\u30F3"
+      }
+    ],
+    "235": [
+      {
+        "category": "Trial",
+        "label": "\u6731\u96C0\u5F81\u9B42\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u6731\u96C0\u5F81\u9B42\u6226"
+      }
+    ],
+    "236": [
+      {
+        "category": "NPC",
+        "label": "\u30DC\u30BF\u30F3"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Wail in the Willows\u0022 - Eureka Anemos"
+      }
+    ],
+    "237": [
+      {
+        "category": "NPC",
+        "label": "\u30D8\u30C4\u30AB\u30BC"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Lost Epic\u0022 - Eureka Pyros"
+      }
+    ],
+    "238": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30C1\u30CA\u30F3"
+      }
+    ],
+    "239": [
+      {
+        "category": "NPC",
+        "label": "\u30DB\u30AF\u30B7\u30F3"
+      }
+    ],
+    "240": [
+      {
+        "category": "NPC",
+        "label": "\u30AC\u30FC\u30ED\u30F3\u30C9\u793E\u306E\u8ABF\u67FB\u54E1"
+      },
+      {
+        "category": "Raid",
+        "label": "\u6B21\u5143\u306E\u72ED\u9593\u30AA\u30E1\u30AC\uFF1A\u30A2\u30EB\u30D5\u30A1\u7DE84"
+      },
+      {
+        "category": "Raid",
+        "label": "\u6B21\u5143\u306E\u72ED\u9593\u30AA\u30E1\u30AC\u96F6\u5F0F\uFF1A\u30A2\u30EB\u30D5\u30A1\u7DE84"
+      }
+    ],
+    "241": [
+      {
+        "category": "Gold Saucer",
+        "label": "96,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u7D05\u84EE\u306E\u30EA\u30D9\u30EC\u30FC\u30BF\u30FC"
+      }
+    ],
+    "242": [
+      {
+        "category": "NPC",
+        "label": "\u30D8\u30C4\u30AB\u30BC"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Duty-free\u0022 - Eureka Hydatos"
+      }
+    ],
+    "243": [
+      {
+        "category": "NPC",
+        "label": "\u30D8\u30C4\u30AB\u30BC"
+      }
+    ],
+    "244": [
+      {
+        "category": "Dungeon",
+        "label": "\u5883\u754C\u6226\u7DDA \u30AE\u30E0\u30EA\u30C8\u30C0\u30FC\u30AF"
+      }
+    ],
+    "245": [
+      {
+        "category": "NPC",
+        "label": "\u30D8\u30C4\u30AB\u30BC"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Crystalline Provenance\u0022 - Eureka Hydatos"
+      }
+    ],
+    "246": [
+      {
+        "category": "Trial",
+        "label": "\u9752\u9F8D\u5F81\u9B42\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u9752\u9F8D\u5F81\u9B42\u6226"
+      }
+    ],
+    "247": [
+      {
+        "category": "NPC",
+        "label": "\u30AC\u30FC\u30ED\u30F3\u30C9\u793E\u306E\u8ABF\u67FB\u54E1"
+      }
+    ],
+    "248": [
+      {
+        "category": "NPC",
+        "label": "\u30AE\u30E7\u30A8\u30A4"
+      }
+    ],
+    "249": [
+      {
+        "category": "Trial",
+        "label": "\u771F\u30E8\u30A6\u30B8\u30F3\u30DC\u30A6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "250": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30CA\u30AC\u30B5"
+      },
+      {
+        "category": "Raid",
+        "label": "\u697D\u6B32\u306E\u50E7\u9662 \u30AA\u30FC\u30DC\u30F3\u30CC"
+      }
+    ],
+    "251": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30ED\u30FB\u30ED\u30C3\u30B4"
+      }
+    ],
+    "252": [
+      {
+        "category": "Gold Saucer",
+        "label": "200,000 MGP"
+      }
+    ],
+    "253": [
+      {
+        "category": "NPC",
+        "label": "\u30B0\u30EA\u30CA\u30FC\u30C9"
+      }
+    ],
+    "254": [
+      {
+        "category": "NPC",
+        "label": "\u30C9\u30EC\u30FC\u30EA\u30FC"
+      }
+    ],
+    "255": [
+      {
+        "category": "NPC",
+        "label": "\u30A4\u30D9\u30CA\u30FC\u30C8"
+      }
+    ],
+    "256": [
+      {
+        "category": "NPC",
+        "label": "\u30C9\u30EC\u30FC\u30EA\u30FC"
+      }
+    ],
+    "257": [
+      {
+        "category": "NPC",
+        "label": "\u30AE\u30E5\u30D5\uFF1D\u30A6\u30A3\u30F3"
+      }
+    ],
+    "258": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30EB\u30B0\u30E9"
+      }
+    ],
+    "259": [
+      {
+        "category": "NPC",
+        "label": "\u30B5\u30A6\u30B9\u30A3\u30FC\u30FB\u30B3\u30FC\u30EB"
+      }
+    ],
+    "260": [
+      {
+        "category": "Dungeon",
+        "label": "\u6BBA\u622E\u90F7\u6751 \u30DB\u30EB\u30DF\u30F3\u30B9\u30BF\u30FC"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "261": [
+      {
+        "category": "Trial",
+        "label": "\u30C6\u30A3\u30BF\u30FC\u30CB\u30A2\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30C6\u30A3\u30BF\u30FC\u30CB\u30A2\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "262": [
+      {
+        "category": "Dungeon",
+        "label": "\u53E4\u8DE1\u63A2\u7D22 \u30AD\u30BF\u30F3\u30CA\u795E\u5F71\u6D1E"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "263": [
+      {
+        "category": "Dungeon",
+        "label": "\u723D\u6DBC\u96E2\u5BAE \u30DE\u30EA\u30AB\u306E\u5927\u4E95\u6238"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "264": [
+      {
+        "category": "FATE",
+        "label": "Zumutt - Tomra (Kholusia) - 200 Bicolor Gemstones (Rank 3)"
+      }
+    ],
+    "265": [
+      {
+        "category": "NPC",
+        "label": "\u30E9\u30E0\u30EA\u30F3"
+      }
+    ],
+    "266": [
+      {
+        "category": "NPC",
+        "label": "\u30B0\u30EC\u30A6\u30A7\u30F3"
+      }
+    ],
+    "267": [
+      {
+        "category": "Trial",
+        "label": "\u30A4\u30CE\u30BB\u30F3\u30B9\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A4\u30CE\u30BB\u30F3\u30B9\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "268": [
+      {
+        "category": "NPC",
+        "label": "\u30CF\u30EB\u30B0\u30E9"
+      }
+    ],
+    "269": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF9"
+      }
+    ],
+    "270": [
+      {
+        "category": "NPC",
+        "label": "\u30B0\u30EC\u30A6\u30A7\u30F3"
+      }
+    ],
+    "271": [
+      {
+        "category": "Trial",
+        "label": "\u30CF\u30FC\u30C7\u30B9\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30CF\u30FC\u30C7\u30B9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "272": [
+      {
+        "category": "Achievement",
+        "label": "\u8857\u89D2\u306E\u30C7\u30E5\u30A8\u30EA\u30B9\u30C8\uFF1A\u30E9\u30F3\u30AF7"
+      }
+    ],
+    "273": [
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "274": [
+      {
+        "category": "NPC",
+        "label": "\u30A8\u30AA\uFF1D\u30B7\u30B0\u30F3"
+      }
+    ],
+    "275": [
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "276": [
+      {
+        "category": "NPC",
+        "label": "\u30A8\u30AA\uFF1D\u30B7\u30B0\u30F3"
+      }
+    ],
+    "277": [
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "278": [
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "279": [
+      {
+        "category": "Dungeon",
+        "label": "\u9B54\u6CD5\u5BAE\u6BBF \u30B0\u30E9\u30F3\u30FB\u30B3\u30B9\u30E2\u30B9"
+      }
+    ],
+    "280": [
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "281": [
+      {
+        "category": "Gold Saucer",
+        "label": "Dream Triad Card"
+      }
+    ],
+    "282": [
+      {
+        "category": "Raid",
+        "label": "\u8907\u88FD\u30B5\u30EC\u30BF\u5DE5\u5834\u5EC3\u589F"
+      }
+    ],
+    "283": [
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 40 Bicolor Gemstones"
+      }
+    ],
+    "284": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30C0\u30FC\u30C9"
+      }
+    ],
+    "285": [
+      {
+        "category": "FATE",
+        "label": "Siulmet - Fort Jobb (Lakeland) - 60 Bicolor Gemstones"
+      }
+    ],
+    "286": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 500 Skybuilders\u0027 Scrips"
+      }
+    ],
+    "287": [
+      {
+        "category": "NPC",
+        "label": "\u30EC\u30C0\u30FC\u30C9"
+      }
+    ],
+    "288": [
+      {
+        "category": "FATE",
+        "label": "Zumutt - Tomra (Kholusia) - 100 Bicolor Gemstones"
+      }
+    ],
+    "289": [
+      {
+        "category": "FATE",
+        "label": "Nacille - Fanow (The Rak\u0027tika Greatwood) - 100 Bicolor Gemstones"
+      }
+    ],
+    "290": [
+      {
+        "category": "Dungeon",
+        "label": "\u9ED2\u98A8\u6D77\u5E95 \u30A2\u30CB\u30C9\u30E9\u30B9\u30FB\u30A2\u30CA\u30E0\u30CD\u30FC\u30B7\u30B9"
+      }
+    ],
+    "291": [
+      {
+        "category": "Trial",
+        "label": "\u30EB\u30D3\u30FC\u30A6\u30A7\u30DD\u30F3\u7834\u58CA\u4F5C\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30EB\u30D3\u30FC\u30A6\u30A7\u30DD\u30F3\u7834\u58CA\u4F5C\u6226"
+      }
+    ],
+    "292": [
+      {
+        "category": "FATE",
+        "label": "Goushs Ooan - The Ondo Cups (The Tempest) - 250 Bicolor Gemstones"
+      }
+    ],
+    "293": [
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B7\u30BF\u30C7\u30EB\u30FB\u30DC\u30BA\u30E4\u8FFD\u61B6\u6226"
+      }
+    ],
+    "294": [
+      {
+        "category": "NPC",
+        "label": "\u30B3\u30D6\u30EC\u30F4\u30A1"
+      }
+    ],
+    "295": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 500 Skybuilders\u0027 Scrips"
+      }
+    ],
+    "296": [
+      {
+        "category": "NPC",
+        "label": "\u30B3\u30D6\u30EC\u30F4\u30A1"
+      }
+    ],
+    "297": [
+      {
+        "category": "Gold Saucer",
+        "label": "21,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u7A00\u306A\u308B\u3064\u308F\u3082\u306E"
+      }
+    ],
+    "298": [
+      {
+        "category": "NPC",
+        "label": "\u30A2\u30EB\u30B7\u30A6"
+      }
+    ],
+    "299": [
+      {
+        "category": "NPC",
+        "label": "\u30A2\u30EB\u30B7\u30A6"
+      }
+    ],
+    "300": [
+      {
+        "category": "Gold Saucer",
+        "label": "56,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u59CB\u307E\u308A\u3068\u7D42\u308F\u308A\u306E\u5149"
+      }
+    ],
+    "301": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF10"
+      }
+    ],
+    "302": [
+      {
+        "category": "NPC",
+        "label": "\u5A01\u52E2\u306E\u3044\u3044\u5E1D\u56FD\u5175"
+      }
+    ],
+    "303": [
+      {
+        "category": "Raid",
+        "label": "\u4EBA\u5F62\u30BF\u30C1\u30CE\u8ECD\u4E8B\u57FA\u5730"
+      }
+    ],
+    "304": [
+      {
+        "category": "Trial",
+        "label": "\u30A6\u30A9\u30FC\u30EA\u30A2\u30FB\u30AA\u30D6\u30FB\u30E9\u30A4\u30C8\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A6\u30A9\u30FC\u30EA\u30A2\u30FB\u30AA\u30D6\u30FB\u30E9\u30A4\u30C8\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "305": [
+      {
+        "category": "Hunts",
+        "label": "Maudlin Latool Ja - Ul\u0027dah - 100 Allied Seals"
+      }
+    ],
+    "306": [
+      {
+        "category": "Dungeon",
+        "label": "\u9B54\u8853\u5DE5\u623F \u30DE\u30C8\u30FC\u30E4\u306E\u30A2\u30C8\u30EA\u30A8"
+      }
+    ],
+    "307": [
+      {
+        "category": "Bozja",
+        "label": "3 Bozjan Clusters"
+      }
+    ],
+    "308": [
+      {
+        "category": "Bozja",
+        "label": "3 Bozjan Clusters"
+      }
+    ],
+    "309": [
+      {
+        "category": "NPC",
+        "label": "\u30C9\u30ED\u30A4\u30F3"
+      }
+    ],
+    "310": [
+      {
+        "category": "NPC",
+        "label": "\u30C9\u30ED\u30A4\u30F3"
+      }
+    ],
+    "311": [
+      {
+        "category": "Quest",
+        "label": "\u9752\u9B54\u6CD5\u306E\u672A\u6765"
+      },
+      {
+        "category": "Hunts",
+        "label": "Maudlin Latool Ja - Ul\u0027dah - 300 Allied Seals"
+      }
+    ],
+    "312": [
+      {
+        "category": "Trial",
+        "label": "\u30A8\u30E1\u30E9\u30EB\u30C9\u30A6\u30A7\u30DD\u30F3\u7834\u58CA\u4F5C\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A8\u30E1\u30E9\u30EB\u30C9\u30A6\u30A7\u30DD\u30F3\u7834\u58CA\u4F5C\u6226"
+      }
+    ],
+    "313": [
+      {
+        "category": "NPC",
+        "label": "\u30EA\u30E5\u30FC\u30C8\u30FB\u30B9\u30FC"
+      }
+    ],
+    "314": [
+      {
+        "category": "NPC",
+        "label": "\u30EA\u30E5\u30FC\u30C8\u30FB\u30B9\u30FC"
+      }
+    ],
+    "315": [
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u306E\u5712\u30A8\u30C7\u30F3\uFF1A\u518D\u751F\u7DE84"
+      },
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u306E\u5712\u30A8\u30C7\u30F3\u96F6\u5F0F\uFF1A\u518D\u751F\u7DE84"
+      }
+    ],
+    "316": [
+      {
+        "category": "Achievement",
+        "label": "\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u52DD\u8005\uFF1A\u30E9\u30F3\u30AF\uFF11"
+      }
+    ],
+    "317": [
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 60 Bicolor Gemstones"
+      }
+    ],
+    "318": [
+      {
+        "category": "Dungeon",
+        "label": "\u9EC4\u91D1\u5E73\u539F \u30D1\u30AC\u30EB\u30B6\u30F3"
+      }
+    ],
+    "319": [
+      {
+        "category": "Gold Saucer",
+        "label": "22,400 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u3044\u3064\u3082\u3001\u3044\u3064\u307E\u3067\u3082"
+      }
+    ],
+    "320": [
+      {
+        "category": "Gold Saucer",
+        "label": "22,400 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u9ECE\u660E\u306E\u6B7B\u95D8"
+      }
+    ],
+    "321": [
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30E9\u30C3\u30C9\u30AD\u30FC"
+      }
+    ],
+    "322": [
+      {
+        "category": "NPC",
+        "label": "\u30B9\u30E9\u30C3\u30C9\u30AD\u30FC"
+      }
+    ],
+    "323": [
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 1 Ruby Totem, 1 Emerald Totem and 1 Diamond Totem"
+      }
+    ],
+    "324": [
+      {
+        "category": "Trial",
+        "label": "\u30C0\u30A4\u30E4\u30A6\u30A7\u30DD\u30F3\u6355\u7372\u4F5C\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30C0\u30A4\u30E4\u30A6\u30A7\u30DD\u30F3\u6355\u7372\u4F5C\u6226"
+      }
+    ],
+    "325": [
+      {
+        "category": "Bozja",
+        "label": "7 Bozjan Clusters"
+      }
+    ],
+    "326": [
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u30CE\u7832\u53F0\uFF1A\u300C\u5854\u300D"
+      }
+    ],
+    "327": [
+      {
+        "category": "NPC",
+        "label": "\u30A8\u30B0\u30EB\u30D5\u30A3\u30FC\u30CC"
+      }
+    ],
+    "328": [
+      {
+        "category": "NPC",
+        "label": "\u30B1\u30BF\u30CC\u30FC\u30EB"
+      }
+    ],
+    "329": [
+      {
+        "category": "FATE",
+        "label": "N-1499 - Base Omicron (Ultima Thule) - 200 Bicolor Gemstones (Rank 3)"
+      }
+    ],
+    "330": [
+      {
+        "category": "NPC",
+        "label": "\u30E1\u30EA\u30FC\u30C9"
+      }
+    ],
+    "331": [
+      {
+        "category": "NPC",
+        "label": "\u30C1\u30FC\u30C6\u30A3\u30F3\u30B0\u30A6\u30A7\u30A4"
+      }
+    ],
+    "332": [
+      {
+        "category": "NPC",
+        "label": "\u30C1\u30FC\u30C6\u30A3\u30F3\u30B0\u30A6\u30A7\u30A4"
+      }
+    ],
+    "333": [
+      {
+        "category": "Dungeon",
+        "label": "\u5275\u9020\u74B0\u5883 \u30D2\u30E5\u30DA\u30EB\u30DC\u30EC\u30A2\u9020\u7269\u9662"
+      }
+    ],
+    "334": [
+      {
+        "category": "Dungeon",
+        "label": "\u661F\u6D77\u6F5C\u822A \u30A2\u30A4\u30C6\u30A3\u30AA\u30F3\u661F\u6676\u93E1"
+      }
+    ],
+    "335": [
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\uFF1A\u8FBA\u7344\u7DE81"
+      },
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\u96F6\u5F0F\uFF1A\u8FBA\u7344\u7DE81"
+      }
+    ],
+    "336": [
+      {
+        "category": "Dungeon",
+        "label": "\u7570\u5F62\u697C\u95A3 \u30BE\u30C3\u30C8\u306E\u5854"
+      }
+    ],
+    "337": [
+      {
+        "category": "Trial",
+        "label": "\u7D42\u7109\u306E\u6226\u3044"
+      },
+      {
+        "category": "Trial",
+        "label": "\u7D42\u6975\u306E\u6226\u3044"
+      }
+    ],
+    "338": [
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30EA\u30A2"
+      }
+    ],
+    "339": [
+      {
+        "category": "Dungeon",
+        "label": "\u9B54\u5C0E\u795E\u9580 \u30D0\u30D6\u30A4\u30EB\u306E\u5854"
+      }
+    ],
+    "340": [
+      {
+        "category": "NPC",
+        "label": "\u4E16\u6E21\u308A\u4E0A\u624B\u306A\u5E1D\u56FD\u5175"
+      }
+    ],
+    "341": [
+      {
+        "category": "NPC",
+        "label": "\u30BB\u30EA\u30A2"
+      }
+    ],
+    "342": [
+      {
+        "category": "FATE",
+        "label": "Aisara - Anagnorisis (Elpis) - 200 Bicolor Gemstones (Rank 3)"
+      }
+    ],
+    "343": [
+      {
+        "category": "Achievement",
+        "label": "\u8857\u89D2\u306E\u30C7\u30E5\u30A8\u30EA\u30B9\u30C8\uFF1A\u30E9\u30F3\u30AF8"
+      }
+    ],
+    "344": [
+      {
+        "category": "Trial",
+        "label": "\u30BE\u30C7\u30A3\u30A2\u30FC\u30AF\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BE\u30C7\u30A3\u30A2\u30FC\u30AF\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "345": [
+      {
+        "category": "Trial",
+        "label": "\u30CF\u30A4\u30C7\u30EA\u30F3\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30CF\u30A4\u30C7\u30EA\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "346": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF11"
+      }
+    ],
+    "347": [
+      {
+        "category": "Dungeon",
+        "label": "\u8FD1\u6771\u79D8\u5B9D \u30A2\u30EB\u30B6\u30C0\u30FC\u30EB\u6D77\u5E95\u907A\u8DE1\u7FA4"
+      }
+    ],
+    "348": [
+      {
+        "category": "NPC",
+        "label": "\u30AC\u30FC\u30B5"
+      }
+    ],
+    "349": [
+      {
+        "category": "Allied Society",
+        "label": "Ghanta - Svarna (Thavnair) - 6 Arkasodara Pana (Rank 5)"
+      }
+    ],
+    "350": [
+      {
+        "category": "NPC",
+        "label": "\u30D7\u30EB\u30FC\u30C7\u30F3\u30B9"
+      }
+    ],
+    "351": [
+      {
+        "category": "NPC",
+        "label": "\u30D7\u30EB\u30FC\u30C7\u30F3\u30B9"
+      }
+    ],
+    "352": [
+      {
+        "category": "Raid",
+        "label": "\u8F1D\u3051\u308B\u795E\u57DF \u30A2\u30B0\u30E9\u30A4\u30A2"
+      }
+    ],
+    "353": [
+      {
+        "category": "Gold Saucer",
+        "label": "24,800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u8F1D\u3051\u308B\u795E\u57DF \u30A2\u30B0\u30E9\u30A4\u30A2"
+      }
+    ],
+    "354": [
+      {
+        "category": "FATE",
+        "label": "N-1499 - Base Omicron (Ultima Thule) - 300 Bicolor Gemstones (Rank 3)"
+      }
+    ],
+    "355": [
+      {
+        "category": "FATE",
+        "label": "Mahveydah - Yedlihmad (Thavnair) - 300 Bicolor Gemstones (Rank 3)"
+      }
+    ],
+    "356": [
+      {
+        "category": "Gold Saucer",
+        "label": "72,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u6681\u6708\u306E\u30D5\u30A3\u30CA\u30FC\u30EC"
+      }
+    ],
+    "357": [
+      {
+        "category": "Allied Society",
+        "label": "N-0598 - A-4 Research (Ultima Thule) - 6 Omicron Omnitokens (Rank 4)"
+      }
+    ],
+    "358": [
+      {
+        "category": "NPC",
+        "label": "\u30AD\u30EB\u30D5\u30D5"
+      }
+    ],
+    "359": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u30B7\u30E9\u30C7\u30A3\u30CF\u6C34\u9053"
+      }
+    ],
+    "360": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u30B7\u30E9\u30C7\u30A3\u30CF\u6C34\u9053"
+      }
+    ],
+    "361": [
+      {
+        "category": "Dungeon",
+        "label": "\u7570\u754C\u5B64\u57CE \u30C8\u30ED\u30A4\u30A2\u30B3\u30FC\u30C8"
+      }
+    ],
+    "362": [
+      {
+        "category": "Gold Saucer",
+        "label": "24,800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u8F1D\u3051\u308B\u795E\u57DF \u30A2\u30B0\u30E9\u30A4\u30A2"
+      }
+    ],
+    "363": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u30B7\u30E9\u30C7\u30A3\u30CF\u6C34\u9053"
+      }
+    ],
+    "364": [
+      {
+        "category": "Gold Saucer",
+        "label": "40,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u5931\u308F\u308C\u305F\u529B"
+      }
+    ],
+    "365": [
+      {
+        "category": "Trial",
+        "label": "\u30D0\u30EB\u30D0\u30EA\u30B7\u30A2\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30D0\u30EB\u30D0\u30EA\u30B7\u30A2\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "366": [
+      {
+        "category": "FATE",
+        "label": "Aisara - Anagnorisis (Elpis) - 200 Bicolor Gemstones (Rank 3)"
+      }
+    ],
+    "367": [
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\uFF1A\u7149\u7344\u7DE84"
+      },
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\u96F6\u5F0F\uFF1A\u7149\u7344\u7DE84"
+      }
+    ],
+    "368": [
+      {
+        "category": "PvP",
+        "label": "1,000 \u5BFE\u4EBA\u6226\u7E3E"
+      }
+    ],
+    "369": [
+      {
+        "category": "NPC",
+        "label": "\u30B2\u30FC\u30DF\u30F3\u30B0\u30A6\u30A7\u30A4"
+      }
+    ],
+    "370": [
+      {
+        "category": "Island Sanctuary",
+        "label": "1,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "371": [
+      {
+        "category": "Quest",
+        "label": "\u30A2\u30F3\u30C7\u30F3\u306E\u9078\u629E"
+      },
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 60 Bicolor Gemstones"
+      }
+    ],
+    "372": [
+      {
+        "category": "Gold Saucer",
+        "label": "14,400 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u306F\u3064\u3089\u3064\u3068\u3057\u305F\u89AA\u5B50"
+      }
+    ],
+    "373": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Silver Sack"
+      }
+    ],
+    "374": [
+      {
+        "category": "Raid",
+        "label": "\u559C\u3073\u306E\u795E\u57DF \u30A8\u30A6\u30D7\u30ED\u30B7\u30E5\u30CD"
+      }
+    ],
+    "375": [
+      {
+        "category": "Dungeon",
+        "label": "\u96EA\u5C71\u51A5\u6D1E \u30E9\u30D4\u30B9\u30FB\u30DE\u30CA\u30EA\u30B9"
+      }
+    ],
+    "376": [
+      {
+        "category": "Trial",
+        "label": "\u30EB\u30D3\u30AB\u30F3\u30C6\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30EB\u30D3\u30AB\u30F3\u30C6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "377": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF12"
+      }
+    ],
+    "378": [
+      {
+        "category": "NPC",
+        "label": "\u30C8\u30AD\u30E2\u30EA"
+      }
+    ],
+    "379": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u516D\u6839\u5C71"
+      }
+    ],
+    "380": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u516D\u6839\u5C71"
+      }
+    ],
+    "381": [
+      {
+        "category": "Dungeon",
+        "label": "\u661F\u970A\u9593\u6B20 \u30CF\u30FC\u30E0\u5CF6"
+      }
+    ],
+    "382": [
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30A4\u30B9\u30CE"
+      }
+    ],
+    "383": [
+      {
+        "category": "Quest",
+        "label": "\u6575\u5F79\u306E\u30B9\u30B9\u30E1"
+      },
+      {
+        "category": "Hunts",
+        "label": "Maudlin Latool Ja - Ul\u0027dah - 300 Allied Seals"
+      }
+    ],
+    "384": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u516D\u6839\u5C71"
+      }
+    ],
+    "385": [
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30A4\u30B9\u30CE"
+      }
+    ],
+    "386": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u516D\u6839\u5C71"
+      }
+    ],
+    "387": [
+      {
+        "category": "Trial",
+        "label": "\u30B4\u30EB\u30D9\u30FC\u30B6\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B4\u30EB\u30D9\u30FC\u30B6\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "388": [
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\uFF1A\u5929\u7344\u7DE84"
+      },
+      {
+        "category": "Raid",
+        "label": "\u4E07\u9B54\u6BBF\u30D1\u30F3\u30C7\u30E2\u30CB\u30A6\u30E0\u96F6\u5F0F\uFF1A\u5929\u7344\u7DE84"
+      }
+    ],
+    "389": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u30A2\u30ED\u30A2\u30ED\u5CF6"
+      }
+    ],
+    "390": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u30A2\u30ED\u30A2\u30ED\u5CF6"
+      }
+    ],
+    "391": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u30A2\u30ED\u30A2\u30ED\u5CF6"
+      }
+    ],
+    "392": [
+      {
+        "category": "Gold Saucer",
+        "label": "5,454 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u30DE\u30F3\u30C0\u30F4\u30A3\u30EB\u5BB6\u306E\u8B0E"
+      }
+    ],
+    "393": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u30A2\u30ED\u30A2\u30ED\u5CF6"
+      }
+    ],
+    "394": [
+      {
+        "category": "NPC",
+        "label": "\u30A4\u30EC\u30A2\u30FC"
+      }
+    ],
+    "395": [
+      {
+        "category": "NPC",
+        "label": "\u30A4\u30EC\u30A2\u30FC"
+      }
+    ],
+    "396": [
+      {
+        "category": "NPC",
+        "label": "\u30A4\u30EC\u30A2\u30FC"
+      }
+    ],
+    "397": [
+      {
+        "category": "Gold Saucer",
+        "label": "24,800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u559C\u3073\u306E\u795E\u57DF \u30A8\u30A6\u30D7\u30ED\u30B7\u30E5\u30CD"
+      }
+    ],
+    "398": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EA\u30A2\u30EB\u30C8"
+      }
+    ],
+    "399": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EA\u30A2\u30EB\u30C8"
+      }
+    ],
+    "400": [
+      {
+        "category": "Gold Saucer",
+        "label": "24,800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u83EF\u3081\u304F\u795E\u57DF \u30BF\u30EC\u30A4\u30A2"
+      }
+    ],
+    "401": [
+      {
+        "category": "Dungeon",
+        "label": "\u6DF1\u6DF5\u6F5C\u884C \u6708\u306E\u5730\u4E0B\u6E13\u8C37"
+      }
+    ],
+    "402": [
+      {
+        "category": "Raid",
+        "label": "\u83EF\u3081\u304F\u795E\u57DF \u30BF\u30EC\u30A4\u30A2"
+      }
+    ],
+    "403": [
+      {
+        "category": "Trial",
+        "label": "\u30A2\u30B9\u30E9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "404": [
+      {
+        "category": "Trial",
+        "label": "\u30BC\u30ED\u30E0\u30B9\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BC\u30ED\u30E0\u30B9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "405": [
+      {
+        "category": "Gold Saucer",
+        "label": "200,000 MGP"
+      }
+    ],
+    "406": [
+      {
+        "category": "NPC",
+        "label": "\u30CB\u30FC\u30B1\u30CB"
+      }
+    ],
+    "407": [
+      {
+        "category": "NPC",
+        "label": "\u30A6\u30A9\u30FC\u30DA\u30EA"
+      }
+    ],
+    "408": [
+      {
+        "category": "NPC",
+        "label": "\u30EF\u30FC\u30BD\u30A6\u30A9\u30AF"
+      }
+    ],
+    "409": [
+      {
+        "category": "NPC",
+        "label": "\u30D6\u30EB\u30AF\u30CE\u30C3\u30AF"
+      }
+    ],
+    "410": [
+      {
+        "category": "NPC",
+        "label": "\u30EB\u30FC\u30E4\u30EF"
+      }
+    ],
+    "411": [
+      {
+        "category": "NPC",
+        "label": "\u30EF\u30BF\u30FC\u30A8"
+      }
+    ],
+    "412": [
+      {
+        "category": "NPC",
+        "label": "\u30E9\u30EA\u30B5"
+      }
+    ],
+    "413": [
+      {
+        "category": "NPC",
+        "label": "\u30AC\u30F4\u30A9\u30FC\u30B8\u30E3"
+      }
+    ],
+    "414": [
+      {
+        "category": "Dungeon",
+        "label": "\u6FC1\u6D41\u9061\u4E0A \u30A4\u30D5\u30A4\u30AB\u30FB\u30C8\u30A5\u30E0"
+      }
+    ],
+    "415": [
+      {
+        "category": "Dungeon",
+        "label": "\u5C71\u5DBA\u767B\u9802 \u30A6\u30A9\u30FC\u30B3\u30FC\u30FB\u30BE\u30FC\u30E2\u30FC"
+      }
+    ],
+    "416": [
+      {
+        "category": "Dungeon",
+        "label": "\u907A\u7523\u8E0F\u67FB \u5929\u6DF1\u304D\u30BB\u30CE\u30FC\u30C6"
+      }
+    ],
+    "417": [
+      {
+        "category": "Dungeon",
+        "label": "\u9B42\u9B44\u5DE5\u5EE0 \u30AA\u30EA\u30B8\u30A7\u30CB\u30AF\u30B9"
+      }
+    ],
+    "418": [
+      {
+        "category": "Trial",
+        "label": "\u30F4\u30A1\u30EA\u30AC\u30EB\u30DE\u30F3\u30C0\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30F4\u30A1\u30EA\u30AC\u30EB\u30DE\u30F3\u30C0\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "419": [
+      {
+        "category": "Trial",
+        "label": "\u30BE\u30E9\u30FC\u30B8\u30E3\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BE\u30E9\u30FC\u30B8\u30E3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "420": [
+      {
+        "category": "Trial",
+        "label": "\u30A8\u30BF\u30FC\u30CA\u30EB\u30AF\u30A4\u30FC\u30F3\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A8\u30BF\u30FC\u30CA\u30EB\u30AF\u30A4\u30FC\u30F3\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "421": [
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\uFF1A\u30E9\u30A4\u30C8\u30D8\u30D3\u30FC\u7D1A1"
+      },
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\u96F6\u5F0F\uFF1A\u30E9\u30A4\u30C8\u30D8\u30D3\u30FC\u7D1A1"
+      }
+    ],
+    "422": [
+      {
+        "category": "FATE",
+        "label": "Toashana - Heritage Found - 300 Bicolor Gemstones (Rank 4)"
+      }
+    ],
+    "423": [
+      {
+        "category": "FATE",
+        "label": "Clerk PX-0029 - Living Memory - 300 Bicolor Gemstones (Rank 4)"
+      }
+    ],
+    "424": [
+      {
+        "category": "Achievement",
+        "label": "\u8857\u89D2\u306E\u30C7\u30E5\u30A8\u30EA\u30B9\u30C8\uFF1A\u30E9\u30F3\u30AF9"
+      }
+    ],
+    "425": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF13"
+      }
+    ],
+    "426": [
+      {
+        "category": "Dungeon",
+        "label": "\u5EC3\u5730\u8A0E\u7A76 \u30E6\u30A6\u30A7\u30E4\u30FC\u30EF\u30FC\u30BF"
+      }
+    ],
+    "427": [
+      {
+        "category": "Gold Saucer",
+        "label": "24,800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u30B8\u30E5\u30CE\u3078"
+      }
+    ],
+    "428": [
+      {
+        "category": "NPC",
+        "label": "\u30D1\u30FC\u30AF\u30B1"
+      }
+    ],
+    "429": [
+      {
+        "category": "NPC",
+        "label": "\u30D1\u30FC\u30AF\u30B1"
+      }
+    ],
+    "430": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30FC\u30BE"
+      }
+    ],
+    "431": [
+      {
+        "category": "NPC",
+        "label": "\u30DF\u30FC\u30BE"
+      }
+    ],
+    "432": [
+      {
+        "category": "FATE",
+        "label": "Mitepe - Shaaloani - 300 Bicolor Gemstones (Rank 4)"
+      }
+    ],
+    "433": [
+      {
+        "category": "FATE",
+        "label": "Clerk PX-0029 - Living Memory - 300 Bicolor Gemstones (Rank 4)"
+      }
+    ],
+    "434": [
+      {
+        "category": "Gold Saucer",
+        "label": "60,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u30B8\u30E5\u30CE\u3078"
+      }
+    ],
+    "435": [
+      {
+        "category": "Raid",
+        "label": "\u30B8\u30E5\u30CE\uFF1A\u30B6\u30FB\u30D5\u30A1\u30FC\u30B9\u30C8\u30A6\u30A9\u30FC\u30AF"
+      }
+    ],
+    "436": [
+      {
+        "category": "Dungeon",
+        "label": "\u738B\u57CE\u65E7\u8DE1 \u30A2\u30F3\u30C0\u30FC\u30AD\u30FC\u30D7"
+      }
+    ],
+    "437": [
+      {
+        "category": "NPC",
+        "label": "\u30DE\u30EC\u30F4\u30A9\u30EC\u30F3\u30C8\u30FB\u30A6\u30A3\u30FC\u30BC\u30EB"
+      }
+    ],
+    "438": [
+      {
+        "category": "Trial",
+        "label": "\u30BC\u30EC\u30CB\u30A2\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30BC\u30EC\u30CB\u30A2\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "439": [
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\uFF1A\u30AF\u30EB\u30FC\u30B6\u30FC\u7D1A4"
+      },
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\u96F6\u5F0F\uFF1A\u30AF\u30EB\u30FC\u30B6\u30FC\u7D1A4"
+      }
+    ],
+    "440": [
+      {
+        "category": "Occult Crescent",
+        "label": "The Forked Tower: Blood - Final Boss Chest"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - North Horn - 3 Arcane Amulets"
+      }
+    ],
+    "441": [
+      {
+        "category": "Allied Society",
+        "label": "Veerul Ja - Gok Golma (Yak T\u0027el) - 6 Mamool Ja Nanook (Rank 8)"
+      }
+    ],
+    "442": [
+      {
+        "category": "NPC",
+        "label": "\u30D7\u30C7\u30FC\u30B8\u30E3"
+      }
+    ],
+    "443": [
+      {
+        "category": "NPC",
+        "label": "\u30D7\u30C7\u30FC\u30B8\u30E3"
+      }
+    ],
+    "444": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2025)"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "48,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u300C\u30C8\u30EA\u30D7\u30EB\u30C8\u30E9\u30A4\u30A2\u30C9\u300D\u306E\u624B\u5F15\u304D"
+      }
+    ],
+    "445": [
+      {
+        "category": "Dungeon",
+        "label": "\u6C38\u4E45\u5E7D\u754C \u30E1\u30A4\u30F3\u30BF\u30FC\u30DF\u30CA\u30EB"
+      }
+    ],
+    "446": [
+      {
+        "category": "NPC",
+        "label": "\u30D2\u30E5\u30FC\u30E0\u65CF\u306E\u9ED2\u9B54\u9053\u58EB"
+      }
+    ],
+    "447": [
+      {
+        "category": "Raid",
+        "label": "\u30B5\u30F3\u30C9\u30EA\u30A2\uFF1A\u30B6\u30FB\u30BB\u30AB\u30F3\u30C9\u30A6\u30A9\u30FC\u30AF"
+      }
+    ],
+    "448": [
+      {
+        "category": "Trial",
+        "label": "\u6C38\u9060\u306E\u95C7\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u6C38\u9060\u306E\u95C7\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "449": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "4,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "450": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "6,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "451": [
+      {
+        "category": "NPC",
+        "label": "\u30C8\u30B3\u30FC\u30BA\u30FC"
+      }
+    ],
+    "452": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Silver Sack"
+      }
+    ],
+    "453": [
+      {
+        "category": "Allied Society",
+        "label": "Rarkorgor - Shelter (Urqopacha) - 8 Yok Huy Wards (Rank 8)"
+      }
+    ],
+    "454": [
+      {
+        "category": "Achievement",
+        "label": "\u30AB\u30FC\u30C9\u30B3\u30EC\u30AF\u30BF\u30FC\uFF1A\u30E9\u30F3\u30AF14"
+      }
+    ],
+    "455": [
+      {
+        "category": "Dungeon",
+        "label": "\u907A\u5FD8\u884C\u8DEF \u30DF\u30B9\u30C8\u30A6\u30A7\u30A4\u30AF"
+      }
+    ],
+    "456": [
+      {
+        "category": "Trial",
+        "label": "\u30B0\u30E9\u30B7\u30E3\u30E9\u30DC\u30E9\u30B9\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30B0\u30E9\u30B7\u30E3\u30E9\u30DC\u30E9\u30B9\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "457": [
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\uFF1A\u30D8\u30D3\u30FC\u7D1A4"
+      },
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\u96F6\u5F0F\uFF1A\u30D8\u30D3\u30FC\u7D1A4"
+      }
+    ],
+    "458": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "4,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "459": [
+      {
+        "category": "NPC",
+        "label": "\u30AB\u30DE\u30EB\u30D6\u30BC\u30FC\u30EB"
+      }
+    ],
+    "460": [
+      {
+        "category": "NPC",
+        "label": "\u30AB\u30DE\u30EB\u30D6\u30BC\u30FC\u30EB"
+      }
+    ],
+    "461": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u5546\u5BA2\u7269\u8A9E"
+      }
+    ],
+    "462": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u5546\u5BA2\u7269\u8A9E"
+      }
+    ],
+    "463": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u5546\u5BA2\u7269\u8A9E"
+      }
+    ],
+    "464": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "\u30F4\u30A1\u30EA\u30A2\u30F3\u30C8\u30C0\u30F3\u30B8\u30E7\u30F3 \u5546\u5BA2\u7269\u8A9E"
+      }
+    ],
+    "465": [
+      {
+        "category": "Gold Saucer",
+        "label": "36,000 \u30DE\u30F3\u30C0\u30F4\u30A3\u30EB\u30FB\u30B4\u30FC\u30EB\u30C9\u30BD\u30FC\u30B5\u30FC\u30DD\u30A4\u30F3\u30C8"
+      },
+      {
+        "category": "Quest",
+        "label": "\u5927\u9678\u6A2A\u65AD\u9244\u9053\u306E\u5922\u3078\u5411\u304B\u3063\u3066\uFF01"
+      }
+    ],
+    "466": [
+      {
+        "category": "Gold Saucer",
+        "label": "24,000 \u30DE\u30F3\u30C0\u30F4\u30A3\u30EB\u30FB\u30B4\u30FC\u30EB\u30C9\u30BD\u30FC\u30B5\u30FC\u30DD\u30A4\u30F3\u30C8"
+      },
+      {
+        "category": "Quest",
+        "label": "\u4F1D\u64AD\u3059\u308B\u5149"
+      }
+    ],
+    "467": [
+      {
+        "category": "Gold Saucer",
+        "label": "32,000 \u30DE\u30F3\u30C0\u30F4\u30A3\u30EB\u30FB\u30B4\u30FC\u30EB\u30C9\u30BD\u30FC\u30B5\u30FC\u30DD\u30A4\u30F3\u30C8"
+      },
+      {
+        "category": "Quest",
+        "label": "\u4F1D\u64AD\u3059\u308B\u5149"
+      }
+    ],
+    "468": [
+      {
+        "category": "Dungeon",
+        "label": "\u5996\u7570\u4FB5\u653B \u30AF\u30EB\u30C6\u30A3\u30A6\u30B9\u9B54\u5C0E\u5DE5\u5EE0"
+      }
+    ],
+    "469": [
+      {
+        "category": "NPC",
+        "label": "\u30D2\u30E5\u30FC\u30E0\u65CF\u306E\u30B7\u30FC\u30D5"
+      }
+    ],
+    "470": [
+      {
+        "category": "NPC",
+        "label": "\u30D2\u30E5\u30FC\u30E0\u65CF\u306E\u30B7\u30FC\u30D5"
+      }
+    ],
+    "471": [
+      {
+        "category": "Trial",
+        "label": "\u30A8\u30CC\u30AA\u30FC\u8A0E\u6EC5\u6226"
+      },
+      {
+        "category": "Trial",
+        "label": "\u6975\u30A8\u30CC\u30AA\u30FC\u8A0E\u6EC5\u6226"
+      }
+    ],
+    "472": [
+      {
+        "category": "NPC",
+        "label": "\u30A8\u30EB\u30F4\u30A1\u30FC\u30F3\u65CF\u306E\u8D64\u9B54\u9053\u58EB"
+      }
+    ],
+    "473": [
+      {
+        "category": "Raid",
+        "label": "\u30A6\u30A3\u30F3\u30C0\u30B9\uFF1A\u30B6\u30FB\u30B5\u30FC\u30C9\u30A6\u30A9\u30FC\u30AF"
+      }
+    ],
+    "474": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "4,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "475": [
+      {
+        "category": "NPC",
+        "label": "\u30B7\u30FC\u30B5\u30B8\u30E3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene/Silberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "2": [
+      {
+        "category": "Skybuilders",
+        "label": "900 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene/Silberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "3": [
+      {
+        "category": "Purchase",
+        "label": "Tokohana - Kugane - 100.000 Gil"
+      }
+    ],
+    "4": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - Jademeer (F/P), Sirenen-See (F), S\u00FCdlicher Indigo Ozean (G)"
+      }
+    ],
+    "5": [
+      {
+        "category": "Gold Saucer",
+        "label": "200.000 MGP"
+      }
+    ],
+    "6": [
+      {
+        "category": "Skybuilders",
+        "label": "900 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "7": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene/Silberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "8": [
+      {
+        "category": "Bozja",
+        "label": "Bozja-Schlie\u00DFkassette"
+      }
+    ],
+    "9": [
+      {
+        "category": "Gold Saucer",
+        "label": "500.000 MGP"
+      }
+    ],
+    "10": [
+      {
+        "category": "Achievement",
+        "label": "Turnierspieler III"
+      }
+    ],
+    "11": [
+      {
+        "category": "Bozja",
+        "label": "25 Bozja-Polykristalle"
+      }
+    ],
+    "12": [
+      {
+        "category": "Purchase",
+        "label": "H\u00E4ndlerin - Lydha Lran (Il Mheg) - 100.000 Gil"
+      }
+    ],
+    "13": [
+      {
+        "category": "Skybuilders",
+        "label": "1.800 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronzene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "14": [
+      {
+        "category": "Event",
+        "label": "MogMog-Kollektion Event"
+      }
+    ],
+    "15": [
+      {
+        "category": "Other",
+        "label": "Community Event Belohnung"
+      }
+    ],
+    "16": [
+      {
+        "category": "Event",
+        "label": "Fest der Wiedergeburt (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "17": [
+      {
+        "category": "FATE",
+        "label": "Edelina - Mor Dhona - 500 Handelszertifikate f\u00FCr zweifarbige Edelsteine"
+      }
+    ],
+    "18": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Euphoratron"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Gymnasion Agonon"
+      }
+    ],
+    "19": [
+      {
+        "category": "Hunts",
+        "label": "J\u0027lakshai (Alt-Sharlayan) / Wilmetta (Radz-at-Han) - 800 Kupo-Troph\u00E4en"
+      }
+    ],
+    "20": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Vergilbte Kumbhilaleder-/Ophiotaurosleder-Schatzkarte"
+      }
+    ],
+    "23": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Euphoratron"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Gymnasion Agonon"
+      }
+    ],
+    "24": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - Sirenen-See (F/I/N), Das Fliedermeer (B), S\u00FCdlicher Indigo Ozean (B)"
+      }
+    ],
+    "27": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Die Unterstadt von Sil\u0027dih"
+      }
+    ],
+    "28": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "30": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "31": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "33": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Der Rokkon"
+      }
+    ],
+    "34": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "35": [
+      {
+        "category": "Quest",
+        "label": "Der D\u00E4mmerung entgegen"
+      }
+    ],
+    "36": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 3 Aloalo-Reliquien"
+      }
+    ],
+    "37": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Aloalo"
+      }
+    ],
+    "38": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "39": [
+      {
+        "category": "FATE",
+        "label": "Beryl - L\u00F6sung Neun - 500 Zweifarbige Edelsteine"
+      }
+    ],
+    "40": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      }
+    ],
+    "41": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 6 - Level 5"
+      }
+    ],
+    "43": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "44": [
+      {
+        "category": "Allied Society",
+        "label": "Pavli - Poga-Dock (Kozama\u0027uka) - 10 Fl\u00FCgelm\u00FCnzen (Rank 6)"
+      }
+    ],
+    "45": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 Blutsteine"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Wunderpott/Bunny Schatzkiste"
+      }
+    ],
+    "46": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 Blutsteine"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Wunderpott/Bunny Schatzkiste"
+      }
+    ],
+    "47": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Sinus Ardorum"
+      }
+    ],
+    "48": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      }
+    ],
+    "49": [
+      {
+        "category": "Trial",
+        "label": "3 W\u00E4chterschuppen"
+      }
+    ],
+    "50": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Bronzenes/Goldenes Kleinod"
+      }
+    ],
+    "51": [
+      {
+        "category": "Deep Dungeon",
+        "label": "30 Wallfahrt-Steinscherben"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Kleinod des Gesegneten Horts"
+      }
+    ],
+    "52": [
+      {
+        "category": "Event",
+        "label": "Das Gold Saucer-Festival (2026)"
+      }
+    ],
+    "53": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Des H\u00E4ndlers Liebesm\u00FCh"
+      }
+    ],
+    "54": [
+      {
+        "category": "Other",
+        "label": "Fan Festival 2026 Kunst- und Videowettbewerbe"
+      }
+    ],
+    "55": [
+      {
+        "category": "Gold Saucer",
+        "label": "430 Manderville-Goldmarken"
+      }
+    ],
+    "56": [
+      {
+        "category": "Beastmaster",
+        "label": "100 matte Bestienkerne"
+      }
+    ],
+    "57": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Saphirsilberne Aufzeichnung des Vergangenen"
+      }
+    ],
+    "58": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 Talismane der Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Pot/Bunny Coffer"
+      }
+    ]
+  }
+}

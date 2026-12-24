@@ -1,0 +1,238 @@
+using System.Numerics;
+using CollectionTracker.Core.Collectibles;
+using CollectionTracker.Core.Localization;
+using Dalamud.Interface.Textures.TextureWraps;
+using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Components;
+using FFXIVClientStructs.FFXIV.Component.GUI;
+
+namespace CollectionTracker.Ui.Native;
+
+/// <summary>Spec R-1191, R-1192: a zone to choose, its map as the game draws it, and a mark on each spot.</summary>
+internal sealed class SpotMapNode : ResNode
+{
+    private const float Bar = 28f;
+    private const float Gap = 6f;
+    private const float Mark = 28f;
+    private const int Marks = SpotMap.Most; // made at once: the window looks only once for what can be clicked
+    private const uint CofferIcon = 60354;
+
+    private readonly NativeSources sources;
+    private readonly DropDownNode<int> choice;
+    private readonly TextNode only;
+    private readonly ImGuiImageNode image;
+    private readonly List<(IconImageNode Icon, ItemZoneNode Zone)> marks = [];
+    private IReadOnlyList<SpotZone> zones = [];
+    private Task<IDalamudTextureWrap>? loading;
+    private uint shownMap;
+    private uint loadedMap; // whose image the node has
+    private int chosen;
+
+    private const float Step = 1.25f; // of a notch of the wheel
+    private readonly Func<float> scale;
+    private readonly CollisionNode ground; // R-1251: the wheel and the drag
+    private readonly CircleButtonNode help; // R-1262: only its tooltip
+    private readonly ItemMenu.Drag drag;
+    private MapView view = MapView.Whole;
+    private Vector2 textureSize;
+
+    /// <param name="scale">The scale of the window.</param>
+    public SpotMapNode(NativeSources sources, Func<float> scale)
+    {
+        this.sources = sources;
+        this.scale = scale;
+        image = new ImGuiImageNode { WrapMode = WrapMode.Stretch, IsVisible = false };
+        image.AttachNode(this);
+        ground = new CollisionNode { Position = QuestInfoRowNode.Away };
+        ItemMenu.OnWheel(ground, Wheel);
+        drag = new ItemMenu.Drag(ground);
+        ground.AttachNode(this);
+        for (var i = 0; i < Marks; i++)
+        {
+            var icon = new IconImageNode { Size = new Vector2(Mark, Mark), FitTexture = true, IconId = CofferIcon, Position = QuestInfoRowNode.Away };
+            icon.AttachNode(this);
+            var zone = new ItemZoneNode { Size = new Vector2(Mark, Mark), Position = QuestInfoRowNode.Away };
+            ItemMenu.OnWheel(zone, Wheel);
+            zone.AttachNode(this);
+            marks.Add((icon, zone));
+        }
+
+        choice = new DropDownNode<int> { Size = new Vector2(200f, Bar), MaxListOptions = 12, Options = [], GetLabelFunction = i => i >= 0 && i < zones.Count ? $"{zones[i].Name} ({zones[i].Spots.Count})" : string.Empty, OnOptionSelected = Choose };
+        only = new TextNode { Size = new Vector2(200f, Bar), FontSize = 14, AlignmentType = AlignmentType.Left, TextFlags = TextFlags.Ellipsis, Position = QuestInfoRowNode.Away };
+        only.AttachNode(this);
+        help = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.QuestionMark, TextTooltip = L.T(Text.MapZoom) };
+        help.AttachNode(this);
+        choice.AttachNode(this); // last: its list is over the map
+    }
+
+    /// <param name="another">Another page: its first zone.</param>
+    public void Show(IReadOnlyList<SpotZone> shown, bool another)
+    {
+        zones = shown;
+        if (another)
+        {
+            view = MapView.Whole;
+        }
+
+        chosen = another ? 0 : Math.Clamp(chosen, 0, Math.Max(0, zones.Count - 1));
+        choice.Options = [.. Enumerable.Range(0, zones.Count)];
+        if (zones.Count > 0)
+        {
+            choice.SetValueSilent(chosen);
+        }
+
+        // R-1191: nothing to choose in a single zone, its name is enough.
+        var single = zones.Count == 1;
+        choice.IsVisible = zones.Count > 1;
+        choice.Position = choice.IsVisible ? Vector2.Zero : QuestInfoRowNode.Away; // R-870
+        only.IsVisible = single;
+        only.Position = single ? Vector2.Zero : QuestInfoRowNode.Away;
+        only.String = single ? $"{zones[0].Name} ({zones[0].Spots.Count})" : string.Empty;
+
+        Draw();
+    }
+
+    private void Choose(int zone)
+    {
+        chosen = zone;
+        view = MapView.Whole;
+        Draw();
+    }
+
+    private void Look(MapView next)
+    {
+        if (next != view)
+        {
+            view = next;
+            Draw();
+        }
+    }
+
+    /// <summary>R-1251: around the mouse.</summary>
+    private void Wheel(Vector2 mouse, bool up)
+    {
+        var side = image.Width * scale();
+        if (side <= 0f)
+        {
+            return;
+        }
+
+        var at = (mouse - image.ScreenPosition) / side;
+        Look(view.ZoomAt(up ? Step : 1f / Step, at.X, at.Y));
+    }
+
+    /// <summary>R-1251: until the button is released, even out of the map.</summary>
+    private void Move()
+    {
+        var side = image.Width * scale();
+        if (drag.Take() is var way && way != Vector2.Zero && side > 0f)
+        {
+            Look(view.Pan(way.X / side, way.Y / side));
+        }
+    }
+
+    /// <summary>The part of the image in view.</summary>
+    private void Crop()
+    {
+        if (textureSize.X > 0f)
+        {
+            image.TextureCoordinates = new Vector2((float)view.X, (float)view.Y) * textureSize;
+            image.TextureSize = textureSize / (float)view.Zoom;
+        }
+    }
+
+    protected override void OnSizeChanged()
+    {
+        base.OnSizeChanged();
+        var room = Math.Max(40f, Width - Bar - Gap);
+        choice?.Size = new Vector2(room, Bar);
+        only?.Size = new Vector2(room, Bar);
+        help?.Position = new Vector2(room + Gap, 0f);
+        Draw();
+    }
+
+    private void Draw()
+    {
+        if (marks.Count < Marks || choice is null)
+        {
+            return; // being made
+        }
+
+        var zone = zones.ElementAtOrDefault(chosen);
+        var side = Math.Max(0f, Math.Min(Width, Height - Bar - Gap));
+        var origin = new Vector2(MathF.Floor((Width - side) / 2f), Bar + Gap);
+        image.Position = origin;
+        image.Size = new Vector2(side, side);
+        ground.Position = zone is null ? QuestInfoRowNode.Away : origin;
+        ground.Size = image.Size;
+        Crop();
+        var seen = zone is null ? [] : SpotMap.Seen(zone, view);
+        for (var i = 0; i < marks.Count; i++)
+        {
+            var (icon, area) = marks[i];
+            if (seen.ElementAtOrDefault(i) is not { } spot || side <= 0f || view.Mark(spot.Place, side, Mark) is not { } place)
+            {
+                icon.Position = area.Position = QuestInfoRowNode.Away; // R-870
+                area.Click = null;
+                continue;
+            }
+
+            icon.IconId = spot.Icon == 0 ? CofferIcon : spot.Icon;
+            var (x, y) = place;
+            icon.Position = area.Position = origin + new Vector2(x, y);
+            area.SetTooltip(0, $"{SpotMap.Describe(spot, L.Language)}\n{L.T(Text.SpotOpenMap)}");
+            area.Click = () => sources.ShowOnMap(spot.Place);
+        }
+
+        if (zone is null || zone.Map == shownMap)
+        {
+            image.IsVisible = zone is not null && loadedMap == zone.Map;
+            return;
+        }
+
+        Forget();
+        shownMap = zone.Map;
+        image.IsVisible = false; // not the map of the zone before
+        loading = sources.MapImage(zone.Map);
+    }
+
+    /// <summary>At every update: the image is read apart from the game's thread.</summary>
+    public void Tick()
+    {
+        Move();
+        if (loading is not { IsCompleted: true } done)
+        {
+            return;
+        }
+
+        loading = null;
+        if (done.IsCompletedSuccessfully)
+        {
+            var texture = done.Result;
+            image.LoadTexture(texture); // the node disposes of it
+            textureSize = texture.Size;
+            Crop();
+            loadedMap = shownMap;
+            image.IsVisible = true;
+        }
+    }
+
+    /// <summary>An image that comes too late is let go.</summary>
+    private void Forget()
+    {
+        _ = loading?.ContinueWith(t => t.Result.Dispose(), CancellationToken.None, TaskContinuationOptions.OnlyOnRanToCompletion, TaskScheduler.Default);
+        loading = null;
+    }
+
+    protected override void Dispose(bool isNativeDestructor)
+    {
+        if (!IsDisposed)
+        {
+            Forget();
+            drag.Dispose();
+        }
+
+        base.Dispose(isNativeDestructor);
+    }
+}

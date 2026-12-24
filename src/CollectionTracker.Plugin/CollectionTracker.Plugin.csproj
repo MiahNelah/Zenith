@@ -1,0 +1,26 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <AssemblyName>CollectionTracker</AssemblyName>
+    <RootNamespace>CollectionTracker</RootNamespace>
+    <Version>0.1.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The Dalamud SDK adds versioned PackageReferences itself. -->
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <!-- Dalamud's own analyzers and ImGui code use patterns the strict analysis level dislikes. -->
+    <AnalysisLevel>latest-default</AnalysisLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Native UI (spec F28, R-97), AGPL-3.0. -->
+    <PackageReference Include="KamiToolKit" Version="3.0.73" GeneratePathProperty="true" />
+    <!-- R-494: the color picker loads these images from the plugin's folder. -->
+    <None Include="$(PkgKamiToolKit)\contentFiles\any\net10.0-windows7.0\Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CollectionTracker.Core\CollectionTracker.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- WithCulture=false: "x.fr.json" is a translation, not a satellite-assembly resource. -->
+    <EmbeddedResource Include="Resources\*.csv" LogicalName="CollectionTracker.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Resources\*.json" LogicalName="CollectionTracker.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1495 @@
+{
+  "version": 1,
+  "sets": {
+    "59": [
+      {
+        "category": "Quest",
+        "label": "Garde \u00E0 vous imp\u00E9rial"
+      }
+    ],
+    "62": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "63": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "64": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (Les Marges) - 5 barrettes b\u00E9atifiques anantas (Rang 5)"
+      }
+    ],
+    "65": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "66": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "67": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "81": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS"
+      }
+    ],
+    "82": [
+      {
+        "category": "Purchase",
+        "label": "10 000 sceaux de compagnie"
+      }
+    ],
+    "85": [
+      {
+        "category": "Quest",
+        "label": "Le cantinier a les boules"
+      }
+    ],
+    "101": [
+      {
+        "category": "Quest",
+        "label": "Danse avec les fous"
+      }
+    ],
+    "102": [
+      {
+        "category": "Quest",
+        "label": "Mais si on danse\u00A0?"
+      }
+    ],
+    "103": [
+      {
+        "category": "Quest",
+        "label": "Juste une derni\u00E8re danse"
+      }
+    ],
+    "104": [
+      {
+        "category": "Quest",
+        "label": "Le d\u00E9mon \u00E0 la toison blanche"
+      }
+    ],
+    "109": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "110": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "113": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel"
+      }
+    ],
+    "114": [
+      {
+        "category": "Quest",
+        "label": "Boucler la boucle"
+      }
+    ],
+    "115": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense de la Campagne d\u0027invitation d\u0027ami"
+      }
+    ],
+    "118": [
+      {
+        "category": "Gold Saucer",
+        "label": "80 000 PGS"
+      }
+    ],
+    "119": [
+      {
+        "category": "Gold Saucer",
+        "label": "80 000 PGS"
+      }
+    ],
+    "120": [
+      {
+        "category": "Quest",
+        "label": "L\u0027admirable courage"
+      }
+    ],
+    "121": [
+      {
+        "category": "Quest",
+        "label": "Le destin en marche"
+      }
+    ],
+    "122": [
+      {
+        "category": "Quest",
+        "label": "La grande man\u0153uvre \u00E9orz\u00E9enne"
+      }
+    ],
+    "123": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "124": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "125": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "126": [
+      {
+        "category": "Quest",
+        "label": "Tout le monde aura sa plaque"
+      }
+    ],
+    "127": [
+      {
+        "category": "Quest",
+        "label": "Le sourire de l\u0027amiti\u00E9"
+      }
+    ],
+    "128": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "129": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "130": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "131": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "132": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "134": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "135": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "136": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "138": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Meister Quality Figure Odin"
+      }
+    ],
+    "142": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "143": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "144": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Meister Quality Figure Shiva"
+      }
+    ],
+    "145": [
+      {
+        "category": "Quest",
+        "label": "Une amiti\u00E9 germ\u00E9e du chaos sem\u00E9"
+      }
+    ],
+    "146": [
+      {
+        "category": "Event",
+        "label": "La Valention (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "148": [
+      {
+        "category": "Quest",
+        "label": "Campagne de diffamation"
+      }
+    ],
+    "149": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "151": [
+      {
+        "category": "Quest",
+        "label": "Plong\u00E9e dans les fonds marins"
+      }
+    ],
+    "153": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "154": [
+      {
+        "category": "Quest",
+        "label": "Le hameau des parias"
+      }
+    ],
+    "155": [
+      {
+        "category": "Achievement",
+        "label": "Officier mod\u00E8le I"
+      }
+    ],
+    "156": [
+      {
+        "category": "Achievement",
+        "label": "Officier mod\u00E8le I"
+      }
+    ],
+    "157": [
+      {
+        "category": "Achievement",
+        "label": "Officier mod\u00E8le I"
+      }
+    ],
+    "158": [
+      {
+        "category": "Achievement",
+        "label": "Officier mod\u00E8le I"
+      }
+    ],
+    "164": [
+      {
+        "category": "Purchase",
+        "label": "40 000 sceaux de compagnie"
+      }
+    ],
+    "165": [
+      {
+        "category": "Purchase",
+        "label": "40 000 sceaux de compagnie"
+      }
+    ],
+    "166": [
+      {
+        "category": "Quest",
+        "label": "Une soif d\u0027aventure"
+      }
+    ],
+    "167": [
+      {
+        "category": "Allied Society",
+        "label": "Shikitahe - Tamamizu (Mer de Rubis) - 3 sango Kojin (Rang 8)"
+      }
+    ],
+    "169": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - L\u0027\u00C9tendue de Rhalgr - 6 journaux de membre \u00E9m\u00E9rite du clan"
+      }
+    ],
+    "170": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - L\u0027\u00C9tendue de Rhalgr - 6 journaux de membre \u00E9m\u00E9rite du clan"
+      }
+    ],
+    "171": [
+      {
+        "category": "Purchase",
+        "label": "Kasumi - Gold Saucer - 5 000 gils"
+      }
+    ],
+    "172": [
+      {
+        "category": "Quest",
+        "label": "\u00C0 l\u0027Est, du nouveau"
+      }
+    ],
+    "173": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "174": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "175": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Meister Quality Figure Ultima, the High Seraph"
+      }
+    ],
+    "176": [
+      {
+        "category": "Allied Society",
+        "label": "Gyosho - Dhoro Iloh (Steppe d\u0027Azim) - 8 koban namazu (Rang 6)"
+      }
+    ],
+    "178": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "180": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Fournisseuse de la Conf\u00E9d\u00E9ration - L\u0027Entorse (Mer de Rubis) - 10 tessons de poterie empyr\u00E9enne"
+      }
+    ],
+    "181": [
+      {
+        "category": "Eureka",
+        "label": "Coffre glac\u00E9 - Eur\u00EAka Pagos"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en argent"
+      }
+    ],
+    "182": [
+      {
+        "category": "PvP",
+        "label": "15 000 marques de loup"
+      }
+    ],
+    "183": [
+      {
+        "category": "Quest",
+        "label": "Voyage en terre hostile"
+      }
+    ],
+    "185": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "186": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "187": [
+      {
+        "category": "Quest",
+        "label": "Une passion br\u00FBlante"
+      }
+    ],
+    "188": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux perdus d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Temple sacr\u00E9 d\u0027Uznair"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre en argent"
+      }
+    ],
+    "189": [
+      {
+        "category": "Eureka",
+        "label": "Coffre roussi - Eureka Pyros"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre en argent"
+      }
+    ],
+    "190": [
+      {
+        "category": "Quest",
+        "label": "Ravageuses r\u00E9sonances"
+      }
+    ],
+    "191": [
+      {
+        "category": "Other",
+        "label": "Disponible apr\u00E8s vous \u00EAtre enregistr\u00E9 sur l\u0027application FFXIV Companion"
+      }
+    ],
+    "192": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "193": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "194": [
+      {
+        "category": "Quest",
+        "label": "Exaltation sur le pont"
+      }
+    ],
+    "195": [
+      {
+        "category": "Eureka",
+        "label": "Coffre rouill\u00E9 - Eur\u00EAka Hydatos"
+      }
+    ],
+    "196": [
+      {
+        "category": "PvP",
+        "label": "15 000 marques de loup"
+      }
+    ],
+    "197": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "198": [
+      {
+        "category": "Quest",
+        "label": "Lever le voile c\u00E9leste"
+      }
+    ],
+    "199": [
+      {
+        "category": "Quest",
+        "label": "Le nouveau Ronitt"
+      }
+    ],
+    "200": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Meister Quality Figure Omega"
+      }
+    ],
+    "201": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Meister Quality Figure Omega"
+      }
+    ],
+    "202": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "203": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze ou argent)"
+      }
+    ],
+    "204": [
+      {
+        "category": "Quest",
+        "label": "L\u0027heure du duel"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 400 insignes alli\u00E9s"
+      }
+    ],
+    "205": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "206": [
+      {
+        "category": "Skybuilders",
+        "label": "900 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze ou argent)"
+      }
+    ],
+    "207": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique des pionniers (argent ou or) - Auxesia"
+      }
+    ],
+    "208": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze ou argent)"
+      }
+    ],
+    "209": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "210": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "211": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "212": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "213": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (argent)"
+      }
+    ],
+    "214": [
+      {
+        "category": "Bozja",
+        "label": "50 cristaux bozjiens"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze"
+      }
+    ],
+    "215": [
+      {
+        "category": "Bozja",
+        "label": "50 cristaux bozjiens"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre en argent"
+      }
+    ],
+    "216": [
+      {
+        "category": "Gold Saucer",
+        "label": "80 000 PGS"
+      }
+    ],
+    "217": [
+      {
+        "category": "Allied Society",
+        "label": "Mizutt - Garage Watts (Grand-Lac) - 8 m\u00E9dailles naines (Rang 8)"
+      }
+    ],
+    "220": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique des pionniers (bronze ou argent) - Auxesia"
+      }
+    ],
+    "221": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      }
+    ],
+    "222": [
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze"
+      }
+    ],
+    "223": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique des pionniers (bronze ou argent) - Auxesia"
+      }
+    ],
+    "224": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Jardin secret du Lyhe Ghiah"
+      }
+    ],
+    "225": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Jardin secret du Lyhe Ghiah"
+      }
+    ],
+    "226": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Jardin secret du Lyhe Ghiah"
+      }
+    ],
+    "227": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Jardin secret du Lyhe Ghiah"
+      }
+    ],
+    "229": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "230": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "231": [
+      {
+        "category": "Quest",
+        "label": "Aube meurtri\u00E8re"
+      }
+    ],
+    "232": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "234": [
+      {
+        "category": "Event",
+        "label": "La Valention (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "235": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "237": [
+      {
+        "category": "Gold Saucer",
+        "label": "100 000 PGS"
+      }
+    ],
+    "238": [
+      {
+        "category": "Gold Saucer",
+        "label": "100 000 PGS"
+      }
+    ],
+    "239": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "240": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 1 du JcJ - Niveau 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "241": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "242": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "245": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "246": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 9 reliques sildiennes"
+      }
+    ],
+    "247": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (Oct 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "248": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 2 du JcJ - Niveau 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "249": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "250": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "251": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 3 du JcJ - Niveau 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "252": [
+      {
+        "category": "Allied Society",
+        "label": "Qu\u00EAte \u0022R\u00EAves sans fin !\u0022 (Requiert le rang 8 des Loporrites)"
+      }
+    ],
+    "256": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "257": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "258": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "259": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "260": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "261": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "262": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "263": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 4 du JcJ - Niveau 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "264": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "265": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "266": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "267": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "269": [
+      {
+        "category": "Quest",
+        "label": "La grande course aux confins de l\u0027univers"
+      }
+    ],
+    "270": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 9 reliques du mont Rokkon"
+      }
+    ],
+    "271": [
+      {
+        "category": "Premium",
+        "label": "\u00C9v\u00E8nement KFC (uniquement au Japon)"
+      },
+      {
+        "category": "Premium",
+        "label": "Partenariat Jollibee (uniquement en Am\u00E9rique du Nord)"
+      }
+    ],
+    "272": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Meister Quality Figure Hydaelyn \u0026 Zodiark"
+      }
+    ],
+    "273": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 5 du JcJ - Niveau 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "274": [
+      {
+        "category": "Event",
+        "label": "La Valention (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "275": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 9 reliques de l\u0027\u00EEle d\u0027Aloalo"
+      }
+    ],
+    "276": [
+      {
+        "category": "Event",
+        "label": "410 CGS (Collaboration Fall Guys)"
+      }
+    ],
+    "277": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "278": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "279": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 7 du JcJ - Niveau 5"
+      }
+    ],
+    "280": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "281": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "282": [
+      {
+        "category": "Quest",
+        "label": "Affranchie jusqu\u0027au bout des talons"
+      }
+    ],
+    "283": [
+      {
+        "category": "Event",
+        "label": "La Valention (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "284": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "285": [
+      {
+        "category": "Quest",
+        "label": "Commerce d\u0027un nouveau genre"
+      }
+    ],
+    "286": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Sinus Ardorum"
+      }
+    ],
+    "291": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "292": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 gemmes mystiques de la Force"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre des lapins du bonheur/Pots persistants"
+      }
+    ],
+    "293": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 8 du JcJ - Niveau 5"
+      }
+    ],
+    "294": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "9 600 cr\u00E9dits cosmiques"
+      }
+    ],
+    "295": [
+      {
+        "category": "Other",
+        "label": "Disponible apr\u00E8s vous \u00EAtre enregistr\u00E9 sur l\u0027application FFXIV Companion"
+      }
+    ],
+    "296": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e (D\u00E9bloqu\u00E9e gr\u00E2ce \u00E0 l\u0027\u00E9mote \u0022Lire Un Livre\u0022)"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste (D\u00E9bloqu\u00E9e gr\u00E2ce \u00E0 l\u0027\u00E9mote \u0022Lire Un Livre\u0022)"
+      }
+    ],
+    "297": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "298": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "299": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "300": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "301": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "302": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "303": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "304": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Phaenna"
+      }
+    ],
+    "305": [
+      {
+        "category": "Deep Dungeon",
+        "label": "50 fragments de substrat magique de l\u0027Aurore"
+      }
+    ],
+    "306": [
+      {
+        "category": "Deep Dungeon",
+        "label": "50 fragments de substrat magique de l\u0027Aurore"
+      }
+    ],
+    "307": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 9 du JcJ - Niveau 5"
+      }
+    ],
+    "308": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "309": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (or)"
+      }
+    ],
+    "310": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2026)"
+      }
+    ],
+    "311": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2026)"
+      }
+    ],
+    "312": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 9 reliques corvosiennes"
+      }
+    ],
+    "313": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "314": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "315": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "316": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "317": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 10 du JcJ - Niveau 5"
+      }
+    ],
+    "318": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "319": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "320": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "321": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2026)"
+      }
+    ],
+    "322": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2026)"
+      }
+    ],
+    "323": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2026)"
+      }
+    ],
+    "324": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2026)"
+      }
+    ],
+    "326": [
+      {
+        "category": "Quest",
+        "label": "Instant de d\u00E9tente, instant de bonheur"
+      }
+    ],
+    "327": [
+      {
+        "category": "Gold Saucer",
+        "label": "260 devises du Gold Saucer"
+      }
+    ],
+    "328": [
+      {
+        "category": "Raid",
+        "label": "Windurst - La troisi\u00E8me perambulation"
+      }
+    ],
+    "329": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 11 du JcJ - Niveau 5"
+      }
+    ],
+    "330": [
+      {
+        "category": "Quest",
+        "label": "La grande ouverture"
+      }
+    ],
+    "331": [
+      {
+        "category": "Quest",
+        "label": "La grande ouverture"
+      }
+    ],
+    "332": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 talismans de la Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre des lapins du bonheur/Pots persistants"
+      }
+    ]
+  }
+}

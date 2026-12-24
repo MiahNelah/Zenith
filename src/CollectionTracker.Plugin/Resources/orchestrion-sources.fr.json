@@ -1,0 +1,5945 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Gold Saucer",
+        "label": "5 000 PGS"
+      }
+    ],
+    "2": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta - Gridania - 5 000 gils"
+      }
+    ],
+    "3": [
+      {
+        "category": "Purchase",
+        "label": "Bango Zango - Limsa Lominsa - 5 000 gils"
+      }
+    ],
+    "4": [
+      {
+        "category": "Purchase",
+        "label": "Roarich - Ul\u0027dah - 5 000 gils"
+      }
+    ],
+    "5": [
+      {
+        "category": "Purchase",
+        "label": "Frine - Les Contreforts (Ishgard) - 5 000 gils"
+      }
+    ],
+    "6": [
+      {
+        "category": "Purchase",
+        "label": "Haneko Burneko - Refuge des sables (Thanalan occidental) - 5 000 gils"
+      }
+    ],
+    "7": [
+      {
+        "category": "Gold Saucer",
+        "label": "10 000 PGS"
+      }
+    ],
+    "8": [
+      {
+        "category": "Gold Saucer",
+        "label": "15 000 PGS"
+      }
+    ],
+    "9": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Rouleau ab\u00EEm\u00E9 achetable \u00E0 Mor Dhona pour 500 m\u00E9moquartz allagois po\u00E9tique"
+      }
+    ],
+    "10": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans l\u0027Avant-pays dravanien"
+      }
+    ],
+    "11": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans L\u0027\u00C9cume des cieux d\u0027Abalathia"
+      }
+    ],
+    "12": [
+      {
+        "category": "Achievement",
+        "label": "M\u00E9lomane m\u00E9canique I"
+      }
+    ],
+    "13": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "14": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Cartes aux tr\u00E9sors de niveau 40 \u00E0 60"
+      }
+    ],
+    "15": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste"
+      }
+    ],
+    "16": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "17": [
+      {
+        "category": "Other",
+        "label": "Collectionneuse d\u0027ambre rare - Ishgard - 3 morceaux d\u0027ambre \u00E0 insecte"
+      }
+    ],
+    "18": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Rouleau ab\u00EEm\u00E9 achetable \u00E0 la Jet\u00E9e de l\u0027Antre des loups pour 5 000 Marque de loup"
+      }
+    ],
+    "19": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Rouleau ab\u00EEm\u00E9 achetable \u00E0 la Jet\u00E9e de l\u0027Antre des loups pour 10 000 Marque de loup"
+      }
+    ],
+    "20": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Sastasha (brutal)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II"
+      }
+    ],
+    "21": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Hypog\u00E9e de Tam-Tara /  L\u0027Hypog\u00E9e de Tam-Tara (brutal)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II"
+      }
+    ],
+    "22": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Les Mines de Clochecuivre (brutal)"
+      }
+    ],
+    "23": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Phare de Sirius"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II"
+      }
+    ],
+    "24": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Laboratoire de magismologie"
+      }
+    ],
+    "25": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Antitour"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II ou III"
+      }
+    ],
+    "26": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Les Vestiges de la cit\u00E9 d\u0027Amdapor"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II"
+      }
+    ],
+    "27": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "28": [
+      {
+        "category": "Achievement",
+        "label": "M\u00E9lomane m\u00E9canique II"
+      }
+    ],
+    "29": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le fl\u00E9au d\u0027Ultima"
+      }
+    ],
+    "30": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Crat\u00E8re des tisons (extr\u00EAme)"
+      }
+    ],
+    "31": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Hurl\u0153il (extr\u00EAme)"
+      }
+    ],
+    "32": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Nombril (extr\u00EAme)"
+      }
+    ],
+    "33": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le r\u00E8gne de Thoardan"
+      }
+    ],
+    "34": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Unit\u00E9 de contention S1P7 (extr\u00EAme)"
+      }
+    ],
+    "35": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Tour de Cristal - D\u00E9dale antique"
+      }
+    ],
+    "36": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Tour de Cristal - D\u00E9dale antique"
+      }
+    ],
+    "37": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Tour de Cristal - Tour de Syrcus"
+      }
+    ],
+    "38": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Tour de Cristal - Tour de Syrcus"
+      }
+    ],
+    "39": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Tour de Cristal - Monde des T\u00E9n\u00E8bres"
+      }
+    ],
+    "40": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Tour de Cristal - Monde des T\u00E9n\u00E8bres"
+      }
+    ],
+    "41": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Tour de Cristal - Monde des T\u00E9n\u00E8bres \u002B La Tour de Cristal - Tour de Syrcus \u002B La Tour de Cristal - D\u00E9dale antique"
+      }
+    ],
+    "42": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Labyrinthe de Bahamut V"
+      }
+    ],
+    "43": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Les M\u00E9andres de Bahamut IV"
+      }
+    ],
+    "44": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Ab\u00EEme de Bahamut III"
+      }
+    ],
+    "45": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Les derni\u00E8res \u00E9tapes des diff\u00E9rents raids de Bahamut"
+      }
+    ],
+    "46": [
+      {
+        "category": "Purchase",
+        "label": "Hismena - Idyll\u00E9e - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Ishgard - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "47": [
+      {
+        "category": "Other",
+        "label": "Collectionneuse d\u0027ambre rare - Ishgard - 6 morceaux d\u0027ambre \u00E0 insecte"
+      }
+    ],
+    "48": [
+      {
+        "category": "Purchase",
+        "label": "Roarich - Ul\u0027dah - 5 000 gils"
+      }
+    ],
+    "49": [
+      {
+        "category": "Purchase",
+        "label": "Bango Zango - Limsa Lominsa - 5 000 gils"
+      }
+    ],
+    "50": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta - Gridania - 5 000 gils"
+      }
+    ],
+    "51": [
+      {
+        "category": "Purchase",
+        "label": "Frine - Les Contreforts (Ishgard) - 5 000 gils"
+      }
+    ],
+    "52": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - Caverne de Matoya (Arri\u00E8re-pays dravanien) - 5 000 gils"
+      }
+    ],
+    "53": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - La Penne (Avant-pays dravanien) - 5 000 gils"
+      }
+    ],
+    "54": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans les Hautes terres du Coerthas occidental"
+      }
+    ],
+    "55": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans L\u0027\u00C9cume des cieux de Dravania"
+      }
+    ],
+    "56": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans l\u0027Arri\u00E8re-pays dravanien"
+      }
+    ],
+    "57": [
+      {
+        "category": "Purchase",
+        "label": "Roarich - Ul\u0027dah - 5 000 gils"
+      }
+    ],
+    "58": [
+      {
+        "category": "Purchase",
+        "label": "Bango Zango - Limsa Lominsa - 5 000 gils"
+      }
+    ],
+    "59": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta - Gridania - 5 000 gils"
+      }
+    ],
+    "60": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "61": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "62": [
+      {
+        "category": "Dungeon",
+        "label": "Manteneige"
+      }
+    ],
+    "63": [
+      {
+        "category": "Purchase",
+        "label": "Hismena - Idyll\u00E9e - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Ishgard - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "64": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II"
+      }
+    ],
+    "65": [
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal"
+      }
+    ],
+    "66": [
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      }
+    ],
+    "67": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade III"
+      }
+    ],
+    "68": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Briseur de mar\u00E9es (extr\u00EAme)"
+      }
+    ],
+    "69": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Briseur de mar\u00E9es (extr\u00EAme)"
+      }
+    ],
+    "70": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Lisi\u00E8re de ronces (extr\u00EAme)"
+      }
+    ],
+    "71": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027ire de Nidhogg"
+      }
+    ],
+    "72": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Affrontement sur le grand pont / Revanche au vieux ch\u00E2teau"
+      }
+    ],
+    "73": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS"
+      }
+    ],
+    "74": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste"
+      }
+    ],
+    "75": [
+      {
+        "category": "Achievement",
+        "label": "M\u00E9lomane m\u00E9canique III"
+      }
+    ],
+    "76": [
+      {
+        "category": "Treasure Hunt",
+        "label": "L\u0027Aquapole"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de wyverne"
+      }
+    ],
+    "77": [
+      {
+        "category": "Treasure Hunt",
+        "label": "L\u0027Aquapole"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de wyverne"
+      }
+    ],
+    "78": [
+      {
+        "category": "Treasure Hunt",
+        "label": "L\u0027Aquapole"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de wyverne"
+      }
+    ],
+    "79": [
+      {
+        "category": "Quest",
+        "label": "Un chant pour l\u0027avenir"
+      }
+    ],
+    "80": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "81": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "82": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "83": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la transition (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "84": [
+      {
+        "category": "Achievement",
+        "label": "M\u00E9lomane m\u00E9canique V"
+      }
+    ],
+    "85": [
+      {
+        "category": "Allied Society",
+        "label": "Vendeur Amalj\u0027aa - Camp de la Ligue des cendres (Thanalan m\u00E9ridional) - 3 amalj\u0027oks d\u0027acier (Rang 3)"
+      }
+    ],
+    "86": [
+      {
+        "category": "Allied Society",
+        "label": "Luna Vanu - \u00CEle Nakki (L\u0027\u00C9cume des cieux d\u0027Abalathia) - 3 pi\u00E8ces d\u0027os blanc vanu vanu (Rang 3)"
+      }
+    ],
+    "87": [
+      {
+        "category": "Purchase",
+        "label": "Frine - Les Contreforts (Ishgard) - 5 000 gils"
+      }
+    ],
+    "88": [
+      {
+        "category": "Purchase",
+        "label": "Frine - Les Contreforts (Ishgard) - 5 000 gils"
+      }
+    ],
+    "89": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta (Gridania) / Roarich (Ul\u0027dah) / Bango Zango (Limsa Lominsa) - 5 000 gils"
+      }
+    ],
+    "90": [
+      {
+        "category": "Purchase",
+        "label": "Auriana - Mor Dhona - 500 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Gridania/Ul\u0027dah/Limsa Lominsa - 500 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "91": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans L\u0027\u00C9cume des cieux d\u0027Abalathia"
+      }
+    ],
+    "92": [
+      {
+        "category": "Treasure Hunt",
+        "label": "L\u0027Aquapole"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de wyverne"
+      }
+    ],
+    "93": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "94": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - Idyll\u00E9e - 5 000 gils"
+      }
+    ],
+    "95": [
+      {
+        "category": "Treasure Hunt",
+        "label": "L\u0027Aquapole"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de wyverne"
+      }
+    ],
+    "96": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS"
+      }
+    ],
+    "97": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Le Palais des morts - Tr\u00E9sor myst\u00E9rieux de grade II ou III"
+      }
+    ],
+    "98": [
+      {
+        "category": "Deep Dungeon",
+        "label": "E-Una-Kotor - Moulin de la Carri\u00E8re (For\u00EAt du sud) - 5 tessons de poterie gelmorraine"
+      }
+    ],
+    "99": [
+      {
+        "category": "Deep Dungeon",
+        "label": "E-Una-Kotor - Moulin de la Carri\u00E8re (For\u00EAt du sud) - 1 tesson de poterie gelmorraine"
+      }
+    ],
+    "100": [
+      {
+        "category": "Deep Dungeon",
+        "label": "E-Una-Kotor - Moulin de la Carri\u00E8re (For\u00EAt du sud) - 10 tessons de poterie gelmorraine"
+      }
+    ],
+    "101": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "102": [
+      {
+        "category": "Dungeon",
+        "label": "Le Gardien du lac"
+      }
+    ],
+    "103": [
+      {
+        "category": "Quest",
+        "label": "Par monts et vall\u00E9es"
+      }
+    ],
+    "104": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Amphith\u00E9\u00E2tre d\u0027Akh Afah (extr\u00EAme)"
+      }
+    ],
+    "105": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Amphith\u00E9\u00E2tre d\u0027Akh Afah (extr\u00EAme)"
+      }
+    ],
+    "106": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Arbre du jugement (extr\u00EAme)"
+      }
+    ],
+    "107": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Unit\u00E9 de contention P1P6 (extr\u00EAme)"
+      }
+    ],
+    "108": [
+      {
+        "category": "Quest",
+        "label": "Droit vers le futur"
+      }
+    ],
+    "109": [
+      {
+        "category": "Quest",
+        "label": "Droit vers le futur"
+      }
+    ],
+    "110": [
+      {
+        "category": "Quest",
+        "label": "Droit vers le futur"
+      }
+    ],
+    "111": [
+      {
+        "category": "Quest",
+        "label": "Droit vers le futur"
+      }
+    ],
+    "112": [
+      {
+        "category": "Quest",
+        "label": "Le futur annonc\u00E9"
+      }
+    ],
+    "113": [
+      {
+        "category": "Quest",
+        "label": "Le temps du jugement"
+      }
+    ],
+    "114": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FINAL FANTASY XIV: DUALITY Arrangement Album"
+      }
+    ],
+    "115": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FINAL FANTASY XIV: DUALITY Arrangement Album"
+      }
+    ],
+    "116": [
+      {
+        "category": "Event",
+        "label": "La Valention (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "117": [
+      {
+        "category": "Allied Society",
+        "label": "Vendeur sylphe - Le Refuge (For\u00EAt de l\u0027est) - 3 feuilles dor\u00E9es de Sylphe (Rang 3)"
+      }
+    ],
+    "118": [
+      {
+        "category": "Allied Society",
+        "label": "Camelot - Loth ast Vath (Avant-pays dravanien) - 3 gils de cuivre noir (Rang 3)"
+      }
+    ],
+    "119": [
+      {
+        "category": "Purchase",
+        "label": "Auriana - Mor Dhona - 500 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Gridania/Ul\u0027dah/Limsa Lominsa - 500 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "120": [
+      {
+        "category": "FATE",
+        "label": "Chachanum - Le Viaduc (Thanalan oriental) - 5 000 gils (Requiert l\u0027AL\u00C9A \u0022Assaut sur Le Viaduc : acte III\u0022)"
+      }
+    ],
+    "121": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - Port-aux-Ales (Noscea occidentale) - 5 000 gils"
+      }
+    ],
+    "122": [
+      {
+        "category": "Hunts",
+        "label": "Ardolain - Le Chevalier oubli\u00E9 (Ishgard) - 300 insignes Centurio"
+      }
+    ],
+    "123": [
+      {
+        "category": "Skybuilders",
+        "label": "600 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "124": [
+      {
+        "category": "Quest",
+        "label": "La r\u00E9surrection d\u0027Om\u00E9ga"
+      }
+    ],
+    "125": [
+      {
+        "category": "Quest",
+        "label": "La r\u00E9surrection d\u0027Om\u00E9ga"
+      }
+    ],
+    "126": [
+      {
+        "category": "Quest",
+        "label": "Un alli\u00E9 inattendu"
+      }
+    ],
+    "127": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "128": [
+      {
+        "category": "Quest",
+        "label": "Ma\u00EEtre et disciple"
+      }
+    ],
+    "129": [
+      {
+        "category": "Treasure Hunt",
+        "label": "L\u0027Aquapole"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de wyverne"
+      }
+    ],
+    "130": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "131": [
+      {
+        "category": "Quest",
+        "label": "Pour le repos des dragons"
+      }
+    ],
+    "132": [
+      {
+        "category": "Quest",
+        "label": "Le masque de la rancune"
+      }
+    ],
+    "133": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Fontaine d\u0027Urth"
+      }
+    ],
+    "134": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Immensit\u00E9 bleue (extr\u00EAme)"
+      }
+    ],
+    "135": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027Immensit\u00E9 bleue (extr\u00EAme)"
+      }
+    ],
+    "136": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Thok ast Thok (extr\u00EAme)"
+      }
+    ],
+    "137": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Thok ast Thok (extr\u00EAme)"
+      }
+    ],
+    "138": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Unit\u00E9 de contention Z1P9 (extr\u00EAme)"
+      }
+    ],
+    "139": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "140": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "141": [
+      {
+        "category": "Raid",
+        "label": "Bertana - Idyll\u00E9e - 1 petit rouage alexandrin"
+      }
+    ],
+    "142": [
+      {
+        "category": "Purchase",
+        "label": "Hismena - Idyll\u00E9e - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Ishgard - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "143": [
+      {
+        "category": "Purchase",
+        "label": "Hismena - Idyll\u00E9e - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Ishgard - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "144": [
+      {
+        "category": "Purchase",
+        "label": "Hismena - Idyll\u00E9e - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Ishgard - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "145": [
+      {
+        "category": "Purchase",
+        "label": "Hismena - Idyll\u00E9e - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      },
+      {
+        "category": "Purchase",
+        "label": "Commise de Rowena - Ishgard - 375 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "146": [
+      {
+        "category": "Quest",
+        "label": "L\u0027arm\u00E9e des ombres"
+      }
+    ],
+    "147": [
+      {
+        "category": "Quest",
+        "label": "L\u0027arm\u00E9e des ombres"
+      }
+    ],
+    "148": [
+      {
+        "category": "Event",
+        "label": "Les Feux de la Mort (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "149": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "150": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "151": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Tr\u00E9sor insoup\u00E7onn\u00E9 de grade II"
+      }
+    ],
+    "152": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "153": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "154": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "155": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne"
+      }
+    ],
+    "156": [
+      {
+        "category": "Dungeon",
+        "label": "La Grande biblioth\u00E8que de Gubal (brutal)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II"
+      }
+    ],
+    "157": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Crique aux tributs (extr\u00EAme)"
+      }
+    ],
+    "158": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - \u00C9manation (extr\u00EAme)"
+      }
+    ],
+    "159": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans L\u0027\u00C9cume des cieux de Dravania"
+      }
+    ],
+    "160": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans l\u0027Arri\u00E8re-pays dravanien"
+      }
+    ],
+    "161": [
+      {
+        "category": "FATE",
+        "label": "AL\u00C9A \u0022D\u00E9fi : mauvaise graine\u0022 - Les Marges"
+      }
+    ],
+    "162": [
+      {
+        "category": "FATE",
+        "label": "AL\u00C9A \u0022D\u00E9fi : amocher les daimyo\u0022 - Mer de Rubis"
+      }
+    ],
+    "163": [
+      {
+        "category": "Hunts",
+        "label": "Leuekin (L\u0027\u00C9tendue de Rhalgr) / Estrild (Kugane) - 300 insignes Centurio"
+      }
+    ],
+    "164": [
+      {
+        "category": "Purchase",
+        "label": "Quincaillier - Port-aux-Vins (Noscea orientale) - 5 000 gils"
+      }
+    ],
+    "165": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux perdus d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de gagana"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "166": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux perdus d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de gagana"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "167": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux perdus d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de gagana"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "168": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "169": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "170": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "171": [
+      {
+        "category": "PvP",
+        "label": "10 000 marques de loup"
+      }
+    ],
+    "172": [
+      {
+        "category": "Quest",
+        "label": "Une d\u00E9l\u00E9gation inattendue"
+      }
+    ],
+    "173": [
+      {
+        "category": "Quest",
+        "label": "La vindicte d\u0027un peuple"
+      }
+    ],
+    "174": [
+      {
+        "category": "Purchase",
+        "label": "Enna (L\u0027\u00C9tendue de Rhalgr) / Commise de Rowena (Kugane) - 1 600 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "175": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux perdus d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de gagana"
+      }
+    ],
+    "176": [
+      {
+        "category": "Crafting",
+        "label": "Comptable des assignats - 200 assignats mauves d\u0027artisan"
+      }
+    ],
+    "177": [
+      {
+        "category": "Gathering",
+        "label": "Comptable des assignats - 200 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "178": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux perdus d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de gagana"
+      }
+    ],
+    "179": [
+      {
+        "category": "Allied Society",
+        "label": "Shikitahe - Tamamizu (Mer de Rubis) - 3 sango Kojin (Rang 6)"
+      }
+    ],
+    "180": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "181": [
+      {
+        "category": "Dungeon",
+        "label": "La Force de Bardam"
+      }
+    ],
+    "182": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Kugane"
+      }
+    ],
+    "183": [
+      {
+        "category": "Dungeon",
+        "label": "La Cit\u00E9 engloutie de Skalla"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade III"
+      }
+    ],
+    "184": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le domaine de Shinryu"
+      }
+    ],
+    "185": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le domaine de Shinryu"
+      }
+    ],
+    "186": [
+      {
+        "category": "Raid",
+        "label": "La Cit\u00E9 royale de Rabanastre"
+      }
+    ],
+    "187": [
+      {
+        "category": "Raid",
+        "label": "La Cit\u00E9 royale de Rabanastre"
+      }
+    ],
+    "188": [
+      {
+        "category": "Raid",
+        "label": "La Cit\u00E9 royale de Rabanastre"
+      }
+    ],
+    "189": [
+      {
+        "category": "Quest",
+        "label": "La Cit\u00E9 royale de Rabanastre"
+      }
+    ],
+    "190": [
+      {
+        "category": "Quest",
+        "label": "La Cit\u00E9 royale de Rabanastre"
+      }
+    ],
+    "191": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album"
+      }
+    ],
+    "192": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album"
+      }
+    ],
+    "193": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "194": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade II"
+      }
+    ],
+    "195": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "196": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "197": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "198": [
+      {
+        "category": "Quest",
+        "label": "La pointe de l\u0027aube"
+      }
+    ],
+    "199": [
+      {
+        "category": "Quest",
+        "label": "L\u0027\u00EEle aux d\u00E9mons"
+      }
+    ],
+    "200": [
+      {
+        "category": "Purchase",
+        "label": "Kasumi - Gold Saucer - 5 000 gils"
+      }
+    ],
+    "201": [
+      {
+        "category": "Achievement",
+        "label": "M\u00E9lomane m\u00E9canique VI"
+      }
+    ],
+    "202": [
+      {
+        "category": "PvP",
+        "label": "10 000 marques de loup"
+      }
+    ],
+    "203": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de gagana"
+      }
+    ],
+    "204": [
+      {
+        "category": "Purchase",
+        "label": "Enna (L\u0027\u00C9tendue de Rhalgr) / Commise de Rowena (Kugane) - 1 600 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "205": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Les Canaux cach\u00E9s d\u0027Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de gagana"
+      }
+    ],
+    "206": [
+      {
+        "category": "Purchase",
+        "label": "Enna (L\u0027\u00C9tendue de Rhalgr) / Commise de Rowena (Kugane) - 1 600 m\u00E9moquartz allagois po\u00E9tiques"
+      }
+    ],
+    "207": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (Les Marges) - 3 barrettes b\u00E9atifiques anantas (Rang 5)"
+      }
+    ],
+    "208": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 d\u0027Anemos"
+      }
+    ],
+    "209": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 d\u0027Anemos"
+      }
+    ],
+    "210": [
+      {
+        "category": "Dungeon",
+        "label": "Le Couvercle des enfers"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade III"
+      }
+    ],
+    "211": [
+      {
+        "category": "Dungeon",
+        "label": "Le Continuum fractal (brutal)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade II"
+      }
+    ],
+    "212": [
+      {
+        "category": "Dungeon",
+        "label": "Le Temple du Poing"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade III"
+      }
+    ],
+    "213": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      }
+    ],
+    "214": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "215": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste  - La Clairi\u00E8re de Jade (extr\u00EAme)"
+      }
+    ],
+    "216": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Clairi\u00E8re de Jade (extr\u00EAme)"
+      }
+    ],
+    "217": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "218": [
+      {
+        "category": "Raid",
+        "label": "La Tour de Cristal - Tour de Syrcus"
+      }
+    ],
+    "219": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "220": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "221": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "222": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste"
+      }
+    ],
+    "223": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - Quartier enclav\u00E9 de Doma - 5 000 gils"
+      }
+    ],
+    "224": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Fournisseuse de la Conf\u00E9d\u00E9ration - L\u0027Entorse (Mer de Rubis) - 10 tessons de poterie empyr\u00E9enne"
+      }
+    ],
+    "225": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      }
+    ],
+    "226": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "227": [
+      {
+        "category": "Dungeon",
+        "label": "Les Vestiges de la cit\u00E9 d\u0027Amdapor (brutal)"
+      }
+    ],
+    "228": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "229": [
+      {
+        "category": "Dungeon",
+        "label": "Le Compas de l\u0027Hirondelle"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "230": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Chasse dans les Hautes terres du Coerthas occidental"
+      }
+    ],
+    "231": [
+      {
+        "category": "Allied Society",
+        "label": "Gyosho - Dhoro Iloh (Steppe d\u0027Azim) - 3 koban namazu (Rang 6)"
+      }
+    ],
+    "232": [
+      {
+        "category": "Quest",
+        "label": "Le phare de tous les myst\u00E8res"
+      }
+    ],
+    "233": [
+      {
+        "category": "Quest",
+        "label": "La lumi\u00E8re au bout du monde"
+      }
+    ],
+    "234": [
+      {
+        "category": "Raid",
+        "label": "Le Phare de Ridorana"
+      }
+    ],
+    "235": [
+      {
+        "category": "Raid",
+        "label": "Le Phare de Ridorana"
+      }
+    ],
+    "236": [
+      {
+        "category": "Raid",
+        "label": "Le Phare de Ridorana"
+      }
+    ],
+    "237": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Kugane - 5 \u00E9cailles Rathalos"
+      }
+    ],
+    "238": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Kugane - 5 \u00E9cailles Rathalos"
+      }
+    ],
+    "239": [
+      {
+        "category": "Trial",
+        "label": "Chasse au Rathalos (extr\u00EAme)"
+      },
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Kugane - 5 \u00E9cailles Rathalos \u002B"
+      }
+    ],
+    "240": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Castrum Fluminis (extr\u00EAme)"
+      }
+    ],
+    "241": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Castrum Fluminis (extr\u00EAme)"
+      }
+    ],
+    "242": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "243": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "244": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "245": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "246": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - Quartier enclav\u00E9 de Doma - 5 000 gils (requiert la compl\u00E9tion de la qu\u00EAte \u0022Les lumi\u00E8res de l\u0027enclave\u0022)"
+      }
+    ],
+    "247": [
+      {
+        "category": "Dungeon",
+        "label": "Le Phare de Sirius (brutal)"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "248": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais du Vagabond (brutal)"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "249": [
+      {
+        "category": "Dungeon",
+        "label": "Halatali (brutal)"
+      }
+    ],
+    "250": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Arboretum Sainte-Mocianne (brutal)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "251": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Escarre"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "252": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Nid des Lamentations (extr\u00EAme)"
+      }
+    ],
+    "253": [
+      {
+        "category": "Raid",
+        "label": "Deltastice v1.0"
+      },
+      {
+        "category": "Raid",
+        "label": "Deltastice v2.0"
+      },
+      {
+        "category": "Raid",
+        "label": "Deltastice v3.0"
+      }
+    ],
+    "254": [
+      {
+        "category": "Raid",
+        "label": "Deltastice v4.0"
+      }
+    ],
+    "255": [
+      {
+        "category": "Raid",
+        "label": "Eschina - L\u0027\u00C9tendue de Rhalgr - 2 boulons deltastitiels"
+      }
+    ],
+    "256": [
+      {
+        "category": "Raid",
+        "label": "Sigmastice v1.0"
+      },
+      {
+        "category": "Raid",
+        "label": "Sigmastice v2.0"
+      },
+      {
+        "category": "Raid",
+        "label": "Sigmastice v3.0"
+      }
+    ],
+    "257": [
+      {
+        "category": "Raid",
+        "label": "Sigmastice v4.0"
+      }
+    ],
+    "258": [
+      {
+        "category": "Raid",
+        "label": "Sigmastice v4.0"
+      }
+    ],
+    "259": [
+      {
+        "category": "Raid",
+        "label": "Sigmastice v4.0"
+      }
+    ],
+    "260": [
+      {
+        "category": "Raid",
+        "label": "Eschina - L\u0027\u00C9tendue de Rhalgr - 2 boulons sigmastitiels"
+      }
+    ],
+    "261": [
+      {
+        "category": "Raid",
+        "label": "Alphastice v1.0"
+      }
+    ],
+    "262": [
+      {
+        "category": "Raid",
+        "label": "Alphastice v2.0"
+      }
+    ],
+    "263": [
+      {
+        "category": "Raid",
+        "label": "Alphastice v3.0"
+      }
+    ],
+    "264": [
+      {
+        "category": "Raid",
+        "label": "Alphastice v4.0"
+      }
+    ],
+    "265": [
+      {
+        "category": "Quest",
+        "label": "Le p\u00E8re de tous les dragons"
+      }
+    ],
+    "266": [
+      {
+        "category": "Quest",
+        "label": "Le grand envol"
+      }
+    ],
+    "267": [
+      {
+        "category": "Quest",
+        "label": "Le grand envol"
+      }
+    ],
+    "268": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - L\u0027\u00CElot des Amertumes (extr\u00EAme)"
+      }
+    ],
+    "269": [
+      {
+        "category": "Dungeon",
+        "label": "Les T\u00E9n\u00E8bres de Ghimlyt"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "270": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "271": [
+      {
+        "category": "Achievement",
+        "label": "Tuiles essentielles I"
+      }
+    ],
+    "272": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "273": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "274": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "275": [
+      {
+        "category": "Raid",
+        "label": "Eschina - L\u0027\u00C9tendue de Rhalgr - 2 boulons alphastitiels"
+      }
+    ],
+    "276": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "277": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FINAL FANTASY XIV - The Best Compilation Album"
+      }
+    ],
+    "278": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FINAL FANTASY XIV - The Best Compilation Album"
+      }
+    ],
+    "279": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans THE PRIMALS Zepp Tour 2018 - Trial By Shadow"
+      }
+    ],
+    "280": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans THE PRIMALS Zepp Tour 2018 - Trial By Shadow"
+      }
+    ],
+    "281": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "282": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "283": [
+      {
+        "category": "Crafting",
+        "label": "Comptable des assignats - 200 assignats mauves d\u0027artisan"
+      }
+    ],
+    "284": [
+      {
+        "category": "Gathering",
+        "label": "Comptable des assignats - 200 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "285": [
+      {
+        "category": "Gathering",
+        "label": "Comptable des assignats - 200 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "286": [
+      {
+        "category": "Gathering",
+        "label": "Comptable des assignats - 200 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "287": [
+      {
+        "category": "Crafting",
+        "label": "Comptable des assignats - 200 assignats mauves d\u0027artisan"
+      }
+    ],
+    "288": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 d\u0027Hydatos"
+      }
+    ],
+    "289": [
+      {
+        "category": "Eureka",
+        "label": "Eur\u00EAka Hydatos - Coffre rouill\u00E9"
+      }
+    ],
+    "290": [
+      {
+        "category": "Eureka",
+        "label": "Eur\u00EAka Hydatos - L\u0027Arsenal de Baldesion"
+      }
+    ],
+    "291": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "292": [
+      {
+        "category": "Quest",
+        "label": "L\u0027ange du monast\u00E8re"
+      }
+    ],
+    "293": [
+      {
+        "category": "Quest",
+        "label": "L\u0027ange du monast\u00E8re"
+      }
+    ],
+    "294": [
+      {
+        "category": "Raid",
+        "label": "Le Monast\u00E8re d\u0027Orbonne"
+      }
+    ],
+    "295": [
+      {
+        "category": "Raid",
+        "label": "Le Monast\u00E8re d\u0027Orbonne"
+      }
+    ],
+    "296": [
+      {
+        "category": "Raid",
+        "label": "Le Monast\u00E8re d\u0027Orbonne"
+      }
+    ],
+    "297": [
+      {
+        "category": "Raid",
+        "label": "Le Monast\u00E8re d\u0027Orbonne"
+      }
+    ],
+    "298": [
+      {
+        "category": "Raid",
+        "label": "Le Monast\u00E8re d\u0027Orbonne"
+      }
+    ],
+    "299": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "300": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "301": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "302": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "303": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "304": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "305": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Journeys: FINAL FANTASY XIV Arrangement Album"
+      }
+    ],
+    "306": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Journeys: FINAL FANTASY XIV Arrangement Album"
+      }
+    ],
+    "307": [
+      {
+        "category": "FATE",
+        "label": "Siulmet - Fort Jobb (Grand-Lac) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "308": [
+      {
+        "category": "FATE",
+        "label": "Zumutt - Tomra (Kholusia) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "309": [
+      {
+        "category": "FATE",
+        "label": "Halden - Queues-li\u00E9es (Amh Araeng) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "310": [
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "311": [
+      {
+        "category": "FATE",
+        "label": "Nacille - Fanow (Rak\u0027tika) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "312": [
+      {
+        "category": "FATE",
+        "label": "Goushs Ooan - Ba\u00EFne (The Tempest) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "313": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Valse du Monarque (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "314": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Couronne de l\u0027Immacul\u00E9 (extr\u00EAme)"
+      }
+    ],
+    "315": [
+      {
+        "category": "Quest",
+        "label": "La travers\u00E9e"
+      }
+    ],
+    "316": [
+      {
+        "category": "Quest",
+        "label": "Porteurs d\u0027ombre"
+      }
+    ],
+    "317": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "318": [
+      {
+        "category": "Dungeon",
+        "label": "Dohn Mheg"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "319": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Enchev\u00EAtrement des Qitari"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade III"
+      }
+    ],
+    "320": [
+      {
+        "category": "Dungeon",
+        "label": "Le Puits de Malikah"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "321": [
+      {
+        "category": "Dungeon",
+        "label": "Mont Gulg"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "322": [
+      {
+        "category": "Dungeon",
+        "label": "Amaurote"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II"
+      }
+    ],
+    "323": [
+      {
+        "category": "Dungeon",
+        "label": "Akadaemia Anydre"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "324": [
+      {
+        "category": "Dungeon",
+        "label": "La Macle de Syrcus"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "325": [
+      {
+        "category": "Dungeon",
+        "label": "Castrum Abania"
+      }
+    ],
+    "326": [
+      {
+        "category": "Dungeon",
+        "label": "Le Bivouac de Brayflox (brutal)"
+      }
+    ],
+    "327": [
+      {
+        "category": "Raid",
+        "label": "L\u0027\u00C9veil d\u0027\u00C9den - R\u00E9surrection"
+      },
+      {
+        "category": "Raid",
+        "label": "L\u0027\u00C9veil d\u0027\u00C9den - Descente"
+      }
+    ],
+    "328": [
+      {
+        "category": "Raid",
+        "label": "L\u0027\u00C9veil d\u0027\u00C9den - Inhumation"
+      }
+    ],
+    "329": [
+      {
+        "category": "Hunts",
+        "label": "Xylle (Cristarium) / Ilfroy (Eulmore) - 300 insignes de chasse"
+      }
+    ],
+    "330": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de smilodon/glaucus"
+      }
+    ],
+    "331": [
+      {
+        "category": "FATE",
+        "label": "Gramsol - Cristarium - 350 gemmes bicolores"
+      }
+    ],
+    "332": [
+      {
+        "category": "FATE",
+        "label": "Pedronille - Eulmore - 350 Gemmes bicolores"
+      }
+    ],
+    "333": [
+      {
+        "category": "Raid",
+        "label": "L\u0027\u00C9veil d\u0027\u00C9den - D\u00E9luge"
+      }
+    ],
+    "334": [
+      {
+        "category": "FATE",
+        "label": "Gramsol - Cristarium - 350 gemmes bicolores"
+      }
+    ],
+    "335": [
+      {
+        "category": "FATE",
+        "label": "Pedronille - Eulmore - 350 Gemmes bicolores"
+      }
+    ],
+    "336": [
+      {
+        "category": "FATE",
+        "label": "Siulmet - Fort Jobb (Grand-Lac) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "337": [
+      {
+        "category": "FATE",
+        "label": "Zumutt - Tomra (Kholusia) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "338": [
+      {
+        "category": "FATE",
+        "label": "Halden - Queues-li\u00E9es (Amh Araeng) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "339": [
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "340": [
+      {
+        "category": "FATE",
+        "label": "Nacille - Fanow (Rak\u0027tika) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "341": [
+      {
+        "category": "FATE",
+        "label": "Goushs Ooan - Ba\u00EFne (The Tempest) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "342": [
+      {
+        "category": "Quest",
+        "label": "Eulmoriens ou rien"
+      }
+    ],
+    "343": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le R\u00E2le de l\u0027Agonie (extr\u00EAme)"
+      }
+    ],
+    "344": [
+      {
+        "category": "Dungeon",
+        "label": "Le Cosmos coruscant"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "345": [
+      {
+        "category": "Allied Society",
+        "label": "Jul Oul - Lydha Lran (Il Mheg) - 6 Cristaux illusoires pixie (Rang 8)"
+      }
+    ],
+    "346": [
+      {
+        "category": "PvP",
+        "label": "10 000 marques de loup"
+      }
+    ],
+    "347": [
+      {
+        "category": "PvP",
+        "label": "10 000 marques de loup"
+      }
+    ],
+    "348": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "349": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 1 200 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "350": [
+      {
+        "category": "Quest",
+        "label": "Panique m\u00E9canique"
+      }
+    ],
+    "351": [
+      {
+        "category": "Raid",
+        "label": "La r\u00E9plique de l\u0027usine d\u00E9saffect\u00E9e"
+      }
+    ],
+    "352": [
+      {
+        "category": "Raid",
+        "label": "La tour de la Contingence"
+      }
+    ],
+    "353": [
+      {
+        "category": "Quest",
+        "label": "Visite d\u0027usine (cheminement d\u0027Anogg)"
+      },
+      {
+        "category": "Quest",
+        "label": "Visite d\u0027usine (cheminement de Konogg)"
+      }
+    ],
+    "354": [
+      {
+        "category": "Raid",
+        "label": "La r\u00E9plique de l\u0027usine d\u00E9saffect\u00E9e"
+      }
+    ],
+    "355": [
+      {
+        "category": "Raid",
+        "label": "La r\u00E9plique de l\u0027usine d\u00E9saffect\u00E9e"
+      }
+    ],
+    "356": [
+      {
+        "category": "Raid",
+        "label": "La r\u00E9plique de l\u0027usine d\u00E9saffect\u00E9e"
+      }
+    ],
+    "357": [
+      {
+        "category": "Raid",
+        "label": "La r\u00E9plique de l\u0027usine d\u00E9saffect\u00E9e"
+      }
+    ],
+    "358": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album Vol. 2"
+      }
+    ],
+    "359": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album Vol. 2"
+      }
+    ],
+    "360": [
+      {
+        "category": "Quest",
+        "label": "L\u0027heure du duel"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 500 insignes alli\u00E9s"
+      }
+    ],
+    "361": [
+      {
+        "category": "Quest",
+        "label": "L\u0027heure du duel"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 500 insignes alli\u00E9s"
+      }
+    ],
+    "362": [
+      {
+        "category": "Quest",
+        "label": "Le temps de l\u0027\u00E9mancipation"
+      }
+    ],
+    "363": [
+      {
+        "category": "Raid",
+        "label": "Les Accords d\u0027\u00C9den - Fulmination"
+      }
+    ],
+    "364": [
+      {
+        "category": "Raid",
+        "label": "Les Accords d\u0027\u00C9den - Fureur"
+      }
+    ],
+    "365": [
+      {
+        "category": "Raid",
+        "label": "Les Accords d\u0027\u00C9den - \u00C9clat"
+      }
+    ],
+    "366": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Les Nu\u00E9es de Brandons (extr\u00EAme)"
+      }
+    ],
+    "368": [
+      {
+        "category": "Dungeon",
+        "label": "Le Manoir des Haukke"
+      }
+    ],
+    "369": [
+      {
+        "category": "Dungeon",
+        "label": "La Forteresse de Dzemael"
+      }
+    ],
+    "370": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anydre"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "371": [
+      {
+        "category": "Allied Society",
+        "label": "Yuqurl Manl - Plateau de Hopl (Rak\u0027tika) - 6 pi\u00E8ces-ch\u00E2taignes qitari (Rang 5)"
+      }
+    ],
+    "372": [
+      {
+        "category": "Quest",
+        "label": "Le plan d\u0027Anogg"
+      }
+    ],
+    "373": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "374": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 600 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "375": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 600 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "376": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 600 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "377": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 1 200 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "378": [
+      {
+        "category": "FATE",
+        "label": "Goushs Ooan - Ba\u00EFne (The Tempest) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "379": [
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 350 gemmes bicolores (Rang 2)"
+      }
+    ],
+    "380": [
+      {
+        "category": "FATE",
+        "label": "Pedronille - Eulmore - 350 gemmes bicolores"
+      }
+    ],
+    "381": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de smilodon/glaucus"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade II"
+      }
+    ],
+    "382": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 600 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "383": [
+      {
+        "category": "Allied Society",
+        "label": "Mizutt - Garage Watts (Grand-Lac) - 6 m\u00E9dailles naines (Rang 6)"
+      }
+    ],
+    "385": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Tr\u00F4ne du Sacrifice (extr\u00EAme)"
+      }
+    ],
+    "386": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste  - Le Tr\u00F4ne du Sacrifice (extr\u00EAme)"
+      }
+    ],
+    "387": [
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 du Front sud de Bozja"
+      }
+    ],
+    "388": [
+      {
+        "category": "Bozja",
+        "label": "Tacticienne - Front sud de Bozja / Zadnor - 25 cristaux bozjiens"
+      }
+    ],
+    "389": [
+      {
+        "category": "Bozja",
+        "label": "Tacticienne - Front sud de Bozja / Zadnor - 25 cristaux bozjiens"
+      }
+    ],
+    "390": [
+      {
+        "category": "Bozja",
+        "label": "Castrum Lacus Litore (Front sud de Bozja)"
+      }
+    ],
+    "391": [
+      {
+        "category": "Bozja",
+        "label": "Castrum Lacus Litore (Front sud de Bozja)"
+      }
+    ],
+    "392": [
+      {
+        "category": "Bozja",
+        "label": "Castrum Lacus Litore (Front sud de Bozja)"
+      }
+    ],
+    "393": [
+      {
+        "category": "Dungeon",
+        "label": "La Travers\u00E9e de Norvrandt"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "394": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sea of Jade (G/S)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "395": [
+      {
+        "category": "Dungeon",
+        "label": "Le Palais du Vagabond"
+      }
+    ],
+    "396": [
+      {
+        "category": "Dungeon",
+        "label": "Le Gouffre hurlant"
+      }
+    ],
+    "397": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 600 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "398": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 1 200 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "399": [
+      {
+        "category": "Quest",
+        "label": "L\u0027avocat des diables"
+      }
+    ],
+    "400": [
+      {
+        "category": "Quest",
+        "label": "Les Gogg en goguette"
+      }
+    ],
+    "401": [
+      {
+        "category": "Raid",
+        "label": "La base militaire des Pantins"
+      }
+    ],
+    "402": [
+      {
+        "category": "Raid",
+        "label": "La base militaire des Pantins"
+      }
+    ],
+    "403": [
+      {
+        "category": "Raid",
+        "label": "La base militaire des Pantins"
+      }
+    ],
+    "404": [
+      {
+        "category": "Raid",
+        "label": "La base militaire des Pantins"
+      }
+    ],
+    "405": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FINAL FANTASY XIV: SCIONS \u0026 SINNERS Arrangement Album"
+      }
+    ],
+    "406": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FINAL FANTASY XIV: SCIONS \u0026 SINNERS Arrangement Album"
+      }
+    ],
+    "407": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "408": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "409": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "410": [
+      {
+        "category": "Quest",
+        "label": "Entre ciel et terre, un oc\u00E9an de sourires"
+      }
+    ],
+    "411": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Castrum Marinum (extr\u00EAme)"
+      }
+    ],
+    "412": [
+      {
+        "category": "Quest",
+        "label": "Le bon et le mauvais copieur"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 500 insignes alli\u00E9s"
+      }
+    ],
+    "413": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      }
+    ],
+    "414": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      }
+    ],
+    "415": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      }
+    ],
+    "416": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Atelier abandonn\u00E9 de Matoya"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade II"
+      }
+    ],
+    "417": [
+      {
+        "category": "Raid",
+        "label": "La Promesse d\u0027\u00C9den - Litanie"
+      }
+    ],
+    "418": [
+      {
+        "category": "Raid",
+        "label": "La Promesse d\u0027\u00C9den - Anamorphose"
+      }
+    ],
+    "419": [
+      {
+        "category": "Raid",
+        "label": "La Promesse d\u0027\u00C9den - \u00C9ternit\u00E9"
+      }
+    ],
+    "420": [
+      {
+        "category": "Raid",
+        "label": "La Promesse d\u0027\u00C9den - \u00C9ternit\u00E9 (sadique)"
+      }
+    ],
+    "421": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sea of Jade (K/S)"
+      }
+    ],
+    "422": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Jardin secret du Lyhe Ghiah"
+      }
+    ],
+    "423": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de smilodon/glaucus"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "424": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de smilodon/glaucus"
+      }
+    ],
+    "425": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Jardin secret du Lyhe Ghiah"
+      }
+    ],
+    "426": [
+      {
+        "category": "Dungeon",
+        "label": "Halatali"
+      }
+    ],
+    "427": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      }
+    ],
+    "428": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 1 200 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "429": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo de la fortune"
+      }
+    ],
+    "430": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "431": [
+      {
+        "category": "Dungeon",
+        "label": "Les Mines de Clochecuivre"
+      }
+    ],
+    "432": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Antitour"
+      }
+    ],
+    "433": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "434": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "435": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "436": [
+      {
+        "category": "Achievement",
+        "label": "Duelliste officiel I"
+      }
+    ],
+    "437": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Tillac des Cirrus (extr\u00EAme)"
+      }
+    ],
+    "438": [
+      {
+        "category": "Bozja",
+        "label": "Zadnor - Le Dalriada"
+      }
+    ],
+    "439": [
+      {
+        "category": "Dungeon",
+        "label": "La grande prairie de Paglth\u0027an"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II"
+      }
+    ],
+    "440": [
+      {
+        "category": "Quest",
+        "label": "Les diamants sont immuables"
+      }
+    ],
+    "441": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 1 200 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "442": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sea of Jade (O), Sirensong Sea (A/H/S)"
+      }
+    ],
+    "443": [
+      {
+        "category": "Gathering",
+        "label": "Comptable des assignats - 200 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "444": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Donjon hypog\u00E9en du Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de smilodon/glaucus"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Tr\u00E9sor insoup\u00E7onn\u00E9 de grade II"
+      }
+    ],
+    "445": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "446": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "447": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "448": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Piano\u0022"
+      }
+    ],
+    "449": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Piano\u0022"
+      }
+    ],
+    "450": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Piano\u0022"
+      }
+    ],
+    "451": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Piano\u0022"
+      }
+    ],
+    "452": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Piano\u0022"
+      }
+    ],
+    "453": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Band\u0022"
+      }
+    ],
+    "454": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Band\u0022"
+      }
+    ],
+    "455": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Band\u0022"
+      }
+    ],
+    "456": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Band\u0022"
+      }
+    ],
+    "457": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Scions \u0026 Sinners: Band\u0022"
+      }
+    ],
+    "458": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 I"
+      }
+    ],
+    "459": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 I"
+      }
+    ],
+    "460": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 I"
+      }
+    ],
+    "461": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 I"
+      }
+    ],
+    "462": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 I"
+      }
+    ],
+    "463": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 1 200 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "464": [
+      {
+        "category": "Raid",
+        "label": "La tour de la Contingence"
+      }
+    ],
+    "465": [
+      {
+        "category": "Raid",
+        "label": "La tour de la Contingence"
+      }
+    ],
+    "467": [
+      {
+        "category": "Raid",
+        "label": "La tour de la Contingence"
+      }
+    ],
+    "468": [
+      {
+        "category": "Raid",
+        "label": "La tour de la Contingence"
+      }
+    ],
+    "469": [
+      {
+        "category": "Quest",
+        "label": "Comme les deux doigts de la main"
+      }
+    ],
+    "470": [
+      {
+        "category": "Quest",
+        "label": "Au chevet de Konogg"
+      }
+    ],
+    "471": [
+      {
+        "category": "Quest",
+        "label": "Au chevet de Konogg"
+      }
+    ],
+    "472": [
+      {
+        "category": "Quest",
+        "label": "Cr\u00E9atures ennemies"
+      }
+    ],
+    "473": [
+      {
+        "category": "Quest",
+        "label": "Cr\u00E9atures ennemies"
+      }
+    ],
+    "474": [
+      {
+        "category": "Quest",
+        "label": "Cr\u00E9atures ennemies"
+      }
+    ],
+    "475": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Zott"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "476": [
+      {
+        "category": "Dungeon",
+        "label": "La tour de Babil"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "477": [
+      {
+        "category": "Dungeon",
+        "label": "Vanaspati"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "478": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Hyperbor\u00E9e"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "479": [
+      {
+        "category": "Dungeon",
+        "label": "Le Prisme de l\u0027Aitia"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "480": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Issue aux Impasses"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "481": [
+      {
+        "category": "Dungeon",
+        "label": "Risette-sur-lune"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade III"
+      }
+    ],
+    "482": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Crat\u00E8re des Martyrs (extr\u00EAme)"
+      }
+    ],
+    "483": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Cristal-m\u00E8re (extr\u00EAme)"
+      }
+    ],
+    "485": [
+      {
+        "category": "Raid",
+        "label": "Les Limbes du Pand\u00E6monium - Fournaise"
+      }
+    ],
+    "486": [
+      {
+        "category": "Raid",
+        "label": "Les Limbes du Pand\u00E6monium - Ab\u00EEme"
+      }
+    ],
+    "487": [
+      {
+        "category": "FATE",
+        "label": "Gadfrid - Vieille Sharlayan - 350 gemmes bicolores"
+      }
+    ],
+    "488": [
+      {
+        "category": "FATE",
+        "label": "Sajareen - Radz-at-Han - 350 gemmes bicolores"
+      }
+    ],
+    "489": [
+      {
+        "category": "FATE",
+        "label": "Faezbroes - Arch\u00E9ion (Le Labyrinthos) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "490": [
+      {
+        "category": "FATE",
+        "label": "Mahveydah - Yedlihmad (Thavnair) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "491": [
+      {
+        "category": "FATE",
+        "label": "Zawawa - Camp Bris-de-glace (Garlemald) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "492": [
+      {
+        "category": "FATE",
+        "label": "Tradingway - Halot de Bestway (Mare Lamentorum) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "493": [
+      {
+        "category": "FATE",
+        "label": "Aisara - L\u0027Anagnorisis (Elpis) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "494": [
+      {
+        "category": "FATE",
+        "label": "N-1499 - Base Omicron (Ultima Thul\u00E9) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "495": [
+      {
+        "category": "Hunts",
+        "label": "J\u0027lakshai (Vieille Sharlayan) / Wilmetta (Radz-at-Han) - 300 insignes de Chasse"
+      }
+    ],
+    "496": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de kumbhira/d\u0027ophiotauros"
+      }
+    ],
+    "497": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Ludodrome"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Elpis Gymnasion"
+      }
+    ],
+    "498": [
+      {
+        "category": "Quest",
+        "label": "Arpenteur des finitudes"
+      }
+    ],
+    "499": [
+      {
+        "category": "Quest",
+        "label": "Arpenteur des finitudes"
+      }
+    ],
+    "500": [
+      {
+        "category": "Dungeon",
+        "label": "La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "501": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Aire"
+      }
+    ],
+    "502": [
+      {
+        "category": "Dungeon",
+        "label": "Sastasha"
+      }
+    ],
+    "503": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "504": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "505": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "506": [
+      {
+        "category": "Dungeon",
+        "label": "Le legs d\u0027Alzadaal"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "507": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le R\u00E9pons final (extr\u00EAme)"
+      }
+    ],
+    "508": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le R\u00E9pons final (extr\u00EAme)"
+      }
+    ],
+    "509": [
+      {
+        "category": "Quest",
+        "label": "\u2200\u222A \u044F\u2208v\u0424i\u044F, FIN\u00A0?"
+      }
+    ],
+    "510": [
+      {
+        "category": "Quest",
+        "label": "\u00C9orz\u00E9a, terre b\u00E9nie des Dieux"
+      }
+    ],
+    "511": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Agla\u00E9"
+      }
+    ],
+    "512": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Agla\u00E9"
+      }
+    ],
+    "513": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Agla\u00E9"
+      }
+    ],
+    "514": [
+      {
+        "category": "Allied Society",
+        "label": "Ghanta - Svarna (Thavnair) - 6 seiko arkasodaras (Rang 8)"
+      }
+    ],
+    "515": [
+      {
+        "category": "FATE",
+        "label": "Gadfrid - Vieille Sharlayan - 350 gemmes bicolores"
+      }
+    ],
+    "516": [
+      {
+        "category": "FATE",
+        "label": "Gadfrid - Vieille Sharlayan - 350 gemmes bicolores"
+      }
+    ],
+    "517": [
+      {
+        "category": "FATE",
+        "label": "Sajareen - Radz-at-Han - 350 gemmes bicolores"
+      }
+    ],
+    "518": [
+      {
+        "category": "FATE",
+        "label": "Sajareen - Radz-at-Han - 350 gemmes bicolores"
+      }
+    ],
+    "519": [
+      {
+        "category": "FATE",
+        "label": "Faezbroes - Arch\u00E9ion (Le Labyrinthos) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "520": [
+      {
+        "category": "FATE",
+        "label": "Mahveydah - Yedlihmad (Thavnair) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "521": [
+      {
+        "category": "FATE",
+        "label": "Zawawa - Camp Bris-de-glace (Garlemald) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "522": [
+      {
+        "category": "FATE",
+        "label": "Zawawa - Camp Bris-de-glace (Garlemald) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "523": [
+      {
+        "category": "FATE",
+        "label": "Aisara - L\u0027Anagnorisis (Elpis) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "524": [
+      {
+        "category": "FATE",
+        "label": "Tradingway - Halot de Bestway (Mare Lamentorum) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "525": [
+      {
+        "category": "PvP",
+        "label": "1 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "526": [
+      {
+        "category": "PvP",
+        "label": "1 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "527": [
+      {
+        "category": "PvP",
+        "label": "1 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "528": [
+      {
+        "category": "Dungeon",
+        "label": "Nalloncques"
+      }
+    ],
+    "529": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "530": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau d\u0027Amdapor (brutal)"
+      }
+    ],
+    "531": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "532": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "533": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "534": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "535": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "536": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Toison des temp\u00EAtes (extr\u00EAme)"
+      }
+    ],
+    "537": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade II ou III"
+      }
+    ],
+    "538": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau de Tro\u00EFa"
+      }
+    ],
+    "539": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 8 pi\u00E8ces d\u0027argent sildiennes"
+      }
+    ],
+    "540": [
+      {
+        "category": "Raid",
+        "label": "Le Purgatoire du Pand\u00E6monium - Cages"
+      }
+    ],
+    "541": [
+      {
+        "category": "Raid",
+        "label": "Le Purgatoire du Pand\u00E6monium - Croisements"
+      },
+      {
+        "category": "Raid",
+        "label": "Le Purgatoire du Pand\u00E6monium - Racines"
+      }
+    ],
+    "542": [
+      {
+        "category": "Raid",
+        "label": "Le Purgatoire du Pand\u00E6monium - H\u00E9r\u00E9dit\u00E9"
+      }
+    ],
+    "543": [
+      {
+        "category": "Raid",
+        "label": "Le Purgatoire du Pand\u00E6monium - H\u00E9r\u00E9dit\u00E9 (sadique)"
+      }
+    ],
+    "544": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4 000 assignats insulaires azur"
+      }
+    ],
+    "545": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4 000 assignats insulaires azur"
+      }
+    ],
+    "546": [
+      {
+        "category": "Allied Society",
+        "label": "N-0598 - Camp de base A-4 (Ultima Thul\u00E9) - 6 omicoins (Rang 8)"
+      }
+    ],
+    "547": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "548": [
+      {
+        "category": "Purchase",
+        "label": "Officier de la logistique - Gridania - 40 000 sceaux de compagnie gridaniens"
+      }
+    ],
+    "549": [
+      {
+        "category": "Purchase",
+        "label": "Officier de la logistique - Limsa Lominsa - 40 000 sceaux de compagnie lims\u00E9ens"
+      }
+    ],
+    "550": [
+      {
+        "category": "Purchase",
+        "label": "Officier de la logistique - Faubourg de Nald (Ul\u0027dah) - 40 000 sceaux de compagnie uldiens"
+      }
+    ],
+    "551": [
+      {
+        "category": "Purchase",
+        "label": "Officier de la logistique - Gridania - 40 000 sceaux de compagnie gridaniens"
+      }
+    ],
+    "552": [
+      {
+        "category": "Purchase",
+        "label": "Officier de la logistique - Limsa Lominsa - 40 000 sceaux de compagnie lims\u00E9ens"
+      }
+    ],
+    "553": [
+      {
+        "category": "Purchase",
+        "label": "Officier de la logistique - Faubourg de Nald (Ul\u0027dah) - 40 000 sceaux de compagnie uldiens"
+      }
+    ],
+    "554": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Azur\u00E9e (Ishgard) - 1 200 assignats d\u0027Azur\u00E9e"
+      }
+    ],
+    "555": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "556": [
+      {
+        "category": "Dungeon",
+        "label": "La Vo\u00FBte"
+      }
+    ],
+    "557": [
+      {
+        "category": "FATE",
+        "label": "Zawawa - Camp Bris-de-glace (Garlemald) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "558": [
+      {
+        "category": "FATE",
+        "label": "Zawawa - Camp Bris-de-glace (Garlemald) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "559": [
+      {
+        "category": "Dungeon",
+        "label": "Les Mille Gueules de Toto-Rak"
+      }
+    ],
+    "560": [
+      {
+        "category": "Dungeon",
+        "label": "Le Bivouac de Brayflox"
+      }
+    ],
+    "561": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      }
+    ],
+    "562": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans THE PRIMALS Live in Japan - Beyond the Shadow"
+      }
+    ],
+    "563": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans THE PRIMALS Live in Japan - Beyond the Shadow"
+      }
+    ],
+    "564": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "565": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Mont du Supplice (extr\u00EAme)"
+      }
+    ],
+    "566": [
+      {
+        "category": "Allied Society",
+        "label": "Coiningway - Berceau des espoirs (Mare Lamentorum) - 6 carotus (Rang 8)"
+      }
+    ],
+    "567": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "568": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I ou II"
+      }
+    ],
+    "569": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Euphrosyne"
+      }
+    ],
+    "570": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Euphrosyne"
+      }
+    ],
+    "571": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Euphrosyne"
+      }
+    ],
+    "572": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Ludodrome"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Elpis Gymnasion"
+      }
+    ],
+    "573": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Ludodrome"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Elpis Gymnasion"
+      }
+    ],
+    "574": [
+      {
+        "category": "Dungeon",
+        "label": "Le Ch\u00E2teau d\u0027Amdapor"
+      }
+    ],
+    "575": [
+      {
+        "category": "Dungeon",
+        "label": "Le Temple enseveli de Qarn"
+      }
+    ],
+    "576": [
+      {
+        "category": "Dungeon",
+        "label": "Le Vigile de Pierre"
+      }
+    ],
+    "577": [
+      {
+        "category": "Dungeon",
+        "label": "Le Val d\u0027Aurum"
+      }
+    ],
+    "578": [
+      {
+        "category": "Dungeon",
+        "label": "Le Temple enseveli de Qarn (brutal)"
+      }
+    ],
+    "579": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00CEle de Cr\u00E8vecar\u00E8ne (brutal)"
+      }
+    ],
+    "580": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "581": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "582": [
+      {
+        "category": "Allied Society",
+        "label": "Coiningway - Berceau des espoirs (Mare Lamentorum) - 6 carotus (Rang 6)"
+      }
+    ],
+    "583": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I ou II"
+      }
+    ],
+    "584": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I ou II"
+      }
+    ],
+    "585": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "586": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - N\u0027importe quelle zone de r\u00E9sidence - 5 000 gils"
+      }
+    ],
+    "587": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sirensong Sea (T), The Lilac Sea (C)"
+      }
+    ],
+    "588": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album Vol. 3"
+      }
+    ],
+    "589": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album Vol. 3"
+      }
+    ],
+    "590": [
+      {
+        "category": "Quest",
+        "label": "Les observateurs du n\u00E9ant, le retour"
+      }
+    ],
+    "591": [
+      {
+        "category": "Quest",
+        "label": "Le tr\u00F4ne obscur"
+      }
+    ],
+    "592": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Chaire de l\u0027Exil\u00E9e (extr\u00EAme)"
+      }
+    ],
+    "593": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4 000 assignats insulaires azur (Rang de f\u00E9licit\u00E9 16)"
+      }
+    ],
+    "594": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "595": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "596": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027\u00EEle de Haam"
+      }
+    ],
+    "597": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 8 ts\u00FBh\u00F4 de Shish\u00FB"
+      }
+    ],
+    "598": [
+      {
+        "category": "Raid",
+        "label": "Le Paradis du Pand\u00E6monium - M\u00E9tempsycose"
+      },
+      {
+        "category": "Raid",
+        "label": "Le Paradis du Pand\u00E6monium - Monochrome"
+      }
+    ],
+    "599": [
+      {
+        "category": "Raid",
+        "label": "Le Paradis du Pand\u00E6monium - Tribunal"
+      }
+    ],
+    "600": [
+      {
+        "category": "Raid",
+        "label": "Le Paradis du Pand\u00E6monium - Apoth\u00E9ose"
+      }
+    ],
+    "601": [
+      {
+        "category": "Raid",
+        "label": "Le Paradis du Pand\u00E6monium - Apoth\u00E9ose (sadique)"
+      }
+    ],
+    "602": [
+      {
+        "category": "Quest",
+        "label": "Courage, Martyn"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 500 insignes alli\u00E9s"
+      }
+    ],
+    "603": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 9 reliques du mont Rokkon"
+      }
+    ],
+    "604": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "605": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "606": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "607": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "608": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "609": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "610": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "611": [
+      {
+        "category": "Purchase",
+        "label": "Leandryne (Gridania), Fowke (Ul\u0027dah) ou Syznthota (Limsa Lominsa) - 1 000 gils"
+      }
+    ],
+    "612": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "613": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "614": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Fracture abyssale (extr\u00EAme)"
+      }
+    ],
+    "615": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 I (version orchestrale)"
+      }
+    ],
+    "616": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 I (version orchestrale)"
+      }
+    ],
+    "617": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 I (version orchestrale)"
+      }
+    ],
+    "618": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 I (version orchestrale)"
+      }
+    ],
+    "619": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 I (version orchestrale)"
+      }
+    ],
+    "620": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 II"
+      }
+    ],
+    "621": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 II"
+      }
+    ],
+    "622": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 II"
+      }
+    ],
+    "623": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 II"
+      }
+    ],
+    "624": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse\u0022 II"
+      }
+    ],
+    "625": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - La Fracture abyssale (extr\u00EAme)"
+      }
+    ],
+    "626": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Band\u0022"
+      }
+    ],
+    "627": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Band\u0022"
+      }
+    ],
+    "628": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Band\u0022"
+      }
+    ],
+    "629": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Band\u0022"
+      }
+    ],
+    "630": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Band\u0022"
+      }
+    ],
+    "631": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Piano\u0022"
+      }
+    ],
+    "632": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Piano\u0022"
+      }
+    ],
+    "633": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Piano\u0022"
+      }
+    ],
+    "634": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Piano\u0022"
+      }
+    ],
+    "635": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Forge Ahead: Piano\u0022"
+      }
+    ],
+    "636": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "637": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "638": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "639": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "640": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "641": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FORGE AHEAD: FINAL FANTASY XIV Arrangement Album"
+      }
+    ],
+    "642": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans FORGE AHEAD: FINAL FANTASY XIV Arrangement Album"
+      }
+    ],
+    "643": [
+      {
+        "category": "Dungeon",
+        "label": "Le Souterrain lunaire"
+      }
+    ],
+    "644": [
+      {
+        "category": "Quest",
+        "label": "Le cadeau des Dieux"
+      }
+    ],
+    "645": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Thalie"
+      }
+    ],
+    "646": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Thalie"
+      }
+    ],
+    "647": [
+      {
+        "category": "Raid",
+        "label": "Domaine divin - Thalie"
+      }
+    ],
+    "648": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 9 reliques de l\u0027\u00EEle d\u0027Aloalo"
+      }
+    ],
+    "649": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 8 pi\u00E8ces d\u0027or de l\u0027\u00EEle d\u0027Aloalo"
+      }
+    ],
+    "650": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Lilac Sea (L/R)"
+      }
+    ],
+    "651": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Lilac Sea (M/T)"
+      }
+    ],
+    "652": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "653": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "654": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "655": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "656": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS (Collaboration Final Fantasy XVI)"
+      },
+      {
+        "category": "Quest",
+        "label": "Flammes primordiales"
+      }
+    ],
+    "657": [
+      {
+        "category": "Event",
+        "label": "220 CGS (Collaboration Fall Guys)"
+      }
+    ],
+    "658": [
+      {
+        "category": "Dungeon",
+        "label": "La Remont\u00E9e de l\u0027Ihuykatumu"
+      }
+    ],
+    "659": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "660": [
+      {
+        "category": "Dungeon",
+        "label": "Le c\u00E9note des Cieux infinis"
+      }
+    ],
+    "661": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Avant-garde"
+      }
+    ],
+    "662": [
+      {
+        "category": "Dungeon",
+        "label": "L\u0027Origen\u00E8se"
+      }
+    ],
+    "663": [
+      {
+        "category": "Dungeon",
+        "label": "Alexandrie"
+      }
+    ],
+    "664": [
+      {
+        "category": "Dungeon",
+        "label": "La Vall\u00E9e des Pampas"
+      }
+    ],
+    "665": [
+      {
+        "category": "Dungeon",
+        "label": "Le Parc-aux-Errants"
+      }
+    ],
+    "666": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Worqor Lar Dor (extr\u00EAme)"
+      }
+    ],
+    "667": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Pinacle de l\u0027\u00C9ternit\u00E9 (extr\u00EAme)"
+      }
+    ],
+    "668": [
+      {
+        "category": "Raid",
+        "label": "Poids mi-lourds CCA - match 1"
+      }
+    ],
+    "669": [
+      {
+        "category": "Raid",
+        "label": "Poids mi-lourds CCA - match 2"
+      }
+    ],
+    "670": [
+      {
+        "category": "Raid",
+        "label": "Poids mi-lourds CCA - match 3"
+      }
+    ],
+    "671": [
+      {
+        "category": "Raid",
+        "label": "Poids mi-lourds CCA - match 4"
+      }
+    ],
+    "672": [
+      {
+        "category": "Raid",
+        "label": "Poids mi-lourds CCA - match 4 (sadique)"
+      }
+    ],
+    "673": [
+      {
+        "category": "FATE",
+        "label": "Kajeel Ja - Tuliyollal - 450 gemmes bicolores"
+      }
+    ],
+    "674": [
+      {
+        "category": "FATE",
+        "label": "Beryl - Solution Neuf - 450 gemmes bicolores"
+      }
+    ],
+    "675": [
+      {
+        "category": "FATE",
+        "label": "Tepli - Wachunpelo (Urqopacha) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "676": [
+      {
+        "category": "FATE",
+        "label": "Kunuhali - Ok\u0027hanu (Kozama\u0027uka) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "677": [
+      {
+        "category": "FATE",
+        "label": "Rral Wuruq - Iq Br\u0027aax (Yak T\u0027el) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "678": [
+      {
+        "category": "FATE",
+        "label": "Mitepe - Hhusatahwi (Shaaloani) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "679": [
+      {
+        "category": "FATE",
+        "label": "Toashana - Les Faubourgs (L\u0027Hoirie recouvr\u00E9e) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "680": [
+      {
+        "category": "FATE",
+        "label": "Sentinelle PX-0027 - N\u0153ud tellutique mn\u00E9mo (La M\u00E9moire vivante) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "681": [
+      {
+        "category": "Quest",
+        "label": "Des tenues pour la L\u00E9gion de l\u0027Aurore"
+      }
+    ],
+    "682": [
+      {
+        "category": "Quest",
+        "label": "M\u00EAme for\u00EAt, m\u00EAme famille"
+      }
+    ],
+    "683": [
+      {
+        "category": "Quest",
+        "label": "Sale journ\u00E9e pour les exorays"
+      }
+    ],
+    "684": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja (Tuliyollal) - 300 insignes de chasse"
+      }
+    ],
+    "685": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de br\u0027aax"
+      }
+    ],
+    "686": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de loup argent\u00E9"
+      }
+    ],
+    "687": [
+      {
+        "category": "Quest",
+        "label": "Tous les chemins m\u00E8nent \u00E0 l\u0027espoir"
+      }
+    ],
+    "688": [
+      {
+        "category": "Quest",
+        "label": "Le sentier de l\u0027aurore"
+      }
+    ],
+    "689": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Lilac Sea (R), South Indigo Deep (D/L)"
+      }
+    ],
+    "690": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Lilac Sea (T), South Indigo Deep (E/T)"
+      }
+    ],
+    "691": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans And Back Again: Live Performances from the Fan Festival 2024"
+      }
+    ],
+    "692": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans And Back Again: Live Performances from the Fan Festival 2024"
+      }
+    ],
+    "693": [
+      {
+        "category": "Dungeon",
+        "label": "Le centre de recherche de Yuweyawata"
+      }
+    ],
+    "694": [
+      {
+        "category": "FATE",
+        "label": "Kajeel Ja - Tuliyollal - 450 gemmes bicolores"
+      }
+    ],
+    "695": [
+      {
+        "category": "FATE",
+        "label": "Tepli - Wachunpelo (Urqopacha) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "696": [
+      {
+        "category": "FATE",
+        "label": "Kunuhali - Ok\u0027hanu (Kozama\u0027uka) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "697": [
+      {
+        "category": "FATE",
+        "label": "Rral Wuruq - Iq Br\u0027aax (Yak T\u0027el) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "698": [
+      {
+        "category": "FATE",
+        "label": "Mitepe - Hhusatahwi (Shaaloani) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "699": [
+      {
+        "category": "FATE",
+        "label": "Toashana - Les Faubourgs (L\u0027Hoirie recouvr\u00E9e) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "700": [
+      {
+        "category": "FATE",
+        "label": "Sentinelle PX-0027 - N\u0153ud tellutique mn\u00E9mo (La M\u00E9moire vivante) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "701": [
+      {
+        "category": "FATE",
+        "label": "Uah\u0027shepya - Solution Neuf - 2 rouages de Mica le mu (AL\u00C9A \u0022Mica le mu : le grand final\u0022 - La M\u00E9moire vivante)"
+      }
+    ],
+    "702": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Interphos (Extr\u00EAme)"
+      }
+    ],
+    "703": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Interphos (Extr\u00EAme)"
+      }
+    ],
+    "704": [
+      {
+        "category": "Quest",
+        "label": "Pour s\u0027affranchir de la tyrannie, tout s\u0027appelle vertu"
+      }
+    ],
+    "705": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "706": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "707": [
+      {
+        "category": "Quest",
+        "label": "Un pr\u00E9sent du pr\u00E9sent"
+      }
+    ],
+    "708": [
+      {
+        "category": "Allied Society",
+        "label": "Pavli - Embarcad\u00E8re de Poga (Kozama\u0027uka) - 6 pluplumes pelupelu (Rang 4)"
+      }
+    ],
+    "709": [
+      {
+        "category": "Quest",
+        "label": "Jeuno"
+      }
+    ],
+    "710": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "711": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "712": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "713": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "714": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "715": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "716": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "717": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "718": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "719": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "720": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier recueil"
+      }
+    ],
+    "722": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "723": [
+      {
+        "category": "Voyages",
+        "label": "Exp\u00E9dition sous-marine - Oc\u00E9an Indigo m\u00E9ridional (A/M)"
+      }
+    ],
+    "724": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "725": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans The Primals Live In Japan - Darkest Before Dawn"
+      }
+    ],
+    "726": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans The Primals Live In Japan - Darkest Before Dawn"
+      }
+    ],
+    "727": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "728": [
+      {
+        "category": "Allied Society",
+        "label": "Veerul Ja - Gok Golma (Yak T\u0027el) - 6 nanook mamool ja (Rang 5)"
+      }
+    ],
+    "729": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un alchimiste - Le Sanctuaire du Serment (Extr\u00EAme)"
+      }
+    ],
+    "730": [
+      {
+        "category": "Occult Crescent",
+        "label": "1 600 pi\u00E8ces d\u0027or des douze cit\u00E9s"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze/argent"
+      }
+    ],
+    "731": [
+      {
+        "category": "Occult Crescent",
+        "label": "1 600 pi\u00E8ces d\u0027or des douze cit\u00E9s"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en argent"
+      }
+    ],
+    "732": [
+      {
+        "category": "Occult Crescent",
+        "label": "1 000 pi\u00E8ces d\u0027argent des douze cit\u00E9s"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze/argent"
+      }
+    ],
+    "733": [
+      {
+        "category": "Occult Crescent",
+        "label": "1 000 pi\u00E8ces d\u0027argent des douze cit\u00E9s"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze/argent"
+      }
+    ],
+    "734": [
+      {
+        "category": "Occult Crescent",
+        "label": "10 gemmes mystiques de la Force"
+      }
+    ],
+    "735": [
+      {
+        "category": "Occult Crescent",
+        "label": "10 gemmes mystiques de la Force"
+      }
+    ],
+    "736": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Sinus Ardorum"
+      }
+    ],
+    "737": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "6 000 cr\u00E9dits cosmiques"
+      }
+    ],
+    "738": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "6 000 cr\u00E9dits cosmiques"
+      }
+    ],
+    "739": [
+      {
+        "category": "Dungeon",
+        "label": "La Gardienne de l\u0027Imm\u00E9morial"
+      }
+    ],
+    "740": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds-l\u00E9gers CCA - match 1"
+      }
+    ],
+    "741": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds-l\u00E9gers CCA - match 2"
+      }
+    ],
+    "742": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds-l\u00E9gers CCA - match 3"
+      }
+    ],
+    "743": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds-l\u00E9gers CCA - match 4"
+      }
+    ],
+    "744": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds-l\u00E9gers CCA - match 4 (sadique)"
+      }
+    ],
+    "745": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Sinus Ardorum"
+      }
+    ],
+    "746": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Sinus Ardorum"
+      }
+    ],
+    "747": [
+      {
+        "category": "Wondrous Tails",
+        "label": "400 folioles irr\u00E9elles"
+      }
+    ],
+    "748": [
+      {
+        "category": "Wondrous Tails",
+        "label": "400 folioles irr\u00E9elles"
+      }
+    ],
+    "749": [
+      {
+        "category": "Voyages",
+        "label": "Exp\u00E9dition sous-marine - Oc\u00E9an Indigo m\u00E9ridional (M/T)"
+      }
+    ],
+    "750": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "751": [
+      {
+        "category": "Trial",
+        "label": "La N\u00E9cropole intemporelle (extr\u00EAme)"
+      }
+    ],
+    "752": [
+      {
+        "category": "Dungeon",
+        "label": "Le M\u00E9soterminal"
+      }
+    ],
+    "753": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "754": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "755": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "756": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "757": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "758": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "759": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "760": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "761": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "762": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "763": [
+      {
+        "category": "Quest",
+        "label": "Apocalypse imminente"
+      }
+    ],
+    "764": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "765": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "766": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "767": [
+      {
+        "category": "Voyages",
+        "label": "Exp\u00E9dition sous-marine - Oc\u00E9an Indigo m\u00E9ridional (T), Mers du Nord (G)"
+      }
+    ],
+    "768": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "769": [
+      {
+        "category": "Quest",
+        "label": "La promesse de demain"
+      }
+    ],
+    "770": [
+      {
+        "category": "Allied Society",
+        "label": "Rarkorgor - Relais des Cimes (Urqopacha) - 6 cuirasses yok huy (Rang 4)"
+      }
+    ],
+    "771": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade I"
+      }
+    ],
+    "772": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade I"
+      }
+    ],
+    "773": [
+      {
+        "category": "Quest",
+        "label": "Conte de f\u00E9es"
+      }
+    ],
+    "774": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "775": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade I"
+      }
+    ],
+    "776": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Phaenna"
+      }
+    ],
+    "777": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "6 000 cr\u00E9dits cosmiques"
+      }
+    ],
+    "778": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 1 \u00E9caille Gardien"
+      }
+    ],
+    "779": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 1 \u00E9caille Gardien"
+      }
+    ],
+    "780": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 1 \u00E9caille Gardien"
+      }
+    ],
+    "781": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 1 \u00E9caille Gardien"
+      }
+    ],
+    "782": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 1 \u00E9caille Gardien"
+      }
+    ],
+    "783": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022FINAL FANTASY TACTICS\u0022"
+      }
+    ],
+    "784": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022FINAL FANTASY TACTICS\u0022"
+      }
+    ],
+    "785": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022FINAL FANTASY TACTICS\u0022"
+      }
+    ],
+    "786": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022FINAL FANTASY TACTICS\u0022"
+      }
+    ],
+    "787": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022FINAL FANTASY TACTICS\u0022"
+      }
+    ],
+    "788": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du deuxi\u00E8me recueil"
+      }
+    ],
+    "789": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022THE PRIMALS\u0022"
+      }
+    ],
+    "790": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022THE PRIMALS\u0022"
+      }
+    ],
+    "791": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022THE PRIMALS\u0022"
+      }
+    ],
+    "792": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022THE PRIMALS\u0022"
+      }
+    ],
+    "793": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022THE PRIMALS\u0022"
+      }
+    ],
+    "794": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 I"
+      }
+    ],
+    "795": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 I"
+      }
+    ],
+    "796": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 I"
+      }
+    ],
+    "797": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 I"
+      }
+    ],
+    "798": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 I"
+      }
+    ],
+    "799": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 II"
+      }
+    ],
+    "800": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 II"
+      }
+    ],
+    "801": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 II"
+      }
+    ],
+    "802": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 II"
+      }
+    ],
+    "803": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Pulse 2\u0022 II"
+      }
+    ],
+    "804": [
+      {
+        "category": "Quest",
+        "label": "Voyage au bout de la brume"
+      }
+    ],
+    "805": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des demoiselles (2026)"
+      }
+    ],
+    "806": [
+      {
+        "category": "Trial",
+        "label": "Le Convoi mal\u00E9fique (extr\u00EAme)"
+      }
+    ],
+    "807": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "808": [
+      {
+        "category": "Dungeon",
+        "label": "Le Sillage brumeux"
+      }
+    ],
+    "809": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "810": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "811": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "812": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds CCA - match 1"
+      }
+    ],
+    "813": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds CCA - match 2"
+      }
+    ],
+    "814": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds CCA - match 3"
+      }
+    ],
+    "815": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds CCA - match 4"
+      }
+    ],
+    "816": [
+      {
+        "category": "Raid",
+        "label": "Poids lourds CCA - match 4 (sadique)"
+      }
+    ],
+    "817": [
+      {
+        "category": "Quest",
+        "label": "Le serpent s\u00E9culaire"
+      }
+    ],
+    "818": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 partition frip\u00E9e du premier, deuxi\u00E8me ou troisi\u00E8me recueil"
+      }
+    ],
+    "819": [
+      {
+        "category": "Voyages",
+        "label": "Exp\u00E9dition sous-marine - Mers du Nord (F/J)"
+      }
+    ],
+    "820": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "821": [
+      {
+        "category": "Voyages",
+        "label": "Exp\u00E9dition sous-marine - Mers du Nord (G/J)"
+      }
+    ],
+    "822": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "823": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits (requiert la compl\u00E9tion de la qu\u00EAte \u0022Le sentier de l\u0027aurore\u0022)"
+      }
+    ],
+    "824": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits (requiert la compl\u00E9tion de la qu\u00EAte \u0022Le sentier de l\u0027aurore\u0022)"
+      }
+    ],
+    "825": [
+      {
+        "category": "Event",
+        "label": "La Valention (2026)"
+      }
+    ],
+    "826": [
+      {
+        "category": "Event",
+        "label": "La Valention (2026)"
+      }
+    ],
+    "827": [
+      {
+        "category": "Event",
+        "label": "La Valention (2026)"
+      }
+    ],
+    "828": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Oizys"
+      }
+    ],
+    "829": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 9 reliques corvosiennes"
+      }
+    ],
+    "830": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 8 \u00E9crits corvosiens"
+      }
+    ],
+    "831": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans The Primals Dark Decades Tour Budokan"
+      }
+    ],
+    "832": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans The Primals Dark Decades Tour Budokan"
+      }
+    ],
+    "833": [
+      {
+        "category": "Trial",
+        "label": "L\u0027Anticr\u00E9ation (extr\u00EAme)"
+      }
+    ],
+    "834": [
+      {
+        "category": "Dungeon",
+        "label": "Le Clyteum"
+      }
+    ],
+    "835": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "836": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "837": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "838": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "839": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "840": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "841": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "842": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "843": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "844": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "845": [
+      {
+        "category": "Quest",
+        "label": "Promesses lointaines"
+      }
+    ],
+    "846": [
+      {
+        "category": "Quest",
+        "label": "Promesses lointaines"
+      }
+    ],
+    "847": [
+      {
+        "category": "Quest",
+        "label": "Promesses lointaines"
+      }
+    ],
+    "848": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "849": [
+      {
+        "category": "Quest",
+        "label": "Promesses lointaines"
+      }
+    ],
+    "850": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "851": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "852": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "853": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "854": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "855": [
+      {
+        "category": "Raid",
+        "label": "Gobelin \u00E9trange - Bas Jeuno - 1 Partition frip\u00E9e du troisi\u00E8me recueil"
+      }
+    ],
+    "856": [
+      {
+        "category": "Gold Saucer",
+        "label": "190 devises du Gold Saucer"
+      }
+    ],
+    "857": [
+      {
+        "category": "Gold Saucer",
+        "label": "190 devises du Gold Saucer"
+      }
+    ],
+    "858": [
+      {
+        "category": "Gold Saucer",
+        "label": "190 devises du Gold Saucer"
+      }
+    ],
+    "859": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "860": [
+      {
+        "category": "Voyages",
+        "label": "Exp\u00E9dition sous-marine - Mers du Nord (J)"
+      }
+    ],
+    "861": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "La Roue de la fortune cosmique sur Auxesia"
+      }
+    ],
+    "862": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 2 jetons de hauts faits"
+      }
+    ],
+    "863": [
+      {
+        "category": "Quest",
+        "label": "Les deux durs \u00E0 cuire"
+      }
+    ],
+    "864": [
+      {
+        "category": "Gold Saucer",
+        "label": "\u00C9change au Gold Saucer"
+      },
+      {
+        "category": "Quest",
+        "label": "Les deux durs \u00E0 cuire"
+      }
+    ],
+    "865": [
+      {
+        "category": "Event",
+        "label": "R\u00E9compense d\u0027\u00E9v\u00E9nement saisonnier"
+      }
+    ],
+    "866": [
+      {
+        "category": "Event",
+        "label": "R\u00E9compense d\u0027\u00E9v\u00E9nement saisonnier"
+      }
+    ],
+    "867": [
+      {
+        "category": "Event",
+        "label": "R\u00E9compense d\u0027\u00E9v\u00E9nement saisonnier"
+      }
+    ],
+    "868": [
+      {
+        "category": "Occult Crescent",
+        "label": "\u00C9change ou obtention dans un coffre sur l\u0027\u00EEle de Lunule septentrionale"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre de bronze"
+      }
+    ],
+    "869": [
+      {
+        "category": "Occult Crescent",
+        "label": "\u00C9change ou obtention dans un coffre sur l\u0027\u00EEle de Lunule septentrionale"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre en bronze/argent"
+      }
+    ],
+    "870": [
+      {
+        "category": "Occult Crescent",
+        "label": "\u00C9change ou obtention dans un coffre sur l\u0027\u00EEle de Lunule septentrionale"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre de bronze"
+      }
+    ],
+    "871": [
+      {
+        "category": "Beastmaster",
+        "label": "\u00C9change \u00E0 la For\u00EAt centrale"
+      }
+    ],
+    "872": [
+      {
+        "category": "Beastmaster",
+        "label": "\u00C9change \u00E0 la For\u00EAt centrale"
+      }
+    ],
+    "873": [
+      {
+        "category": "Beastmaster",
+        "label": "\u00C9change \u00E0 la For\u00EAt centrale"
+      }
+    ],
+    "874": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 II (version orchestrale)"
+      }
+    ],
+    "875": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 II (version orchestrale)"
+      }
+    ],
+    "876": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 II (version orchestrale)"
+      }
+    ],
+    "877": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 II (version orchestrale)"
+      }
+    ],
+    "878": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne - Ensemble de rouleaux \u0022Eorzean Symphony\u0022 II (version orchestrale)"
+      }
+    ],
+    "879": [
+      {
+        "category": "Premium",
+        "label": "Online Store - Till Dawn My Tears Flow Piano Set"
+      }
+    ],
+    "880": [
+      {
+        "category": "Premium",
+        "label": "Online Store - Till Dawn My Tears Flow Piano Set"
+      }
+    ],
+    "881": [
+      {
+        "category": "Premium",
+        "label": "Online Store - Till Dawn My Tears Flow Piano Set"
+      }
+    ],
+    "882": [
+      {
+        "category": "Premium",
+        "label": "Online Store - Till Dawn My Tears Flow Piano Set"
+      }
+    ],
+    "883": [
+      {
+        "category": "Premium",
+        "label": "Online Store - Till Dawn My Tears Flow Piano Set"
+      }
+    ],
+    "884": [
+      {
+        "category": "Premium",
+        "label": "Online Store - THE PRIMALS Back in the Ring Set"
+      }
+    ],
+    "885": [
+      {
+        "category": "Premium",
+        "label": "Online Store - THE PRIMALS Back in the Ring Set"
+      }
+    ],
+    "886": [
+      {
+        "category": "Premium",
+        "label": "Online Store - THE PRIMALS Back in the Ring Set"
+      }
+    ],
+    "887": [
+      {
+        "category": "Premium",
+        "label": "Online Store - THE PRIMALS Back in the Ring Set"
+      }
+    ],
+    "888": [
+      {
+        "category": "Premium",
+        "label": "Online Store - THE PRIMALS Back in the Ring Set"
+      }
+    ],
+    "889": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album Vol. 4"
+      }
+    ],
+    "890": [
+      {
+        "category": "Premium",
+        "label": "Code d\u0027objet bonus inclus dans Eorzean Symphony: FINAL FANTASY XIV Orchestral Album Vol. 4"
+      }
+    ],
+    "891": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "La Roue de la fortune cosmique sur Auxesia"
+      }
+    ]
+  }
+}

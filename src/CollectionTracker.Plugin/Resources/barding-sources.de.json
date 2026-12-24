@@ -1,0 +1,871 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Other",
+        "label": "Schreibe dich beim Mahlstrom ein"
+      }
+    ],
+    "2": [
+      {
+        "category": "Purchase",
+        "label": "4.000 Flottentaler"
+      }
+    ],
+    "3": [
+      {
+        "category": "Purchase",
+        "label": "6.000 Flottentaler"
+      }
+    ],
+    "4": [
+      {
+        "category": "Purchase",
+        "label": "8.000 Flottentaler"
+      }
+    ],
+    "5": [
+      {
+        "category": "Other",
+        "label": "Schreibe dich bei der Bruderschaft der Morgenviper ein"
+      }
+    ],
+    "6": [
+      {
+        "category": "Purchase",
+        "label": "4.000 Ordenstaler"
+      }
+    ],
+    "7": [
+      {
+        "category": "Purchase",
+        "label": "6.000 Ordenstaler"
+      }
+    ],
+    "8": [
+      {
+        "category": "Purchase",
+        "label": "8.000 Ordenstaler"
+      }
+    ],
+    "9": [
+      {
+        "category": "Other",
+        "label": "Schreibe dich bei der Legion der Unsterblichen ein"
+      }
+    ],
+    "10": [
+      {
+        "category": "Purchase",
+        "label": "4.000 Legionstaler"
+      }
+    ],
+    "11": [
+      {
+        "category": "Purchase",
+        "label": "6.000 Legionstaler"
+      }
+    ],
+    "12": [
+      {
+        "category": "Purchase",
+        "label": "8.000 Legionstaler"
+      }
+    ],
+    "13": [
+      {
+        "category": "Other",
+        "label": "Chocobo Kunstst\u00FCck: Chocobo-Schlag"
+      }
+    ],
+    "14": [
+      {
+        "category": "Other",
+        "label": "Chocobo Kunstst\u00FCck: Chocobo-Knall"
+      }
+    ],
+    "15": [
+      {
+        "category": "Other",
+        "label": "Chocobo Kunstst\u00FCck: Chocobo-Reseda"
+      }
+    ],
+    "16": [
+      {
+        "category": "FATE",
+        "label": "Aelina - Mor Dhona - 5 Odins M\u00E4ntel (FATE \u0022Der dunkle Reiter\u0022)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Premium",
+        "label": "A Realm Reborn Collector\u0027s Edition"
+      }
+    ],
+    "18": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 3 Errungenschaftszertifikate"
+      }
+    ],
+    "19": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 3 Errungenschaftszertifikate"
+      }
+    ],
+    "20": [
+      {
+        "category": "Achievement",
+        "label": "Einen guten Eindruck hinterlassen IV"
+      }
+    ],
+    "21": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "22": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Zenit der G\u00F6tter - Leviathan"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      }
+    ],
+    "23": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 3 Errungenschaftszertifikate"
+      }
+    ],
+    "24": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "25": [
+      {
+        "category": "Crafting",
+        "label": "Gerber-Rezept - Zenit der G\u00F6tter- Ramuh"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Slbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      }
+    ],
+    "26": [
+      {
+        "category": "Achievement",
+        "label": "Freundschaftstraining"
+      }
+    ],
+    "27": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "28": [
+      {
+        "category": "Crafting",
+        "label": "Gerber-Rezept - Zenit der G\u00F6tter - Shiva"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      }
+    ],
+    "29": [
+      {
+        "category": "Gold Saucer",
+        "label": "20.000 MGP"
+      }
+    ],
+    "30": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "31": [
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Ehrenduell mit dem Wei\u00DFen\u0022 - Wallende Nebel"
+      }
+    ],
+    "32": [
+      {
+        "category": "Hunts",
+        "label": "Ardolain - Der Vergessene Ritter (Ishgard) - 350 Centurio-Abzeichen"
+      }
+    ],
+    "34": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Zenit der G\u00F6tter - Bismarck"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "35": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Zenit der G\u00F6tter - Ravana"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "36": [
+      {
+        "category": "Other",
+        "label": "Community Event Belohnung"
+      }
+    ],
+    "37": [
+      {
+        "category": "Crafting",
+        "label": "Weber-Rezept"
+      }
+    ],
+    "38": [
+      {
+        "category": "Crafting",
+        "label": "Gerber-Rezept"
+      }
+    ],
+    "39": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 3 Errungenschaftszertifikate"
+      }
+    ],
+    "40": [
+      {
+        "category": "Trial",
+        "label": "Bertana - Frohehalde - 15 Azurgarden-Helmfragmente"
+      }
+    ],
+    "41": [
+      {
+        "category": "Crafting",
+        "label": "Gerber-Rezept - Zenit der G\u00F6tter - Sephirot"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "42": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "43": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "44": [
+      {
+        "category": "Achievement",
+        "label": "Einsame Spitze"
+      }
+    ],
+    "45": [
+      {
+        "category": "Crafting",
+        "label": "Gerber-Rezept - Das Lied von Nidhoggs letztem Ruf"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "46": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "47": [
+      {
+        "category": "Crafting",
+        "label": "Goldschmied-Rezept - Zenit der G\u00F6tter - Sophia"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "48": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Palast der Toten - Gefundener Schatz III und IV"
+      }
+    ],
+    "49": [
+      {
+        "category": "Gold Saucer",
+        "label": "150.000 MGP"
+      }
+    ],
+    "50": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "51": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "52": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Zenit der G\u00F6tter - Zurvan"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "53": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Zenit der G\u00F6tter - Susano"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "54": [
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Hunba, hunba, hunba, t\u00E4t\u00E4r\u00E4!\u0022 - Die Zinnen"
+      }
+    ],
+    "55": [
+      {
+        "category": "Crafting",
+        "label": "Goldschmied-Rezept - Zenit der G\u00F6tter - Lakshmi"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig strahlender Schatzbeutel"
+      },
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "56": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - Rhalgrs Wacht - 4 Clan-Veteranenj\u00E4ger-Tageb\u00FCcher"
+      }
+    ],
+    "57": [
+      {
+        "category": "Premium",
+        "label": "Online Store (nur in China)"
+      }
+    ],
+    "58": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "59": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Heldenlied von Shinryu"
+      },
+      {
+        "category": "Bozja",
+        "label": "Bozja-/Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "60": [
+      {
+        "category": "FATE",
+        "label": "Eschina - Rhalgrs Wacht - 5 Ixion-Hornfragmente (FATE \u0022H\u00F6llenross\u0022 - Das Fenn)"
+      }
+    ],
+    "61": [
+      {
+        "category": "Eureka",
+        "label": "Anemos-Schlie\u00DFkassette"
+      }
+    ],
+    "62": [
+      {
+        "category": "Crafting",
+        "label": "Goldschmied-Rezept - Seelensturm - Byakko"
+      },
+      {
+        "category": "Bozja",
+        "label": "Bozja-/Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "63": [
+      {
+        "category": "Gathering",
+        "label": "Scheinewechsler/in - 800 Violette Sammlerscheine"
+      }
+    ],
+    "64": [
+      {
+        "category": "Crafting",
+        "label": "Weber-Rezept - Zenit der G\u00F6tter - Tsukuyomi"
+      },
+      {
+        "category": "Bozja",
+        "label": "Bozja-/Zadnor-Schlie\u00DFkassette"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "65": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Seelensturm - Suzaku"
+      },
+      {
+        "category": "Bozja",
+        "label": "Bozja-/Zadnor-Schlie\u00DFkassette"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "66": [
+      {
+        "category": "Eureka",
+        "label": "Eureka Pyros - Feuerversengte Schlie\u00DFkassette"
+      }
+    ],
+    "67": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept"
+      },
+      {
+        "category": "Bozja",
+        "label": "Bozja-/Zadnor-Schlie\u00DFkassette"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "68": [
+      {
+        "category": "Trial",
+        "label": "Duell auf der Kugane-Br\u00FCcke"
+      }
+    ],
+    "69": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Letzte L\u00E4uterung - Titania"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "70": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept -Letzte L\u00E4uterung - Innozenz"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "71": [
+      {
+        "category": "FATE",
+        "label": "Pedronille - Eulmore - 350 zweifarbige Edelsteine"
+      }
+    ],
+    "72": [
+      {
+        "category": "FATE",
+        "label": "Siulmet - Jobb-Feste (Seenland) - 350 zweifarbige Edelsteine (Rang 3)"
+      }
+    ],
+    "73": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Letzte L\u00E4uterung - Hades"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Goldenes Kleinod"
+      }
+    ],
+    "74": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "75": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Rubinfeuer - Trauma"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "76": [
+      {
+        "category": "Skybuilders",
+        "label": "1.200 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      }
+    ],
+    "77": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Krieger des Lichts (extrem)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "78": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Smaragdsturm - Trauma"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "79": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      }
+    ],
+    "80": [
+      {
+        "category": "Bozja",
+        "label": "Zadnor-Schlie\u00DFkassette"
+      }
+    ],
+    "81": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Diamantblitz - Trauma"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "82": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Eschatos - Zodiark"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      }
+    ],
+    "83": [
+      {
+        "category": "Crafting",
+        "label": "Weber-Rezept - Eschatos - Hydaelyn"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze ummantelter Schatzbeutel"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Goldenes Kleinod"
+      }
+    ],
+    "84": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "85": [
+      {
+        "category": "FATE",
+        "label": "Nesvaaz - Radt-at-Han - 3 Daivadipa-Edelsteine (FATE \u0022Im Dienste der Mrga: Blasphemie\u0022 - Thavnair)"
+      }
+    ],
+    "86": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Eschatos - Ends\u00E4ngerin"
+      }
+    ],
+    "87": [
+      {
+        "category": "PvP",
+        "label": "1.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "88": [
+      {
+        "category": "Crafting",
+        "label": "Gerber-Rezept - Eschatos - Barbarizia"
+      }
+    ],
+    "89": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "90": [
+      {
+        "category": "Crafting",
+        "label": "Weber-Rezept - Eschatos - Rubicante"
+      }
+    ],
+    "91": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - G\u00FClden ummantelter Schatzbeutel"
+      }
+    ],
+    "92": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Eschatos - Golbez"
+      }
+    ],
+    "93": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "94": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Eschatos - Zeromus"
+      }
+    ],
+    "95": [
+      {
+        "category": "Quest",
+        "label": "Lang lebe der Wohlstand"
+      }
+    ],
+    "96": [
+      {
+        "category": "FATE",
+        "label": "Mitepe - Hhusatahwi (Shaaloani) - 450 Zweifarbige Edelsteine (Rang 4)"
+      }
+    ],
+    "97": [
+      {
+        "category": "Crafting",
+        "label": "Goldschmied-Rezept - Gok Tajaal - Valigarmanda"
+      }
+    ],
+    "98": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Gok Tajaal - Zoraal Ja"
+      }
+    ],
+    "99": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja - Tuliyollal - 640 Kupo-Troph\u00E4en"
+      }
+    ],
+    "100": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Gok Tajaal - Ewige K\u00F6nigin"
+      }
+    ],
+    "101": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "102": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Gok Tajaal - Zelenia"
+      }
+    ],
+    "103": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept - Gok Tajaal - Das Ewige Dunkel"
+      }
+    ],
+    "104": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Silbernes/Goldenes Kleinod"
+      }
+    ],
+    "105": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept"
+      }
+    ],
+    "106": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Oizys"
+      }
+    ],
+    "107": [
+      {
+        "category": "Crafting",
+        "label": "Plattner-Rezept"
+      }
+    ],
+    "108": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 Talismane der Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ]
+  }
+}

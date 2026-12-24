@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Quest",
+        "label": "\u9B54\u7363\u306E\u4F7F\u3044\u624B\u305F\u3061"
+      }
+    ],
+    "2": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 1 Ground Squirrel - Central Shroud (23, 16)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Lv 1 Star Marmot - Central Thanalan (20,25)"
+      }
+    ],
+    "3": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 3 Lost Lamb - Middle La Noscea (22, 25)"
+      }
+    ],
+    "4": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 4 Pugil - Middle La Noscea (21, 22)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 32 Swamp Pugil - Brayflox\u0027s Longstop"
+      }
+    ],
+    "5": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 5 Opo-opo - North Shroud (27, 25)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 32 Gully Galago - Brayflox\u0027s Longstop"
+      }
+    ],
+    "6": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 4 Wild Dodo - Lower La Noscea (28, 21)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 12 Ruffled Dodo - FATE: \u0022Don\u0027t Drink the Water\u0022 - Lower La Noscea (21,34)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 14 Gluttonous Gertrude - FATE: \u0022Tender Buttons\u0022 - Western La Noscea (32,28)"
+      }
+    ],
+    "7": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 6 Rusty Coblyn - Western Thanalan (22, 27)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 17 Copperbell Coblyn - Copperbell Mines"
+      }
+    ],
+    "8": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 10 Diremite - Central Shroud (20,19)"
+      }
+    ],
+    "9": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 10 Megalocrab - Middle La Noscea (15, 15)"
+      }
+    ],
+    "10": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 1 Huge Hornet - Central Thanalan (20,25)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Stinging Sophie - B Rank Hunt - East Shroud"
+      }
+    ],
+    "11": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 6 Nesting Buzzard - Western Thanalan (21, 25)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Vuokho - B Rank Hunt - Outer La Noscea"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 38 Canyon Condor - Cutter\u0027s Cry"
+      }
+    ],
+    "12": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 5 Tiny Mandragora - Middle La Noscea (23, 18)"
+      }
+    ],
+    "13": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 14 Geshunpest - Central Shroud (20, 27)"
+      }
+    ],
+    "14": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 4 Puk Hatchling - Middle La Noscea (21, 20)"
+      }
+    ],
+    "15": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 13 Thickshell - Western Thanalan (16, 17)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 21 Karkinos - FATE: \u0022Giant Enemy Crab\u0022 - Upper La Noscea (14,24)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "10 \u4F4E\u7D14\u5EA6\u30D3\u30FC\u30B9\u30C8\u30B3\u30A2"
+      }
+    ],
+    "16": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 16 Killer Mantis - Western La Noscea (22,23)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 40 Mantis King - FATE: \u0022The King\u0027s Justice\u0022 - Wesern La Noscea (14,34)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Dungeon",
+        "label": "Lv 17 Ichorous Ire - Copperbell Mines"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 38 Slipsand - Cutter\u0027s Cry"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Sewer Syrup - B Rank Hunt - Western Thanalan"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 20 Faded Remnants of Resilience"
+      }
+    ],
+    "18": [
+      {
+        "category": "Dungeon",
+        "label": "Lv 20 Doctore - Halatali"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 20 Faded Remnants of Resilience"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Lv 47 Dullahan - North Shroud (22,20)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 48 Daedalus - FATE: \u0022Rude Awakening\u0022 - North Shroud (22,19)"
+      }
+    ],
+    "19": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 7 Cave Bat - Lower La Noscea (26, 16)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 15 Black Bat - Sastasha"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Barbastelle - B Rank Hunt - Lower La Noscea"
+      }
+    ],
+    "20": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 10 Roselet - Central Shroud (23, 27)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Lv 10 Roseling - Western La Noscea (34,30)"
+      }
+    ],
+    "21": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 16 Rothlyt Pelican - Western La Noscea (23,24)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 32 Great Yellow Pelican - Brayflox\u0027s Longstop"
+      }
+    ],
+    "22": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 3 Cactuar - Western Thanalan (28, 25)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 38 Sabotender Desertor - Cutter\u0027s Cry"
+      }
+    ],
+    "23": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 29 Sandstone Golem - Southern Thanalan (22,12)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Lv 28 Clay Golem - North Shroud (17,27)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 25 Stone Golem - FATE: \u0022That Which Binds Us\u0022 - North Shroud (17,26)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 38 Arkose Golem - Cutter\u0027s Cry"
+      }
+    ],
+    "24": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 30 Apkallu  -  Eastern La Noscea (30, 34)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Bloody Mary - B Rank Hunt - Eastern La Noscea"
+      }
+    ],
+    "25": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 12 Giant Tortoise - Western Thanalan (27, 24)"
+      }
+    ],
+    "26": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 8 Wounded Aurochs - Middle La Noscea (18,16)"
+      }
+    ],
+    "27": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 14 Scaphite - Western Thanalan (17, 15)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 31 Zoredonite - FATE: \u0022Shell Shocked\u0022 - Upper La Noscea (29,24)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 17 Living Fossil - Copperbell Mines"
+      }
+    ],
+    "28": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 31 Sandworm -  Southern Thanalan (15, 33)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 38 Giant Tunnel Worm - Cutter\u0027s Cry"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 15 Faded Remnants of Resilience"
+      }
+    ],
+    "29": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 7 Spriggan Graverobber - Central Thanalan (17, 23)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 17 Spriggan Copper Copper - Copperbell Mines"
+      }
+    ],
+    "30": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 12 Mossless Goobue - Lower La Noscea (23, 24)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Croque-Mitaine - S-Rank Hunt - Middle La Noscea"
+      }
+    ],
+    "31": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 4 Rivertoad - Lower La Noscea (25, 23)"
+      }
+    ],
+    "32": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 33 Colibri  -  Eastern La Noscea (30, 24)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Myradrosh - B Rank Hunt - Upper La Noscea"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 32 Painted Colibri - Brayflox\u0027s Longstop"
+      }
+    ],
+    "33": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 24 Master Coeurl - Upper La Noscea (9,21)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 15 Chopper - Sastasha"
+      }
+    ],
+    "34": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 9 Anole - Central Shroud (31,20)"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 3 Anole -  FATE: \u0022Clever Girls\u0022 - Central Shroud (25,19)"
+      }
+    ],
+    "35": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 32 Sundrake - Southern Thanalan (23,38)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "10 \u4F4E\u7D14\u5EA6\u30D3\u30FC\u30B9\u30C8\u30B3\u30A2"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 32 Ashdrake or Infernal Drake - Brayflox\u0027s Longstop"
+      }
+    ],
+    "36": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 12 Treant Sapling - Central Shroud (28, 15)"
+      }
+    ],
+    "37": [
+      {
+        "category": "Dungeon",
+        "label": "Lv 38 Myrmidon Marshall - Myrmidon Princess - Cutter\u0027s Cry"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 20 Faded Remnants of Resilience"
+      }
+    ],
+    "38": [
+      {
+        "category": "Dungeon",
+        "label": "Lv 38 Chimera - Cutter\u0027s Cry"
+      },
+      {
+        "category": "Trial",
+        "label": "Lv 50 Dhorme Chimera - A Relic Reborn: The Chimera"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 49 Gorgimera - FATE: \u0022Go, Go, Gorgimera\u0022 - Northern Thanalan (17,14)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 30 Faded Remnants of Resilience"
+      }
+    ],
+    "39": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 31 Stroper - Central Shroud (13,22)"
+      }
+    ],
+    "40": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 7 Bogy - Middle La Noscea (20, 19)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 17 Errant Soul - Copperbell Mines"
+      }
+    ],
+    "41": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 6 Black Eft - Central Shroud (26,18)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 32 Surf Eft or Hellbender - Brayflox\u0027s Longstop"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Kurrea - A Rank Hunt - Mor Dhona"
+      }
+    ],
+    "42": [
+      {
+        "category": "Beastmaster",
+        "label": "Lv 45 Lake Cobra  -  Mor Dhona (25, 12)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 20 Coliseum Python - Halatali"
+      }
+    ],
+    "43": [
+      {
+        "category": "Trial",
+        "label": "Lv 50 Hydra - A Relic Reborn: The Hydra"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 35 Bright Remnants of Resilience"
+      }
+    ],
+    "44": [
+      {
+        "category": "Dungeon",
+        "label": "Lv 50 Gadfly - The Lost City of Amdapor"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 35 Bright Remnants of Resilience"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 - Monarch Ogrefly - B Rank Hunt - South Shroud"
+      }
+    ],
+    "45": [
+      {
+        "category": "Dungeon",
+        "label": "Lv 50 Decaying Gourmand - The Lost City of Amdapor"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 35 Bright Remnants of Resilience"
+      }
+    ],
+    "46": [
+      {
+        "category": "FATE",
+        "label": "Lv 47 Anzu Crone - FATE: \u0022Anzu Trois\u0022 - Sea of Clouds (29,35)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 50 Zu - Pharos Sirius"
+      },
+      {
+        "category": "Hunts",
+        "label": "Lv 50 Cornu - A Rank Hunt - Outer La Noscea"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 35 Bright Remnants of Resilience"
+      }
+    ],
+    "47": [
+      {
+        "category": "FATE",
+        "label": "Lv 48 Ice Commander - FATE: \u0022In Command\u0022 - Coerthas Western Highlands (17,13)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Lv 50 Wandil - Snowcloak"
+      },
+      {
+        "category": "Trial",
+        "label": "Lv 50 Ice Soldier - The Akh Afah Amphitheatre (Hard)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 35 Bright Remnants of Resilience"
+      }
+    ],
+    "48": [
+      {
+        "category": "Dungeon",
+        "label": "Lv 50 Karlabos - Sastasha (Hard)"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 35 Bright Remnants of Resilience"
+      }
+    ],
+    "49": [
+      {
+        "category": "Raid",
+        "label": "Lv 50 Rafflesia - The Second Coil of Bahamut - Turn 1"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 40 Bright Remnants of Resilience"
+      }
+    ],
+    "50": [
+      {
+        "category": "Raid",
+        "label": "Lv 50 King Behemoth - Labyrinth of the Ancients"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Kornago Merchant - Bentbranch Meadows - 40 Bright Remnants of Resilience"
+      },
+      {
+        "category": "FATE",
+        "label": "Lv 50 Behemoth - FATE: \u0022He Taketh It with His Eyes\u0022 - Coerthas Central Highlands (4,15)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3831 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Quest",
+        "label": "Kartenfieber"
+      }
+    ],
+    "2": [
+      {
+        "category": "NPC",
+        "label": "Memeroon"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Palast des Wanderers"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Palast des Wanderers (schwer)"
+      }
+    ],
+    "3": [
+      {
+        "category": "Quest",
+        "label": "Kartenfieber"
+      }
+    ],
+    "4": [
+      {
+        "category": "NPC",
+        "label": "Triple Triad-Meisterin"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "5": [
+      {
+        "category": "NPC",
+        "label": "Roger"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "6": [
+      {
+        "category": "Quest",
+        "label": "Kartenfieber"
+      }
+    ],
+    "7": [
+      {
+        "category": "Quest",
+        "label": "Kartenfieber"
+      }
+    ],
+    "8": [
+      {
+        "category": "NPC",
+        "label": "Maisenta"
+      },
+      {
+        "category": "NPC",
+        "label": "Wymond"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "9": [
+      {
+        "category": "NPC",
+        "label": "Roger"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Goldklamm"
+      }
+    ],
+    "10": [
+      {
+        "category": "Quest",
+        "label": "Kartenfieber"
+      }
+    ],
+    "11": [
+      {
+        "category": "NPC",
+        "label": "Ourdilic"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Die Feste Dzemael"
+      }
+    ],
+    "12": [
+      {
+        "category": "NPC",
+        "label": "Miounne"
+      },
+      {
+        "category": "NPC",
+        "label": "Aurifort Kreuz"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "13": [
+      {
+        "category": "NPC",
+        "label": "Guhtwint Karo"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "600 MGP"
+      }
+    ],
+    "14": [
+      {
+        "category": "NPC",
+        "label": "Memeroon"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      }
+    ],
+    "15": [
+      {
+        "category": "NPC",
+        "label": "Joellaut"
+      },
+      {
+        "category": "NPC",
+        "label": "Jonas Pik"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      }
+    ],
+    "16": [
+      {
+        "category": "NPC",
+        "label": "Maisenta"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      }
+    ],
+    "18": [
+      {
+        "category": "NPC",
+        "label": "Baderon"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sastasha"
+      }
+    ],
+    "19": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      }
+    ],
+    "20": [
+      {
+        "category": "NPC",
+        "label": "Trachtoum"
+      },
+      {
+        "category": "NPC",
+        "label": "Jonas Pik"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "840 MGP"
+      }
+    ],
+    "21": [
+      {
+        "category": "NPC",
+        "label": "Mimidoa"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Pharos Sirius"
+      }
+    ],
+    "22": [
+      {
+        "category": "NPC",
+        "label": "Helmhart"
+      },
+      {
+        "category": "Trial",
+        "label": "Das Drachenhals-Kolosseum"
+      }
+    ],
+    "23": [
+      {
+        "category": "NPC",
+        "label": "Buscarron"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Die Ruinen von Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Die Ruinen von Amdapor (schwer)"
+      }
+    ],
+    "24": [
+      {
+        "category": "NPC",
+        "label": "Piralnaut"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Haukke-Herrenhaus"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Haukke-Herrenhaus (schwer)"
+      }
+    ],
+    "25": [
+      {
+        "category": "NPC",
+        "label": "Fufulupa"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "S\u00E4gerschrei"
+      }
+    ],
+    "26": [
+      {
+        "category": "NPC",
+        "label": "Ourdilic"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Steinerne Wacht"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Steinerne Wacht (schwer)"
+      }
+    ],
+    "27": [
+      {
+        "category": "NPC",
+        "label": "Aurifort Kreuz"
+      },
+      {
+        "category": "NPC",
+        "label": "Guhtwint Karo"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "28": [
+      {
+        "category": "NPC",
+        "label": "Momodi"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "29": [
+      {
+        "category": "NPC",
+        "label": "Baderon"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "30": [
+      {
+        "category": "NPC",
+        "label": "Miounne"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "31": [
+      {
+        "category": "NPC",
+        "label": "Arbeitsfaule Garlear"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Castrum Meridianum - Au\u00DFenbereich"
+      }
+    ],
+    "32": [
+      {
+        "category": "NPC",
+        "label": "Arbeitsfaule Garlear"
+      }
+    ],
+    "33": [
+      {
+        "category": "NPC",
+        "label": "Mimidoa"
+      },
+      {
+        "category": "NPC",
+        "label": "Sezul Totoloq"
+      }
+    ],
+    "34": [
+      {
+        "category": "NPC",
+        "label": "Rowena"
+      },
+      {
+        "category": "NPC",
+        "label": "Helmhart"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "35": [
+      {
+        "category": "NPC",
+        "label": "Piralnaut"
+      },
+      {
+        "category": "NPC",
+        "label": "Marcette"
+      }
+    ],
+    "36": [
+      {
+        "category": "NPC",
+        "label": "F\u0027hobhas"
+      }
+    ],
+    "37": [
+      {
+        "category": "NPC",
+        "label": "Memeroon"
+      }
+    ],
+    "38": [
+      {
+        "category": "NPC",
+        "label": "Ourdilic"
+      },
+      {
+        "category": "NPC",
+        "label": "Sezul Totoloq"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "39": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      },
+      {
+        "category": "Trial",
+        "label": "Duell auf der gro\u00DFen Br\u00FCcke"
+      }
+    ],
+    "40": [
+      {
+        "category": "NPC",
+        "label": "Swift"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Ifrit"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Ifrit"
+      }
+    ],
+    "41": [
+      {
+        "category": "NPC",
+        "label": "Trachtoum"
+      },
+      {
+        "category": "NPC",
+        "label": "Landenel"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Titan"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Titan"
+      }
+    ],
+    "42": [
+      {
+        "category": "NPC",
+        "label": "Marcette"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Garuda"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Garuda"
+      }
+    ],
+    "43": [
+      {
+        "category": "NPC",
+        "label": "Vorsaile Heuloix"
+      },
+      {
+        "category": "NPC",
+        "label": "Vorarbeiter Mogzin"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      },
+      {
+        "category": "Trial",
+        "label": "K\u00F6nigliche Konfrontation (schwer)"
+      },
+      {
+        "category": "Trial",
+        "label": "K\u00F6nigliche Konfrontation (extrem)"
+      }
+    ],
+    "44": [
+      {
+        "category": "NPC",
+        "label": "Buscarron"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "4.800 MGP"
+      }
+    ],
+    "45": [
+      {
+        "category": "NPC",
+        "label": "Hab"
+      },
+      {
+        "category": "NPC",
+        "label": "K\u00F6nig Elmer III."
+      },
+      {
+        "category": "NPC",
+        "label": "Ruhtwyda Herz"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "9.600 MGP"
+      }
+    ],
+    "46": [
+      {
+        "category": "NPC",
+        "label": "Fufulupa"
+      },
+      {
+        "category": "NPC",
+        "label": "Hab"
+      }
+    ],
+    "47": [
+      {
+        "category": "NPC",
+        "label": "Arbeitsfaule Garlear"
+      }
+    ],
+    "48": [
+      {
+        "category": "NPC",
+        "label": "Vorsaile Heuloix"
+      },
+      {
+        "category": "NPC",
+        "label": "Buscarron"
+      }
+    ],
+    "49": [
+      {
+        "category": "NPC",
+        "label": "R\u0027ashaht Rhiki"
+      },
+      {
+        "category": "NPC",
+        "label": "Gegeruju"
+      }
+    ],
+    "50": [
+      {
+        "category": "NPC",
+        "label": "Ruhtwyda Herz"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      }
+    ],
+    "51": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      },
+      {
+        "category": "Trial",
+        "label": "Heldenlied von Ultima"
+      }
+    ],
+    "52": [
+      {
+        "category": "NPC",
+        "label": "Landenel"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      },
+      {
+        "category": "Trial",
+        "label": "Jenseits Urths Quelle"
+      }
+    ],
+    "53": [
+      {
+        "category": "NPC",
+        "label": "Vorsaile Heuloix"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Ramuh"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Ramuh"
+      }
+    ],
+    "54": [
+      {
+        "category": "NPC",
+        "label": "R\u0027ashaht Rhiki"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Leviathan"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Leviathan"
+      }
+    ],
+    "55": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Shiva"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Shiva"
+      }
+    ],
+    "56": [
+      {
+        "category": "NPC",
+        "label": "Gegeruju"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      }
+    ],
+    "57": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "58": [
+      {
+        "category": "NPC",
+        "label": "Sezul Totoloq"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "59": [
+      {
+        "category": "NPC",
+        "label": "Swift"
+      },
+      {
+        "category": "NPC",
+        "label": "Joellaut"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "60": [
+      {
+        "category": "NPC",
+        "label": "Rowena"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "61": [
+      {
+        "category": "NPC",
+        "label": "K\u00F6nig Elmer III."
+      }
+    ],
+    "62": [
+      {
+        "category": "NPC",
+        "label": "Hab"
+      }
+    ],
+    "63": [
+      {
+        "category": "Gold Saucer",
+        "label": "400.000 MGP"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "64": [
+      {
+        "category": "NPC",
+        "label": "Arbeitsfaule Garlear"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Castrum Meridianum - Praetorium"
+      }
+    ],
+    "65": [
+      {
+        "category": "NPC",
+        "label": "Mordyn"
+      },
+      {
+        "category": "NPC",
+        "label": "O\u0027kalkaya"
+      },
+      {
+        "category": "NPC",
+        "label": "R\u0027ashaht Rhiki"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "66": [
+      {
+        "category": "NPC",
+        "label": "Vorsaile Heuloix"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "67": [
+      {
+        "category": "NPC",
+        "label": "Swift"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "68": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "69": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Turnier"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "70": [
+      {
+        "category": "NPC",
+        "label": "Lewena"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      },
+      {
+        "category": "Raid",
+        "label": "Die Welt der Dunkelheit"
+      }
+    ],
+    "71": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Turnier"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "72": [
+      {
+        "category": "NPC",
+        "label": "Lewena"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      },
+      {
+        "category": "Trial",
+        "label": "Revanche in den Ruinen"
+      }
+    ],
+    "73": [
+      {
+        "category": "NPC",
+        "label": "Lewena"
+      },
+      {
+        "category": "NPC",
+        "label": "Salon-Meister"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      },
+      {
+        "category": "Trial",
+        "label": "Das Drachenhals-Kolosseum"
+      }
+    ],
+    "74": [
+      {
+        "category": "Gold Saucer",
+        "label": "1.000.000 MGP"
+      }
+    ],
+    "75": [
+      {
+        "category": "Achievement",
+        "label": "Tripleduellant II"
+      }
+    ],
+    "76": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "77": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Turnier"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "78": [
+      {
+        "category": "Achievement",
+        "label": "Oh, wie ist das sch\u00F6n III"
+      }
+    ],
+    "79": [
+      {
+        "category": "Achievement",
+        "label": "Von wegen Zufall V"
+      }
+    ],
+    "80": [
+      {
+        "category": "Gold Saucer",
+        "label": "Triple Triad Turnier"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "81": [
+      {
+        "category": "NPC",
+        "label": "Noes"
+      }
+    ],
+    "82": [
+      {
+        "category": "NPC",
+        "label": "Mogmill"
+      }
+    ],
+    "83": [
+      {
+        "category": "NPC",
+        "label": "Mogmill"
+      }
+    ],
+    "84": [
+      {
+        "category": "NPC",
+        "label": "Gelber Mond"
+      }
+    ],
+    "85": [
+      {
+        "category": "NPC",
+        "label": "Macher"
+      },
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Die Hasspredigerin\u0022 - Dravanisches Vorland"
+      }
+    ],
+    "86": [
+      {
+        "category": "NPC",
+        "label": "Dominiac"
+      },
+      {
+        "category": "NPC",
+        "label": "Ercanbald"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Abendrot-Wacht"
+      }
+    ],
+    "87": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al"
+      }
+    ],
+    "88": [
+      {
+        "category": "NPC",
+        "label": "Gibrillont"
+      }
+    ],
+    "89": [
+      {
+        "category": "NPC",
+        "label": "Wawalago"
+      }
+    ],
+    "90": [
+      {
+        "category": "NPC",
+        "label": "Marcechamp"
+      }
+    ],
+    "91": [
+      {
+        "category": "NPC",
+        "label": "Gelangweilte Garlear"
+      }
+    ],
+    "92": [
+      {
+        "category": "NPC",
+        "label": "N\u00E4chtlicher Tau"
+      }
+    ],
+    "93": [
+      {
+        "category": "NPC",
+        "label": "Marielle"
+      }
+    ],
+    "94": [
+      {
+        "category": "NPC",
+        "label": "Mero Roggo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Gro\u00DFe Gubal-Bibliothek"
+      }
+    ],
+    "95": [
+      {
+        "category": "Achievement",
+        "label": "Tripleduellant III"
+      }
+    ],
+    "96": [
+      {
+        "category": "NPC",
+        "label": "Yayake"
+      }
+    ],
+    "97": [
+      {
+        "category": "NPC",
+        "label": "Macher"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Ravana"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Ravana"
+      }
+    ],
+    "98": [
+      {
+        "category": "NPC",
+        "label": "Linu Vali"
+      },
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Bismarck"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Bismarck"
+      }
+    ],
+    "99": [
+      {
+        "category": "Dungeon",
+        "label": "Nest des Drachen"
+      },
+      {
+        "category": "Trial",
+        "label": "Der letzte Schicksalsweg"
+      },
+      {
+        "category": "Trial",
+        "label": "Das Lied von Nidhoggs letztem Ruf"
+      }
+    ],
+    "100": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker IV"
+      }
+    ],
+    "101": [
+      {
+        "category": "NPC",
+        "label": "Dominiac"
+      }
+    ],
+    "102": [
+      {
+        "category": "NPC",
+        "label": "Elaisse"
+      }
+    ],
+    "103": [
+      {
+        "category": "NPC",
+        "label": "Laniaitte"
+      }
+    ],
+    "104": [
+      {
+        "category": "NPC",
+        "label": "Laniaitte"
+      }
+    ],
+    "105": [
+      {
+        "category": "NPC",
+        "label": "Nanka-Mampfa"
+      }
+    ],
+    "106": [
+      {
+        "category": "NPC",
+        "label": "Seika"
+      }
+    ],
+    "107": [
+      {
+        "category": "NPC",
+        "label": "Seika"
+      }
+    ],
+    "108": [
+      {
+        "category": "NPC",
+        "label": "Mogmill"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      }
+    ],
+    "109": [
+      {
+        "category": "NPC",
+        "label": "Nanka-Mampfa"
+      },
+      {
+        "category": "NPC",
+        "label": "Macher"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      }
+    ],
+    "110": [
+      {
+        "category": "Dungeon",
+        "label": "Pharos Sirius (schwer)"
+      }
+    ],
+    "111": [
+      {
+        "category": "NPC",
+        "label": "N\u00E4chtlicher Tau"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sankt Mocianne-Arboretum"
+      }
+    ],
+    "112": [
+      {
+        "category": "NPC",
+        "label": "Rotschnabel-Materialverwalter"
+      },
+      {
+        "category": "Raid",
+        "label": "Die Nichts-Arche"
+      }
+    ],
+    "113": [
+      {
+        "category": "NPC",
+        "label": "Swift"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      }
+    ],
+    "114": [
+      {
+        "category": "Gold Saucer",
+        "label": "14.400 MGP"
+      }
+    ],
+    "115": [
+      {
+        "category": "NPC",
+        "label": "Mogmill"
+      }
+    ],
+    "116": [
+      {
+        "category": "Dungeon",
+        "label": "Erzbasilika"
+      }
+    ],
+    "117": [
+      {
+        "category": "NPC",
+        "label": "Tappklix"
+      },
+      {
+        "category": "NPC",
+        "label": "Seika"
+      }
+    ],
+    "118": [
+      {
+        "category": "Gold Saucer",
+        "label": "200.000 MGP"
+      }
+    ],
+    "119": [
+      {
+        "category": "NPC",
+        "label": "Gelangweilte Garlear"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Garleische Triple Triad-Karte"
+      }
+    ],
+    "120": [
+      {
+        "category": "Trial",
+        "label": "Heldenlied von Thordans Fall"
+      }
+    ],
+    "121": [
+      {
+        "category": "NPC",
+        "label": "Sekret\u00E4r der Fortemps"
+      }
+    ],
+    "122": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Gold)"
+      }
+    ],
+    "123": [
+      {
+        "category": "NPC",
+        "label": "Linu Vali"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Mithril)"
+      }
+    ],
+    "124": [
+      {
+        "category": "NPC",
+        "label": "Vorarbeiter Mogzin"
+      },
+      {
+        "category": "FATE",
+        "label": "FATEs \u0022Sadistische Spiele\u0022 / \u0022Rastabans Rage\u0022 / \u0022Aufpassdrachenkind\u0022 - Wallende Nebel"
+      }
+    ],
+    "125": [
+      {
+        "category": "Gold Saucer",
+        "label": "72.000 MGP"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Das Schneekleid"
+      },
+      {
+        "category": "Quest",
+        "label": "Zu neuem Glanz"
+      }
+    ],
+    "126": [
+      {
+        "category": "NPC",
+        "label": "Mordyn"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sastasha (schwer)"
+      }
+    ],
+    "127": [
+      {
+        "category": "NPC",
+        "label": "Yayake"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Versunkener Tempel von Qarn (schwer)"
+      }
+    ],
+    "128": [
+      {
+        "category": "NPC",
+        "label": "Memeroon"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Palast des Wanderers (schwer)"
+      }
+    ],
+    "129": [
+      {
+        "category": "NPC",
+        "label": "Rotschnabel-Materialverwalter"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Silber)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Die Ruinen von Amdapor (schwer)"
+      }
+    ],
+    "130": [
+      {
+        "category": "NPC",
+        "label": "Mero Roggo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Antiturm"
+      }
+    ],
+    "131": [
+      {
+        "category": "NPC",
+        "label": "Noes"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Historisches Amdapor (schwer)"
+      }
+    ],
+    "132": [
+      {
+        "category": "NPC",
+        "label": "Klynthota"
+      },
+      {
+        "category": "Raid",
+        "label": "Kristallturm - Das Labyrinth der Alten"
+      }
+    ],
+    "133": [
+      {
+        "category": "NPC",
+        "label": "Sekret\u00E4r der Fortemps"
+      }
+    ],
+    "134": [
+      {
+        "category": "NPC",
+        "label": "Sekret\u00E4r der Fortemps"
+      }
+    ],
+    "135": [
+      {
+        "category": "NPC",
+        "label": "Klynthota"
+      },
+      {
+        "category": "Raid",
+        "label": "Kristallturm - Der Syrcus-Turm"
+      }
+    ],
+    "136": [
+      {
+        "category": "NPC",
+        "label": "Tappklix"
+      },
+      {
+        "category": "Raid",
+        "label": "Alexander - Last des Sohnes"
+      }
+    ],
+    "137": [
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Sephirot"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Sephirot"
+      }
+    ],
+    "138": [
+      {
+        "category": "Gold Saucer",
+        "label": "20.000 MGP"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      }
+    ],
+    "139": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker V"
+      }
+    ],
+    "140": [
+      {
+        "category": "NPC",
+        "label": "Klynthota"
+      },
+      {
+        "category": "Raid",
+        "label": "Die Welt der Dunkelheit"
+      }
+    ],
+    "141": [
+      {
+        "category": "NPC",
+        "label": "Wymond"
+      }
+    ],
+    "142": [
+      {
+        "category": "NPC",
+        "label": "Elaisse"
+      }
+    ],
+    "143": [
+      {
+        "category": "NPC",
+        "label": "Marielle"
+      }
+    ],
+    "144": [
+      {
+        "category": "NPC",
+        "label": "O\u0027kalkaya"
+      }
+    ],
+    "145": [
+      {
+        "category": "NPC",
+        "label": "Mordyn"
+      }
+    ],
+    "146": [
+      {
+        "category": "NPC",
+        "label": "Vorarbeiter Mogzin"
+      }
+    ],
+    "147": [
+      {
+        "category": "NPC",
+        "label": "Linu Vali"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Nimmerreich"
+      }
+    ],
+    "148": [
+      {
+        "category": "NPC",
+        "label": "Gelangweilte Garlear"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Die Fraktal-Kontinuum"
+      }
+    ],
+    "149": [
+      {
+        "category": "NPC",
+        "label": "O\u0027kalkaya"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Schiffbrecher-Insel (schwer)"
+      }
+    ],
+    "150": [
+      {
+        "category": "NPC",
+        "label": "Klynthota"
+      }
+    ],
+    "151": [
+      {
+        "category": "NPC",
+        "label": "Gelangweilte Garlear"
+      }
+    ],
+    "152": [
+      {
+        "category": "NPC",
+        "label": "Rotschnabel-Materialverwalter"
+      },
+      {
+        "category": "Raid",
+        "label": "Die Stadt der Tr\u00E4nen"
+      }
+    ],
+    "153": [
+      {
+        "category": "NPC",
+        "label": "Vorarbeiter Mogzin"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Platin)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Sohr Khai"
+      }
+    ],
+    "154": [
+      {
+        "category": "NPC",
+        "label": "Wyra Lyehga der Geschickte"
+      }
+    ],
+    "155": [
+      {
+        "category": "NPC",
+        "label": "Flichoirel der Hochn\u00E4sige"
+      }
+    ],
+    "156": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "157": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "158": [
+      {
+        "category": "NPC",
+        "label": "Stolzer Hirsch der Neureiche"
+      }
+    ],
+    "159": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      }
+    ],
+    "160": [
+      {
+        "category": "NPC",
+        "label": "Salon-Meister"
+      }
+    ],
+    "161": [
+      {
+        "category": "NPC",
+        "label": "Mero Roggo"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Gro\u00DFe Gubal-Bibliothek (schwer)"
+      }
+    ],
+    "162": [
+      {
+        "category": "NPC",
+        "label": "Sezul Totoloq"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Bronze)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Xelphatol"
+      }
+    ],
+    "163": [
+      {
+        "category": "NPC",
+        "label": "Tappklix"
+      },
+      {
+        "category": "Raid",
+        "label": "Alexander - Seele des Sch\u00F6pfers"
+      }
+    ],
+    "164": [
+      {
+        "category": "NPC",
+        "label": "Nell der Beschwipste"
+      }
+    ],
+    "165": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker VI"
+      }
+    ],
+    "166": [
+      {
+        "category": "Achievement",
+        "label": "Tripleduellant V"
+      }
+    ],
+    "167": [
+      {
+        "category": "NPC",
+        "label": "Flichoirel der Hochn\u00E4sige"
+      }
+    ],
+    "168": [
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Sophia"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Sophia"
+      }
+    ],
+    "169": [
+      {
+        "category": "Gold Saucer",
+        "label": "600 MGP"
+      }
+    ],
+    "170": [
+      {
+        "category": "Gold Saucer",
+        "label": "840 MGP"
+      }
+    ],
+    "171": [
+      {
+        "category": "Gold Saucer",
+        "label": "Garleische Triple Triad-Karte"
+      }
+    ],
+    "172": [
+      {
+        "category": "Gold Saucer",
+        "label": "Garleische Triple Triad-Karte"
+      }
+    ],
+    "173": [
+      {
+        "category": "Gold Saucer",
+        "label": "5.000 MGP"
+      }
+    ],
+    "174": [
+      {
+        "category": "Dungeon",
+        "label": "Sohm Al (schwer)"
+      }
+    ],
+    "175": [
+      {
+        "category": "Gold Saucer",
+        "label": "Garleische Triple Triad-Karte"
+      }
+    ],
+    "176": [
+      {
+        "category": "Gold Saucer",
+        "label": "Garleische Triple Triad-Karte"
+      }
+    ],
+    "177": [
+      {
+        "category": "Dungeon",
+        "label": "Baelsar-Wall"
+      }
+    ],
+    "178": [
+      {
+        "category": "Gold Saucer",
+        "label": "10.000 MGP"
+      }
+    ],
+    "179": [
+      {
+        "category": "NPC",
+        "label": "Rotschnabel-Materialverwalter"
+      },
+      {
+        "category": "Raid",
+        "label": "Dun Scaith"
+      }
+    ],
+    "180": [
+      {
+        "category": "Gold Saucer",
+        "label": "Garleische Triple Triad-Karte"
+      }
+    ],
+    "181": [
+      {
+        "category": "Gold Saucer",
+        "label": "90.000 MGP"
+      }
+    ],
+    "182": [
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Zurvan"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Zurvan"
+      }
+    ],
+    "183": [
+      {
+        "category": "NPC",
+        "label": "Gyoei"
+      }
+    ],
+    "184": [
+      {
+        "category": "NPC",
+        "label": "Tsuzura"
+      }
+    ],
+    "185": [
+      {
+        "category": "NPC",
+        "label": "Garima"
+      }
+    ],
+    "186": [
+      {
+        "category": "NPC",
+        "label": "Ercanbald"
+      }
+    ],
+    "187": [
+      {
+        "category": "NPC",
+        "label": "Kotokaze"
+      }
+    ],
+    "188": [
+      {
+        "category": "NPC",
+        "label": "Munglig"
+      },
+      {
+        "category": "NPC",
+        "label": "Nigen"
+      },
+      {
+        "category": "NPC",
+        "label": "Ogodei"
+      },
+      {
+        "category": "FATE",
+        "label": "FATE \u0022T\u00F6dliche Hauer\u0022 - Azim-Steppe"
+      }
+    ],
+    "189": [
+      {
+        "category": "NPC",
+        "label": "Erdiger Strom"
+      },
+      {
+        "category": "FATE",
+        "label": "FATE \u0022Tall Tale\u0022 - The Lochs"
+      }
+    ],
+    "190": [
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Susano"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Susano"
+      }
+    ],
+    "191": [
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Lakshmi"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Lakshmi"
+      }
+    ],
+    "192": [
+      {
+        "category": "NPC",
+        "label": "Fl\u00FCchtige Garlear"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Burg Doma"
+      }
+    ],
+    "193": [
+      {
+        "category": "NPC",
+        "label": "Kaizan"
+      }
+    ],
+    "194": [
+      {
+        "category": "NPC",
+        "label": "Nigen"
+      }
+    ],
+    "195": [
+      {
+        "category": "NPC",
+        "label": "Ogodei"
+      }
+    ],
+    "196": [
+      {
+        "category": "NPC",
+        "label": "Munglig"
+      }
+    ],
+    "197": [
+      {
+        "category": "NPC",
+        "label": "Garlond-Mitarbeiter"
+      },
+      {
+        "category": "Trial",
+        "label": "K\u00F6nigliche Menagerie"
+      },
+      {
+        "category": "Trial",
+        "label": "Heldenlied von Shinryu"
+      }
+    ],
+    "198": [
+      {
+        "category": "NPC",
+        "label": "Fl\u00FCchtige Garlear"
+      }
+    ],
+    "199": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker VII"
+      }
+    ],
+    "200": [
+      {
+        "category": "Achievement",
+        "label": "Tripleduellant VI"
+      }
+    ],
+    "201": [
+      {
+        "category": "NPC",
+        "label": "Hachinan"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      }
+    ],
+    "202": [
+      {
+        "category": "NPC",
+        "label": "Kiuka"
+      }
+    ],
+    "203": [
+      {
+        "category": "Gold Saucer",
+        "label": "840 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u00DCber den Wall"
+      }
+    ],
+    "204": [
+      {
+        "category": "Gold Saucer",
+        "label": "1.200 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Meffrids Mission"
+      }
+    ],
+    "205": [
+      {
+        "category": "NPC",
+        "label": "Garima"
+      }
+    ],
+    "206": [
+      {
+        "category": "Dungeon",
+        "label": "Die versunkene Stadt Skalla"
+      }
+    ],
+    "207": [
+      {
+        "category": "NPC",
+        "label": "Fl\u00FCchtige Garlear"
+      }
+    ],
+    "208": [
+      {
+        "category": "NPC",
+        "label": "Hanagasa"
+      },
+      {
+        "category": "Raid",
+        "label": "Rabanastre"
+      }
+    ],
+    "209": [
+      {
+        "category": "NPC",
+        "label": "Hanagasa"
+      },
+      {
+        "category": "Raid",
+        "label": "Rabanastre"
+      }
+    ],
+    "210": [
+      {
+        "category": "Gold Saucer",
+        "label": "400.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Die Versammlung"
+      }
+    ],
+    "211": [
+      {
+        "category": "NPC",
+        "label": "Masatsuchi"
+      }
+    ],
+    "212": [
+      {
+        "category": "NPC",
+        "label": "Isobe"
+      }
+    ],
+    "213": [
+      {
+        "category": "Dungeon",
+        "label": "Die Fraktal-Kontinuum (schwer)"
+      }
+    ],
+    "214": [
+      {
+        "category": "NPC",
+        "label": "Yusui"
+      }
+    ],
+    "215": [
+      {
+        "category": "Dungeon",
+        "label": "H\u00F6llenspund"
+      }
+    ],
+    "216": [
+      {
+        "category": "Trial",
+        "label": "Seelentanz - Byakko"
+      },
+      {
+        "category": "Trial",
+        "label": "Seelensturm - Byakko"
+      }
+    ],
+    "217": [
+      {
+        "category": "NPC",
+        "label": "Erdiger Strom"
+      }
+    ],
+    "218": [
+      {
+        "category": "NPC",
+        "label": "Masatsuchi"
+      }
+    ],
+    "219": [
+      {
+        "category": "NPC",
+        "label": "Kikimo"
+      }
+    ],
+    "220": [
+      {
+        "category": "NPC",
+        "label": "Isobe"
+      }
+    ],
+    "221": [
+      {
+        "category": "NPC",
+        "label": "Ushiogi"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig/G\u00FClden strahlender Schatzbeutel"
+      }
+    ],
+    "222": [
+      {
+        "category": "NPC",
+        "label": "Ushiogi"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Silbrig/G\u00FClden strahlender Schatzbeutel"
+      }
+    ],
+    "223": [
+      {
+        "category": "NPC",
+        "label": "Botan"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Eiskalte K\u00F6nigin\u0022 - Eureka Pagos"
+      }
+    ],
+    "224": [
+      {
+        "category": "Dungeon",
+        "label": "Kompass der Schwalbe"
+      }
+    ],
+    "225": [
+      {
+        "category": "NPC",
+        "label": "Ushiogi"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: G\u00FClden strahlender Schatzbeutel"
+      }
+    ],
+    "226": [
+      {
+        "category": "NPC",
+        "label": "Botan"
+      },
+      {
+        "category": "Eureka",
+        "label": "Eureka Pagos/Pyros/Hydatos: Silberne Gl\u00FCckshasen Schatztruhe"
+      }
+    ],
+    "227": [
+      {
+        "category": "NPC",
+        "label": "Botan"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Eisige Klingen\u0022 - Eureka Pagos"
+      }
+    ],
+    "228": [
+      {
+        "category": "Trial",
+        "label": "G\u00F6tterd\u00E4mmerung - Tsukuyomi"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Tsukuyomi"
+      }
+    ],
+    "229": [
+      {
+        "category": "NPC",
+        "label": "Hanagasa"
+      },
+      {
+        "category": "Raid",
+        "label": "Richtfeuer von Ridorana"
+      }
+    ],
+    "230": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker VIII"
+      }
+    ],
+    "231": [
+      {
+        "category": "NPC",
+        "label": "Hokushin"
+      }
+    ],
+    "232": [
+      {
+        "category": "Gold Saucer",
+        "label": "1.500 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Erst der Anfang"
+      }
+    ],
+    "233": [
+      {
+        "category": "Dungeon",
+        "label": "Sankt Mocianne-Arboretum (schwer)"
+      }
+    ],
+    "234": [
+      {
+        "category": "Dungeon",
+        "label": "Das Kargland"
+      }
+    ],
+    "235": [
+      {
+        "category": "Trial",
+        "label": "Seelentanz - Suzaku"
+      },
+      {
+        "category": "Trial",
+        "label": "Seelensturm - Suzaku"
+      }
+    ],
+    "236": [
+      {
+        "category": "NPC",
+        "label": "Botan"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Ein windiger Kerl\u0022 - Eur\u00EAka Anemos"
+      }
+    ],
+    "237": [
+      {
+        "category": "NPC",
+        "label": "Hetsukaze"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Penthesilea, K\u00F6nigin der Flammenfeen\u0022 - Eureka Pyros"
+      }
+    ],
+    "238": [
+      {
+        "category": "NPC",
+        "label": "Hachinan"
+      }
+    ],
+    "239": [
+      {
+        "category": "NPC",
+        "label": "Hokushin"
+      }
+    ],
+    "240": [
+      {
+        "category": "NPC",
+        "label": "Garlond-Mitarbeiter"
+      },
+      {
+        "category": "Raid",
+        "label": "Alphametrie 4.0"
+      },
+      {
+        "category": "Raid",
+        "label": "Alphametrie 4.0 (episch)"
+      }
+    ],
+    "241": [
+      {
+        "category": "Gold Saucer",
+        "label": "96.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Blutiger Sturm"
+      }
+    ],
+    "242": [
+      {
+        "category": "NPC",
+        "label": "Hetsukaze"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Der Schmiedemeister des \u00C4thers, K\u00F6nig Goldemar\u0022 - Eureka Hydatos"
+      }
+    ],
+    "243": [
+      {
+        "category": "NPC",
+        "label": "Hetsukaze"
+      }
+    ],
+    "244": [
+      {
+        "category": "Dungeon",
+        "label": "Die Ghimlyt-Finsternis"
+      }
+    ],
+    "245": [
+      {
+        "category": "NPC",
+        "label": "Hetsukaze"
+      },
+      {
+        "category": "Eureka",
+        "label": "FATE \u0022Der Kristallw\u00E4chter\u0022 - Eureka Hydatos"
+      }
+    ],
+    "246": [
+      {
+        "category": "Trial",
+        "label": "Seelentanz - Seiryu"
+      },
+      {
+        "category": "Trial",
+        "label": "Seelensturm - Seiryu"
+      }
+    ],
+    "247": [
+      {
+        "category": "NPC",
+        "label": "Garlond-Mitarbeiter"
+      }
+    ],
+    "248": [
+      {
+        "category": "NPC",
+        "label": "Gyoei"
+      }
+    ],
+    "249": [
+      {
+        "category": "Trial",
+        "label": "Duell auf der Kugane-Br\u00FCcke"
+      }
+    ],
+    "250": [
+      {
+        "category": "NPC",
+        "label": "Hanagasa"
+      },
+      {
+        "category": "Raid",
+        "label": "Kloster von Orbonne"
+      }
+    ],
+    "251": [
+      {
+        "category": "NPC",
+        "label": "Mero Roggo"
+      }
+    ],
+    "252": [
+      {
+        "category": "Gold Saucer",
+        "label": "200.000 MGP"
+      }
+    ],
+    "253": [
+      {
+        "category": "NPC",
+        "label": "Glynard"
+      }
+    ],
+    "254": [
+      {
+        "category": "NPC",
+        "label": "Drery"
+      }
+    ],
+    "255": [
+      {
+        "category": "NPC",
+        "label": "Ibenart"
+      }
+    ],
+    "256": [
+      {
+        "category": "NPC",
+        "label": "Drery"
+      }
+    ],
+    "257": [
+      {
+        "category": "NPC",
+        "label": "Gyuf Uin"
+      }
+    ],
+    "258": [
+      {
+        "category": "NPC",
+        "label": "Hargra"
+      }
+    ],
+    "259": [
+      {
+        "category": "NPC",
+        "label": "Saushs Koal"
+      }
+    ],
+    "260": [
+      {
+        "category": "Dungeon",
+        "label": "Holminster"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "261": [
+      {
+        "category": "Trial",
+        "label": "Offenbarung - Titania"
+      },
+      {
+        "category": "Trial",
+        "label": "Letzte L\u00E4uterung - Titania"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "262": [
+      {
+        "category": "Dungeon",
+        "label": "Irrungen der Qitari"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "263": [
+      {
+        "category": "Dungeon",
+        "label": "Malikahs Brunnen"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "264": [
+      {
+        "category": "FATE",
+        "label": "Zumutt - Tomra (Kholusia) - 200 zweifarbige Edelsteine (Rang 3)"
+      }
+    ],
+    "265": [
+      {
+        "category": "NPC",
+        "label": "Lamlyn"
+      }
+    ],
+    "266": [
+      {
+        "category": "NPC",
+        "label": "Grewenn"
+      }
+    ],
+    "267": [
+      {
+        "category": "Trial",
+        "label": "Offenbarung - Innozenz"
+      },
+      {
+        "category": "Trial",
+        "label": "Letzte L\u00E4uterung - Innozenz"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "268": [
+      {
+        "category": "NPC",
+        "label": "Hargra"
+      }
+    ],
+    "269": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker IX"
+      }
+    ],
+    "270": [
+      {
+        "category": "NPC",
+        "label": "Grewenn"
+      }
+    ],
+    "271": [
+      {
+        "category": "Trial",
+        "label": "Offenbarung - Hades"
+      },
+      {
+        "category": "Trial",
+        "label": "Letzte L\u00E4uterung - Hades"
+      }
+    ],
+    "272": [
+      {
+        "category": "Achievement",
+        "label": "Tripleduellant VII"
+      }
+    ],
+    "273": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "274": [
+      {
+        "category": "NPC",
+        "label": "Eo Sigun"
+      }
+    ],
+    "275": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "276": [
+      {
+        "category": "NPC",
+        "label": "Eo Sigun"
+      }
+    ],
+    "277": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "278": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "279": [
+      {
+        "category": "Dungeon",
+        "label": "Chateau Cosmea"
+      }
+    ],
+    "280": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "281": [
+      {
+        "category": "Gold Saucer",
+        "label": "Boosterkarte (Traum)"
+      }
+    ],
+    "282": [
+      {
+        "category": "Raid",
+        "label": "Die kopierte Fabrik"
+      }
+    ],
+    "283": [
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 40 zweifarbige Edelsteine"
+      }
+    ],
+    "284": [
+      {
+        "category": "NPC",
+        "label": "Redard"
+      }
+    ],
+    "285": [
+      {
+        "category": "FATE",
+        "label": "Siulmet - Jobb-Feste (Seenland) - 60 zweifarbige Edelsteine"
+      }
+    ],
+    "286": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Himmelsstadt (Ishgard) - 500 Himmelsstadt-Aufbauscheine"
+      }
+    ],
+    "287": [
+      {
+        "category": "NPC",
+        "label": "Redard"
+      }
+    ],
+    "288": [
+      {
+        "category": "FATE",
+        "label": "Zumutt - Tomra (Kholusia) - 100 zweifarbige Edelsteine"
+      }
+    ],
+    "289": [
+      {
+        "category": "FATE",
+        "label": "Nacille - Fanow (Der Gro\u00DFe Wald Rak\u0027tika) - 100 zweifarbige Edelsteine"
+      }
+    ],
+    "290": [
+      {
+        "category": "Dungeon",
+        "label": "Anamnesis Anyder"
+      }
+    ],
+    "291": [
+      {
+        "category": "Trial",
+        "label": "Rubinfeuer - Entfesselung"
+      },
+      {
+        "category": "Trial",
+        "label": "Rubinfeuer - Trauma"
+      }
+    ],
+    "292": [
+      {
+        "category": "FATE",
+        "label": "Goushs Ooan - Ondo-Becken (Tempest) - 250 zweifarbige Edelsteine"
+      }
+    ],
+    "293": [
+      {
+        "category": "Trial",
+        "label": "Memoria Misera (extrem)"
+      }
+    ],
+    "294": [
+      {
+        "category": "NPC",
+        "label": "Cobleva"
+      }
+    ],
+    "295": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - Himmelsstadt (Ishgard) - 500 Himmelsstadt-Aufbauscheine"
+      }
+    ],
+    "296": [
+      {
+        "category": "NPC",
+        "label": "Cobleva"
+      }
+    ],
+    "297": [
+      {
+        "category": "Gold Saucer",
+        "label": "21.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Die Kriegserkl\u00E4rung"
+      }
+    ],
+    "298": [
+      {
+        "category": "NPC",
+        "label": "Arsieu"
+      }
+    ],
+    "299": [
+      {
+        "category": "NPC",
+        "label": "Arsieu"
+      }
+    ],
+    "300": [
+      {
+        "category": "Gold Saucer",
+        "label": "56.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Am Anfang und am Ende des Lichts"
+      }
+    ],
+    "301": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker X"
+      }
+    ],
+    "302": [
+      {
+        "category": "NPC",
+        "label": "Desertierte Legion\u00E4r"
+      }
+    ],
+    "303": [
+      {
+        "category": "Raid",
+        "label": "Die Puppenfestung"
+      }
+    ],
+    "304": [
+      {
+        "category": "Trial",
+        "label": "Krieger des Lichts"
+      },
+      {
+        "category": "Trial",
+        "label": "Krieger des Lichts (extrem)"
+      }
+    ],
+    "305": [
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 100 Jagdabzeichen"
+      }
+    ],
+    "306": [
+      {
+        "category": "Dungeon",
+        "label": "Matoyas Atelier"
+      }
+    ],
+    "307": [
+      {
+        "category": "Bozja",
+        "label": "3 Bozja-Polykristalle"
+      }
+    ],
+    "308": [
+      {
+        "category": "Bozja",
+        "label": "3 Bozja-Polykristalle"
+      }
+    ],
+    "309": [
+      {
+        "category": "NPC",
+        "label": "Droyn"
+      }
+    ],
+    "310": [
+      {
+        "category": "NPC",
+        "label": "Droyn"
+      }
+    ],
+    "311": [
+      {
+        "category": "Quest",
+        "label": "Eine blaue Zukunft"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 300 Jagdabzeichen"
+      }
+    ],
+    "312": [
+      {
+        "category": "Trial",
+        "label": "Smaragdsturm - Entfesselung"
+      },
+      {
+        "category": "Trial",
+        "label": "Smaragdsturm - Trauma"
+      }
+    ],
+    "313": [
+      {
+        "category": "NPC",
+        "label": "Lewto-Sue"
+      }
+    ],
+    "314": [
+      {
+        "category": "NPC",
+        "label": "Lewto-Sue"
+      }
+    ],
+    "315": [
+      {
+        "category": "Raid",
+        "label": "Edens Verhei\u00DFung - Ewigkeit"
+      },
+      {
+        "category": "Raid",
+        "label": "Edens Verhei\u00DFung - Ewigkeit (episch)"
+      }
+    ],
+    "316": [
+      {
+        "category": "Achievement",
+        "label": "Turnierchampion I"
+      }
+    ],
+    "317": [
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 60 zweifarbige Edelsteine"
+      }
+    ],
+    "318": [
+      {
+        "category": "Dungeon",
+        "label": "Die Goldene Ebene von Paglth\u0027an"
+      }
+    ],
+    "319": [
+      {
+        "category": "Gold Saucer",
+        "label": "22.400 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Leben f\u00FCr die Freiheit"
+      }
+    ],
+    "320": [
+      {
+        "category": "Gold Saucer",
+        "label": "22.400 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Kampf im Morgengrauen"
+      }
+    ],
+    "321": [
+      {
+        "category": "NPC",
+        "label": "Sladkey"
+      }
+    ],
+    "322": [
+      {
+        "category": "NPC",
+        "label": "Sladkey"
+      }
+    ],
+    "323": [
+      {
+        "category": "Trial",
+        "label": "C\u0027intana - Mor Dhona - 1 Primae-Totem, 1 Smaragd-Totem und 1 Diamant-Totem"
+      }
+    ],
+    "324": [
+      {
+        "category": "Trial",
+        "label": "Diamantblitz - Entfesselung"
+      },
+      {
+        "category": "Trial",
+        "label": "Diamantblitz - Trauma"
+      }
+    ],
+    "325": [
+      {
+        "category": "Bozja",
+        "label": "7 Bozja-Polykristalle"
+      }
+    ],
+    "326": [
+      {
+        "category": "Raid",
+        "label": "Der Turm, Paradigmenbrecher"
+      }
+    ],
+    "327": [
+      {
+        "category": "NPC",
+        "label": "Aiglephine"
+      }
+    ],
+    "328": [
+      {
+        "category": "NPC",
+        "label": "Qetanur"
+      }
+    ],
+    "329": [
+      {
+        "category": "FATE",
+        "label": "N-1499 - Omikron-Basis (Ultima Thule) - 200 zweifarbige Edelsteine (Rang 3)"
+      }
+    ],
+    "330": [
+      {
+        "category": "NPC",
+        "label": "Mehryde"
+      }
+    ],
+    "331": [
+      {
+        "category": "NPC",
+        "label": "Cheatingway"
+      }
+    ],
+    "332": [
+      {
+        "category": "NPC",
+        "label": "Cheatingway"
+      }
+    ],
+    "333": [
+      {
+        "category": "Dungeon",
+        "label": "Ktisis Hyperboreia"
+      }
+    ],
+    "334": [
+      {
+        "category": "Dungeon",
+        "label": "Das Aitiaskop"
+      }
+    ],
+    "335": [
+      {
+        "category": "Raid",
+        "label": "Asphodelos - Erster Kreis"
+      },
+      {
+        "category": "Raid",
+        "label": "Asphodelos - Erster Kreis (episch)"
+      }
+    ],
+    "336": [
+      {
+        "category": "Dungeon",
+        "label": "Der Turm von Zot"
+      }
+    ],
+    "337": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Ends\u00E4ngerin"
+      },
+      {
+        "category": "Trial",
+        "label": "Eschatos - Ends\u00E4ngerin"
+      }
+    ],
+    "338": [
+      {
+        "category": "NPC",
+        "label": "Celia"
+      }
+    ],
+    "339": [
+      {
+        "category": "Dungeon",
+        "label": "Der Turm von Babil"
+      }
+    ],
+    "340": [
+      {
+        "category": "NPC",
+        "label": "Erfolgreiche Legion\u00E4r"
+      }
+    ],
+    "341": [
+      {
+        "category": "NPC",
+        "label": "Celia"
+      }
+    ],
+    "342": [
+      {
+        "category": "FATE",
+        "label": "Aisara - Anagnorisis (Elpis) - 200 zweifarbige Edelsteine (Rang 3)"
+      }
+    ],
+    "343": [
+      {
+        "category": "Achievement",
+        "label": "Tripleduellant VIII"
+      }
+    ],
+    "344": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Zodiark"
+      },
+      {
+        "category": "Trial",
+        "label": "Eschatos - Zodiark"
+      }
+    ],
+    "345": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Hydaelyn"
+      },
+      {
+        "category": "Trial",
+        "label": "Eschatos - Hydaelyn"
+      }
+    ],
+    "346": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker XI"
+      }
+    ],
+    "347": [
+      {
+        "category": "Dungeon",
+        "label": "Alzadaals Verm\u00E4chtnis"
+      }
+    ],
+    "348": [
+      {
+        "category": "NPC",
+        "label": "Ghasa"
+      }
+    ],
+    "349": [
+      {
+        "category": "Allied Society",
+        "label": "Ghanta - Svarna (Thavnair) - 6 Arkasodara-Pana (Rang 5)"
+      }
+    ],
+    "350": [
+      {
+        "category": "NPC",
+        "label": "Prudence"
+      }
+    ],
+    "351": [
+      {
+        "category": "NPC",
+        "label": "Prudence"
+      }
+    ],
+    "352": [
+      {
+        "category": "Raid",
+        "label": "Aglaia"
+      }
+    ],
+    "353": [
+      {
+        "category": "Gold Saucer",
+        "label": "24.800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Im Reich der G\u00F6tter"
+      }
+    ],
+    "354": [
+      {
+        "category": "FATE",
+        "label": "N-1499 - Omikron-Basis (Ultima Thule) - 300 zweifarbige Edelsteine (Rang 3)"
+      }
+    ],
+    "355": [
+      {
+        "category": "FATE",
+        "label": "Mahveydah - Yedlihmad (Thavnair) - 300 zweifarbige Edelsteine (Rang 3)"
+      }
+    ],
+    "356": [
+      {
+        "category": "Gold Saucer",
+        "label": "72.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Endschreiter"
+      }
+    ],
+    "357": [
+      {
+        "category": "Allied Society",
+        "label": "N-0598 - Plattform A4 (Ultima Thule) - 6 Omnikoins (Rang 4)"
+      }
+    ],
+    "358": [
+      {
+        "category": "NPC",
+        "label": "Kilfufu"
+      }
+    ],
+    "359": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Die Unterstadt von Sil\u0027dih"
+      }
+    ],
+    "360": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Die Unterstadt von Sil\u0027dih"
+      }
+    ],
+    "361": [
+      {
+        "category": "Dungeon",
+        "label": "Der Schwarze Hof von Troia"
+      }
+    ],
+    "362": [
+      {
+        "category": "Gold Saucer",
+        "label": "24.800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Im Reich der G\u00F6tter"
+      }
+    ],
+    "363": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Die Unterstadt von Sil\u0027dih"
+      }
+    ],
+    "364": [
+      {
+        "category": "Gold Saucer",
+        "label": "40.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Von uralten K\u00FCnsten"
+      }
+    ],
+    "365": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Barbarizia"
+      },
+      {
+        "category": "Trial",
+        "label": "Eschatos - Barbarizia"
+      }
+    ],
+    "366": [
+      {
+        "category": "FATE",
+        "label": "Aisara - Anagnorisis (Elpis) - 200 zweifarbige Edelsteine (Rang 3)"
+      }
+    ],
+    "367": [
+      {
+        "category": "Raid",
+        "label": "Abyssos - Achter Kreis"
+      },
+      {
+        "category": "Raid",
+        "label": "Abyssos - Achter Kreis (episch)"
+      }
+    ],
+    "368": [
+      {
+        "category": "PvP",
+        "label": "1.000 Wolfsmarken"
+      }
+    ],
+    "369": [
+      {
+        "category": "NPC",
+        "label": "Gamingway"
+      }
+    ],
+    "370": [
+      {
+        "category": "Island Sanctuary",
+        "label": "1.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "371": [
+      {
+        "category": "Quest",
+        "label": "Andens letzte Ver\u00ADwand\u00ADlung"
+      },
+      {
+        "category": "FATE",
+        "label": "Sul Lad - Lydha Lran (Il Mheg) - 60 zweifarbige Edelsteine"
+      }
+    ],
+    "372": [
+      {
+        "category": "Gold Saucer",
+        "label": "14.400 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "V\u00E4terliche Liebe"
+      }
+    ],
+    "373": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Silbrig ummantelter Schatzbeutel"
+      }
+    ],
+    "374": [
+      {
+        "category": "Raid",
+        "label": "Euphrosyne"
+      }
+    ],
+    "375": [
+      {
+        "category": "Dungeon",
+        "label": "Lapis Manalis"
+      }
+    ],
+    "376": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Rubicante"
+      },
+      {
+        "category": "Trial",
+        "label": "Eschatos - Rubicante"
+      }
+    ],
+    "377": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker XII"
+      }
+    ],
+    "378": [
+      {
+        "category": "NPC",
+        "label": "Tokimori"
+      }
+    ],
+    "379": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Der Rokkon"
+      }
+    ],
+    "380": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Der Rokkon"
+      }
+    ],
+    "381": [
+      {
+        "category": "Dungeon",
+        "label": "\u00C4therborn"
+      }
+    ],
+    "382": [
+      {
+        "category": "NPC",
+        "label": "Ruissenaud"
+      }
+    ],
+    "383": [
+      {
+        "category": "Quest",
+        "label": "Blaumagie ist unergr\u00FCndlich"
+      },
+      {
+        "category": "Hunts",
+        "label": "Latool Ja - Ul\u0027dah - 300 Jagdabzeichen"
+      }
+    ],
+    "384": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Der Rokkon"
+      }
+    ],
+    "385": [
+      {
+        "category": "NPC",
+        "label": "Ruissenaud"
+      }
+    ],
+    "386": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Der Rokkon"
+      }
+    ],
+    "387": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Golbez"
+      },
+      {
+        "category": "Trial",
+        "label": "Eschatos - Golbez"
+      }
+    ],
+    "388": [
+      {
+        "category": "Raid",
+        "label": "Anabaseios - Zw\u00F6lfter Kreis"
+      },
+      {
+        "category": "Raid",
+        "label": "Anabaseios - Zw\u00F6lfter Kreis (episch)"
+      }
+    ],
+    "389": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Aloalo"
+      }
+    ],
+    "390": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Aloalo"
+      }
+    ],
+    "391": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Aloalo"
+      }
+    ],
+    "392": [
+      {
+        "category": "Gold Saucer",
+        "label": "5.454 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Mandervillsches Mysterium"
+      }
+    ],
+    "393": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Aloalo"
+      }
+    ],
+    "394": [
+      {
+        "category": "NPC",
+        "label": "Ylaire"
+      }
+    ],
+    "395": [
+      {
+        "category": "NPC",
+        "label": "Ylaire"
+      }
+    ],
+    "396": [
+      {
+        "category": "NPC",
+        "label": "Ylaire"
+      }
+    ],
+    "397": [
+      {
+        "category": "Gold Saucer",
+        "label": "24.800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "R\u00FCckkehr ins Schemenreich"
+      }
+    ],
+    "398": [
+      {
+        "category": "NPC",
+        "label": "Maillart"
+      }
+    ],
+    "399": [
+      {
+        "category": "NPC",
+        "label": "Maillart"
+      }
+    ],
+    "400": [
+      {
+        "category": "Gold Saucer",
+        "label": "24.800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Das Herz des Mythos"
+      }
+    ],
+    "401": [
+      {
+        "category": "Dungeon",
+        "label": "Monduntergrund"
+      }
+    ],
+    "402": [
+      {
+        "category": "Raid",
+        "label": "Thaleia"
+      }
+    ],
+    "403": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Asura"
+      }
+    ],
+    "404": [
+      {
+        "category": "Trial",
+        "label": "Prophetie - Zeromus"
+      },
+      {
+        "category": "Trial",
+        "label": "Eschatos - Zeromus"
+      }
+    ],
+    "405": [
+      {
+        "category": "Gold Saucer",
+        "label": "200.000 MGP (Final Fantasy XVI Collaboration)"
+      }
+    ],
+    "406": [
+      {
+        "category": "NPC",
+        "label": "Nyikweni"
+      }
+    ],
+    "407": [
+      {
+        "category": "NPC",
+        "label": "Wopli"
+      }
+    ],
+    "408": [
+      {
+        "category": "NPC",
+        "label": "Warsowok"
+      }
+    ],
+    "409": [
+      {
+        "category": "NPC",
+        "label": "Br\u0027uk Noq"
+      }
+    ],
+    "410": [
+      {
+        "category": "NPC",
+        "label": "Luwyawa"
+      }
+    ],
+    "411": [
+      {
+        "category": "NPC",
+        "label": "Uataaye"
+      }
+    ],
+    "412": [
+      {
+        "category": "NPC",
+        "label": "Larisa"
+      }
+    ],
+    "413": [
+      {
+        "category": "NPC",
+        "label": "Gavoll Ja"
+      }
+    ],
+    "414": [
+      {
+        "category": "Dungeon",
+        "label": "Ihuykatumu"
+      }
+    ],
+    "415": [
+      {
+        "category": "Dungeon",
+        "label": "Worqor Zormor"
+      }
+    ],
+    "416": [
+      {
+        "category": "Dungeon",
+        "label": "Himmelstiefer Cenote"
+      }
+    ],
+    "417": [
+      {
+        "category": "Dungeon",
+        "label": "Origenik"
+      }
+    ],
+    "418": [
+      {
+        "category": "Trial",
+        "label": "Zel Tajaal - Valigarmanda"
+      },
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Valigarmanda"
+      }
+    ],
+    "419": [
+      {
+        "category": "Trial",
+        "label": "Zel Tajaal - Zoraal Ja"
+      },
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Zoraal Ja"
+      }
+    ],
+    "420": [
+      {
+        "category": "Trial",
+        "label": "Zel Tajaal - Ewige K\u00F6nigin"
+      },
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Ewige K\u00F6nigin"
+      }
+    ],
+    "421": [
+      {
+        "category": "Raid",
+        "label": "Arkadion - Halb\u00ADschwer\u00ADge\u00ADwicht R1"
+      },
+      {
+        "category": "Raid",
+        "label": "Arkadion - Halb\u00ADschwer\u00ADge\u00ADwicht R1 (episch)"
+      }
+    ],
+    "422": [
+      {
+        "category": "FATE",
+        "label": "Toashana - Au\u00DFenbezirke (Ewiges Erbe) 300 Zweifarbige Edelsteine (Rang 4)"
+      }
+    ],
+    "423": [
+      {
+        "category": "FATE",
+        "label": "Empfangseinheit PX-0027 - Leyknoten Mnemo (Lebende Erinnerung) - 300 zweifarbige Edelsteine (Rang 4)"
+      }
+    ],
+    "424": [
+      {
+        "category": "Achievement",
+        "label": "Tripleduellant IX"
+      }
+    ],
+    "425": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker XIII"
+      }
+    ],
+    "426": [
+      {
+        "category": "Dungeon",
+        "label": "Forschungsstation Yuweyawata"
+      }
+    ],
+    "427": [
+      {
+        "category": "Gold Saucer",
+        "label": "24.800 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Jeuno"
+      }
+    ],
+    "428": [
+      {
+        "category": "NPC",
+        "label": "Pawkukwe"
+      }
+    ],
+    "429": [
+      {
+        "category": "NPC",
+        "label": "Pawkukwe"
+      }
+    ],
+    "430": [
+      {
+        "category": "NPC",
+        "label": "Miitso"
+      }
+    ],
+    "431": [
+      {
+        "category": "NPC",
+        "label": "Miitso"
+      }
+    ],
+    "432": [
+      {
+        "category": "FATE",
+        "label": "Mitepe - Hhusatahwi (Shaaloani) - 300 zweifarbige Edelsteine"
+      }
+    ],
+    "433": [
+      {
+        "category": "FATE",
+        "label": "Empfangseinheit PX-0027 - Leyknoten Mnemo (Lebende Erinnerung) - 300 zweifarbige Edelsteine (Rang 4)"
+      }
+    ],
+    "434": [
+      {
+        "category": "Gold Saucer",
+        "label": "60.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Jeuno"
+      }
+    ],
+    "435": [
+      {
+        "category": "Raid",
+        "label": "Jeuno: Die erste Etappe"
+      }
+    ],
+    "436": [
+      {
+        "category": "Dungeon",
+        "label": "Unterfried-Ruinen"
+      }
+    ],
+    "437": [
+      {
+        "category": "NPC",
+        "label": "Heimt\u00FCckisches Wiesel"
+      }
+    ],
+    "438": [
+      {
+        "category": "Trial",
+        "label": "Zel Tajaal - Zelenia"
+      },
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Zelenia"
+      }
+    ],
+    "439": [
+      {
+        "category": "Raid",
+        "label": "Arkadion - Schwergewicht R4"
+      },
+      {
+        "category": "Raid",
+        "label": "Arkadion - Schwergewicht R4 (episch)"
+      }
+    ],
+    "440": [
+      {
+        "category": "Occult Crescent",
+        "label": "Der Fork-Turm: Blut - Schatztruhe nach dem letzten Boss"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - North Horn - 3 Arcane Amulets"
+      }
+    ],
+    "441": [
+      {
+        "category": "Allied Society",
+        "label": "6 Mamool Ja-Nanook"
+      }
+    ],
+    "442": [
+      {
+        "category": "NPC",
+        "label": "Pudeel Ja"
+      }
+    ],
+    "443": [
+      {
+        "category": "NPC",
+        "label": "Pudeel Ja"
+      }
+    ],
+    "444": [
+      {
+        "category": "Event",
+        "label": "Gold Saucer Festival (2025)"
+      },
+      {
+        "category": "Gold Saucer",
+        "label": "48.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Kartenfieber"
+      }
+    ],
+    "445": [
+      {
+        "category": "Dungeon",
+        "label": "Das Meso-System"
+      }
+    ],
+    "446": [
+      {
+        "category": "NPC",
+        "label": "Hume-Schwarzmagier"
+      }
+    ],
+    "447": [
+      {
+        "category": "Raid",
+        "label": "San d\u0027Oria: Die zweite Etappe"
+      }
+    ],
+    "448": [
+      {
+        "category": "Trial",
+        "label": "Zel Tajaal - Das Ewige Dunkel"
+      },
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Das Ewige Dunkel"
+      }
+    ],
+    "449": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "4.000 Kosmo-Kohle"
+      }
+    ],
+    "450": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "6.000 Kosmo-Kohle"
+      }
+    ],
+    "451": [
+      {
+        "category": "NPC",
+        "label": "Tokorzur"
+      }
+    ],
+    "452": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Bronzenes Kleinod"
+      }
+    ],
+    "453": [
+      {
+        "category": "Allied Society",
+        "label": "8 Yok Huy-Broschen"
+      }
+    ],
+    "454": [
+      {
+        "category": "Achievement",
+        "label": "Tripledecker XIV"
+      }
+    ],
+    "455": [
+      {
+        "category": "Dungeon",
+        "label": "Die Nebeltrift"
+      }
+    ],
+    "456": [
+      {
+        "category": "Trial",
+        "label": "Zel Tajaal - Doomtrain"
+      },
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Doomtrain"
+      }
+    ],
+    "457": [
+      {
+        "category": "Raid",
+        "label": "Arkadion - Superschwergewicht R4"
+      },
+      {
+        "category": "Raid",
+        "label": "Arkadion - Superschwergewicht R4 (episch)"
+      }
+    ],
+    "458": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "4.000 Kosmo-Kohlen"
+      }
+    ],
+    "459": [
+      {
+        "category": "NPC",
+        "label": "Camalbusert"
+      }
+    ],
+    "460": [
+      {
+        "category": "NPC",
+        "label": "Camalbusert"
+      }
+    ],
+    "461": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Des H\u00E4ndlers Liebesm\u00FCh"
+      }
+    ],
+    "462": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Des H\u00E4ndlers Liebesm\u00FCh"
+      }
+    ],
+    "463": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Des H\u00E4ndlers Liebesm\u00FCh"
+      }
+    ],
+    "464": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Des H\u00E4ndlers Liebesm\u00FCh"
+      }
+    ],
+    "465": [
+      {
+        "category": "Gold Saucer",
+        "label": "36.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Schwer wiegt die Lok"
+      }
+    ],
+    "466": [
+      {
+        "category": "Gold Saucer",
+        "label": "24.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Leuchtfeuer der Hoffnung"
+      }
+    ],
+    "467": [
+      {
+        "category": "Gold Saucer",
+        "label": "32.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Leuchtfeuer der Hoffnung"
+      }
+    ],
+    "468": [
+      {
+        "category": "Dungeon",
+        "label": "Das Klyteum"
+      }
+    ],
+    "469": [
+      {
+        "category": "NPC",
+        "label": "Hume-Diebin"
+      }
+    ],
+    "470": [
+      {
+        "category": "NPC",
+        "label": "Hume-Diebin"
+      }
+    ],
+    "471": [
+      {
+        "category": "Trial",
+        "label": "Zel Tajaal - Enuo"
+      },
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Enuo"
+      }
+    ],
+    "472": [
+      {
+        "category": "NPC",
+        "label": "Elvaan-Rotmagierin"
+      }
+    ],
+    "473": [
+      {
+        "category": "Raid",
+        "label": "Windurst: Die dritte Etappe"
+      }
+    ],
+    "474": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "4.000 Kosmo-Kohlen"
+      }
+    ],
+    "475": [
+      {
+        "category": "NPC",
+        "label": "Xiisal Ja"
+      }
+    ]
+  }
+}

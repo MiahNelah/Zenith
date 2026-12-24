@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "sets": {
+    "66": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      },
+      {
+        "category": "Bozja",
+        "label": "Technicien - Zadnor - 5 pi\u00E8ces bozjiennes en or et 30 pi\u00E8ces bozjiennes en platine"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en argent"
+      }
+    ],
+    "67": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "72": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (argent ou or)"
+      }
+    ],
+    "79": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (argent ou or)"
+      }
+    ],
+    "227": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "228": [
+      {
+        "category": "Premium",
+        "label": "C\u00E9r\u00E9monie du lien \u00E9ternel"
+      }
+    ],
+    "230": [
+      {
+        "category": "Gold Saucer",
+        "label": "50 000 PGS"
+      },
+      {
+        "category": "Quest",
+        "label": "L\u0027ange du monast\u00E8re"
+      }
+    ],
+    "231": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XV"
+      }
+    ],
+    "239": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (Jan 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "243": [
+      {
+        "category": "Gold Saucer",
+        "label": "8 000 PGS"
+      }
+    ],
+    "267": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      }
+    ],
+    "268": [
+      {
+        "category": "PvP",
+        "label": "18 000 marques de loup"
+      }
+    ],
+    "280": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique des pionniers (argent ou or) - Auxesia"
+      }
+    ],
+    "281": [
+      {
+        "category": "Bozja",
+        "label": "150 cristaux bozjiens"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze/argent"
+      }
+    ],
+    "286": [
+      {
+        "category": "Gold Saucer",
+        "label": "14 PGS"
+      }
+    ],
+    "287": [
+      {
+        "category": "Gold Saucer",
+        "label": "9 600 PGS"
+      }
+    ],
+    "290": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "302": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Le Palais des morts - Tr\u00E9sor myst\u00E9rieux de grade I, II ou III"
+      }
+    ],
+    "303": [
+      {
+        "category": "Event",
+        "label": "Collaboration Final Fantasy XIII"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "321": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "322": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "337": [
+      {
+        "category": "Gold Saucer",
+        "label": "5 000 PGS"
+      }
+    ],
+    "338": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "397": [
+      {
+        "category": "Eureka",
+        "label": "Eur\u00EAka Pyros - Coffre au tr\u00E9sor des lapins du bohneur"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en bronze"
+      }
+    ],
+    "398": [
+      {
+        "category": "PvP",
+        "label": "18 000 marques de loup"
+      }
+    ],
+    "399": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense d\u0027\u00E9v\u00E8nements communautaires"
+      }
+    ],
+    "413": [
+      {
+        "category": "Gold Saucer",
+        "label": "30 000 PGS"
+      }
+    ],
+    "419": [
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en argent"
+      }
+    ],
+    "420": [
+      {
+        "category": "Raid",
+        "label": "La tour de la Contingence"
+      }
+    ],
+    "421": [
+      {
+        "category": "Raid",
+        "label": "La tour de la Contingence"
+      }
+    ],
+    "435": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "441": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6 000 assignats insulaires azur"
+      }
+    ],
+    "442": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6 000 assignats insulaires azur"
+      }
+    ],
+    "447": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "448": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "460": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 6 reliques du mont Rokkon"
+      }
+    ],
+    "476": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 6 reliques de l\u0027\u00EEle d\u0027Aloalo"
+      }
+    ],
+    "483": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de br\u0027aax"
+      }
+    ],
+    "485": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "486": [
+      {
+        "category": "Chaotic Raid",
+        "label": "Uah\u0027shepya - Solution Nine - 49 demi-mat\u00E9rias du vortex obscur"
+      },
+      {
+        "category": "Chaotic Raid",
+        "label": "La Tour de T\u00E9n\u00E8bres (chaotique)"
+      }
+    ],
+    "487": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "488": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "489": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "538": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "539": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 gemmes mystiques de la Force"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre en argent"
+      }
+    ],
+    "550": [
+      {
+        "category": "Deep Dungeon",
+        "label": "99 fioles d\u0027huile lumineuse"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade I, II et III"
+      }
+    ],
+    "551": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "552": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "573": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "574": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "575": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "576": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 20 pi\u00E8ces en laiton corvosiennes"
+      }
+    ],
+    "637": [
+      {
+        "category": "Beastmaster",
+        "label": "500 noyaux d\u0027essence bestiale de basse qualit\u00E9"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Crucible of the Unbroken - Apex/Legendary"
+      }
+    ],
+    "638": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 talismans de la Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre en bronze/argent"
+      }
+    ]
+  }
+}

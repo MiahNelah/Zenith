@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Trial",
+        "label": "Typhon - Das Drachenhals-Kolosseum"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Typhon - Die Gro\u00DFe Maskerade Nr. 20 \u0026 Nr. 27"
+      }
+    ],
+    "2": [
+      {
+        "category": "Trial",
+        "label": "Ultros - Das Drachenhals-Kolosseum"
+      }
+    ],
+    "3": [
+      {
+        "category": "Quest",
+        "label": "Blaumagie zum Vorzugspreis"
+      }
+    ],
+    "4": [
+      {
+        "category": "Dungeon",
+        "label": "Sirene - Pharos Sirius"
+      }
+    ],
+    "5": [
+      {
+        "category": "Raid",
+        "label": "Abwehrsystem - Verschlungene Schatten 1"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Bestialisches System - Die Gro\u00DFe Maskerade Nr. 15"
+      }
+    ],
+    "6": [
+      {
+        "category": "Blue Mage",
+        "label": "Todesweide - Tiefer Wald (12, 23)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Morbol - Mor Dhona (15, 14)"
+      }
+    ],
+    "7": [
+      {
+        "category": "Dungeon",
+        "label": "Montisaurus - Pharos Sirius"
+      }
+    ],
+    "8": [
+      {
+        "category": "Trial",
+        "label": "Ultros - Das Drachenhals-Kolosseum"
+      },
+      {
+        "category": "Trial",
+        "label": "Leviathan - G\u00F6tterd\u00E4mmerung - Leviathan"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Ultros - Die Gro\u00DFe Maskerade Nr. 20"
+      }
+    ],
+    "9": [
+      {
+        "category": "Blue Mage",
+        "label": "Basaltgolem - \u00C4u\u00DFeres La Noscea (14, 16)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Sandstein-Golem - S\u00FCdliches Thanalan (22, 12)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - Die gro\u00DFe Maskerade Nr. 25"
+      }
+    ],
+    "10": [
+      {
+        "category": "Blue Mage",
+        "label": "Baumschrat-Ableger - Nordwald (24, 28)"
+      }
+    ],
+    "11": [
+      {
+        "category": "Blue Mage",
+        "label": "Wilder Keiler - Ostwald (18, 24)"
+      }
+    ],
+    "12": [
+      {
+        "category": "Dungeon",
+        "label": "Gro\u00DFk\u00F6nig Galvanth - Totenacker Tam-Tara"
+      }
+    ],
+    "13": [
+      {
+        "category": "Blue Mage",
+        "label": "H\u00F6hlenfeldermaus - Unteres La Noscea (27, 16)"
+      }
+    ],
+    "14": [
+      {
+        "category": "Blue Mage",
+        "label": "Goblin-Fischer - Zentrales La Noscea (23, 21)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Goblin-Gl\u00FCcksspieler - Zentrales La Noscea (23, 21)"
+      }
+    ],
+    "15": [
+      {
+        "category": "Blue Mage",
+        "label": "Sabotender-T\u00E4nzer - S\u00FCdliches Thanalan (16. 15)"
+      }
+    ],
+    "16": [
+      {
+        "category": "Blue Mage",
+        "label": "Frontbrecher H-2 - N\u00F6rdliches Thanalan (16, 15)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Dungeon",
+        "label": "Anantaboga - Die Ruinen von Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Bibliomane - Gro\u00DFe Gubal-Bibliothek (schwer)"
+      }
+    ],
+    "18": [
+      {
+        "category": "Dungeon",
+        "label": "Tomberry-K\u00F6nig - Palast des Wanderers"
+      }
+    ],
+    "19": [
+      {
+        "category": "Dungeon",
+        "label": "Baalzephon - Historisches Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Dantalion - Totenacker Tam-Tara (schwer)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Dalvag (B Rang) - N\u00F6rdliches Thanalan"
+      }
+    ],
+    "20": [
+      {
+        "category": "Dungeon",
+        "label": "Gobmaschine VI - Br\u00FCllvolx\u0027 Langrast (schwer)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Magitek-Kanonenschiff - H\u00FCter des Sees"
+      },
+      {
+        "category": "Raid",
+        "label": "Omega - Alphametrie 3.0"
+      }
+    ],
+    "21": [
+      {
+        "category": "Blue Mage",
+        "label": "Qiqirn Panzerbrecher - Zentrales Thanalan (16, 19)"
+      }
+    ],
+    "22": [
+      {
+        "category": "Dungeon",
+        "label": "M\u00FCnzz\u00E4hler - Goldklamm"
+      }
+    ],
+    "23": [
+      {
+        "category": "Trial",
+        "label": "Enkidu - Duell auf der gro\u00DFen Br\u00FCcke"
+      },
+      {
+        "category": "Raid",
+        "label": "W\u00E4chter - Sigmametrie 3.0"
+      }
+    ],
+    "24": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 10 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "25": [
+      {
+        "category": "Blue Mage",
+        "label": "Killer-Vespula - Zentrales La Noscea (15, 15)"
+      }
+    ],
+    "26": [
+      {
+        "category": "Blue Mage",
+        "label": "Rutschbomber - Westliches Thanalan (27, 16)"
+      }
+    ],
+    "27": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 20 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "28": [
+      {
+        "category": "Blue Mage",
+        "label": "Kicherkr\u00F6te - Westliches Thanalan (15, 7)"
+      }
+    ],
+    "29": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 5 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "30": [
+      {
+        "category": "Blue Mage",
+        "label": "Giftkr\u00F6te - Zentrales Thanalan (26, 19)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Lachkr\u00F6te - Westliches Thanalan (14, 6)"
+      }
+    ],
+    "31": [
+      {
+        "category": "Dungeon",
+        "label": "Karlabos - Sastasha (schwer)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Felsenklaue - Die Zinnen (25, 9)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Karlabos\u0027 Abbild - Sirenen-See"
+      }
+    ],
+    "32": [
+      {
+        "category": "Dungeon",
+        "label": "Wachposten - Haukke-Herrenhaus"
+      }
+    ],
+    "33": [
+      {
+        "category": "Blue Mage",
+        "label": "Schlie\u00DFe 10 Vorstellungen in der Gro\u00DFen Maskerade ab"
+      }
+    ],
+    "34": [
+      {
+        "category": "Blue Mage",
+        "label": "Schlie\u00DFe 20 Vorstellungen in der Gro\u00DFen Maskerade ab"
+      }
+    ],
+    "35": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 10 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "36": [
+      {
+        "category": "Blue Mage",
+        "label": "Gauner-Imp - Tiefer Wald (27, 24)"
+      }
+    ],
+    "37": [
+      {
+        "category": "Dungeon",
+        "label": "Chim\u00E4ra - S\u00E4gerschrei"
+      },
+      {
+        "category": "Trial",
+        "label": "Dhorme-Chim\u00E4ra - Kampf gegen die Dhorme-Chim\u00E4ra"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - Die gro\u00DFe Maskerade Nr. 25"
+      }
+    ],
+    "38": [
+      {
+        "category": "Dungeon",
+        "label": "Chim\u00E4ra - S\u00E4gerschrei"
+      },
+      {
+        "category": "Trial",
+        "label": "Dhorme-Chim\u00E4ra - Kampf gegen die Dhorme-Chim\u00E4ra"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - Die gro\u00DFe Maskerade Nr. 25"
+      }
+    ],
+    "39": [
+      {
+        "category": "Blue Mage",
+        "label": "Aufrechter Olm - Mor Dhona (13, 10)"
+      }
+    ],
+    "40": [
+      {
+        "category": "Dungeon",
+        "label": "Aquadon - Sastasha (schwer)"
+      }
+    ],
+    "41": [
+      {
+        "category": "Blue Mage",
+        "label": "Apkallu - \u00D6stliches La Noscea (27,35)"
+      }
+    ],
+    "42": [
+      {
+        "category": "Dungeon",
+        "label": "Cuca Fera - Steinerne Wacht (schwer)"
+      }
+    ],
+    "43": [
+      {
+        "category": "Dungeon",
+        "label": "Koheel Ja - Palast des Wanderers (schwer)"
+      }
+    ],
+    "44": [
+      {
+        "category": "Trial",
+        "label": "Garuda - Zenit der G\u00F6tter - Garuda"
+      }
+    ],
+    "45": [
+      {
+        "category": "Trial",
+        "label": "Ifrit - Das Grab der Lohe"
+      }
+    ],
+    "46": [
+      {
+        "category": "Trial",
+        "label": "Titan - G\u00F6tterd\u00E4mmerung - Titan"
+      }
+    ],
+    "47": [
+      {
+        "category": "Trial",
+        "label": "Ramuh - G\u00F6tterd\u00E4mmerung - Ramuh"
+      }
+    ],
+    "48": [
+      {
+        "category": "Trial",
+        "label": "Shiva - Zenit der G\u00F6tter - Shiva"
+      }
+    ],
+    "49": [
+      {
+        "category": "Trial",
+        "label": "Leviathan - G\u00F6tterd\u00E4mmerung - Leviathan"
+      }
+    ],
+    "50": [
+      {
+        "category": "Blue Mage",
+        "label": "Greif - Abalathisches Wolkenmeer (36, 9)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Opinicus - Abendrot-Wacht"
+      }
+    ],
+    "51": [
+      {
+        "category": "Raid",
+        "label": "Belebtes Wasser - Alexander - Arm des Vaters"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Shikigami - Die Gro\u00DFe Maskerade Nr. 29"
+      }
+    ],
+    "52": [
+      {
+        "category": "Blue Mage",
+        "label": "Einsamer Yeti - Westliches Hochland von Coerthas (22, 27)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Yeti - Schneekleid"
+      }
+    ],
+    "53": [
+      {
+        "category": "Blue Mage",
+        "label": "Conodont - Abalathisches Wolkenmeer (26, 33)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Hikagiri - Shisui"
+      }
+    ],
+    "54": [
+      {
+        "category": "Raid",
+        "label": "Faust \u0026 Sturmpuppe - Alexander - Faust des Vaters"
+      },
+      {
+        "category": "Raid",
+        "label": "Jagdpuppe - Alexander - Elle des Vaters"
+      }
+    ],
+    "55": [
+      {
+        "category": "Dungeon",
+        "label": "Ashur - Haukke-Herrenhaus (schwer)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "B\u00FCcherdieb - Gro\u00DFe Gubal-Bibliothek (t)"
+      }
+    ],
+    "56": [
+      {
+        "category": "Blue Mage",
+        "label": "Paissa - Abalathisches Wolkenmeer (24, 33)"
+      }
+    ],
+    "57": [
+      {
+        "category": "Trial",
+        "label": "Enkidu - Duell auf der gro\u00DFen Br\u00FCcke"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Arioch - Historisches Amdapor"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Empusa - Azys Lla (30, 12)"
+      }
+    ],
+    "58": [
+      {
+        "category": "Trial",
+        "label": "Flinkefu\u00DF Kupli Lipp - K\u00F6nigliche Konfrontation (schwer)"
+      }
+    ],
+    "59": [
+      {
+        "category": "Raid",
+        "label": "Midas-Wegelagerer - Alexander - Atem des Sch\u00F6pfers"
+      },
+      {
+        "category": "Hunts",
+        "label": "Rutschfix Stahlscharnier (A Rang) - Dravanisches Hinterland"
+      }
+    ],
+    "60": [
+      {
+        "category": "Dungeon",
+        "label": "Apanda - Gro\u00DFe Gubal-Bibliothek (schwer)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Epilogi - Die Gro\u00DFe Maskerade Nr. 24"
+      }
+    ],
+    "61": [
+      {
+        "category": "Dungeon",
+        "label": "Falkenk\u00F6nigin - Sankt Mocianne-Arboretum"
+      }
+    ],
+    "62": [
+      {
+        "category": "Blue Mage",
+        "label": "Poroggo - Dravanisches Hinterland (12, 35)"
+      }
+    ],
+    "63": [
+      {
+        "category": "Blue Mage",
+        "label": "Anzu - Abalathisches Wolkenmeer (21, 6)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Montisaurus - Pharos Sirius"
+      }
+    ],
+    "64": [
+      {
+        "category": "Blue Mage",
+        "label": "Dhalmel - Abalathisches Wolkenmeer (16, 30)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Jhammel - Die Zinnen (26, 30)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "G\u00F6ttliches Dhalmel - Nimmerreich"
+      }
+    ],
+    "65": [
+      {
+        "category": "Dungeon",
+        "label": "Wei\u00DFes Ross - Erzbasilika"
+      }
+    ],
+    "66": [
+      {
+        "category": "Dungeon",
+        "label": "Schwarzes Ross - Erzbasilika"
+      }
+    ],
+    "67": [
+      {
+        "category": "Dungeon",
+        "label": "Seite 64 (ohne Kette) - Gro\u00DFe Gubal-Bibliothek"
+      }
+    ],
+    "68": [
+      {
+        "category": "Dungeon",
+        "label": "Panzerwaffe - Baelsar-Wall"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Doma-Kriecher - Burg Doma"
+      }
+    ],
+    "69": [
+      {
+        "category": "Raid",
+        "label": "Manipulator - Alexandewr - Last des Vaters"
+      }
+    ],
+    "70": [
+      {
+        "category": "Dungeon",
+        "label": "Sabotender-W\u00E4chter - Versunkener Tempel von Qarn (schwer)"
+      }
+    ],
+    "71": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 50 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "72": [
+      {
+        "category": "Blue Mage",
+        "label": "Schlie\u00DFe 30 Vorstellungen in der Gro\u00DFen Maskerade ab"
+      }
+    ],
+    "73": [
+      {
+        "category": "Blue Mage",
+        "label": "Abalathische Wamoura - Abalathisches Wolkenmeer (9, 16)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Wamoura - Historisches Amdapor"
+      }
+    ],
+    "74": [
+      {
+        "category": "Blue Mage",
+        "label": "Wolken-Wyvern - Wallende Nebel (23, 29)"
+      }
+    ],
+    "75": [
+      {
+        "category": "Raid",
+        "label": "Caduceus - Verschlungene Schatten I"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Verrottender Gourmet - Historisches Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Nullchu - Sankt Mocianne-Arboretum (schwer)"
+      }
+    ],
+    "76": [
+      {
+        "category": "Blue Mage",
+        "label": "Arena-Scholar - Die gro\u00DFe Maskerade Nr. 24"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Mechanoscholar - Gro\u00DFe Gubal-Bibliothek (schwer)"
+      }
+    ],
+    "77": [
+      {
+        "category": "Dungeon",
+        "label": "Ghrah-Luminion Adds (Denaturat) - Pharos Sirius (schwer)"
+      }
+    ],
+    "78": [
+      {
+        "category": "Trial",
+        "label": "Ravana - G\u00F6tterd\u00E4mmerung - Ravana"
+      }
+    ],
+    "79": [
+      {
+        "category": "Trial",
+        "label": "Sophia - G\u00F6tterd\u00E4mmerung - Sophia"
+      }
+    ],
+    "80": [
+      {
+        "category": "Raid",
+        "label": "Brutalus - Alexander - Last des Sohnes"
+      }
+    ],
+    "81": [
+      {
+        "category": "Blue Mage",
+        "label": "Ebisu Namazuo - Yanxia (28, 6)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Gyorai Schnellschlag (B Rang) - Yanxia"
+      }
+    ],
+    "82": [
+      {
+        "category": "Blue Mage",
+        "label": "Ebisu Namazuo - Yanxia (28, 6)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Gyorai Schnellschlag (B Rang) - Yanxia"
+      }
+    ],
+    "83": [
+      {
+        "category": "Dungeon",
+        "label": "Dojun-Maru (Adds 2. Bosskampf) - Schloss Kugane"
+      }
+    ],
+    "84": [
+      {
+        "category": "Dungeon",
+        "label": "Mist Dragon - The Burn (leave one head alive)"
+      }
+    ],
+    "85": [
+      {
+        "category": "Trial",
+        "label": "Lakshmi - G\u00F6tterd\u00E4mmerung - Lakshmi"
+      }
+    ],
+    "86": [
+      {
+        "category": "Raid",
+        "label": "Phantomzug - Sigmametrie 1.0"
+      }
+    ],
+    "87": [
+      {
+        "category": "Dungeon",
+        "label": "Tokkapchi - Sankt Mocianne-Arboretum (schwer)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Matschklops (A Rang) - Il Mheg"
+      }
+    ],
+    "88": [
+      {
+        "category": "Blue Mage",
+        "label": "Blaumagier Level 70 - Totem der Blaumagie"
+      }
+    ],
+    "89": [
+      {
+        "category": "Dungeon",
+        "label": "Genbu - H\u00F6llenspund"
+      }
+    ],
+    "90": [
+      {
+        "category": "Dungeon",
+        "label": "Ivon Coeurlfaust - Tempel der Faust"
+      }
+    ],
+    "91": [
+      {
+        "category": "Blue Mage",
+        "label": "Meister-Coeurl - Oberes La Noscea (8, 21)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Coeurl-Sruti - Tempel der Faust"
+      }
+    ],
+    "92": [
+      {
+        "category": "Blue Mage",
+        "label": "Kongamato - Die Zinnen (11, 25)"
+      }
+    ],
+    "93": [
+      {
+        "category": "Raid",
+        "label": "Alte Roite - Deltametrie 1.0"
+      }
+    ],
+    "94": [
+      {
+        "category": "Raid",
+        "label": "Omega - Alphametrie 3.0"
+      }
+    ],
+    "95": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 100 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "96": [
+      {
+        "category": "Blue Mage",
+        "label": "Salz-Dhruva - Das Fenn (22, 22)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Luminare (A Rang) - Das Fenn"
+      }
+    ],
+    "97": [
+      {
+        "category": "Dungeon",
+        "label": "Kelpie - Die versunkene Stadt Skalla"
+      }
+    ],
+    "98": [
+      {
+        "category": "Dungeon",
+        "label": "Sai Taisui - Kompass der Schwalbe"
+      }
+    ],
+    "99": [
+      {
+        "category": "Blue Mage",
+        "label": "Kurier-Chocobo - Dravanisches Vorland (34, 28)"
+      }
+    ],
+    "100": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 100 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "101": [
+      {
+        "category": "Raid",
+        "label": "Omega - Alphametrie 3.0"
+      }
+    ],
+    "102": [
+      {
+        "category": "Dungeon",
+        "label": "Qitian Dasheng - Kompass der Schwalbe"
+      }
+    ],
+    "103": [
+      {
+        "category": "Trial",
+        "label": "Suzaku - Seelentanz - Suzaku"
+      }
+    ],
+    "104": [
+      {
+        "category": "Trial",
+        "label": "Tsukuyomi - G\u00F6tterd\u00E4mmerung - Tsukuyomi"
+      }
+    ],
+    "105": [
+      {
+        "category": "Blue Mage",
+        "label": "Hobgoblin - Kholusia (33, 33)"
+      }
+    ],
+    "106": [
+      {
+        "category": "Dungeon",
+        "label": "Rieseng\u00FCrteltier - Malikahs Brunnen"
+      }
+    ],
+    "107": [
+      {
+        "category": "Blue Mage",
+        "label": "Panzerschwanz-G\u00FCrteltier - Amh Araeng (17, 30)"
+      }
+    ],
+    "108": [
+      {
+        "category": "Blue Mage",
+        "label": "Flutschiges G\u00FCrteltier - Amh Araeng (32, 9)"
+      }
+    ],
+    "109": [
+      {
+        "category": "Blue Mage",
+        "label": "Blaumagier Level 80 - Totem der Blaumagie"
+      }
+    ],
+    "110": [
+      {
+        "category": "Dungeon",
+        "label": "Phantom-Berserker - Die Schlacht um Norvrandt"
+      }
+    ],
+    "111": [
+      {
+        "category": "Dungeon",
+        "label": "Matschmann - Matoyas Atelier"
+      }
+    ],
+    "112": [
+      {
+        "category": "Dungeon",
+        "label": "Einsiedler - Chateau Cosmea"
+      }
+    ],
+    "113": [
+      {
+        "category": "Trial",
+        "label": "Rubin-Waffe - Rubinfeuer - Entfesslung"
+      }
+    ],
+    "114": [
+      {
+        "category": "Trial",
+        "label": "Titania - Offenbarung - Titania"
+      }
+    ],
+    "115": [
+      {
+        "category": "Raid",
+        "label": "Prim-Eden - Edens Erwachen - Auferstehung"
+      }
+    ],
+    "116": [
+      {
+        "category": "Dungeon",
+        "label": "Gel\u00E4uterte Unzucht - Der Gulg"
+      }
+    ],
+    "117": [
+      {
+        "category": "Blue Mage",
+        "label": "Erlerne 120 Blaumagier Zauber - Totem der Blaumagie"
+      }
+    ],
+    "118": [
+      {
+        "category": "Trial",
+        "label": "Innozenz - Offenbarung - Innozenz"
+      }
+    ],
+    "119": [
+      {
+        "category": "Raid",
+        "label": "Edens Verhei\u00DFung - Edens Verhei\u00DFung - Ewigkeit"
+      }
+    ],
+    "120": [
+      {
+        "category": "Dungeon",
+        "label": "Aenc Thon der Glupsch\u00E4ugige - Dohn Mheg"
+      }
+    ],
+    "121": [
+      {
+        "category": "Dungeon",
+        "label": "Lugus - Chateau Cosmea"
+      }
+    ],
+    "122": [
+      {
+        "category": "Dungeon",
+        "label": "Nixchen - Matoyas Atelier"
+      }
+    ],
+    "123": [
+      {
+        "category": "Dungeon",
+        "label": "Therion - Amaurot"
+      }
+    ],
+    "124": [
+      {
+        "category": "Trial",
+        "label": "Titania - Offenbarung - Titania"
+      }
+    ]
+  }
+}

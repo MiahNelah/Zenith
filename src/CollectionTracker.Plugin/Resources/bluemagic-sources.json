@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Trial",
+        "label": "Typhon - The Dragon\u2019s Neck"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Typhon - The Masked Carnivale #20 \u0026 #27"
+      }
+    ],
+    "2": [
+      {
+        "category": "Trial",
+        "label": "Ultros - The Dragon\u2019s Neck"
+      }
+    ],
+    "3": [
+      {
+        "category": "Quest",
+        "label": "Out of the Blue"
+      }
+    ],
+    "4": [
+      {
+        "category": "Dungeon",
+        "label": "Siren - Pharos Sirius"
+      }
+    ],
+    "5": [
+      {
+        "category": "Raid",
+        "label": "ADS - The Binding Coil of Bahamut T1"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Bestial Node - Masked Carnivale #15"
+      }
+    ],
+    "6": [
+      {
+        "category": "Blue Mage",
+        "label": "Stroper - Central Shroud (12, 23)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Morbol - Mor Dhona (15, 14)"
+      }
+    ],
+    "7": [
+      {
+        "category": "Dungeon",
+        "label": "Zu - Pharos Sirius"
+      }
+    ],
+    "8": [
+      {
+        "category": "Trial",
+        "label": "Ultros - The Dragon\u2019s Neck"
+      },
+      {
+        "category": "Trial",
+        "label": "Leviathan - The Whorleater"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Ultros - The Masked Carnivale #20"
+      }
+    ],
+    "9": [
+      {
+        "category": "Blue Mage",
+        "label": "Basalt Golem - Outer La Noscea (14, 16)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Sandstone Golem - Southern Thanalan (22, 12)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - The Masked Carnivale #25"
+      }
+    ],
+    "10": [
+      {
+        "category": "Blue Mage",
+        "label": "Treant Sapling - North Shroud (24, 28)"
+      }
+    ],
+    "11": [
+      {
+        "category": "Blue Mage",
+        "label": "Wild Boar - East Shroud (18, 24)"
+      }
+    ],
+    "12": [
+      {
+        "category": "Dungeon",
+        "label": "Galvanth the Dominator - The Tam-Tara Deepcroft"
+      }
+    ],
+    "13": [
+      {
+        "category": "Blue Mage",
+        "label": "Cave Bat - Lower La Noscea (27, 16)"
+      }
+    ],
+    "14": [
+      {
+        "category": "Blue Mage",
+        "label": "Goblin Fisher - Middle La Noscea (23, 21)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Goblin Gambler - Middle La Noscea (23, 21)"
+      }
+    ],
+    "15": [
+      {
+        "category": "Blue Mage",
+        "label": "Sabotender Bailaor - Southern Thanalan (16, 15)"
+      }
+    ],
+    "16": [
+      {
+        "category": "Blue Mage",
+        "label": "Magitek Vanguard H-2 - Northern Thanalan (16, 15)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Dungeon",
+        "label": "Anantaboga - Amdapor Keep"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Bibliolater - The Great Gubal Library (Hard)"
+      }
+    ],
+    "18": [
+      {
+        "category": "Dungeon",
+        "label": "Tonberry King - The Wanderer\u2019s Palace"
+      }
+    ],
+    "19": [
+      {
+        "category": "Dungeon",
+        "label": "Baalzephon - The Lost City of Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Dantalion - The Tam-Tara Deepcroft (Hard)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Flame Sergeant Dalvag (B Rank) - Northern Thanalan"
+      }
+    ],
+    "20": [
+      {
+        "category": "Dungeon",
+        "label": "Gobmachine G-VI - Brayflox\u0027s Longstop (Hard)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Magitek Gunship - The Keeper of the Lake"
+      },
+      {
+        "category": "Raid",
+        "label": "Omega - Alphascape V3.0"
+      }
+    ],
+    "21": [
+      {
+        "category": "Blue Mage",
+        "label": "Qiqirn Shellsweeper - Central Thanalan (16, 19)"
+      }
+    ],
+    "22": [
+      {
+        "category": "Dungeon",
+        "label": "Coincounter - The Aurum Vale"
+      }
+    ],
+    "23": [
+      {
+        "category": "Trial",
+        "label": "Enkidu - Battle in the Big Keep"
+      },
+      {
+        "category": "Raid",
+        "label": "Guardian - Sigmascape V3.0"
+      }
+    ],
+    "24": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 10 Spells - Whalaqee Totem"
+      }
+    ],
+    "25": [
+      {
+        "category": "Blue Mage",
+        "label": "Killer Wespe - Middle La Noscea (15, 15)"
+      }
+    ],
+    "26": [
+      {
+        "category": "Blue Mage",
+        "label": "Glide Bomb - Western Thanalan (27, 16)"
+      }
+    ],
+    "27": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 20 Spells - Whalaqee Totem"
+      }
+    ],
+    "28": [
+      {
+        "category": "Blue Mage",
+        "label": "Giggling Gigantoad - Western Thanalan (15, 7)"
+      }
+    ],
+    "29": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 5 Spells - Whalaqee Totem"
+      }
+    ],
+    "30": [
+      {
+        "category": "Blue Mage",
+        "label": "Toxic Toad - Central Thanalan (26, 19)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Laughing Toad - Western Thanalan (14, 6)"
+      }
+    ],
+    "31": [
+      {
+        "category": "Dungeon",
+        "label": "Karlabos - Sastasha (Hard)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Crag Claw - The Peaks (25, 9)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Reflection of Karlabos - The Sirensong Sea"
+      }
+    ],
+    "32": [
+      {
+        "category": "Dungeon",
+        "label": "Manor Sentry - Haukke Manor"
+      }
+    ],
+    "33": [
+      {
+        "category": "Blue Mage",
+        "label": "Complete 10 stages in the Masked Carnivale."
+      }
+    ],
+    "34": [
+      {
+        "category": "Blue Mage",
+        "label": "Complete 20 stages in the Masked Carnivale."
+      }
+    ],
+    "35": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 10 Spells - Whalaqee Totem"
+      }
+    ],
+    "36": [
+      {
+        "category": "Blue Mage",
+        "label": "Trickster Imp - Central Shroud (27, 24)"
+      }
+    ],
+    "37": [
+      {
+        "category": "Dungeon",
+        "label": "Chimera - Cutter\u0027s Cry"
+      },
+      {
+        "category": "Trial",
+        "label": "Dhorme Chimera - A Relic Reborn: The Chimera"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - The Masked Carnivale #25"
+      }
+    ],
+    "38": [
+      {
+        "category": "Dungeon",
+        "label": "Chimera - Cutter\u0027s Cry"
+      },
+      {
+        "category": "Trial",
+        "label": "Dhorme Chimera - A Relic Reborn: The Chimera"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - The Masked Carnivale #25"
+      }
+    ],
+    "39": [
+      {
+        "category": "Blue Mage",
+        "label": "Lentic Mudpuppy - Mor Dhona (13, 10)"
+      }
+    ],
+    "40": [
+      {
+        "category": "Dungeon",
+        "label": "Kraken - Sastasha (Hard)"
+      }
+    ],
+    "41": [
+      {
+        "category": "Blue Mage",
+        "label": "Apkallu - Eastern La Noscea (27, 35)"
+      }
+    ],
+    "42": [
+      {
+        "category": "Dungeon",
+        "label": "Cuca Fera - The Stone Vigil (Hard)"
+      }
+    ],
+    "43": [
+      {
+        "category": "Dungeon",
+        "label": "Frumious Koheel Ja - The Wanderer\u0027s Palace (Hard)"
+      }
+    ],
+    "44": [
+      {
+        "category": "Trial",
+        "label": "Garuda - The Howling Eye (Extreme)"
+      }
+    ],
+    "45": [
+      {
+        "category": "Trial",
+        "label": "Ifrit - The Bowl of Embers"
+      }
+    ],
+    "46": [
+      {
+        "category": "Trial",
+        "label": "Titan - The Navel (Hard)"
+      }
+    ],
+    "47": [
+      {
+        "category": "Trial",
+        "label": "Ramuh - The Striking Tree (Hard)"
+      }
+    ],
+    "48": [
+      {
+        "category": "Trial",
+        "label": "Shiva - Akh Afah Amphitheatre (Extreme)"
+      }
+    ],
+    "49": [
+      {
+        "category": "Trial",
+        "label": "Leviathan - The Whorleater (Hard)"
+      }
+    ],
+    "50": [
+      {
+        "category": "Blue Mage",
+        "label": "Griffin - Sea of Clouds (36, 9)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Opinicus - The Dusk Vigil"
+      }
+    ],
+    "51": [
+      {
+        "category": "Raid",
+        "label": "Living Liquid - Alexander - The Arm of the Father"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Shikigami - Masked Carnivale #29"
+      }
+    ],
+    "52": [
+      {
+        "category": "Blue Mage",
+        "label": "Lone Yeti - Coerthas Western Highlands (22, 27)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Yeti - Snowcloak"
+      }
+    ],
+    "53": [
+      {
+        "category": "Blue Mage",
+        "label": "Conodont - Sea of Clouds (26, 33)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Hikagiri - Shisui of the Violet Tides"
+      }
+    ],
+    "54": [
+      {
+        "category": "Raid",
+        "label": "Faust \u0026 Sturm Doll - Alexander - The Fist of the Father"
+      },
+      {
+        "category": "Raid",
+        "label": "Jagd Doll - Alexander - The Cuff of the Father"
+      }
+    ],
+    "55": [
+      {
+        "category": "Dungeon",
+        "label": "Ash - Haukke Manor (Hard)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Biblioklept - The Great Gubal Library (Final Boss 3 Orb Spawn)"
+      }
+    ],
+    "56": [
+      {
+        "category": "Blue Mage",
+        "label": "Paissa - Sea of Clouds (24, 33)"
+      }
+    ],
+    "57": [
+      {
+        "category": "Trial",
+        "label": "Enkidu - Battle in the Big Keep"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Arioch - The Lost City of Amdapor"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Empuse - Azys Lla (30, 12)"
+      }
+    ],
+    "58": [
+      {
+        "category": "Trial",
+        "label": "Furryfoot Kupli Kipp - Thornmarch (Hard)"
+      }
+    ],
+    "59": [
+      {
+        "category": "Raid",
+        "label": "Alexandrian Hider - Alexander - The Breath of the Creator"
+      },
+      {
+        "category": "Hunts",
+        "label": "Slipkinx Steeljoints (A Rank) - The Dravanian Hinterlands"
+      }
+    ],
+    "60": [
+      {
+        "category": "Dungeon",
+        "label": "Apanda - The Great Gubal Library (Hard)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Epilogi - Masked Carnivale #24"
+      }
+    ],
+    "61": [
+      {
+        "category": "Dungeon",
+        "label": "Queen Hawk - Saint Mocianne\u0027s Arboretum"
+      }
+    ],
+    "62": [
+      {
+        "category": "Blue Mage",
+        "label": "Poroggo - The Dravanian Hinterlands (12, 35)"
+      }
+    ],
+    "63": [
+      {
+        "category": "Blue Mage",
+        "label": "Anzu - Sea of Clouds (21, 6)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Zu - Pharos Sirius"
+      }
+    ],
+    "64": [
+      {
+        "category": "Blue Mage",
+        "label": "Dhalmel - Sea of Clouds (16, 30)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Jhammel - The Peaks (26, 30)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Divine Dhalmel - Neverreap"
+      }
+    ],
+    "65": [
+      {
+        "category": "Dungeon",
+        "label": "White Knight - The Vault"
+      }
+    ],
+    "66": [
+      {
+        "category": "Dungeon",
+        "label": "Black Knight - The Vault"
+      }
+    ],
+    "67": [
+      {
+        "category": "Dungeon",
+        "label": "Page 64 (No Tether) - The Great Gubal Library"
+      }
+    ],
+    "68": [
+      {
+        "category": "Dungeon",
+        "label": "Armored Weapon - Baelsar\u0027s Wall"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Doman Armored Weapon - Doma Castle"
+      }
+    ],
+    "69": [
+      {
+        "category": "Raid",
+        "label": "The Manipulator - Alexander - The Burden of the Father"
+      }
+    ],
+    "70": [
+      {
+        "category": "Dungeon",
+        "label": "Sabotender Guardia - The Sunken Temple of Qarn (Hard)"
+      }
+    ],
+    "71": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 50 Spells - Whalaqee Totem"
+      }
+    ],
+    "72": [
+      {
+        "category": "Blue Mage",
+        "label": "Complete 30 stages at the Masked Carnivale."
+      }
+    ],
+    "73": [
+      {
+        "category": "Blue Mage",
+        "label": "Abalathian Wamoura (Heals Allies) - Sea of Clouds (9, 16)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Wamoura - The Lost City of Amdapor"
+      }
+    ],
+    "74": [
+      {
+        "category": "Blue Mage",
+        "label": "Cloud Wyvern - The Churning Mists (23, 29)"
+      }
+    ],
+    "75": [
+      {
+        "category": "Raid",
+        "label": "Caduceus - The Binding Coil of Bahamut T1"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Decaying Gourmand - The Lost City of Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Nullchu - Saint Mocianne\u0027s Arboretum (Hard)"
+      }
+    ],
+    "76": [
+      {
+        "category": "Blue Mage",
+        "label": "Arena Scribe - Masked Carnivale #24"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Mechanoscribe - The Great Gubal Library (Hard)"
+      }
+    ],
+    "77": [
+      {
+        "category": "Dungeon",
+        "label": "Ghrah Luminary Adds - Pharos Sirius (Hard)"
+      }
+    ],
+    "78": [
+      {
+        "category": "Trial",
+        "label": "Ravana - Thok ast Thok"
+      }
+    ],
+    "79": [
+      {
+        "category": "Trial",
+        "label": "Sophia - Containment Bay P1T6"
+      }
+    ],
+    "80": [
+      {
+        "category": "Raid",
+        "label": "Brute Justice - Alexander - The Burden of the Son"
+      }
+    ],
+    "81": [
+      {
+        "category": "Blue Mage",
+        "label": "Ebisu Catfish - Yanxia (28, 6) "
+      },
+      {
+        "category": "Hunts",
+        "label": "Gyorai Quickstrike (B Rank) - Yanxia"
+      }
+    ],
+    "82": [
+      {
+        "category": "Blue Mage",
+        "label": "Ebisu Catfish - Yanxia (28, 6) "
+      },
+      {
+        "category": "Hunts",
+        "label": "Gyorai Quickstrike (B Rank) - Yanxia"
+      }
+    ],
+    "83": [
+      {
+        "category": "Dungeon",
+        "label": "Dojun-maru Adds (2nd Boss) - Kugane Castle"
+      }
+    ],
+    "84": [
+      {
+        "category": "Dungeon",
+        "label": "Mist Dragon - The Burn (leave one head alive)"
+      }
+    ],
+    "85": [
+      {
+        "category": "Trial",
+        "label": "Lakshmi - Emanation"
+      }
+    ],
+    "86": [
+      {
+        "category": "Raid",
+        "label": "Phantom Train - Sigmascape V1.0"
+      }
+    ],
+    "87": [
+      {
+        "category": "Dungeon",
+        "label": "Tokkapchi - Saint Mocianne\u0027s Arboretum (Hard)"
+      },
+      {
+        "category": "Hunts",
+        "label": "The Mudman (A Rank) - Il Mheg"
+      }
+    ],
+    "88": [
+      {
+        "category": "Blue Mage",
+        "label": "Level 70 - Whalaqee Totem"
+      }
+    ],
+    "89": [
+      {
+        "category": "Dungeon",
+        "label": "Genbu - Hells\u0027 Lid"
+      }
+    ],
+    "90": [
+      {
+        "category": "Dungeon",
+        "label": "Ivon Coeurlfist - The Temple Of The Fist"
+      }
+    ],
+    "91": [
+      {
+        "category": "Blue Mage",
+        "label": "Master Coeurl - Upper La Noscea (8, 21) "
+      },
+      {
+        "category": "Dungeon",
+        "label": "Coeurl Sruti - Temple of the Fist"
+      }
+    ],
+    "92": [
+      {
+        "category": "Blue Mage",
+        "label": "Kongamato - The Peaks (11, 25)"
+      }
+    ],
+    "93": [
+      {
+        "category": "Raid",
+        "label": "Alte Roite - Deltascape V1.0"
+      }
+    ],
+    "94": [
+      {
+        "category": "Raid",
+        "label": "Omega - Alphascape V3.0"
+      }
+    ],
+    "95": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 100 Spells - Whalaqee Totem"
+      }
+    ],
+    "96": [
+      {
+        "category": "Blue Mage",
+        "label": "Salt Dhruva - The Lochs (22, 22)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Luminare (A Rank) - The Lochs"
+      }
+    ],
+    "97": [
+      {
+        "category": "Dungeon",
+        "label": "Kelpie - The Drowned City Of Skalla"
+      }
+    ],
+    "98": [
+      {
+        "category": "Dungeon",
+        "label": "Sai Taisui - The Swallow\u0027s Compass"
+      }
+    ],
+    "99": [
+      {
+        "category": "Blue Mage",
+        "label": "Courser Chocobo - The Dravanian Forelands (34, 28)"
+      }
+    ],
+    "100": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 100 Spells - Whalaqee Totem"
+      }
+    ],
+    "101": [
+      {
+        "category": "Raid",
+        "label": "Omega - Alphascape V3.0"
+      }
+    ],
+    "102": [
+      {
+        "category": "Dungeon",
+        "label": "Qitian Dasheng - The Swallow\u0027s Compass"
+      }
+    ],
+    "103": [
+      {
+        "category": "Trial",
+        "label": "Suzaku - Hells\u0027 Kier"
+      }
+    ],
+    "104": [
+      {
+        "category": "Trial",
+        "label": "Tsukuyomi - Castrum Fluminis"
+      }
+    ],
+    "105": [
+      {
+        "category": "Blue Mage",
+        "label": "Hobgoblin - Kholusia (33, 33)"
+      }
+    ],
+    "106": [
+      {
+        "category": "Dungeon",
+        "label": "Greater Armadillo - Malikah\u0027s Well"
+      }
+    ],
+    "107": [
+      {
+        "category": "Blue Mage",
+        "label": "Long-tailed Armadillo - Amh Araeng (17, 30)"
+      }
+    ],
+    "108": [
+      {
+        "category": "Blue Mage",
+        "label": "Slippery Armadillo - Amh Araeng (32, 9)"
+      }
+    ],
+    "109": [
+      {
+        "category": "Blue Mage",
+        "label": "Level 80 - Whalaqee Totem"
+      }
+    ],
+    "110": [
+      {
+        "category": "Dungeon",
+        "label": "Spectral Berserker - The Heroes\u0027 Gauntlet"
+      }
+    ],
+    "111": [
+      {
+        "category": "Dungeon",
+        "label": "Mudman - Matoya\u0027s Relict"
+      }
+    ],
+    "112": [
+      {
+        "category": "Dungeon",
+        "label": "Seeker Of Solitude - The Grand Cosmos"
+      }
+    ],
+    "113": [
+      {
+        "category": "Trial",
+        "label": "The Ruby Weapon - Cinder Drift"
+      }
+    ],
+    "114": [
+      {
+        "category": "Trial",
+        "label": "Titania - The Dancing Plague"
+      }
+    ],
+    "115": [
+      {
+        "category": "Raid",
+        "label": "Eden Prime - Eden\u0027s Gate: Resurrection"
+      }
+    ],
+    "116": [
+      {
+        "category": "Dungeon",
+        "label": "Forgiven Obscenity - Mt. Gulg"
+      }
+    ],
+    "117": [
+      {
+        "category": "Blue Mage",
+        "label": "Learn 120 Spells - Whalaqee Totem"
+      }
+    ],
+    "118": [
+      {
+        "category": "Trial",
+        "label": "Innocence - The Crown Of The Immaculate"
+      }
+    ],
+    "119": [
+      {
+        "category": "Raid",
+        "label": "Eden\u0027s Promise - Eden\u0027s Promise: Eternity"
+      }
+    ],
+    "120": [
+      {
+        "category": "Dungeon",
+        "label": "Aenc Thon, Lord of the Lingering Gaze - Dohn Mheg"
+      }
+    ],
+    "121": [
+      {
+        "category": "Dungeon",
+        "label": "Lugus - The Grand Cosmos"
+      }
+    ],
+    "122": [
+      {
+        "category": "Dungeon",
+        "label": "Nixie - Matoya\u0027s Relict"
+      }
+    ],
+    "123": [
+      {
+        "category": "Dungeon",
+        "label": "Therion - Amaurot"
+      }
+    ],
+    "124": [
+      {
+        "category": "Trial",
+        "label": "Titania - The Dancing Plague"
+      }
+    ]
+  }
+}

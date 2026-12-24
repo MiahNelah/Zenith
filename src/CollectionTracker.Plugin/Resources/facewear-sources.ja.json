@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "sets": {
+    "44259": [
+      {
+        "category": "Gold Saucer",
+        "label": "100,000 MGP"
+      }
+    ],
+    "44260": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 1 - Level 15"
+      },
+      {
+        "category": "PvP",
+        "label": "1,000 \u30C8\u30ED\u30D5\u30A3\u30FC\u30AF\u30EA\u30B9\u30BF\u30EB"
+      }
+    ],
+    "44261": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sirensong Sea (D/M/N), The Lilac Sea (H), South Indigo Deep (A/L/P)"
+      }
+    ],
+    "44262": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 3 Rokkon Potsherds"
+      }
+    ],
+    "44263": [
+      {
+        "category": "Purchase",
+        "label": "3,000 Gil"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "44264": [
+      {
+        "category": "Purchase",
+        "label": "3,000 Gil"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "44265": [
+      {
+        "category": "Gold Saucer",
+        "label": "40,000 MGP"
+      }
+    ],
+    "44266": [
+      {
+        "category": "Gold Saucer",
+        "label": "70,000 MGP"
+      }
+    ],
+    "44267": [
+      {
+        "category": "Gold Saucer",
+        "label": "30,000 MGP"
+      }
+    ],
+    "44268": [
+      {
+        "category": "Gold Saucer",
+        "label": "90,000 MGP"
+      }
+    ],
+    "44999": [
+      {
+        "category": "Achievement",
+        "label": "\u30B0\u30EA\u30C0\u30CB\u30A2\uFF1A\u65E7\u5E02\u8857\u306B\u3066\u4EA4\u63DB"
+      }
+    ],
+    "45000": [
+      {
+        "category": "Gold Saucer",
+        "label": "40,000 MGP"
+      }
+    ],
+    "45001": [
+      {
+        "category": "Achievement",
+        "label": "\u30B0\u30EA\u30C0\u30CB\u30A2\uFF1A\u65E7\u5E02\u8857\u306B\u3066\u4EA4\u63DB"
+      }
+    ],
+    "45002": [
+      {
+        "category": "Crafting",
+        "label": "Scrip Exchange - 500 Purple Crafters\u0027 Scrips"
+      }
+    ],
+    "45003": [
+      {
+        "category": "Gold Saucer",
+        "label": "70,000 MGP"
+      }
+    ],
+    "45004": [
+      {
+        "category": "Gold Saucer",
+        "label": "90,000 MGP"
+      }
+    ],
+    "45005": [
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30BB\u30CE\u30FC\u30C6\u30FB\u30B8\u30E3\u30B8\u30E3\u30B0\u30E9\u30EB"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30DC\u30EB\u30C8\u30FB\u30AA\u30CD\u30A4\u30ED\u30F3"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "45006": [
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30BB\u30CE\u30FC\u30C6\u30FB\u30B8\u30E3\u30B8\u30E3\u30B0\u30E9\u30EB"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30DC\u30EB\u30C8\u30FB\u30AA\u30CD\u30A4\u30ED\u30F3"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "46835": [
+      {
+        "category": "PvP",
+        "label": "1,000 \u30C8\u30ED\u30D5\u30A3\u30FC\u30AF\u30EA\u30B9\u30BF\u30EB"
+      }
+    ],
+    "46836": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - South Indigo Deep (S), The Northern Empty (A/L)"
+      }
+    ],
+    "46837": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - South Indigo Deep (Q), The Northern Empty (A/L)"
+      }
+    ],
+    "46838": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mesouaidonque - 3,000 Cosmocredits"
+      }
+    ],
+    "46839": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mesouaidonque - 3,000 Cosmocredits"
+      }
+    ],
+    "46840": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Phaenna"
+      }
+    ],
+    "46842": [
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30BB\u30CE\u30FC\u30C6\u30FB\u30B8\u30E3\u30B8\u30E3\u30B0\u30E9\u30EB"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30DC\u30EB\u30C8\u30FB\u30AA\u30CD\u30A4\u30ED\u30F3"
+      }
+    ],
+    "46843": [
+      {
+        "category": "Gold Saucer",
+        "label": "50,000 MGP"
+      }
+    ],
+    "46844": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Platinum Sack"
+      }
+    ],
+    "46845": [
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30BB\u30CE\u30FC\u30C6\u30FB\u30B8\u30E3\u30B8\u30E3\u30B0\u30E9\u30EB"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30DC\u30EB\u30C8\u30FB\u30AA\u30CD\u30A4\u30ED\u30F3"
+      }
+    ],
+    "46846": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - South Indigo Deep (P), The Northern Empty (D/K)"
+      }
+    ],
+    "48149": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - South Indigo Deep (L/P), The Northern Empty (K)"
+      }
+    ],
+    "48150": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta (Gridania) / Roarich (Ul\u0027dah) / Bango Zango (Limsa Lominsa) - 3,000 Gil"
+      }
+    ],
+    "48151": [
+      {
+        "category": "Gold Saucer",
+        "label": "30,000 MGP"
+      }
+    ],
+    "48152": [
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30BB\u30CE\u30FC\u30C6\u30FB\u30B8\u30E3\u30B8\u30E3\u30B0\u30E9\u30EB"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30DC\u30EB\u30C8\u30FB\u30AA\u30CD\u30A4\u30ED\u30F3"
+      }
+    ],
+    "48153": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "6,000 \u30B3\u30B9\u30E2\u30AF\u30EC\u30B8\u30C3\u30C8"
+      }
+    ],
+    "48154": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Sinus Ardonum"
+      }
+    ],
+    "48155": [
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\uFF1A\u30AF\u30EB\u30FC\u30B6\u30FC\u7D1A4"
+      },
+      {
+        "category": "Raid",
+        "label": "\u81F3\u5929\u306E\u5EA7\u30A2\u30EB\u30AB\u30C7\u30A3\u30A2\u96F6\u5F0F\uFF1A\u30AF\u30EB\u30FC\u30B6\u30FC\u7D1A4"
+      }
+    ],
+    "48156": [
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - South Horn - 30 Chunks of Sanguinite"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "48729": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta (Gridania) / Roarich (Ul\u0027dah) / Bango Zango (Limsa Lominsa) - 3,000 Gil"
+      }
+    ],
+    "48730": [
+      {
+        "category": "Gold Saucer",
+        "label": "30,000 MGP"
+      }
+    ],
+    "50308": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2026)"
+      }
+    ],
+    "50309": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2026)"
+      }
+    ],
+    "50310": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2026)"
+      }
+    ],
+    "50311": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2026)"
+      }
+    ],
+    "50312": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2026)"
+      }
+    ],
+    "50313": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2026)"
+      }
+    ],
+    "50454": [
+      {
+        "category": "Achievement",
+        "label": "\u5546\u5BA2\u7269\u8A9E \u63A2\u7D22\u8A18"
+      }
+    ],
+    "50455": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Oizys"
+      }
+    ],
+    "50456": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Northern Empty (A/M)"
+      }
+    ],
+    "50457": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Northern Empty (A/M)"
+      }
+    ],
+    "50458": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Oizys"
+      }
+    ],
+    "50459": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 12 Pieces of Corvosi Brass"
+      }
+    ],
+    "51748": [
+      {
+        "category": "Beastmaster",
+        "label": "100 \u4F4E\u7D14\u5EA6\u30D3\u30FC\u30B9\u30C8\u30B3\u30A2"
+      }
+    ],
+    "52441": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 \u9B54\u306E\u8B77\u7B26"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "52442": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Northern Empty (L)"
+      }
+    ],
+    "52443": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Northern Empty (L)"
+      }
+    ],
+    "52444": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Northern Empty (M)"
+      }
+    ],
+    "52445": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - The Northern Empty (M)"
+      }
+    ],
+    "52446": [
+      {
+        "category": "Beastmaster",
+        "label": "100 \u4F4E\u7D14\u5EA6\u30D3\u30FC\u30B9\u30C8\u30B3\u30A2"
+      }
+    ],
+    "52447": [
+      {
+        "category": "Gold Saucer",
+        "label": "Keybound Coffer"
+      }
+    ],
+    "52448": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 12 - Level 5"
+      }
+    ],
+    "52449": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "\u60D1\u661F\u30A2\u30A6\u30AF\u30BB\u30B7\u30A2\u306E\u300C\u30B3\u30B9\u30E2\u30D5\u30A9\u30FC\u30C1\u30E5\u30F3\u300D\u306B\u3066\u5165\u624B"
+      }
+    ]
+  }
+}

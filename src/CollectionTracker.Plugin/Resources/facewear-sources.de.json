@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "sets": {
+    "44259": [
+      {
+        "category": "Gold Saucer",
+        "label": "100.000 MGP"
+      }
+    ],
+    "44260": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 1 - Level 15"
+      },
+      {
+        "category": "PvP",
+        "label": "1.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "44261": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - Sirenen-See (D/M/N), Das Fliedermeer (H), S\u00FCdlicher Indigo Ozean (A/L/P)"
+      }
+    ],
+    "44262": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 3 Rokkon-Reliquien"
+      }
+    ],
+    "44263": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta (Gridania) / Roarich (Ul\u0027dah) / Bango Zango (Limsa Lominsa) - 3.000 Gil"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "44264": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta (Gridania) / Roarich (Ul\u0027dah) / Bango Zango (Limsa Lominsa) - 3.000 Gil"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "44265": [
+      {
+        "category": "Gold Saucer",
+        "label": "40.000 MGP"
+      }
+    ],
+    "44266": [
+      {
+        "category": "Gold Saucer",
+        "label": "70.000 MGP"
+      }
+    ],
+    "44267": [
+      {
+        "category": "Gold Saucer",
+        "label": "30.000 MGP"
+      }
+    ],
+    "44268": [
+      {
+        "category": "Gold Saucer",
+        "label": "90.000 MGP"
+      }
+    ],
+    "44999": [
+      {
+        "category": "Achievement",
+        "label": "Joanathas - Alt-Gridania - 2 Errungen\u00ADschafts\u00ADzerti\u00ADfikate"
+      }
+    ],
+    "45000": [
+      {
+        "category": "Gold Saucer",
+        "label": "40.000 MGP"
+      }
+    ],
+    "45001": [
+      {
+        "category": "Achievement",
+        "label": "Joanathas - Alt-Gridania - 2 Errungen\u00ADschafts\u00ADzerti\u00ADfikate"
+      }
+    ],
+    "45002": [
+      {
+        "category": "Crafting",
+        "label": "Scheinewechsler - 500 Violette Handwerkerscheine"
+      }
+    ],
+    "45003": [
+      {
+        "category": "Gold Saucer",
+        "label": "70.000 MGP"
+      }
+    ],
+    "45004": [
+      {
+        "category": "Gold Saucer",
+        "label": "90.000 MGP"
+      }
+    ],
+    "45005": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "45006": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "46835": [
+      {
+        "category": "PvP",
+        "label": "1.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "46836": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - S\u00FCdlicher Indigo Ozean (S), N\u00F6rdliche Meere (A/L)"
+      }
+    ],
+    "46837": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - S\u00FCdlicher Indigo Ozean (Q), N\u00F6rdliche Meere (A/L)"
+      }
+    ],
+    "46838": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "3.000 Kosmo-Kohle"
+      }
+    ],
+    "46839": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "3.000 Kosmo-Kohle"
+      }
+    ],
+    "46840": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Phaenna"
+      }
+    ],
+    "46842": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      }
+    ],
+    "46843": [
+      {
+        "category": "Gold Saucer",
+        "label": "50.000 MGP"
+      }
+    ],
+    "46844": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Goldenes Kleinod"
+      }
+    ],
+    "46845": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      }
+    ],
+    "46846": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - S\u00FCdlicher Indigo Ozean (P), N\u00F6rdliche Meere (D/K)"
+      }
+    ],
+    "48149": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - S\u00FCdlicher Indigo Ozean (L/P), N\u00F6rdliche Meere (K)"
+      }
+    ],
+    "48150": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta (Gridania) / Roarich (Ul\u0027dah) / Bango Zango (Limsa Lominsa) - 3.000 Gil"
+      }
+    ],
+    "48151": [
+      {
+        "category": "Gold Saucer",
+        "label": "30.000 MGP"
+      }
+    ],
+    "48152": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Cenote Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      }
+    ],
+    "48153": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "6.000 Kosmo-Kohle"
+      }
+    ],
+    "48154": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Sinus Ardorum"
+      }
+    ],
+    "48155": [
+      {
+        "category": "Raid",
+        "label": "Arkadion - Schwergewicht R4"
+      },
+      {
+        "category": "Raid",
+        "label": "Arkadion - Schwergewicht R4 (episch)"
+      }
+    ],
+    "48156": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 Blutsteine"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "48729": [
+      {
+        "category": "Purchase",
+        "label": "Maisenta (Gridania) / Roarich (Ul\u0027dah) / Bango Zango (Limsa Lominsa) - 3.000 Gil"
+      }
+    ],
+    "48730": [
+      {
+        "category": "Gold Saucer",
+        "label": "30.000 MGP"
+      }
+    ],
+    "50308": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2026)"
+      }
+    ],
+    "50309": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2026)"
+      }
+    ],
+    "50310": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2026)"
+      }
+    ],
+    "50311": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2026)"
+      }
+    ],
+    "50312": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2026)"
+      }
+    ],
+    "50313": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2026)"
+      }
+    ],
+    "50454": [
+      {
+        "category": "Achievement",
+        "label": "Ein Buch mit vielen Seiten"
+      }
+    ],
+    "50455": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Oizys"
+      }
+    ],
+    "50456": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - N\u00F6rdliche Meere (A/M)"
+      }
+    ],
+    "50457": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - N\u00F6rdliche Meere (A/M)"
+      }
+    ],
+    "50458": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Oizys"
+      }
+    ],
+    "50459": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "12 Corvos-Messingm\u00FCnzen"
+      }
+    ],
+    "51748": [
+      {
+        "category": "Beastmaster",
+        "label": "100 matte Bestienkerne"
+      }
+    ],
+    "52441": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 Talismane der Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "52442": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - N\u00F6rdliche Meere (L)"
+      }
+    ],
+    "52443": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - N\u00F6rdliche Meere (L)"
+      }
+    ],
+    "52444": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - N\u00F6rdliche Meere (M)"
+      }
+    ],
+    "52445": [
+      {
+        "category": "Voyages",
+        "label": "Tauchboote - N\u00F6rdliche Meere (M)"
+      }
+    ],
+    "52446": [
+      {
+        "category": "Beastmaster",
+        "label": "100 matte Bestienkerne"
+      }
+    ],
+    "52447": [
+      {
+        "category": "Gold Saucer",
+        "label": "Keybound Coffer"
+      }
+    ],
+    "52448": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 12 - Level 5"
+      }
+    ],
+    "52449": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kann beim Kosmo-Gl\u00FCck auf Auxesia gewonnen werden."
+      }
+    ]
+  }
+}

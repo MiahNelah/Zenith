@@ -1,0 +1,1495 @@
+{
+  "version": 1,
+  "sets": {
+    "59": [
+      {
+        "category": "Quest",
+        "label": "Acting the Part"
+      }
+    ],
+    "62": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "63": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "64": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (The Fringes) - 5 Ananta Dreamstaves (Rank 5)"
+      }
+    ],
+    "65": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "66": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "67": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "81": [
+      {
+        "category": "Gold Saucer",
+        "label": "20,000 MGP"
+      }
+    ],
+    "82": [
+      {
+        "category": "Purchase",
+        "label": "10,000 Company Seals"
+      }
+    ],
+    "85": [
+      {
+        "category": "Quest",
+        "label": "Toss Fit Workout"
+      }
+    ],
+    "101": [
+      {
+        "category": "Quest",
+        "label": "Good for What Ales You"
+      }
+    ],
+    "102": [
+      {
+        "category": "Quest",
+        "label": "Saw That One Coming"
+      }
+    ],
+    "103": [
+      {
+        "category": "Quest",
+        "label": "Help Me, Lord of the Dance"
+      }
+    ],
+    "104": [
+      {
+        "category": "Quest",
+        "label": "The Hammer"
+      }
+    ],
+    "109": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "110": [
+      {
+        "category": "Event",
+        "label": "The Rising (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "113": [
+      {
+        "category": "Premium",
+        "label": "Ceremony of Eternal Bonding"
+      }
+    ],
+    "114": [
+      {
+        "category": "Quest",
+        "label": "Her Last Vow"
+      }
+    ],
+    "115": [
+      {
+        "category": "Other",
+        "label": "Recruit a Friend Campaign reward"
+      }
+    ],
+    "118": [
+      {
+        "category": "Gold Saucer",
+        "label": "80,000 MGP"
+      }
+    ],
+    "119": [
+      {
+        "category": "Gold Saucer",
+        "label": "80,000 MGP"
+      }
+    ],
+    "120": [
+      {
+        "category": "Quest",
+        "label": "Sundrop the Beat"
+      }
+    ],
+    "121": [
+      {
+        "category": "Quest",
+        "label": "Causes and Costs"
+      }
+    ],
+    "122": [
+      {
+        "category": "Quest",
+        "label": "A Spectacle for the Ages"
+      }
+    ],
+    "123": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "124": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "125": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "126": [
+      {
+        "category": "Quest",
+        "label": "Piecing Together the Past"
+      }
+    ],
+    "127": [
+      {
+        "category": "Quest",
+        "label": "The Burdens We Bear"
+      }
+    ],
+    "128": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "129": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "130": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "131": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "132": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "134": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "135": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "136": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "138": [
+      {
+        "category": "Premium",
+        "label": "Item code included with Meister Quality Figure Odin"
+      }
+    ],
+    "142": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "143": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "144": [
+      {
+        "category": "Premium",
+        "label": "Item code included with Meister Quality Figure Shiva"
+      }
+    ],
+    "145": [
+      {
+        "category": "Quest",
+        "label": "Eternity, Loyalty, Honesty"
+      }
+    ],
+    "146": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "148": [
+      {
+        "category": "Quest",
+        "label": "Letters from No One"
+      }
+    ],
+    "149": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "151": [
+      {
+        "category": "Quest",
+        "label": "In Soroban We Trust"
+      }
+    ],
+    "153": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "154": [
+      {
+        "category": "Quest",
+        "label": "Confederate Consternation"
+      }
+    ],
+    "155": [
+      {
+        "category": "Achievement",
+        "label": "Dear Leader I"
+      }
+    ],
+    "156": [
+      {
+        "category": "Achievement",
+        "label": "Dear Leader I"
+      }
+    ],
+    "157": [
+      {
+        "category": "Achievement",
+        "label": "Dear Leader I"
+      }
+    ],
+    "158": [
+      {
+        "category": "Achievement",
+        "label": "Dear Leader I"
+      }
+    ],
+    "164": [
+      {
+        "category": "Purchase",
+        "label": "40,000 Company Seals"
+      }
+    ],
+    "165": [
+      {
+        "category": "Purchase",
+        "label": "40,000 Company Seals"
+      }
+    ],
+    "166": [
+      {
+        "category": "Quest",
+        "label": "Arenvald\u0027s Adventure"
+      }
+    ],
+    "167": [
+      {
+        "category": "Allied Society",
+        "label": "Shikitahe - Tamamizu (The Ruby Sea) - 3 Kojin Sango (Rank 8)"
+      }
+    ],
+    "169": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - Rhalgr\u0027s Reach - 6 Mythic Clan Mark Logs"
+      }
+    ],
+    "170": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - Rhalgr\u0027s Reach - 6 Mythic Clan Mark Logs"
+      }
+    ],
+    "171": [
+      {
+        "category": "Purchase",
+        "label": "Kasumi - The Gold Saucer - 5,000 Gil"
+      }
+    ],
+    "172": [
+      {
+        "category": "Quest",
+        "label": "Tidings from the East"
+      }
+    ],
+    "173": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "174": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "175": [
+      {
+        "category": "Premium",
+        "label": "Item code included with Meister Quality Figure Ultima, the High Seraph"
+      }
+    ],
+    "176": [
+      {
+        "category": "Allied Society",
+        "label": "Gyosho - Dhoro Iloh (The Azim Steppe) - 8 Namazu Koban (Rank 6)"
+      }
+    ],
+    "178": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "180": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Confederate Custodian - Crick (The Ruby Sea) - 10 Empyrean Potsherds"
+      }
+    ],
+    "181": [
+      {
+        "category": "Eureka",
+        "label": "Cold-warped Lockbox - Eureka Pagos"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Silver Coffer"
+      }
+    ],
+    "182": [
+      {
+        "category": "PvP",
+        "label": "15,000 Wolf Marks"
+      }
+    ],
+    "183": [
+      {
+        "category": "Quest",
+        "label": "Emissary of the Dawn"
+      }
+    ],
+    "185": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "186": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "187": [
+      {
+        "category": "Quest",
+        "label": "The Fire-bird Down Below"
+      }
+    ],
+    "188": [
+      {
+        "category": "Treasure Hunt",
+        "label": "The Lost Canals of Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Hidden Canals of Uznair"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Shifting Altars of Uznair"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Silver Coffer"
+      }
+    ],
+    "189": [
+      {
+        "category": "Eureka",
+        "label": "Heat-warped Lockbox - Eureka Pyros"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze Coffer"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Silver Coffer"
+      }
+    ],
+    "190": [
+      {
+        "category": "Quest",
+        "label": "The Call"
+      }
+    ],
+    "191": [
+      {
+        "category": "Other",
+        "label": "Available if registered in the Companion app"
+      }
+    ],
+    "192": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "193": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "194": [
+      {
+        "category": "Quest",
+        "label": "What a Wonder-full World"
+      }
+    ],
+    "195": [
+      {
+        "category": "Eureka",
+        "label": "Moisture-warped Lockbox - Eureka Hydatos"
+      }
+    ],
+    "196": [
+      {
+        "category": "PvP",
+        "label": "15,000 Wolf Marks"
+      }
+    ],
+    "197": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "198": [
+      {
+        "category": "Quest",
+        "label": "Don\u0027t Do the Dewprism"
+      }
+    ],
+    "199": [
+      {
+        "category": "Quest",
+        "label": "Learning to Lali-ho"
+      }
+    ],
+    "200": [
+      {
+        "category": "Premium",
+        "label": "Item code included with Meister Quality Figure Omega"
+      }
+    ],
+    "201": [
+      {
+        "category": "Premium",
+        "label": "Item code included with Meister Quality Figure Omega"
+      }
+    ],
+    "202": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "203": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Oizys"
+      }
+    ],
+    "204": [
+      {
+        "category": "Quest",
+        "label": "Blue Scream of Death"
+      },
+      {
+        "category": "Hunts",
+        "label": "Maudlin Latool Ja - Ul\u0027dah - 400 Allied Seals"
+      }
+    ],
+    "205": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "206": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 900 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Oizys"
+      }
+    ],
+    "207": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silver/Gold Ancient Record - Auxesia"
+      }
+    ],
+    "208": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Oizys"
+      }
+    ],
+    "209": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "210": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "211": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "212": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "213": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silver Ancient Record - Oizys"
+      }
+    ],
+    "214": [
+      {
+        "category": "Bozja",
+        "label": "50 Bozjan Clusters"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze Coffer"
+      }
+    ],
+    "215": [
+      {
+        "category": "Bozja",
+        "label": "50 Bozjan Clusters"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Silver Coffer"
+      }
+    ],
+    "216": [
+      {
+        "category": "Gold Saucer",
+        "label": "80,000 MGP"
+      }
+    ],
+    "217": [
+      {
+        "category": "Allied Society",
+        "label": "Mizutt - Watts\u0027s Anvil (Lakeland) - 8 Hammered Frogments (Rank 8)"
+      }
+    ],
+    "220": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Auxesia"
+      }
+    ],
+    "221": [
+      {
+        "category": "Skybuilders",
+        "label": "Kupo of Fortune"
+      }
+    ],
+    "222": [
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze Coffer"
+      }
+    ],
+    "223": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Bronze/Silver Ancient Record - Auxesia"
+      }
+    ],
+    "224": [
+      {
+        "category": "Treasure Hunt",
+        "label": "The Dungeons of Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Shifting Oubliettes of Lyhe Ghiah"
+      }
+    ],
+    "225": [
+      {
+        "category": "Treasure Hunt",
+        "label": "The Dungeons of Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Shifting Oubliettes of Lyhe Ghiah"
+      }
+    ],
+    "226": [
+      {
+        "category": "Treasure Hunt",
+        "label": "The Dungeons of Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Shifting Oubliettes of Lyhe Ghiah"
+      }
+    ],
+    "227": [
+      {
+        "category": "Treasure Hunt",
+        "label": "The Dungeons of Lyhe Ghiah"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "The Shifting Oubliettes of Lyhe Ghiah"
+      }
+    ],
+    "229": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "230": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "231": [
+      {
+        "category": "Quest",
+        "label": "Death Unto Dawn"
+      }
+    ],
+    "232": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "234": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "235": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "237": [
+      {
+        "category": "Gold Saucer",
+        "label": "100,000 MGP"
+      }
+    ],
+    "238": [
+      {
+        "category": "Gold Saucer",
+        "label": "100,000 MGP"
+      }
+    ],
+    "239": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "240": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 1 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3,000 Trophy Crystals"
+      }
+    ],
+    "241": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "242": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "245": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "246": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 9 Sil\u0027dihn Potsherds"
+      }
+    ],
+    "247": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (Oct 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "248": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 2 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3,000 Trophy Crystals"
+      }
+    ],
+    "249": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "250": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "251": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 3 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3,000 Trophy Crystals"
+      }
+    ],
+    "252": [
+      {
+        "category": "Allied Society",
+        "label": "Quest \u0022Dreams Come True\u0022 (Requires Loporrits Rank 8)"
+      }
+    ],
+    "256": [
+      {
+        "category": "Event",
+        "label": "Hatching-tide (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "257": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "258": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "259": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "260": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "261": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "262": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "263": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 4 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3,000 Trophy Crystals"
+      }
+    ],
+    "264": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "265": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "266": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "267": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "269": [
+      {
+        "category": "Quest",
+        "label": "A Dream Worth Chasing"
+      }
+    ],
+    "270": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 9 Rokkon Potsherds"
+      }
+    ],
+    "271": [
+      {
+        "category": "Premium",
+        "label": "KFC Promotion (Japan Only)"
+      },
+      {
+        "category": "Premium",
+        "label": "Jollibee Promotion (NA Only)"
+      }
+    ],
+    "272": [
+      {
+        "category": "Premium",
+        "label": "Item code included with Meister Quality Figure Hydaelyn \u0026 Zodiark"
+      }
+    ],
+    "273": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 5 - Level 5"
+      },
+      {
+        "category": "PvP",
+        "label": "3,000 Trophy Crystals"
+      }
+    ],
+    "274": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "275": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 9 Aloalo Potsherds"
+      }
+    ],
+    "276": [
+      {
+        "category": "Event",
+        "label": "410 MGF (Fall Guys Collaboration)"
+      }
+    ],
+    "277": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "278": [
+      {
+        "category": "Event",
+        "label": "Moonfire Faire (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "279": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 7 - Level 5"
+      }
+    ],
+    "280": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Old Gridania - 2 Achievement Certificates"
+      }
+    ],
+    "281": [
+      {
+        "category": "Gold Saucer",
+        "label": "50,000 MGP"
+      }
+    ],
+    "282": [
+      {
+        "category": "Quest",
+        "label": "Imposing Views"
+      }
+    ],
+    "283": [
+      {
+        "category": "Event",
+        "label": "Valentione\u0027s Day (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "284": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "285": [
+      {
+        "category": "Quest",
+        "label": "An Intrepid New Enterprise"
+      }
+    ],
+    "286": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Sinus Ardonum"
+      }
+    ],
+    "291": [
+      {
+        "category": "Event",
+        "label": "The Make It Rain Campaign (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "292": [
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - South Horn - 30 Chunks of Sanguinite"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Pot/Bunny Coffer"
+      }
+    ],
+    "293": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 8 - Level 5"
+      }
+    ],
+    "294": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mesouaidonque - 9,600 Cosmocredits"
+      }
+    ],
+    "295": [
+      {
+        "category": "Other",
+        "label": "Available if registered in the Companion app"
+      }
+    ],
+    "296": [
+      {
+        "category": "Skybuilders",
+        "label": "1,800 Skybuilders\u0027 Scrips (Unlock with the \u0022Read\u0022 emote)"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present (Unlock with the \u0022Read\u0022 emote)"
+      }
+    ],
+    "297": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "298": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "299": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "300": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "301": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "302": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "303": [
+      {
+        "category": "Event",
+        "label": "The Starlight Celebration (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "304": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Cosmic Fortune - Phaenna"
+      }
+    ],
+    "305": [
+      {
+        "category": "Deep Dungeon",
+        "label": "50 Fragments of Illumed Aetherpool Glass"
+      }
+    ],
+    "306": [
+      {
+        "category": "Deep Dungeon",
+        "label": "50 Fragments of Illumed Aetherpool Glass"
+      }
+    ],
+    "307": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 9 - Level 5"
+      }
+    ],
+    "308": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "309": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Gold Ancient Record - Oizys"
+      }
+    ],
+    "310": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2026)"
+      }
+    ],
+    "311": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2026)"
+      }
+    ],
+    "312": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 9 Corvosi Potsherds"
+      }
+    ],
+    "313": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "314": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "315": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "316": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "317": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 10 - Level 5"
+      }
+    ],
+    "318": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "319": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "320": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "321": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2026)"
+      }
+    ],
+    "322": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2026)"
+      }
+    ],
+    "323": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2026)"
+      }
+    ],
+    "324": [
+      {
+        "category": "Event",
+        "label": "Little Ladies\u0027 Day (2026)"
+      }
+    ],
+    "326": [
+      {
+        "category": "Quest",
+        "label": "Hero\u0027s Day Off"
+      }
+    ],
+    "327": [
+      {
+        "category": "Gold Saucer",
+        "label": "260 MGC"
+      }
+    ],
+    "328": [
+      {
+        "category": "Raid",
+        "label": "Windurst: The Third Walk"
+      }
+    ],
+    "329": [
+      {
+        "category": "PvP",
+        "label": "PvP Series 11 - Level 5"
+      }
+    ],
+    "330": [
+      {
+        "category": "Quest",
+        "label": "A Dream Realized"
+      }
+    ],
+    "331": [
+      {
+        "category": "Quest",
+        "label": "A Dream Realized"
+      }
+    ],
+    "332": [
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - North Horn - 40 Arcane Amulets "
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Pot/Bunny Coffer"
+      }
+    ]
+  }
+}

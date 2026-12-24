@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Trial",
+        "label": "Typhon - Le Col du dragon"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Typhon - La Grande Mascarade n\u00B020 et n\u00B027"
+      }
+    ],
+    "2": [
+      {
+        "category": "Trial",
+        "label": "Orthros - Le Col du dragon"
+      }
+    ],
+    "3": [
+      {
+        "category": "Quest",
+        "label": "Escroc, mais pas trop"
+      }
+    ],
+    "4": [
+      {
+        "category": "Dungeon",
+        "label": "Sir\u00E8ne - Le Phare de Sirius"
+      }
+    ],
+    "5": [
+      {
+        "category": "Raid",
+        "label": "Sph\u00E8re de contr\u00F4le - Le Labyrinthe de Bahamut I"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Sph\u00E8re bestiale - La Grande Mascarade n\u00B015"
+      }
+    ],
+    "6": [
+      {
+        "category": "Blue Mage",
+        "label": "Storoper - For\u00EAt centrale (12, 23)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Morbol - Mor Dhona (15, 14)"
+      }
+    ],
+    "7": [
+      {
+        "category": "Dungeon",
+        "label": "Zu - Le Phare de Sirius"
+      }
+    ],
+    "8": [
+      {
+        "category": "Trial",
+        "label": "Orthros - Le Col du dragon"
+      },
+      {
+        "category": "Trial",
+        "label": "L\u00E9viathan - Le Briseur de mar\u00E9es"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Orthros - La Grande Mascarade n\u00B020"
+      }
+    ],
+    "9": [
+      {
+        "category": "Blue Mage",
+        "label": "Golem de basalte - Noscea ext\u00E9rieure"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Golem de gr\u00E8s - Thanalan m\u00E9ridional (22, 12)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - La Grande Mascarade n\u00B025"
+      }
+    ],
+    "10": [
+      {
+        "category": "Blue Mage",
+        "label": "Pousse de tr\u00E9ant - For\u00EAt du nord (2, 28)"
+      }
+    ],
+    "11": [
+      {
+        "category": "Blue Mage",
+        "label": "Sanglier sauvage - For\u00EAt de l\u0027est (18, 24)"
+      }
+    ],
+    "12": [
+      {
+        "category": "Dungeon",
+        "label": "Galvanth le Tyran - L\u0027Hypog\u00E9e de Tam-Tara"
+      }
+    ],
+    "13": [
+      {
+        "category": "Blue Mage",
+        "label": "Chauve-souris cavernicole - Basse-Noscea (27, 16)"
+      }
+    ],
+    "14": [
+      {
+        "category": "Blue Mage",
+        "label": "P\u00EAcheur gobelin - Noscea centrale (23, 21)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Parieur gobelin - Noscea centrale (23, 21)"
+      }
+    ],
+    "15": [
+      {
+        "category": "Blue Mage",
+        "label": "Pampa bailarin - Thanalan m\u00E9ridional (16, 15)"
+      }
+    ],
+    "16": [
+      {
+        "category": "Blue Mage",
+        "label": "Avant-garde magitek am\u00E9lior\u00E9e - Thanalan septentrional (16, 15)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Dungeon",
+        "label": "Anantaboga - Le Ch\u00E2teau d\u0027Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Bibliol\u00E2tre - La Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "18": [
+      {
+        "category": "Dungeon",
+        "label": "Tomberry roi - Le Palais du Vagabond"
+      }
+    ],
+    "19": [
+      {
+        "category": "Dungeon",
+        "label": "Baalzephon - Les Vestiges de la cit\u00E9 d\u0027Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Dantalion - L\u0027Hypog\u00E9e de Tam-Tara (brutal)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Sergent-major Dalvag (Rang B) - Thanalan septentrional"
+      }
+    ],
+    "20": [
+      {
+        "category": "Dungeon",
+        "label": "Gobtank G-VI - Bivouac de Brayflox (brutal)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Vaisseau magitek - Le Gardien du lac"
+      },
+      {
+        "category": "Raid",
+        "label": "Om\u00E9ga - Alphastice v3.0"
+      }
+    ],
+    "21": [
+      {
+        "category": "Blue Mage",
+        "label": "Qiqirn casse-coquille - Thanalan central (16, 19)"
+      }
+    ],
+    "22": [
+      {
+        "category": "Dungeon",
+        "label": "Tr\u00E9sorier - Le Val d\u0027Aurum"
+      }
+    ],
+    "23": [
+      {
+        "category": "Trial",
+        "label": "Enkidu - Revanche au vieux ch\u00E2teau"
+      },
+      {
+        "category": "Raid",
+        "label": "Gardien - Sigmastice v3.0"
+      }
+    ],
+    "24": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 10 sorts - Totem bleu"
+      }
+    ],
+    "25": [
+      {
+        "category": "Blue Mage",
+        "label": "Frelon tueur - Noscea centrale (15, 15)"
+      }
+    ],
+    "26": [
+      {
+        "category": "Blue Mage",
+        "label": "Bombo planeur - Thanalan occidental (27, 16)"
+      }
+    ],
+    "27": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 20 sorts - Totem bleu"
+      }
+    ],
+    "28": [
+      {
+        "category": "Blue Mage",
+        "label": "Crapaud rieur g\u00E9ant - Thanalan occidental (15, 7)"
+      }
+    ],
+    "29": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 5 sorts - Totem bleu"
+      }
+    ],
+    "30": [
+      {
+        "category": "Blue Mage",
+        "label": "Crapaud toxique - Thanalan central (26, 19)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Crapaud rieur - Thanalan occidental (14, 6)"
+      }
+    ],
+    "31": [
+      {
+        "category": "Dungeon",
+        "label": "Karlabos - Sastasha (brutal)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Griffe de gr\u00E8s - Les Pics (25, 9)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Reflet de Karlabos - La Mer du Chant des sir\u00E8nes"
+      }
+    ],
+    "32": [
+      {
+        "category": "Dungeon",
+        "label": "Sentinelle du manoir - Le Manoir des Haukke"
+      }
+    ],
+    "33": [
+      {
+        "category": "Blue Mage",
+        "label": "Terminer 10 niveaux de la Grande Mascarade"
+      }
+    ],
+    "34": [
+      {
+        "category": "Blue Mage",
+        "label": "Terminer 20 niveaux de la Grande Mascarade"
+      }
+    ],
+    "35": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 10 sorts - Totem bleu"
+      }
+    ],
+    "36": [
+      {
+        "category": "Blue Mage",
+        "label": "Imp farceur - For\u00EAt centrale (27, 24)"
+      }
+    ],
+    "37": [
+      {
+        "category": "Dungeon",
+        "label": "Chim\u00E8re - Gouffre hurlant"
+      },
+      {
+        "category": "Trial",
+        "label": "Chim\u00E8re dhorme - La chim\u00E8re dhorme du Coerthas"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - La Grande Mascarade n\u00B025"
+      }
+    ],
+    "38": [
+      {
+        "category": "Dungeon",
+        "label": "Chim\u00E8re - Gouffre hurlant"
+      },
+      {
+        "category": "Trial",
+        "label": "Chim\u00E8re dhorme - La chim\u00E8re dhorme du Coerthas"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Azulmagia - La Grande Mascarade n\u00B025"
+      }
+    ],
+    "39": [
+      {
+        "category": "Blue Mage",
+        "label": "Prot\u00E9e lacustre - Mor Dhona (13, 10)"
+      }
+    ],
+    "40": [
+      {
+        "category": "Dungeon",
+        "label": "Kraken - Sastasha (brutal)"
+      }
+    ],
+    "41": [
+      {
+        "category": "Blue Mage",
+        "label": "Apkallu - Noscea orientale (27, 35)"
+      }
+    ],
+    "42": [
+      {
+        "category": "Dungeon",
+        "label": "Cuca Fera - Le Vigile de Pierre (brutal)"
+      }
+    ],
+    "43": [
+      {
+        "category": "Dungeon",
+        "label": "Koheel Ja - Le Palais du Vagabond (brutal)"
+      }
+    ],
+    "44": [
+      {
+        "category": "Trial",
+        "label": "Garuda - Hurl\u0153il (extr\u00EAme)"
+      }
+    ],
+    "45": [
+      {
+        "category": "Trial",
+        "label": "Ifrit - Le Crat\u00E8re des tisons"
+      }
+    ],
+    "46": [
+      {
+        "category": "Trial",
+        "label": "Titan - Le Nombril (brutal)"
+      }
+    ],
+    "47": [
+      {
+        "category": "Trial",
+        "label": "Ramuh - L\u0027Arbre du jugement (brutal)"
+      }
+    ],
+    "48": [
+      {
+        "category": "Trial",
+        "label": "Shiva - L\u0027Amphith\u00E9\u00E2tre d\u0027Akh Afah (extr\u00EAme)"
+      }
+    ],
+    "49": [
+      {
+        "category": "Trial",
+        "label": "L\u00E9viathan - Le Briseur de mar\u00E9es (brutal)"
+      }
+    ],
+    "50": [
+      {
+        "category": "Blue Mage",
+        "label": "Griffon - L\u0027\u00C9cume des cieux d\u0027Abalathia (36, 9)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Opinicus - Le Vigile du Cr\u00E9puscule"
+      }
+    ],
+    "51": [
+      {
+        "category": "Raid",
+        "label": "Liquide vivant - Alexander - Le Bras du P\u00E8re"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Shikigami - La Grande Mascarade n\u00B029"
+      }
+    ],
+    "52": [
+      {
+        "category": "Blue Mage",
+        "label": "Y\u00E9ti solitaire - Hautes terres du Coerthas occidental (22, 27)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Y\u00E9ti - Manteneige"
+      }
+    ],
+    "53": [
+      {
+        "category": "Blue Mage",
+        "label": "Conodont - L\u0027\u00C9cume des cieux d\u0027Abalathia (26, 33)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Hikagiri - Le Palais aux Mar\u00E9es violettes"
+      }
+    ],
+    "54": [
+      {
+        "category": "Raid",
+        "label": "Faust \u0026 Poup\u00E9e sturm - Alexander - Le Poing du P\u00E8re"
+      },
+      {
+        "category": "Raid",
+        "label": "Poup\u00E9e jagd - Alexander - Le Poignet du P\u00E8re"
+      }
+    ],
+    "55": [
+      {
+        "category": "Dungeon",
+        "label": "Astaroth - Manoir des Haukke (brutal)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Biblioclepte - La Grande biblioth\u00E8que de Gubal (Pendant le boss final, laisser vide une des zones \u00E0 3 emplacements pour faire appara\u00EEtre)"
+      }
+    ],
+    "56": [
+      {
+        "category": "Blue Mage",
+        "label": "Pa\u00EFssa - L\u0027\u00C9cume des cieux d\u0027Abalathia (24, 33)"
+      }
+    ],
+    "57": [
+      {
+        "category": "Trial",
+        "label": "Enkidu - Affrontement sur le grand pont"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Arioch - Les Vestiges de la cit\u00E9 d\u0027Amdapor"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Emoussa - Azys Lla (30, 12)"
+      }
+    ],
+    "58": [
+      {
+        "category": "Trial",
+        "label": "Moggle Mog XII - La Lisi\u00E8re de ronces (brutal)"
+      }
+    ],
+    "59": [
+      {
+        "category": "Raid",
+        "label": "Traquenardeur alexandrin - Alexander - Le Souffle du Cr\u00E9ateur"
+      },
+      {
+        "category": "Hunts",
+        "label": "Slipkinx Joints-d\u0027acier (Rang A) - Arri\u00E8re-pays dravanien"
+      }
+    ],
+    "60": [
+      {
+        "category": "Dungeon",
+        "label": "Apanda - La Grande biblioth\u00E8que de Gubal (brutal)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Epilogi - La Grande Mascarade n\u00B024"
+      }
+    ],
+    "61": [
+      {
+        "category": "Dungeon",
+        "label": "Reine des gu\u00EApes - L\u0027Arboretum Sainte-Mocianne"
+      }
+    ],
+    "62": [
+      {
+        "category": "Blue Mage",
+        "label": "Poroggo - Arri\u00E8re-pays dravanien (12, 35)"
+      }
+    ],
+    "63": [
+      {
+        "category": "Blue Mage",
+        "label": "Anzu - Mer des nuages (21, 6)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Zu - Le Phare de Sirius"
+      }
+    ],
+    "64": [
+      {
+        "category": "Blue Mage",
+        "label": "Dhalmel - L\u0027\u00C9cume des cieux d\u0027Abalathia (16, 30)"
+      },
+      {
+        "category": "Blue Mage",
+        "label": "Jhammel - Les Pics (26, 30)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Dhalmel divin - Nalloncques"
+      }
+    ],
+    "65": [
+      {
+        "category": "Dungeon",
+        "label": "Cavalier blanc - La Vo\u00FBte"
+      }
+    ],
+    "66": [
+      {
+        "category": "Dungeon",
+        "label": "Cavalier noir - La Vo\u00FBte"
+      }
+    ],
+    "67": [
+      {
+        "category": "Dungeon",
+        "label": "Page 64 (\u00C9viter le lien pour d\u00E9clencher le cast) - La Grande biblioth\u00E8que de Gubal"
+      }
+    ],
+    "68": [
+      {
+        "category": "Dungeon",
+        "label": "Arme blind\u00E9e - La Muraille de Baelsar"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Arme blind\u00E9e domienne - Le Ch\u00E2teau de Doma"
+      }
+    ],
+    "69": [
+      {
+        "category": "Raid",
+        "label": "Manipulateur - Alexander - Le Fardeau du P\u00E8re"
+      }
+    ],
+    "70": [
+      {
+        "category": "Dungeon",
+        "label": "Pampa garde - Le Temple enseveli de Qarn (brutal)"
+      }
+    ],
+    "71": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 50 sorts - Totem bleu"
+      }
+    ],
+    "72": [
+      {
+        "category": "Blue Mage",
+        "label": "Terminer 30 niveaux de la Grande Mascarade"
+      }
+    ],
+    "73": [
+      {
+        "category": "Blue Mage",
+        "label": "Wamoura d\u0027Abalathia (soigne les alli\u00E9s) - L\u0027\u00C9cume des cieux d\u0027Abalathia (9, 16)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Wamoura - Les Vestiges de la cit\u00E9 d\u0027Amdapor"
+      }
+    ],
+    "74": [
+      {
+        "category": "Blue Mage",
+        "label": "Wyverne des nuages - L\u0027\u00C9cume des cieux de Dravania (23, 29)"
+      }
+    ],
+    "75": [
+      {
+        "category": "Raid",
+        "label": "Caduc\u00E9e - Le Labyrinthe de Bahamut I"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Glouton putride - Les Vestiges de la cit\u00E9 d\u0027Amdapor"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Nullchu - L\u0027Arboretum Sainte-Mocianne (brutal)"
+      }
+    ],
+    "76": [
+      {
+        "category": "Blue Mage",
+        "label": "Scribe de l\u0027ar\u00E8ne - La Grande Mascarade n\u00B024"
+      },
+      {
+        "category": "Dungeon",
+        "label": "M\u00E9cano-scribe - Grande biblioth\u00E8que de Gubal (brutal)"
+      }
+    ],
+    "77": [
+      {
+        "category": "Dungeon",
+        "label": "Les invocations de Ghrah virtuose - Le Phare de Sirius (brutal)"
+      }
+    ],
+    "78": [
+      {
+        "category": "Trial",
+        "label": "Ravana - Thok Ast Thok"
+      }
+    ],
+    "79": [
+      {
+        "category": "Trial",
+        "label": "Sophia - Unit\u00E9 de contention P1P6"
+      }
+    ],
+    "80": [
+      {
+        "category": "Raid",
+        "label": "Justicier - Alexander - Le Fardeau du Fils"
+      }
+    ],
+    "81": [
+      {
+        "category": "Blue Mage",
+        "label": "Namazu ebisu - Yanxia (28, 6)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Gyorai le Vif (Rang B) - Yanxia"
+      }
+    ],
+    "82": [
+      {
+        "category": "Blue Mage",
+        "label": "Namazu ebisu - Yanxia (28, 6)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Gyorai le Vif (Rang B) - Yanxia"
+      }
+    ],
+    "83": [
+      {
+        "category": "Dungeon",
+        "label": "D\u00F4jun Maru (2\u00E8me boss) - Ch\u00E2teau de Kugane"
+      }
+    ],
+    "84": [
+      {
+        "category": "Dungeon",
+        "label": "Dragon des brumes - L\u0027Escarre (laisser une t\u00EAte en vie)"
+      }
+    ],
+    "85": [
+      {
+        "category": "Trial",
+        "label": "Lakshmi - \u00C9manation"
+      }
+    ],
+    "86": [
+      {
+        "category": "Raid",
+        "label": "Train fant\u00F4me - Sigmastice v1.0"
+      }
+    ],
+    "87": [
+      {
+        "category": "Dungeon",
+        "label": "Tokkapchi - L\u0027Arboretum Sainte-Mocianne (brutal)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Tas de boue (Rang A) - Il Mheg"
+      }
+    ],
+    "88": [
+      {
+        "category": "Blue Mage",
+        "label": "Niveau 70 - Totem bleu"
+      }
+    ],
+    "89": [
+      {
+        "category": "Dungeon",
+        "label": "Genbu - Le Couvercle des enfers"
+      }
+    ],
+    "90": [
+      {
+        "category": "Dungeon",
+        "label": "Ivon le Coeurl - Le Temple du Poing"
+      }
+    ],
+    "91": [
+      {
+        "category": "Blue Mage",
+        "label": "Ma\u00EEtre coeurl - Haute-Noscea (8, 21)"
+      },
+      {
+        "category": "Dungeon",
+        "label": "Coeurl sruti - Le Temple du Poing"
+      }
+    ],
+    "92": [
+      {
+        "category": "Blue Mage",
+        "label": "Kongamato - Les Pics (11, 25)"
+      }
+    ],
+    "93": [
+      {
+        "category": "Raid",
+        "label": "Alte Roite - Deltastice V1.0"
+      }
+    ],
+    "94": [
+      {
+        "category": "Raid",
+        "label": "Om\u00E9ga - Alphastice v3.0"
+      }
+    ],
+    "95": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 100 sorts - Totem bleu"
+      }
+    ],
+    "96": [
+      {
+        "category": "Blue Mage",
+        "label": "Dhruva de sel - Les Lacs (22, 22)"
+      },
+      {
+        "category": "Hunts",
+        "label": "Luminare (Rang A) - Les Lacs"
+      }
+    ],
+    "97": [
+      {
+        "category": "Dungeon",
+        "label": "Kelpie - La Cit\u00E9 engloutie de Skalla"
+      }
+    ],
+    "98": [
+      {
+        "category": "Dungeon",
+        "label": "Sai Taisui - Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "99": [
+      {
+        "category": "Blue Mage",
+        "label": "Chocobo coursier - Avant-pays dravanien (34, 28)"
+      }
+    ],
+    "100": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 100 sorts - Totem bleu"
+      }
+    ],
+    "101": [
+      {
+        "category": "Raid",
+        "label": "Om\u00E9ga - Alphastice v3.0"
+      }
+    ],
+    "102": [
+      {
+        "category": "Dungeon",
+        "label": "Qitian Dasheng - Le Compas de l\u0027Hirondelle"
+      }
+    ],
+    "103": [
+      {
+        "category": "Trial",
+        "label": "Suzaku - Le Nid des Lamentations"
+      }
+    ],
+    "104": [
+      {
+        "category": "Trial",
+        "label": "Tsukuyomi - Castrum Fluminis"
+      }
+    ],
+    "105": [
+      {
+        "category": "Blue Mage",
+        "label": "Hobgobelin - Kholusia (33, 33)"
+      }
+    ],
+    "106": [
+      {
+        "category": "Dungeon",
+        "label": "Grand tatou - Le Puits de Malikah"
+      }
+    ],
+    "107": [
+      {
+        "category": "Blue Mage",
+        "label": "Tatou longue-queue - Amh Araeng (17, 30)"
+      }
+    ],
+    "108": [
+      {
+        "category": "Blue Mage",
+        "label": "Tatou fuyard - Amh Araeng (32, 9)"
+      }
+    ],
+    "109": [
+      {
+        "category": "Blue Mage",
+        "label": "Niveau 80 - Totem bleu"
+      }
+    ],
+    "110": [
+      {
+        "category": "Dungeon",
+        "label": "Berserker spectral - La Travers\u00E9e de Norvrandt"
+      }
+    ],
+    "111": [
+      {
+        "category": "Dungeon",
+        "label": "Tadboue - L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "112": [
+      {
+        "category": "Dungeon",
+        "label": "Ermite du palais - Le Cosmos coruscant"
+      }
+    ],
+    "113": [
+      {
+        "category": "Trial",
+        "label": "Arme Rubis - Les Nu\u00E9es de Brandons"
+      }
+    ],
+    "114": [
+      {
+        "category": "Trial",
+        "label": "Titania - La Valse du Monarque"
+      }
+    ],
+    "115": [
+      {
+        "category": "Raid",
+        "label": "Primo-\u00C9den - L\u0027\u00C9veil d\u0027\u00C9den - R\u00E9surrection"
+      }
+    ],
+    "116": [
+      {
+        "category": "Dungeon",
+        "label": "Obsc\u00E9nit\u00E9 pardonn\u00E9e - Mont Gulg"
+      }
+    ],
+    "117": [
+      {
+        "category": "Blue Mage",
+        "label": "Apprendre 120 sorts - Totem bleu"
+      }
+    ],
+    "118": [
+      {
+        "category": "Trial",
+        "label": "Innocence - La Couronne de l\u0027Immacul\u00E9"
+      }
+    ],
+    "119": [
+      {
+        "category": "Raid",
+        "label": "Promesse d\u0027\u00C9den - La Promesse d\u0027\u00C9den - \u00C9ternit\u00E9"
+      }
+    ],
+    "120": [
+      {
+        "category": "Dungeon",
+        "label": "Aenc Thon l\u0027envo\u00FBtant - Dohn Mheg"
+      }
+    ],
+    "121": [
+      {
+        "category": "Dungeon",
+        "label": "Lugus - Le Cosmos coruscant"
+      }
+    ],
+    "122": [
+      {
+        "category": "Dungeon",
+        "label": "Nixe - L\u0027Atelier abandonn\u00E9 de Matoya"
+      }
+    ],
+    "123": [
+      {
+        "category": "Dungeon",
+        "label": "M\u00E9gatherion - Amaurote"
+      }
+    ],
+    "124": [
+      {
+        "category": "Trial",
+        "label": "Titania - La Valse du Monarque"
+      }
+    ]
+  }
+}

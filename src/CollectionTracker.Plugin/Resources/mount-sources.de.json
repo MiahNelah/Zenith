@@ -1,0 +1,2409 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Quest",
+        "label": "Mein eigener Chocobo (Legion der Unsterblichen)"
+      },
+      {
+        "category": "Quest",
+        "label": "Mein eigener Chocobo (Mahlstrom)"
+      },
+      {
+        "category": "Quest",
+        "label": "Mein eigener Chocobo (Bruderschaft der Morgenviper)"
+      }
+    ],
+    "4": [
+      {
+        "category": "Other",
+        "label": "Sprich auf Level 30 oder h\u00F6her mit dem Fahrenden S\u00E4nger im \u00D6stlichen La Noscea (Final Fantasy XIV 1.0)"
+      }
+    ],
+    "5": [
+      {
+        "category": "Other",
+        "label": "Legacy Kampagne"
+      }
+    ],
+    "6": [
+      {
+        "category": "Quest",
+        "label": "Die ultimative Waffe"
+      }
+    ],
+    "8": [
+      {
+        "category": "Premium",
+        "label": "A Realm Reborn Collector\u0027s Edition"
+      }
+    ],
+    "9": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 6 Errungenschaftszertifikate"
+      }
+    ],
+    "15": [
+      {
+        "category": "Quest",
+        "label": "Ein einzigartiges Pferd"
+      }
+    ],
+    "18": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 6 Errungenschaftszertifikate"
+      }
+    ],
+    "19": [
+      {
+        "category": "Allied Society",
+        "label": "Amalj\u0027aa-H\u00E4ndler - Ring der Asche (S\u00FCdliches Thanalan) - 120.000 Gil (Rang 4)"
+      }
+    ],
+    "20": [
+      {
+        "category": "Allied Society",
+        "label": "Sylphen-H\u00E4ndlerin - Sylphen-Zuflucht (Ostwald) - 120.000 Gil (Rang 4)"
+      }
+    ],
+    "21": [
+      {
+        "category": "Achievement",
+        "label": "Hans Dampf in allen Gassen"
+      }
+    ],
+    "22": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Ifrit"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Garuda"
+      },
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Titan"
+      }
+    ],
+    "25": [
+      {
+        "category": "Premium",
+        "label": "A Realm Reborn Collector\u0027s Edition"
+      }
+    ],
+    "26": [
+      {
+        "category": "Allied Society",
+        "label": "Sahagin-H\u00E4ndler - Novvs Aufzucht (Westliches La Nosces) - 120.000 Gil (Rang 4)"
+      }
+    ],
+    "27": [
+      {
+        "category": "Allied Society",
+        "label": "Kobold-H\u00E4ndler - Abbaugebiet des 789. Ordens (\u00C4u\u00DFeres La Noscea) - 120.000 Gil (Rang 4)"
+      }
+    ],
+    "28": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Ifrit"
+      }
+    ],
+    "29": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Garuda"
+      }
+    ],
+    "30": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Titan"
+      }
+    ],
+    "31": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Leviathan"
+      }
+    ],
+    "32": [
+      {
+        "category": "Achievement",
+        "label": "Aber einer muss ihn machen (Paladin)"
+      }
+    ],
+    "33": [
+      {
+        "category": "Achievement",
+        "label": "Aber einer muss ihn machen (Krieger)"
+      }
+    ],
+    "34": [
+      {
+        "category": "Premium",
+        "label": "Lade einen Freund ein Kampagne"
+      }
+    ],
+    "35": [
+      {
+        "category": "Allied Society",
+        "label": "Ixal-H\u00E4ndler - Ehcatl (Nordwald) - 120.000 Gil (Rang 7)"
+      }
+    ],
+    "36": [
+      {
+        "category": "Achievement",
+        "label": "Triumph des Meeres IV"
+      }
+    ],
+    "37": [
+      {
+        "category": "Achievement",
+        "label": "Triumph des Waldes IV"
+      }
+    ],
+    "38": [
+      {
+        "category": "Achievement",
+        "label": "Triumph der W\u00FCste IV"
+      }
+    ],
+    "40": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Ramuh"
+      }
+    ],
+    "41": [
+      {
+        "category": "Premium",
+        "label": "Zeremonie des Ewigen Bundes (Gold/Platin-Plan)"
+      }
+    ],
+    "42": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "43": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Shiva"
+      }
+    ],
+    "44": [
+      {
+        "category": "Achievement",
+        "label": "Einen besseren Eindruck hinterlassen II"
+      }
+    ],
+    "45": [
+      {
+        "category": "Quest",
+        "label": "Das Gottesurteil"
+      }
+    ],
+    "46": [
+      {
+        "category": "Gold Saucer",
+        "label": "200.000 MGP"
+      }
+    ],
+    "47": [
+      {
+        "category": "Quest",
+        "label": "Eine Legende f\u00FCr eine Legende"
+      }
+    ],
+    "48": [
+      {
+        "category": "Achievement",
+        "label": "Sieg auf ganzer Linie"
+      }
+    ],
+    "49": [
+      {
+        "category": "Gold Saucer",
+        "label": "1.000.000 MGP"
+      }
+    ],
+    "50": [
+      {
+        "category": "Quest",
+        "label": "Fesseln der Reue"
+      }
+    ],
+    "52": [
+      {
+        "category": "Premium",
+        "label": "Fundsachen-Verwalter - 8 Goldene Chocobo-Federn"
+      }
+    ],
+    "53": [
+      {
+        "category": "Allied Society",
+        "label": "Luna Vanu - Ok\u0027 Gundo Nakki (Abalathisches Wolkenmeer) - 200.000 Gil (Rang 7)"
+      }
+    ],
+    "54": [
+      {
+        "category": "Premium",
+        "label": "Heavensward Collector\u0027s Edition"
+      }
+    ],
+    "55": [
+      {
+        "category": "Quest",
+        "label": "Mit den Augen eines Drachen"
+      }
+    ],
+    "56": [
+      {
+        "category": "Achievement",
+        "label": "Aber einer muss ihn machen (Dunkelritter)"
+      }
+    ],
+    "58": [
+      {
+        "category": "Raid",
+        "label": "Alexander - Last des Vaters (episch)"
+      }
+    ],
+    "59": [
+      {
+        "category": "Premium",
+        "label": "Fundsachen-Verwalter - 15 Goldene Chocobo-Federn"
+      }
+    ],
+    "62": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "67": [
+      {
+        "category": "Skybuilders",
+        "label": "4.200 Himmelsstadt-Aufbauscheine"
+      }
+    ],
+    "68": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "69": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "70": [
+      {
+        "category": "Hunts",
+        "label": "Bertana - Frohehalde - 6 Clan-J\u00E4gertageb\u00FCcher"
+      }
+    ],
+    "71": [
+      {
+        "category": "Premium",
+        "label": "Fan Festival 2018-19"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "72": [
+      {
+        "category": "Allied Society",
+        "label": "Kr\u00E4mer - Lost ast Vath (Dravanisches Vorland) - 200.000 Gil (Rang 7)"
+      }
+    ],
+    "73": [
+      {
+        "category": "Voyages",
+        "label": "Andenkenh\u00E4ndler/in - 1 Eisen-Expeditionsandenken (FG Luftschiff Wolkenmeer Sektor 24)"
+      }
+    ],
+    "74": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "75": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Bismarck"
+      }
+    ],
+    "76": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Ravana"
+      }
+    ],
+    "77": [
+      {
+        "category": "Trial",
+        "label": "Heldenlied von Thordans Fall"
+      }
+    ],
+    "78": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Sephirot"
+      }
+    ],
+    "80": [
+      {
+        "category": "Achievement",
+        "label": "Ein gefundenes Fressen IV"
+      }
+    ],
+    "81": [
+      {
+        "category": "Premium",
+        "label": "Werbekampagne im Spiel"
+      }
+    ],
+    "82": [
+      {
+        "category": "Premium",
+        "label": "Werbekampagne im Spiel"
+      }
+    ],
+    "83": [
+      {
+        "category": "Achievement",
+        "label": "Sch\u00FCtzenhilfe VI"
+      }
+    ],
+    "84": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "86": [
+      {
+        "category": "Allied Society",
+        "label": "Mogmul Mogbauch - Bahrr Lehs (Wallende Nebel) - 200.000 Gil (Rang 7)"
+      }
+    ],
+    "87": [
+      {
+        "category": "Event",
+        "label": "Yo-kai Watch Kollaboration erhalte 13 Yo-kai Begleiter"
+      }
+    ],
+    "90": [
+      {
+        "category": "Trial",
+        "label": "Das Lied von Nidhoggs letztem Ruf"
+      }
+    ],
+    "91": [
+      {
+        "category": "Achievement",
+        "label": "Ehre wem Ehre geb\u00FChrt V"
+      }
+    ],
+    "92": [
+      {
+        "category": "Deep Dungeon",
+        "label": "E-Una-Kotor - M\u00FChlenbruch - 10 Gelmorra-Scherben"
+      }
+    ],
+    "93": [
+      {
+        "category": "Premium",
+        "label": "Fundsachen-Verwalter - 8 Goldene Chocobo-Federn"
+      }
+    ],
+    "94": [
+      {
+        "category": "Event",
+        "label": "Yo-kai Watch Kollaboration erhalte 13 Yo-kai Waffen"
+      }
+    ],
+    "95": [
+      {
+        "category": "Achievement",
+        "label": "Fatales Fest"
+      }
+    ],
+    "96": [
+      {
+        "category": "Achievement",
+        "label": "Furiose Front"
+      }
+    ],
+    "97": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "98": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Sophia"
+      }
+    ],
+    "99": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "100": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Palast der Toten - Gefundener Schatz IV"
+      }
+    ],
+    "101": [
+      {
+        "category": "Raid",
+        "label": "Alexander - Seele des Sch\u00F6pfers (episch)"
+      }
+    ],
+    "102": [
+      {
+        "category": "Achievement",
+        "label": "Furioser Fatalismus"
+      }
+    ],
+    "104": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Zurvan"
+      }
+    ],
+    "105": [
+      {
+        "category": "Quest",
+        "label": "Der K\u00F6nig der L\u00FCfte"
+      }
+    ],
+    "106": [
+      {
+        "category": "Event",
+        "label": "Wundereiersuche (2017)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "108": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 3"
+      }
+    ],
+    "109": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 3"
+      }
+    ],
+    "110": [
+      {
+        "category": "Gold Saucer",
+        "label": "750.000 MGP"
+      }
+    ],
+    "111": [
+      {
+        "category": "Premium",
+        "label": "Stormblood Collector\u0027s Edition"
+      }
+    ],
+    "112": [
+      {
+        "category": "Premium",
+        "label": "Reittier-Kampagne: \u0022Der Falke\u0022"
+      },
+      {
+        "category": "Event",
+        "label": "MogMog-Kollektion Event"
+      }
+    ],
+    "113": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 4"
+      }
+    ],
+    "114": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 4"
+      }
+    ],
+    "115": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Lakshmi"
+      }
+    ],
+    "116": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Susano"
+      }
+    ],
+    "121": [
+      {
+        "category": "Dungeon",
+        "label": "Ala Mhigo"
+      }
+    ],
+    "122": [
+      {
+        "category": "Achievement",
+        "label": "Ein Paladin f\u00FCr alle F\u00E4lle III"
+      }
+    ],
+    "123": [
+      {
+        "category": "Achievement",
+        "label": "Ein Krieger f\u00FCr alle F\u00E4lle III"
+      }
+    ],
+    "124": [
+      {
+        "category": "Achievement",
+        "label": "Ein Dunkelritter f\u00FCr alle F\u00E4lle III"
+      }
+    ],
+    "125": [
+      {
+        "category": "Quest",
+        "label": "Der Weg zum Naadam"
+      }
+    ],
+    "126": [
+      {
+        "category": "Raid",
+        "label": "Deltametrie 4.0 (episch)"
+      }
+    ],
+    "127": [
+      {
+        "category": "Achievement",
+        "label": "Legend\u00E4rer J\u00E4ger"
+      }
+    ],
+    "130": [
+      {
+        "category": "FATE",
+        "label": "Eschina - Rhalgrs Wacht - 12 Ixion-Hornfragmente (FATE \u0022H\u00F6llenross\u0022 im Fenn)"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "300 Traumbl\u00E4tter"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe Silberzertifikat"
+      }
+    ],
+    "133": [
+      {
+        "category": "Trial",
+        "label": "Heldenlied von Shinryu"
+      }
+    ],
+    "135": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "136": [
+      {
+        "category": "Allied Society",
+        "label": "Shikitahe - Tamamizu (Rubinsee) - 12 Kojin-Korallen (Rang 8)"
+      }
+    ],
+    "138": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "139": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "140": [
+      {
+        "category": "Crafting",
+        "label": "Alchemist-Rezept"
+      }
+    ],
+    "141": [
+      {
+        "category": "Achievement",
+        "label": "Siegesschwingen III"
+      }
+    ],
+    "142": [
+      {
+        "category": "Gold Saucer",
+        "label": "750.000 MGP"
+      }
+    ],
+    "143": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "144": [
+      {
+        "category": "Trial",
+        "label": "Seelensturm - Byakko"
+      }
+    ],
+    "145": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Alt-Gridania - 6 Errungenschaftszertifikate"
+      }
+    ],
+    "146": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (Abanisches Grenzland) - 18 Ananta-Traumst\u00E4be (Rang 7)"
+      }
+    ],
+    "148": [
+      {
+        "category": "Allied Society",
+        "label": "Madhura - Castellum Velodyna (Abanisches Grenzland) - 18 Ananta-Traumst\u00E4be (Rang 8)"
+      }
+    ],
+    "150": [
+      {
+        "category": "Eureka",
+        "label": "Anemos-Schlie\u00DFkassette"
+      }
+    ],
+    "151": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XV Collaboration"
+      }
+    ],
+    "152": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "153": [
+      {
+        "category": "Event",
+        "label": "Valentiontag (2018)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "154": [
+      {
+        "category": "Gold Saucer",
+        "label": "750.000 MGP"
+      }
+    ],
+    "156": [
+      {
+        "category": "Raid",
+        "label": "Sigmametrie 4.0 (episch)"
+      }
+    ],
+    "158": [
+      {
+        "category": "Trial",
+        "label": "Zenit der G\u00F6tter - Tsukuyomi"
+      }
+    ],
+    "159": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Himmelss\u00E4ule: Platin strahlender Schatzbeutel"
+      }
+    ],
+    "160": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "161": [
+      {
+        "category": "Trial",
+        "label": "Jagd auf Rathalos (schwer)"
+      }
+    ],
+    "162": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 7"
+      }
+    ],
+    "163": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 8"
+      }
+    ],
+    "164": [
+      {
+        "category": "Allied Society",
+        "label": "Gyosho - Dhoro Iloh (Azim-Steppe) - 20 Namazuo-Koban (Rang 8)"
+      }
+    ],
+    "166": [
+      {
+        "category": "Achievement",
+        "label": "Himmlische Mode"
+      }
+    ],
+    "167": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 3 - Level 15"
+      },
+      {
+        "category": "PvP",
+        "label": "5.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "168": [
+      {
+        "category": "Achievement",
+        "label": "An vorderster Front V"
+      }
+    ],
+    "170": [
+      {
+        "category": "Premium",
+        "label": "Shadowbringers Collector\u0027s Edition"
+      }
+    ],
+    "171": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "172": [
+      {
+        "category": "Trial",
+        "label": "Seelensturm - Suzaku"
+      }
+    ],
+    "173": [
+      {
+        "category": "Raid",
+        "label": "Alphametrie 4.0 (episch)"
+      }
+    ],
+    "174": [
+      {
+        "category": "PvP",
+        "label": "20.000 Wolfsmarken"
+      }
+    ],
+    "175": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "176": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 11"
+      }
+    ],
+    "177": [
+      {
+        "category": "Premium",
+        "label": "Werbekampagne im Spiel"
+      },
+      {
+        "category": "Premium",
+        "label": "Twitch Kampagne (2021)"
+      }
+    ],
+    "178": [
+      {
+        "category": "Eureka",
+        "label": "Eureka Pyros: Gl\u00FCckshasen Schatztruhe"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Silberne Schatztruhe"
+      }
+    ],
+    "179": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 12"
+      }
+    ],
+    "180": [
+      {
+        "category": "Gold Saucer",
+        "label": "2.000.000 MGP"
+      }
+    ],
+    "181": [
+      {
+        "category": "Quest",
+        "label": "Am Ende der Einsamkeit"
+      }
+    ],
+    "182": [
+      {
+        "category": "Trial",
+        "label": "Seelensturm - Seiryu"
+      }
+    ],
+    "183": [
+      {
+        "category": "Achievement",
+        "label": "Eine Revolverklinge f\u00FCr alle F\u00E4lle II"
+      }
+    ],
+    "184": [
+      {
+        "category": "Eureka",
+        "label": "Eureka Hydatos: Gl\u00FCckshasen Schatztruhe"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "185": [
+      {
+        "category": "Achievement",
+        "label": "Herrscher der Verborgenen Schlucht"
+      }
+    ],
+    "186": [
+      {
+        "category": "Achievement",
+        "label": "Abr\u00FCstung im Arsenal I"
+      }
+    ],
+    "187": [
+      {
+        "category": "Achievement",
+        "label": "Tausendsassa IV"
+      }
+    ],
+    "188": [
+      {
+        "category": "Raid",
+        "label": "Edens Erwachen - Beerdigung (episch)"
+      }
+    ],
+    "189": [
+      {
+        "category": "Trial",
+        "label": "Letzte L\u00E4uterung - Titania"
+      }
+    ],
+    "190": [
+      {
+        "category": "Achievement",
+        "label": "Norvrandt-Meisterj\u00E4ger"
+      }
+    ],
+    "191": [
+      {
+        "category": "FATE",
+        "label": "Fathard - Eulmore - 12 Formidabel-Zahnr\u00E4der (FATE \u0022Ein formidabler Kampf: Der Gigant\u0022 - Kholusia)"
+      }
+    ],
+    "192": [
+      {
+        "category": "Trial",
+        "label": "Letzte L\u00E4uterung - Innozenz"
+      }
+    ],
+    "193": [
+      {
+        "category": "Crafting",
+        "label": "Zimmerer-Rezept"
+      }
+    ],
+    "194": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "195": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "197": [
+      {
+        "category": "Achievement",
+        "label": "Eine Revolverklinge f\u00FCr alle F\u00E4lle III"
+      }
+    ],
+    "200": [
+      {
+        "category": "Achievement",
+        "label": "Team Blau ist Sieger"
+      }
+    ],
+    "201": [
+      {
+        "category": "Allied Society",
+        "label": "Jul Oul - Lydha Lran (Il Mheg) - 18 Pixie-Glitter (Rang 7)"
+      }
+    ],
+    "202": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 14"
+      }
+    ],
+    "203": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 15"
+      }
+    ],
+    "204": [
+      {
+        "category": "Achievement",
+        "label": "Triumphator von Onsal Hakair V"
+      }
+    ],
+    "205": [
+      {
+        "category": "Trial",
+        "label": "Letzte L\u00E4uterung - Hades"
+      }
+    ],
+    "206": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "207": [
+      {
+        "category": "Hunts",
+        "label": "Xylle (Crystarium) / Ilfroy (Eulmore) - 3.200 Kupo-Troph\u00E4en"
+      }
+    ],
+    "208": [
+      {
+        "category": "Skybuilders",
+        "label": "Gl\u00FCcks-Kupo"
+      }
+    ],
+    "209": [
+      {
+        "category": "Skybuilders",
+        "label": "8.400 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Smaragdgoldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "211": [
+      {
+        "category": "Skybuilders",
+        "label": "8.400 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Goldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "212": [
+      {
+        "category": "Bozja",
+        "label": "Dalriada - Schatzkiste vom letzten Boss"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "213": [
+      {
+        "category": "Bozja",
+        "label": "180 Bozja-Polykristalle"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene Schatztruhe"
+      }
+    ],
+    "214": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "215": [
+      {
+        "category": "Allied Society",
+        "label": "Yuqurl Manl - Hopls Pfropfen (Der Gro\u00DFe Wald Rak\u0027tika) - 18 Qitari-Kastanienkreuzer (Rang 7)"
+      }
+    ],
+    "216": [
+      {
+        "category": "Achievement",
+        "label": "Sch\u00F6pfer der Himmelsstadt"
+      }
+    ],
+    "217": [
+      {
+        "category": "Trial",
+        "label": "Rubinfeuer - Trauma"
+      }
+    ],
+    "218": [
+      {
+        "category": "Achievement",
+        "label": "Hochseefischer II"
+      }
+    ],
+    "219": [
+      {
+        "category": "Raid",
+        "label": "Edens Resonanz - Erstarrung (episch)"
+      }
+    ],
+    "220": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "222": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "223": [
+      {
+        "category": "Allied Society",
+        "label": "Mizutt - Watts-Werkstatt f\u00FCr Hammerprojekte (Seenland) - 18 Zwergenm\u00FCnzen (Rang 7)"
+      }
+    ],
+    "224": [
+      {
+        "category": "Bozja",
+        "label": "Bozja-Schlie\u00DFkassette"
+      }
+    ],
+    "225": [
+      {
+        "category": "Skybuilders",
+        "label": "8.400 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Goldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "226": [
+      {
+        "category": "Trial",
+        "label": "Krieger des Lichts (extrem)"
+      }
+    ],
+    "228": [
+      {
+        "category": "Event",
+        "label": "Yo-kai Watch Kollaboration erhalte 17 Yo-kai Waffen"
+      }
+    ],
+    "229": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 16"
+      }
+    ],
+    "230": [
+      {
+        "category": "Quest",
+        "label": "Gefl\u00FCgelter Begleiter"
+      }
+    ],
+    "231": [
+      {
+        "category": "Wondrous Tails",
+        "label": "2 Khloes Silberzertifikate"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 Traumbl\u00E4tter"
+      }
+    ],
+    "232": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2020)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "233": [
+      {
+        "category": "Premium",
+        "label": "Digitales Fan Fest (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "234": [
+      {
+        "category": "Raid",
+        "label": "Edens Verhei\u00DFung - Ewigkeit (episch)"
+      }
+    ],
+    "235": [
+      {
+        "category": "Achievement",
+        "label": "K\u00F6nigin der epischen Klingen I"
+      }
+    ],
+    "236": [
+      {
+        "category": "Skybuilders",
+        "label": "8.400 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Smaragdgoldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "237": [
+      {
+        "category": "Premium",
+        "label": "Endwalker Collector\u0027s Edition"
+      }
+    ],
+    "238": [
+      {
+        "category": "Trial",
+        "label": "Smaragdsturm - Trauma"
+      }
+    ],
+    "239": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 17"
+      }
+    ],
+    "240": [
+      {
+        "category": "Premium",
+        "label": "Butterfinger Promotion (nur in NA)"
+      },
+      {
+        "category": "Premium",
+        "label": "Lawson Promotion (nur in Japan)"
+      },
+      {
+        "category": "Premium",
+        "label": "Twitch Kampagne (Juli 2024)"
+      }
+    ],
+    "241": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae - Schatzkiste vom letzten Boss"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Silberne Schatztruhe"
+      }
+    ],
+    "242": [
+      {
+        "category": "Skybuilders",
+        "label": "8.400 Himmelsstadt-Aufbauscheine"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Smaragdgoldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "243": [
+      {
+        "category": "Skybuilders",
+        "label": "Geschenk de la F\u00EAte"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "30 F\u00EAte-Coupons"
+      }
+    ],
+    "245": [
+      {
+        "category": "Quest",
+        "label": "Drache aus Feuer und Eisen"
+      }
+    ],
+    "246": [
+      {
+        "category": "Achievement",
+        "label": "Neues aus Bozja"
+      }
+    ],
+    "247": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "248": [
+      {
+        "category": "Wondrous Tails",
+        "label": "2 Khloes Silberzertifikate"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "250 Traumbl\u00E4tter"
+      }
+    ],
+    "249": [
+      {
+        "category": "Trial",
+        "label": "Diamantblitz - Trauma"
+      }
+    ],
+    "250": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "252": [
+      {
+        "category": "Purchase",
+        "label": "Edelina - Mor Dhona - 50.000.000 Gil"
+      }
+    ],
+    "253": [
+      {
+        "category": "Purchase",
+        "label": "Tabeth - Eulmore - 25.000.000 Gil"
+      }
+    ],
+    "254": [
+      {
+        "category": "Quest",
+        "label": "Alle Karten in der Hand"
+      }
+    ],
+    "255": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "256": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "257": [
+      {
+        "category": "Island Sanctuary",
+        "label": "12.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "258": [
+      {
+        "category": "Island Sanctuary",
+        "label": "18.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "259": [
+      {
+        "category": "Island Sanctuary",
+        "label": "18.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "260": [
+      {
+        "category": "Island Sanctuary",
+        "label": "18.000 Blaue Cieldal\u00E4en-Kauris"
+      }
+    ],
+    "261": [
+      {
+        "category": "Trial",
+        "label": "Eschatos - Zodiark"
+      }
+    ],
+    "262": [
+      {
+        "category": "Trial",
+        "label": "Eschatos - Hydaelyn"
+      }
+    ],
+    "263": [
+      {
+        "category": "Quest",
+        "label": "Endschreiter"
+      }
+    ],
+    "264": [
+      {
+        "category": "PvP",
+        "label": "The Feast: Saison 20"
+      }
+    ],
+    "265": [
+      {
+        "category": "Raid",
+        "label": "Asphodelos - Vierter Kreis (episch)"
+      }
+    ],
+    "266": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe Goldzertifikat"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "267": [
+      {
+        "category": "Achievement",
+        "label": "Endzeit-J\u00E4ger"
+      }
+    ],
+    "268": [
+      {
+        "category": "FATE",
+        "label": "Nesvaaz - Radt-at-Han - 12 Chi-Bolzen (FATE \u0022Aus dem Speicher von : Zerst\u00F6rung\u0022 - Ultima Thule)"
+      }
+    ],
+    "269": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "273": [
+      {
+        "category": "FATE",
+        "label": "Edelina - Mor Dhona - 500 Handelszertifikate f\u00FCr zweifarbige Edelsteine"
+      }
+    ],
+    "274": [
+      {
+        "category": "Premium",
+        "label": "Lawson Kollaboration (nur in Japan)"
+      },
+      {
+        "category": "Premium",
+        "label": "Gong Cha Kollaboration"
+      }
+    ],
+    "277": [
+      {
+        "category": "Island Sanctuary",
+        "label": "24.000 Blaue Cieldal\u00E4en-Kauris (Inselstufe 10)"
+      }
+    ],
+    "279": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "280": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 2 - Level 25"
+      },
+      {
+        "category": "PvP",
+        "label": "5.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "281": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Nesvaaz - Radt-at-Han - 3 Pr\u00E4chtige Federn (Gymnasion Agonon oder Euphoratron Gold Schatztruhen)"
+      }
+    ],
+    "282": [
+      {
+        "category": "Island Sanctuary",
+        "label": "50.000 Blaue Cieldal\u00E4en-Kauris (Inselstufe 16)"
+      }
+    ],
+    "283": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja - Tuliyollal - 3.200 Kupo-Troph\u00E4en"
+      }
+    ],
+    "284": [
+      {
+        "category": "Gold Saucer",
+        "label": "300.000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "Des Schicksals grausam R\u00E4nke"
+      }
+    ],
+    "285": [
+      {
+        "category": "Allied Society",
+        "label": "Coiningway - Halle der Heiterkeit (Mare Lamentorum) - 18 M\u00F6hrenmark (Rang 7)"
+      }
+    ],
+    "286": [
+      {
+        "category": "Island Sanctuary",
+        "label": "35.000 Blaue Cieldal\u00E4en-Kauris (Inselstufe 12)"
+      }
+    ],
+    "287": [
+      {
+        "category": "Allied Society",
+        "label": "Ghanta - Svarna (Thavnair) - 18 Arkasodara-Pana (Rang 7)"
+      }
+    ],
+    "288": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe Goldzertifikat"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "290": [
+      {
+        "category": "Quest",
+        "label": "Mandervillsches Mysterium"
+      }
+    ],
+    "291": [
+      {
+        "category": "Hunts",
+        "label": "J\u0027lakshai (Alt-Sharlayan) / Wilmetta (Radz-at-Han) - 3.200 Kupo-Troph\u00E4en"
+      }
+    ],
+    "292": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - G\u00FClden ummantelter Schatzbeutel"
+      }
+    ],
+    "293": [
+      {
+        "category": "Trial",
+        "label": "Eschatos - Ends\u00E4ngerin"
+      }
+    ],
+    "294": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "297": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 4 - Level 25"
+      },
+      {
+        "category": "PvP",
+        "label": "5.000 Kristalltroph\u00E4en"
+      }
+    ],
+    "298": [
+      {
+        "category": "Allied Society",
+        "label": "N-0598 - Plattform A4 (Ultima Thule) - 18 Omnikoins (Rang 7)"
+      }
+    ],
+    "299": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe Goldzertifikat"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "300": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "301": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "302": [
+      {
+        "category": "Event",
+        "label": "Sternenlichtfest (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "303": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Die kuriose Unterstadt von Sil\u0027dih"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 100 Sil\u0027dih-Silberm\u00FCnzen"
+      }
+    ],
+    "304": [
+      {
+        "category": "Achievement",
+        "label": "Auf den Grund gegangen: Die Unterstadt von Sil\u0027dih"
+      }
+    ],
+    "305": [
+      {
+        "category": "Raid",
+        "label": "Abyssos - Achter Kreis (episch)"
+      }
+    ],
+    "306": [
+      {
+        "category": "Trial",
+        "label": "Eschatos - Barbarizia"
+      }
+    ],
+    "308": [
+      {
+        "category": "Achievement",
+        "label": "Enaretische Erscheinung"
+      }
+    ],
+    "310": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "311": [
+      {
+        "category": "Quest",
+        "label": "Bl\u00E4tter der Dankbarkeit"
+      }
+    ],
+    "312": [
+      {
+        "category": "Gold Saucer",
+        "label": "4.000.000 MGP"
+      }
+    ],
+    "313": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Nesvaaz - Radt-at-Han - 3 Brennende H\u00F6rner (Gymnasion Agonon Gold Schatztruhen)"
+      }
+    ],
+    "314": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Nesvaaz - Radt-at-Han - 3 Euphoratrunke (Euphoratron Gold Schatztruhen)"
+      }
+    ],
+    "315": [
+      {
+        "category": "Trial",
+        "label": "Eschatos - Rubicante"
+      }
+    ],
+    "316": [
+      {
+        "category": "Purchase",
+        "label": "Edelina - Mor Dhona - 50.000.000 Gil"
+      }
+    ],
+    "317": [
+      {
+        "category": "Purchase",
+        "label": "Edelina - Mor Dhona - 50.000.000 Gil"
+      }
+    ],
+    "318": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "319": [
+      {
+        "category": "Raid",
+        "label": "Anabaseios - Zw\u00F6lfter Kreis (episch)"
+      }
+    ],
+    "320": [
+      {
+        "category": "Event",
+        "label": "Fest der Wiedergeburt (2023)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "321": [
+      {
+        "category": "Achievement",
+        "label": "Auf den Grund gegangen: Der Rokkon"
+      }
+    ],
+    "322": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Der kuriose Rokkon"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 100 Shishu-M\u00FCnzen"
+      }
+    ],
+    "323": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "324": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe Goldzertifikat"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "325": [
+      {
+        "category": "Trial",
+        "label": "Eschatos - Golbez"
+      }
+    ],
+    "326": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XVI Collaboration"
+      }
+    ],
+    "327": [
+      {
+        "category": "Premium",
+        "label": "Dawntrail Collector\u0027s Edition"
+      }
+    ],
+    "328": [
+      {
+        "category": "Quest",
+        "label": "Auf ewigen Schwingen gen Diesseits"
+      }
+    ],
+    "329": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "330": [
+      {
+        "category": "Event",
+        "label": "410 MGR (Fall Guys Collaboration)"
+      }
+    ],
+    "331": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 6 - Level 25"
+      }
+    ],
+    "332": [
+      {
+        "category": "Trial",
+        "label": "Eschatos - Zeromus"
+      }
+    ],
+    "333": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloe Goldzertifikat"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "334": [
+      {
+        "category": "Achievement",
+        "label": "Auf den Grund gegangen: Aloalo"
+      }
+    ],
+    "335": [
+      {
+        "category": "Island Sanctuary",
+        "label": "100.000 Blaue Cieldal\u00E4en-Kauris (Inselstufe 20)"
+      }
+    ],
+    "336": [
+      {
+        "category": "Event",
+        "label": "Das Prinzessinnenfest \u0026 Wundereiersuche (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "337": [
+      {
+        "category": "Premium",
+        "label": "Twitch Campaign (August 2026)"
+      }
+    ],
+    "338": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Kurioses Aloalo"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 100 Aloalo-Goldm\u00FCnzen"
+      }
+    ],
+    "339": [
+      {
+        "category": "Island Sanctuary",
+        "label": "Paradiesisches Pioniersp\u00E4ckchen"
+      }
+    ],
+    "340": [
+      {
+        "category": "Island Sanctuary",
+        "label": "200 Gem\u00FCsescheine"
+      },
+      {
+        "category": "Island Sanctuary",
+        "label": "Paradiesisches Pioniersp\u00E4ckchen"
+      }
+    ],
+    "342": [
+      {
+        "category": "FATE",
+        "label": "Edelina - Mor Dhona - 500 Goldene Handelszertifikate F\u00FCr Zweifarbige Edelsteine"
+      }
+    ],
+    "343": [
+      {
+        "category": "Purchase",
+        "label": "Neon - L\u00F6sung Neun - 7.500.000 Gil"
+      }
+    ],
+    "344": [
+      {
+        "category": "Quest",
+        "label": "Pfad der Morgensonne"
+      }
+    ],
+    "345": [
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Valigarmanda"
+      }
+    ],
+    "346": [
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Zoraal Ja"
+      }
+    ],
+    "347": [
+      {
+        "category": "Achievement",
+        "label": "Tausendsassa VI"
+      }
+    ],
+    "348": [
+      {
+        "category": "FATE",
+        "label": "Uah\u0027shepya - L\u00F6sung Neun- 12 Ttokrrone-Schuppen (FATE \u0022In den sandigen Schlund\u0022 - Shaaloani)"
+      }
+    ],
+    "349": [
+      {
+        "category": "Raid",
+        "label": "Arkadion - Halb\u00ADschwer\u00ADge\u00ADwicht R4 (episch)"
+      }
+    ],
+    "350": [
+      {
+        "category": "Gathering",
+        "label": "Wunderwaren H\u00E4ndlerin - L\u00F6sung Neun - 100 Tauschmarken \u201ELastentier\u201C (100.000 Orangene Sammlerscheine)"
+      }
+    ],
+    "351": [
+      {
+        "category": "Achievement",
+        "label": "Goldener J\u00E4ger"
+      }
+    ],
+    "352": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Uah\u0027shepya - L\u00F6sung Neun - 3 Zwielichtsjuwelen (Cenote Ja Ja Gural)"
+      }
+    ],
+    "353": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja - Tuliyollal - 3.200 Kupo-Troph\u00E4en"
+      }
+    ],
+    "354": [
+      {
+        "category": "Premium",
+        "label": "Mountain Dew Kollaboration (nur in NA)"
+      }
+    ],
+    "356": [
+      {
+        "category": "Gathering",
+        "label": "Wunderwaren H\u00E4ndler - L\u00F6sung Neun - 100 Tauschmarken \u201ELastentier\u201C (100.000 Orangene Sammlerscheine)"
+      }
+    ],
+    "357": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "358": [
+      {
+        "category": "Allied Society",
+        "label": "Pavli - Poga-Dock (Kozama\u0027uka) - 18 Fl\u00FCgelm\u00FCnzen (Rank 5)"
+      }
+    ],
+    "359": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "360": [
+      {
+        "category": "Chaotic Raid",
+        "label": "99 Nichts-Demimateria"
+      },
+      {
+        "category": "Chaotic Raid",
+        "label": "Die Wolke der Dunkelheit (chaotisch)"
+      }
+    ],
+    "361": [
+      {
+        "category": "Chaotic Raid",
+        "label": "75 Nichtsk\u00F6niginnen-Demimateria"
+      },
+      {
+        "category": "Chaotic Raid",
+        "label": "Die Wolke der Dunkelheit (chaotisch)"
+      }
+    ],
+    "362": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "363": [
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Ewige K\u00F6nigin"
+      }
+    ],
+    "364": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Sinus Ardorum"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mech Piloten Belohnung - Sinus Ardonum"
+      }
+    ],
+    "365": [
+      {
+        "category": "Wondrous Tails",
+        "label": "1 Khloes Goldzertifikat"
+      },
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "367": [
+      {
+        "category": "Achievement",
+        "label": "Befrieder der Bestien"
+      }
+    ],
+    "371": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Goldene Aufzeichnung des Vergangenen - Oizys"
+      }
+    ],
+    "372": [
+      {
+        "category": "Achievement",
+        "label": "Blut geleckt I"
+      }
+    ],
+    "373": [
+      {
+        "category": "Occult Crescent",
+        "label": "99 Blutsteine"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "S\u00FCdliches Kreszentia - Bronzene/Silberne Schatztruhe"
+      }
+    ],
+    "374": [
+      {
+        "category": "Premium",
+        "label": "Twitch Kampagne (Dezember 2024)"
+      }
+    ],
+    "379": [
+      {
+        "category": "Deep Dungeon",
+        "label": "99 Wallfahrt-Steinscherben"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Kleinod des Gesegneten Horts"
+      }
+    ],
+    "381": [
+      {
+        "category": "Allied Society",
+        "label": "18 Mamool Ja-Nanook (Rang 4)"
+      }
+    ],
+    "382": [
+      {
+        "category": "Raid",
+        "label": "Arkadion - Schwergewicht R4 (episch)"
+      }
+    ],
+    "383": [
+      {
+        "category": "Occult Crescent",
+        "label": "5.000 Silberm\u00FCnzen Der Zw\u00F6lf St\u00E4dte"
+      }
+    ],
+    "385": [
+      {
+        "category": "Achievement",
+        "label": "Au\u00DFerordentliche Kraft der unendlichen Weiten"
+      }
+    ],
+    "386": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Phaenna"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mech Piloten Belohnung - Phaenna"
+      }
+    ],
+    "388": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "389": [
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Zelenia"
+      }
+    ],
+    "390": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 8 - Level 25"
+      }
+    ],
+    "393": [
+      {
+        "category": "Allied Society",
+        "label": "18 Yok Huy-Broschen"
+      }
+    ],
+    "394": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 10 - Level 25"
+      }
+    ],
+    "395": [
+      {
+        "category": "Deep Dungeon",
+        "label": "99 Wallfahrt-Steinscherben"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Kleinod des Gesegneten Horts"
+      }
+    ],
+    "396": [
+      {
+        "category": "Event",
+        "label": "Allerschutzheiligen (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "397": [
+      {
+        "category": "Premium",
+        "label": "Online-Store"
+      }
+    ],
+    "398": [
+      {
+        "category": "Quest",
+        "label": "Der Wei\u00DFe Besucher"
+      }
+    ],
+    "399": [
+      {
+        "category": "Trial",
+        "label": "99 W\u00E4chter-Arkveld-Zertifikate"
+      },
+      {
+        "category": "Trial",
+        "label": "Jagd auf W\u00E4chter-Arkveld"
+      },
+      {
+        "category": "Trial",
+        "label": "Jagd auf W\u00E4chter-Arkveld (schwer)"
+      }
+    ],
+    "400": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Tresor Oneiron"
+      }
+    ],
+    "401": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "29.000 Kosmo-Kohle"
+      }
+    ],
+    "402": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "60 Phaenna-Briefe"
+      }
+    ],
+    "403": [
+      {
+        "category": "Achievement",
+        "label": "Strahlende Erscheinung"
+      }
+    ],
+    "407": [
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Das Ewige Dunkel"
+      }
+    ],
+    "408": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgers Pfad - Bronzenes Kleinod"
+      }
+    ],
+    "409": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Smaragdgoldene Aufzeichnung des Vergangenen"
+      }
+    ],
+    "411": [
+      {
+        "category": "Wondrous Tails",
+        "label": "600 Traumbl\u00E4tter"
+      }
+    ],
+    "412": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Des H\u00E4ndlers kuriose Liebesm\u00FCh"
+      },
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Alt-Sharlayan - 100 Corvos-Schriften"
+      }
+    ],
+    "413": [
+      {
+        "category": "Raid",
+        "label": "Arkadion - Superschwergewicht R4 (episch)"
+      }
+    ],
+    "414": [
+      {
+        "category": "Event",
+        "label": "MogMog-Kollektion Event"
+      }
+    ],
+    "415": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kosmo-Gl\u00FCck - Oizys"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mecha-Einsatz Belohnung - Oizys"
+      }
+    ],
+    "416": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "60 Oizys-Briefe"
+      }
+    ],
+    "417": [
+      {
+        "category": "Event",
+        "label": "Der Feuermond-Reigen (2026)"
+      }
+    ],
+    "419": [
+      {
+        "category": "Event",
+        "label": "Das Sternenlicht-Fest (2026)"
+      }
+    ],
+    "420": [
+      {
+        "category": "Quest",
+        "label": "Die Legende vom Gefl\u00FCgelten Geist"
+      }
+    ],
+    "421": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "422": [
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Doomtrain"
+      }
+    ],
+    "425": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20.000 Kosmo-Kohlen"
+      }
+    ],
+    "426": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20.000 Kosmo-Kohlen"
+      }
+    ],
+    "427": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "100 Corvos-Messingm\u00FCnzen"
+      }
+    ],
+    "428": [
+      {
+        "category": "Achievement",
+        "label": "Worqor Champion V"
+      }
+    ],
+    "429": [
+      {
+        "category": "Quest",
+        "label": "Ein goldiges Ende"
+      }
+    ],
+    "430": [
+      {
+        "category": "Gold Saucer",
+        "label": "430 Manderville-Goldmarken"
+      }
+    ],
+    "432": [
+      {
+        "category": "PvP",
+        "label": "PvP Serie 12 - Level 25"
+      }
+    ],
+    "434": [
+      {
+        "category": "Quest",
+        "label": "Bestialische Bande"
+      }
+    ],
+    "435": [
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Pot/Bunny Coffer"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "436": [
+      {
+        "category": "Achievement",
+        "label": "Kornago Merchant - Bentbranch Meadows (Requires Achievement \u0022A Beast in the Hand V\u0022)"
+      }
+    ],
+    "437": [
+      {
+        "category": "Occult Crescent",
+        "label": "500 Talismane der Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "The Forked Tower: Magic"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "The Forked Tower: Magic (Extreme)"
+      }
+    ],
+    "438": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Kann beim Kosmo-Gl\u00FCck auf Auxesia gewonnen werden."
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Mech Pilot Reward - Auxesia"
+      }
+    ],
+    "440": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "60 Auxesia-Briefe"
+      }
+    ],
+    "444": [
+      {
+        "category": "Trial",
+        "label": "Gok Tajaal - Enuo"
+      }
+    ],
+    "445": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20.000 Kosmo-Kohlen"
+      }
+    ],
+    "446": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "20.000 Kosmo-Kohlen"
+      }
+    ]
+  }
+}

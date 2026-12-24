@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze ou argent)"
+      }
+    ],
+    "2": [
+      {
+        "category": "Skybuilders",
+        "label": "900 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze ou argent)"
+      }
+    ],
+    "3": [
+      {
+        "category": "Purchase",
+        "label": "Tokohana - Kugane - 100 000 gils"
+      }
+    ],
+    "4": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sea of Jade (F/P), Sirensong Sea (F), South Indigo Deep (G)"
+      }
+    ],
+    "5": [
+      {
+        "category": "Gold Saucer",
+        "label": "200 000 PGS"
+      }
+    ],
+    "6": [
+      {
+        "category": "Skybuilders",
+        "label": "900 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze)"
+      }
+    ],
+    "7": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze ou argent)"
+      }
+    ],
+    "8": [
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 du Front sud de Bozja"
+      }
+    ],
+    "9": [
+      {
+        "category": "Gold Saucer",
+        "label": "500 000 PGS"
+      }
+    ],
+    "10": [
+      {
+        "category": "Achievement",
+        "label": "Duelliste officiel III"
+      }
+    ],
+    "11": [
+      {
+        "category": "Bozja",
+        "label": "25 cristaux bozjiens"
+      }
+    ],
+    "12": [
+      {
+        "category": "Purchase",
+        "label": "Quincailli\u00E8re - Lydha Lran (Il Mheg) - 100 000 gils"
+      }
+    ],
+    "13": [
+      {
+        "category": "Skybuilders",
+        "label": "1 800 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique arch\u00E9ologique (bronze)"
+      }
+    ],
+    "14": [
+      {
+        "category": "Event",
+        "label": "\u00C9v\u00E8nement Collection Mog Mog"
+      }
+    ],
+    "15": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense d\u0027\u00E9v\u00E8nements communautaires"
+      }
+    ],
+    "16": [
+      {
+        "category": "Event",
+        "label": "F\u00EAte de la Comm\u00E9moration (2021)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "17": [
+      {
+        "category": "FATE",
+        "label": "Edelina - Mor Dhona - 500 bons de livraison de gemmes bicolores"
+      }
+    ],
+    "18": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Ludodrome"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Elpis Gymnasion"
+      }
+    ],
+    "19": [
+      {
+        "category": "Hunts",
+        "label": "J\u0027lakshai (Vieille Sharlayan) / Wilmetta (Radz-at-Han) - 800 insignes de Chasse"
+      }
+    ],
+    "20": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Vieille carte en peau de kumbhira/d\u0027ophiotauros"
+      }
+    ],
+    "23": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Le Ludodrome"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Elpis Gymnasion"
+      }
+    ],
+    "24": [
+      {
+        "category": "Voyages",
+        "label": "Subaquatic Voyages - Sirensong Sea (F/I/N), The Lilac Sea (B), South Indigo Deep (B)"
+      }
+    ],
+    "27": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Les canalisations sildiennes - Donjon \u00E0 embranchements"
+      }
+    ],
+    "28": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6 000 assignats insulaires azur"
+      }
+    ],
+    "30": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6 000 assignats insulaires azur"
+      }
+    ],
+    "31": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "33": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Le mont Rokkon - Donjon \u00E0 embranchements"
+      }
+    ],
+    "34": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6 000 assignats insulaires azur"
+      }
+    ],
+    "35": [
+      {
+        "category": "Quest",
+        "label": "L\u0027appel de l\u0027aventure"
+      }
+    ],
+    "36": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Vieille Sharlayan - 3 reliques de l\u0027\u00EEle d\u0027Aloalo"
+      }
+    ],
+    "37": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "L\u0027\u00EEle d\u0027Aloalo - Donjon \u00E0 embranchements"
+      }
+    ],
+    "38": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6 000 assignats insulaires azur"
+      }
+    ],
+    "39": [
+      {
+        "category": "FATE",
+        "label": "Beryl - Solution Neuf - 500 gemmes bicolores"
+      }
+    ],
+    "40": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "41": [
+      {
+        "category": "PvP",
+        "label": "S\u00E9rie 6 du JcJ - Niveau 5"
+      }
+    ],
+    "43": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2025)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "44": [
+      {
+        "category": "Allied Society",
+        "label": "Pavli - Embarcad\u00E8re de Poga (Kozama\u0027uka) - 10 pluplumes pelupelu (Rang 6)"
+      }
+    ],
+    "45": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 gemmes mystiques de la Force"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre des lapins du bonheur/Pots persistants"
+      }
+    ],
+    "46": [
+      {
+        "category": "Occult Crescent",
+        "label": "30 gemmes mystiques de la Force"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule m\u00E9ridionale - Coffre des lapins du bonheur/Pots persistants"
+      }
+    ],
+    "47": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Sinus Ardorum"
+      }
+    ],
+    "48": [
+      {
+        "category": "Treasure Hunt",
+        "label": "C\u00E9note Ja Ja Gural"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "Le coffre d\u0027Oneiron"
+      }
+    ],
+    "49": [
+      {
+        "category": "Trial",
+        "label": "Forgeron itin\u00E9rant - Tuliyollal - 3 \u00E9cailles Gardien"
+      }
+    ],
+    "50": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade I et III"
+      }
+    ],
+    "51": [
+      {
+        "category": "Deep Dungeon",
+        "label": "30 gemmes des p\u00E8lerins"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor lumineux"
+      }
+    ],
+    "52": [
+      {
+        "category": "Event",
+        "label": "Le festival du Gold Saucer (2026)"
+      }
+    ],
+    "53": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Contes du Camelot - Donjon \u00E0 embranchements"
+      }
+    ],
+    "54": [
+      {
+        "category": "Other",
+        "label": "Concours d\u0027art et de vid\u00E9o du Fan Festival 2026"
+      }
+    ],
+    "55": [
+      {
+        "category": "Gold Saucer",
+        "label": "430 devises du Gold Saucer"
+      }
+    ],
+    "56": [
+      {
+        "category": "Beastmaster",
+        "label": "100 noyaux d\u0027essence bestiale de basse qualit\u00E9"
+      }
+    ],
+    "57": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Relique des pionniers (argent) - Auxesia"
+      }
+    ],
+    "58": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 talismans de la Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre des lapins du bonheur/Pots persistants"
+      }
+    ]
+  }
+}

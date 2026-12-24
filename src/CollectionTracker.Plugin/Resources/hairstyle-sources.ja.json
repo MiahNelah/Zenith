@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "sets": {
+    "66": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      },
+      {
+        "category": "Bozja",
+        "label": "Resistance supplier - Zadnor - 5 Bozjan Gold Coins and 30 Bozjan Platinum Coins"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Silver Coffer"
+      }
+    ],
+    "67": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "72": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silver/Gold Ancient Record - Oizys"
+      }
+    ],
+    "79": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silver/Gold Ancient Record - Oizys"
+      }
+    ],
+    "227": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "228": [
+      {
+        "category": "Premium",
+        "label": "Ceremony of Eternal Bonding"
+      }
+    ],
+    "230": [
+      {
+        "category": "Gold Saucer",
+        "label": "50,000 MGP"
+      },
+      {
+        "category": "Quest",
+        "label": "\u697D\u6B32\u306E\u50E7\u9662 \u30AA\u30FC\u30DC\u30F3\u30CC"
+      }
+    ],
+    "231": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XV Collaboration"
+      }
+    ],
+    "239": [
+      {
+        "category": "Event",
+        "label": "All Saints\u0027 Wake (Jan 2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "243": [
+      {
+        "category": "Gold Saucer",
+        "label": "8,000 MGP"
+      }
+    ],
+    "267": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Heaven-on-High - Silver Sack"
+      }
+    ],
+    "268": [
+      {
+        "category": "PvP",
+        "label": "18,000 Wolf Marks"
+      }
+    ],
+    "280": [
+      {
+        "category": "Skybuilders",
+        "label": "Enie - The Firmament - 1,800 Skybuilders\u0027 Scrips"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "F\u00EAte Present"
+      },
+      {
+        "category": "Cosmic Exploration",
+        "label": "Silver/Gold Ancient Record - Auxesia"
+      }
+    ],
+    "281": [
+      {
+        "category": "Bozja",
+        "label": "150 Bozjan Clusters"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze/Silver Coffer"
+      }
+    ],
+    "286": [
+      {
+        "category": "Gold Saucer",
+        "label": "14 MGP"
+      }
+    ],
+    "287": [
+      {
+        "category": "Gold Saucer",
+        "label": "9,600 MGP"
+      }
+    ],
+    "290": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "302": [
+      {
+        "category": "Deep Dungeon",
+        "label": "The Palace of the Dead - Bronze/Iron/Silver Sack"
+      }
+    ],
+    "303": [
+      {
+        "category": "Event",
+        "label": "Final Fantasy XIII Collaboration"
+      },
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "321": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "322": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "337": [
+      {
+        "category": "Gold Saucer",
+        "label": "5,000 MGP"
+      }
+    ],
+    "338": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "397": [
+      {
+        "category": "Eureka",
+        "label": "Happy Bunny Lockbox - Eureka Pyros"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Bronze Coffer"
+      }
+    ],
+    "398": [
+      {
+        "category": "PvP",
+        "label": "18,000 Wolf Marks"
+      }
+    ],
+    "399": [
+      {
+        "category": "Other",
+        "label": "Community Events Reward"
+      }
+    ],
+    "413": [
+      {
+        "category": "Gold Saucer",
+        "label": "30,000 MGP"
+      }
+    ],
+    "419": [
+      {
+        "category": "Bozja",
+        "label": "Zadnor Lockbox"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Silver Coffer"
+      }
+    ],
+    "420": [
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u30CE\u7832\u53F0\uFF1A\u300C\u5854\u300D"
+      }
+    ],
+    "421": [
+      {
+        "category": "Raid",
+        "label": "\u5E0C\u671B\u30CE\u7832\u53F0\uFF1A\u300C\u5854\u300D"
+      }
+    ],
+    "435": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "441": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "442": [
+      {
+        "category": "Island Sanctuary",
+        "label": "6,000 Seafarer\u0027s Cowries"
+      }
+    ],
+    "447": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "448": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eureka Orthos - Bronze Sack"
+      }
+    ],
+    "460": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 6 Rokkon Potsherds"
+      }
+    ],
+    "476": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 6 Aloalo Potsherds"
+      }
+    ],
+    "483": [
+      {
+        "category": "Treasure Hunt",
+        "label": "Timeworn Br\u0027aaxskin/Gargantuaskin Map"
+      }
+    ],
+    "485": [
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30BB\u30CE\u30FC\u30C6\u30FB\u30B8\u30E3\u30B8\u30E3\u30B0\u30E9\u30EB"
+      },
+      {
+        "category": "Treasure Hunt",
+        "label": "\u5B9D\u7269\u5EAB \u30DC\u30EB\u30C8\u30FB\u30AA\u30CD\u30A4\u30ED\u30F3"
+      }
+    ],
+    "486": [
+      {
+        "category": "Chaotic Raid",
+        "label": "Uah\u0027shepya - Solution Nine - 49 Clouddark Demimateria II"
+      },
+      {
+        "category": "Chaotic Raid",
+        "label": "\u6EC5\u6697\u95C7\u306E\u96F2\u6FC0\u95D8\u6226"
+      }
+    ],
+    "487": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "488": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "489": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "538": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "539": [
+      {
+        "category": "Occult Crescent",
+        "label": "Expedition Antiquarian - South Horn - 30 Chunks of Sanguinite"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "South Horn - Silver Coffer"
+      }
+    ],
+    "550": [
+      {
+        "category": "Deep Dungeon",
+        "label": "99 Phials of Luminous Oil"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilgrim\u0027s Traverse - Silver/Gold/Platinum Sack"
+      }
+    ],
+    "551": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "552": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "573": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "574": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "575": [
+      {
+        "category": "Premium",
+        "label": "Online Store"
+      }
+    ],
+    "576": [
+      {
+        "category": "V\u0026C Dungeon",
+        "label": "Trisassant - Old Sharlayan - 20 Pieces of Corvosi Brass"
+      }
+    ],
+    "637": [
+      {
+        "category": "Beastmaster",
+        "label": "500 \u4F4E\u7D14\u5EA6\u30D3\u30FC\u30B9\u30C8\u30B3\u30A2"
+      },
+      {
+        "category": "Beastmaster",
+        "label": "Crucible of the Unbroken - Apex/Legendary"
+      }
+    ],
+    "638": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 \u9B54\u306E\u8B77\u7B26"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "North Horn - Bronze/Silver Coffer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,871 @@
+{
+  "version": 1,
+  "sets": {
+    "1": [
+      {
+        "category": "Other",
+        "label": "Pr\u00EAter all\u00E9geance au Maelstrom"
+      }
+    ],
+    "2": [
+      {
+        "category": "Purchase",
+        "label": "4 000 sceaux de compagnie lims\u00E9ens"
+      }
+    ],
+    "3": [
+      {
+        "category": "Purchase",
+        "label": "6 000 sceaux de compagnie lims\u00E9ens"
+      }
+    ],
+    "4": [
+      {
+        "category": "Purchase",
+        "label": "8 000 sceaux de compagnie lims\u00E9ens"
+      }
+    ],
+    "5": [
+      {
+        "category": "Other",
+        "label": "Pr\u00EAter all\u00E9geance \u00E0 l\u0027Ordre des Deux Vip\u00E8res"
+      }
+    ],
+    "6": [
+      {
+        "category": "Purchase",
+        "label": "4 000 sceaux de compagnie gridaniens"
+      }
+    ],
+    "7": [
+      {
+        "category": "Purchase",
+        "label": "6 000 sceaux de compagnie gridaniens"
+      }
+    ],
+    "8": [
+      {
+        "category": "Purchase",
+        "label": "8 000 sceaux de compagnie gridaniens"
+      }
+    ],
+    "9": [
+      {
+        "category": "Other",
+        "label": "Pr\u00EAter all\u00E9geance aux Immortels"
+      }
+    ],
+    "10": [
+      {
+        "category": "Purchase",
+        "label": "4 000 sceaux de compagnie uldiens"
+      }
+    ],
+    "11": [
+      {
+        "category": "Purchase",
+        "label": "6 000 sceaux de compagnie uldiens"
+      }
+    ],
+    "12": [
+      {
+        "category": "Purchase",
+        "label": "8 000 sceaux de compagnie uldiens"
+      }
+    ],
+    "13": [
+      {
+        "category": "Other",
+        "label": "Aptitude de chocobo - Choco-frappe"
+      }
+    ],
+    "14": [
+      {
+        "category": "Other",
+        "label": "Aptitude de chocobo - Choco-explosion"
+      }
+    ],
+    "15": [
+      {
+        "category": "Other",
+        "label": "Aptitude de chocobo - Choco-m\u00E9dica"
+      }
+    ],
+    "16": [
+      {
+        "category": "FATE",
+        "label": "Aelina - Mor Dhona - 5 Mantes d\u0027Odin (AL\u00C9A \u0022D\u00E9fi : le Chevalier des ombres\u0022)"
+      }
+    ],
+    "17": [
+      {
+        "category": "Premium",
+        "label": "\u00C9dition collector de A Realm Reborn"
+      }
+    ],
+    "18": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 3 jetons de hauts faits"
+      }
+    ],
+    "19": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 3 jetons de hauts faits"
+      }
+    ],
+    "20": [
+      {
+        "category": "Achievement",
+        "label": "Laisser une bonne impression IV"
+      }
+    ],
+    "21": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2013)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "22": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Briseur de mar\u00E9es (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "23": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 3 jetons de hauts faits"
+      }
+    ],
+    "24": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "25": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un tanneur - L\u0027Arbre du jugement (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "26": [
+      {
+        "category": "Achievement",
+        "label": "Meilleur ami des chocobos"
+      }
+    ],
+    "27": [
+      {
+        "category": "Event",
+        "label": "La Veill\u00E9e des saints (2014)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "28": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un tanneur - L\u0027Amphith\u00E9\u00E2tre d\u0027Akh Afah (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "29": [
+      {
+        "category": "Gold Saucer",
+        "label": "20 000 PGS"
+      }
+    ],
+    "30": [
+      {
+        "category": "Event",
+        "label": "La Valention (2015)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "31": [
+      {
+        "category": "FATE",
+        "label": "AL\u00C9A \u0022D\u00E9fi : duel amical contre Vedrfolnir\u0022 - L\u0027\u00C9cume des cieux de Dravania"
+      }
+    ],
+    "32": [
+      {
+        "category": "Hunts",
+        "label": "Ardolain - Le Chevalier oubli\u00E9 (Ishgard) - 350 insignes Centurio"
+      }
+    ],
+    "34": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - L\u0027Immensit\u00E9 bleue (brutal)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "35": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Thok ast Thok (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "36": [
+      {
+        "category": "Other",
+        "label": "R\u00E9compense d\u0027\u00E9v\u00E8nements communautaires"
+      }
+    ],
+    "37": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un couturier"
+      }
+    ],
+    "38": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un tanneur"
+      }
+    ],
+    "39": [
+      {
+        "category": "Achievement",
+        "label": "Jonathas - Vieille Gridania - 3 jetons de hauts faits"
+      }
+    ],
+    "40": [
+      {
+        "category": "Trial",
+        "label": "Bertana - Idyll\u00E9e - 15 fragments de casque de l\u0027Azur"
+      }
+    ],
+    "41": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un tanneur - Unit\u00E9 de contention S1P7 (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "42": [
+      {
+        "category": "Event",
+        "label": "La chasse aux Pr\u0153ufs (2016)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "43": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "44": [
+      {
+        "category": "Achievement",
+        "label": "Challengeur \u00E0 plumes I"
+      }
+    ],
+    "45": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un tanneur - L\u0027ire de Nidhogg"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "46": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "47": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un orf\u00E8vre - Unit\u00E9 de contention P1P6 (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "48": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Le Palais des morts - Tr\u00E9sor myst\u00E9rieux de grade III ou IV"
+      }
+    ],
+    "49": [
+      {
+        "category": "Gold Saucer",
+        "label": "150 000 PGS"
+      }
+    ],
+    "50": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "51": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "52": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Unit\u00E9 de contention Z1P9 (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "53": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - La Crique aux tributs (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "54": [
+      {
+        "category": "FATE",
+        "label": "AL\u00C9A \u0022D\u00E9fi : l\u0027affreux Humbaba\u0022 - Les Pics"
+      }
+    ],
+    "55": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un orf\u00E8vre - \u00C9manation (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Pilier des cieux - Tr\u00E9sor \u00E9nigmatique de grade I"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "56": [
+      {
+        "category": "Hunts",
+        "label": "Eschina - L\u0027\u00C9tendue de Rhalgr - 4 journaux de membre \u00E9minent du clan"
+      }
+    ],
+    "57": [
+      {
+        "category": "Premium",
+        "label": "Boutique (uniquement en Chine)"
+      }
+    ],
+    "58": [
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "59": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le domaine de Shinryu"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 du Front sud de Bozja / Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "60": [
+      {
+        "category": "FATE",
+        "label": "Eschina - L\u0027\u00C9tendue de Rhalgr - 6 cornes d\u0027Ixion (AL\u00C9A \u0022D\u00E9fi : l\u0027\u00E9talon survolt\u00E9\u0022 - Les Lacs)"
+      }
+    ],
+    "61": [
+      {
+        "category": "Eureka",
+        "label": "Coffre verrouill\u00E9 d\u0027Anemos"
+      }
+    ],
+    "62": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un orf\u00E8vre - La Clairi\u00E8re de Jade (extr\u00EAme)"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 du Front sud de Bozja / Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "63": [
+      {
+        "category": "Gathering",
+        "label": "Comptable des assignats - 800 assignats mauves de r\u00E9colteur"
+      }
+    ],
+    "64": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un couturier - Castrum Fluminis (extr\u00EAme)"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 du Front sud de Bozja / Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "65": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Nid des Lamentations (extr\u00EAme)"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 du Front sud de Bozja / Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "66": [
+      {
+        "category": "Eureka",
+        "label": "Coffre roussi - Eureka Pyros"
+      }
+    ],
+    "67": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - L\u0027\u00CElot des Amertumes (extr\u00EAme)"
+      },
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 du Front sud de Bozja / Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "68": [
+      {
+        "category": "Trial",
+        "label": "Le Pont Ohashi"
+      }
+    ],
+    "69": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - La Valse du Monarque (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "70": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - La Couronne de l\u0027Immacul\u00E9 (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "71": [
+      {
+        "category": "FATE",
+        "label": "Pedronille - Eulmore - 350 Gemmes bicolores"
+      }
+    ],
+    "72": [
+      {
+        "category": "FATE",
+        "label": "Siulmet - Fort Jobb (Grand-Lac) - 350 gemmes bicolores (Rang 3)"
+      }
+    ],
+    "73": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le R\u00E2le de l\u0027Agonie (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "74": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2019)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "75": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Les Nu\u00E9es de Brandons (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "76": [
+      {
+        "category": "Skybuilders",
+        "label": "1 200 assignats d\u0027Azur\u00E9e"
+      },
+      {
+        "category": "Skybuilders",
+        "label": "Bo\u00EEte \u00E0 cadeaux de feste"
+      }
+    ],
+    "77": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Tr\u00F4ne du Sacrifice (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "78": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Castrum Marinum (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "79": [
+      {
+        "category": "Bozja",
+        "label": "Delubrum Reginae"
+      }
+    ],
+    "80": [
+      {
+        "category": "Bozja",
+        "label": "Coffre verrouill\u00E9 des Hauts plateaux de Zadnor"
+      }
+    ],
+    "81": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Tillac des Cirrus (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "82": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Crat\u00E8re des Martyrs (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      }
+    ],
+    "83": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un couturier - Le Cristal-m\u00E8re (extr\u00EAme)"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade I"
+      },
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade III"
+      }
+    ],
+    "84": [
+      {
+        "category": "Event",
+        "label": "La Valention (2022)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "85": [
+      {
+        "category": "FATE",
+        "label": "Nesvaaz - Radz-at-Han - 3 orbes sacr\u00E9s de Daivadipa (AL\u00C9A \u0022Le culte des Mrga: le faux dieu\u0022 - Thavnair)"
+      }
+    ],
+    "86": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le R\u00E9pons final (extr\u00EAme)"
+      }
+    ],
+    "87": [
+      {
+        "category": "PvP",
+        "label": "1 000 cristaux-troph\u00E9es"
+      }
+    ],
+    "88": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un tanneur - La Toison des temp\u00EAtes (extr\u00EAme)"
+      }
+    ],
+    "89": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4 000 assignats insulaires azur"
+      }
+    ],
+    "90": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un couturier - Le Mont du Supplice (extr\u00EAme)"
+      }
+    ],
+    "91": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Eur\u00EAka Orthos - Tr\u00E9sor \u00E9trange de grade III"
+      }
+    ],
+    "92": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - La Chaire de l\u0027Exil\u00E9e (extr\u00EAme)"
+      }
+    ],
+    "93": [
+      {
+        "category": "Island Sanctuary",
+        "label": "4 000 assignats insulaires azur"
+      }
+    ],
+    "94": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - La Fracture abyssale (extr\u00EAme)"
+      }
+    ],
+    "95": [
+      {
+        "category": "Quest",
+        "label": "Longue vie \u00E0 la Tarufacture\u00A0!"
+      }
+    ],
+    "96": [
+      {
+        "category": "FATE",
+        "label": "Mitepe - Hhusatahwi (Shaaloani) - 450 gemmes bicolores (Rang 4)"
+      }
+    ],
+    "97": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un orf\u00E8vre - Worqor Lar Dor (extr\u00EAme)"
+      }
+    ],
+    "98": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Pinacle de l\u0027\u00C9ternit\u00E9 (extr\u00EAme)"
+      }
+    ],
+    "99": [
+      {
+        "category": "Hunts",
+        "label": "Ryubool Ja - Tuliyollal - 640 insignes de chasse"
+      }
+    ],
+    "100": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Interphos (extr\u00EAme)"
+      }
+    ],
+    "101": [
+      {
+        "category": "Event",
+        "label": "La f\u00EAte des \u00E9toiles (2024)"
+      },
+      {
+        "category": "Premium",
+        "label": "Boutique en ligne"
+      }
+    ],
+    "102": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Sanctuaire du Serment (extr\u00EAme)"
+      }
+    ],
+    "103": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - La N\u00E9cropole intemporelle (extr\u00EAme)"
+      }
+    ],
+    "104": [
+      {
+        "category": "Deep Dungeon",
+        "label": "Sanctuaire des p\u00E8lerins - Tr\u00E9sor insoup\u00E7onn\u00E9 de grade II et III"
+      }
+    ],
+    "105": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - Le Convoi mal\u00E9fique (extr\u00EAme)"
+      }
+    ],
+    "106": [
+      {
+        "category": "Cosmic Exploration",
+        "label": "Roue de la fortune cosmique - Oizys"
+      }
+    ],
+    "107": [
+      {
+        "category": "Crafting",
+        "label": "Fabriqu\u00E9 par un armurier - L\u0027Anticr\u00E9ation (extr\u00EAme)"
+      }
+    ],
+    "108": [
+      {
+        "category": "Occult Crescent",
+        "label": "40 talismans de la Magie"
+      },
+      {
+        "category": "Occult Crescent",
+        "label": "L\u0027\u00EEle de Lunule septentrionale - Coffre en argent"
+      }
+    ]
+  }
+}

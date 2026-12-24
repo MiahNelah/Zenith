@@ -1,0 +1,192 @@
+FestivalId,Name,Start,End
+0,Starlight Celebration (2010),2010-12-15,2010-12-31
+0,Heavensturn (2011),2010-12-31,2011-01-17
+0,Valentione's Day (2011),2011-02-01,2011-02-15
+0,Little Ladies' Day (2011),2011-02-17,2011-03-03
+0,Hatching-tide (2011),2011-04-15,2011-05-09
+0,Firefall Faire (2011),2011-08-11,2011-08-29
+0,Hunter's Moon (2011),2011-09-06,2011-09-20
+0,Foundation Day (2011),2011-09-22,2011-10-17
+0,All Saints' Wake (2011),2011-10-18,2011-11-01
+0,Starlight Celebration (2011),2011-12-16,2011-12-31
+0,Heavensturn (2012),2011-12-31,2012-01-16
+0,Valentione's Day (2012),2012-02-02,2012-02-15
+0,Little Ladies' Day (2012),2012-03-13,2012-03-26
+0,Hatching-tide (2012),2012-03-28,2012-04-10
+0,Moonfire Faire (2012),2012-07-30,2012-08-13
+0,Foundation Day (2012),2012-09-12,2012-11-11
+0,Moonfire Faire (2013),2013-09-09,2013-10-18
+2,All Saints' Wake (2013),2013-10-18,2013-11-01
+3,Lightning Strikes (2013),2013-11-14,2013-12-09
+0,Starlight Celebration (2013),2013-12-18,2013-12-31
+5,Heavensturn (2014),2013-12-31,2014-01-14
+7,Breaking Brick Mountains (2014),2014-01-21,2014-02-03
+6,Burgeoning Dread (2014),2014-01-21,2014-02-03
+8,Valentione's Day (2014),2014-02-04,2014-02-17
+9,Little Ladies' Day (2014),2014-02-28,2014-03-13
+10,Hatching-tide (2014),2014-04-09,2014-04-22
+11,Moonfire Faire (2014),2014-08-14,2014-09-08
+6,That Old Black Magic (2014),2014-08-19,2014-08-28
+11,The Rising (2014),2014-08-27,2014-09-08
+3,Lightning Strikes (2014),2014-09-01,2014-09-10
+7,Breaking Brick Mountains (2014),2014-09-14,2014-09-23
+14,All Saints' Wake (2014),2014-10-20,2014-11-03
+15,Starlight Celebration (2014),2014-12-18,2014-12-31
+16,Heavensturn (2015),2014-12-31,2015-01-14
+19,Valentione's Day (2015),2015-02-03,2015-02-16
+20,Little Ladies' Day (2015),2015-03-03,2015-03-16
+21,Hatching-tide (2015),2015-04-02,2015-04-15
+22,Moonfire Faire (2015),2015-08-11,2015-09-07
+22,The Rising (2015),2015-08-27,2015-09-07
+28,All Saints' Wake (2015),2015-10-22,2015-11-04
+30,The Maiden's Rhapsody (2015),2015-11-11,2015-12-31
+31,Starlight Celebration (2015),2015-12-18,2015-12-31
+32,Heavensturn (2016),2015-12-31,2016-01-14
+33,Valentione's Day (2016),2016-02-02,2016-02-15
+34,Little Ladies' Day (2016),2016-02-26,2016-03-10
+35,Hatching-tide (2016),2016-03-15,2016-03-28
+36,The Make It Rain Campaign (2016),2016-05-27,2016-06-10
+39,"Yo-kai Watch: Gather One, Gather All! (2016)",2016-07-26,2016-10-03
+37,Moonfire Faire (2016),2016-08-05,2016-08-26
+38,The Rising (2016),2016-08-27,2016-09-12
+42,All Saints' Wake (2016),2016-10-19,2016-11-01
+43,Starlight Celebration (2016),2016-12-15,2016-12-31
+44,Heavensturn (2017),2016-12-31,2017-01-16
+0,GARO (2017),2017-01-16,2019-10-29
+45,Valentione's Day (2017),2017-02-02,2017-02-15
+46,Little Ladies' Day (2017),2017-03-01,2017-03-14
+47,Hatching-tide (2017),2017-04-04,2017-04-17
+48,The Make It Rain Campaign (2017),2017-05-29,2017-06-12
+53,Moonfire Faire (2017),2017-08-08,2017-08-26
+54,The Rising (2017),2017-08-26,2017-09-14
+39,"Yo-kai Watch: Gather One, Gather All! (2017)",2017-09-03,2017-11-01
+58,All Saints' Wake (2017),2017-10-19,2017-11-01
+30,The Maiden's Rhapsody (2017),2017-11-10,2017-11-29
+7,Breaking Brick Mountains (2017),2017-11-30,2017-12-14
+59,Starlight Celebration (2017),2017-12-15,2017-12-31
+49,Heavensturn (2018),2017-12-31,2018-01-15
+64,Valentione's Day (2018),2018-02-02,2018-02-15
+65,Little Ladies' Day (2018),2018-03-01,2018-03-14
+66,Hatching-tide (2018),2018-03-20,2018-04-02
+70,The Make It Rain Campaign (2018),2018-06-06,2018-06-24
+0,The Hunt for Rathalos (2018),2018-08-07,
+71,Moonfire Faire (2018),2018-08-13,2018-08-26
+72,The Rising (2018),2018-08-26,2018-09-17
+76,All Saints' Wake (2018),2018-10-18,2018-11-01
+77,Starlight Celebration (2018),2018-12-17,2018-12-31
+60,Heavensturn (2019),2018-12-31,2019-01-15
+82,Valentione's Day (2019),2019-01-31,2019-02-19
+83,Little Ladies' Day (2019),2019-02-28,2019-03-13
+85,Hatching-tide (2019),2019-04-09,2019-04-22
+84,A Nocturne for Heroes (2019),2019-04-16,2019-05-27
+0,Moogle Treasure Trove: The Hunt for Philosophy (2019),2019-05-20,2019-06-28
+86,The Make It Rain Campaign (2019),2019-06-06,2019-06-24
+89,Moonfire Faire (2019),2019-08-07,2019-08-26
+90,The Rising (2019),2019-08-26,2019-09-17
+0,Moogle Treasure Trove: The Hunt for Mythology (2019),2019-09-20,2019-10-28
+91,All Saints' Wake (2019),2019-10-17,2019-11-01
+95,Starlight Celebration (2019),2019-12-18,2019-12-31
+78,Heavensturn (2020),2019-12-31,2020-01-14
+0,Moogle Treasure Trove: The Hunt for Soldiery (2020),2020-01-20,2020-02-18
+100,Valentione's Day (2020),2020-01-29,2020-02-17
+103,Little Ladies' Day (2020),2020-03-02,2020-03-16
+104,Hatching-tide (2020),2020-03-30,2020-04-13
+0,Moogle Treasure Trove: The Hunt for Law (2020),2020-05-18,2020-08-11
+30,The Maiden's Rhapsody (2020),2020-05-28,2020-06-22
+7,Breaking Brick Mountains (2020),2020-07-02,2020-07-27
+106,Moonfire Faire (2020),2020-08-12,2020-08-26
+39,"Yo-kai Watch: Gather One, Gather All! (2020)",2020-08-19,2020-12-08
+107,The Rising (2020),2020-08-27,2020-09-14
+105,The Make It Rain Campaign (2020),2020-10-21,2020-11-20
+108,Starlight Celebration (2020),2020-12-14,2020-12-31
+96,Heavensturn (2021),2020-12-31,2021-01-18
+113,Valentione's and Little Ladies' Day (2021),2021-02-10,2021-03-08
+0,Moogle Treasure Trove: The Hunt for Esoterics (2021),2021-03-15,2021-04-13
+114,Hatching-tide (2021),2021-04-14,2021-04-28
+0,Moogle Treasure Festival 2021 - The Hunt for Pageantry (2021),2021-05-14,2021-06-14
+115,The Make It Rain Campaign (2021),2021-07-19,2021-08-11
+116,Moonfire Faire (2021),2021-08-13,2021-08-26
+117,The Rising (2021),2021-08-27,2021-09-09
+84,A Nocturne for Heroes (2021),2021-09-13,2021-10-18
+7,Breaking Brick Mountains (2021),2021-10-19,2021-11-11
+0,Moogle Treasure Trove: The Hunt for Lore (2021),2021-10-19,2021-12-02
+121,Starlight Celebration (2021),2021-12-16,2021-12-31
+109,Heavensturn (2022),2022-01-05,2022-01-19
+118,All Saints' Wake (2021),2022-01-20,2022-02-02
+122,Valentione's Day (2022),2022-02-08,2022-02-21
+123,Little Ladies' Day (2022),2022-03-14,2022-03-31
+0,Moogle Treasure Trove: The Hunt for Scripture (2022),2022-03-14,2022-04-12
+0,GARO (2022),2022-04-11,
+124,Hatching-tide (2022),2022-04-13,2022-04-27
+30,The Maiden's Rhapsody (2022),2022-04-28,2022-05-18
+125,The Make It Rain Campaign (2022),2022-06-03,2022-06-20
+0,Moogle Treasure Trove: The Hunt for Verity (2022),2022-07-25,2022-08-23
+126,Moonfire Faire (2022),2022-08-10,2022-08-26
+127,The Rising (2022),2022-08-27,2022-09-12
+132,All Saints' Wake (2022),2022-10-19,2022-11-01
+0,Moogle Treasure Trove: The Hunt for Creation (2022),2022-12-12,2023-01-10
+133,Starlight Celebration (2022),2022-12-16,2022-12-31
+128,Heavensturn (2023),2022-12-31,2023-01-16
+135,Valentione's Day (2023),2023-02-01,2023-02-15
+138,Little Ladies' Day (2023),2023-03-01,2023-03-15
+136,Hatching-tide (2023),2023-03-27,2023-04-10
+0,Moogle Treasure Trove: The Hunt for Mendacity (2023),2023-04-24,2023-05-22
+139,The Make It Rain Campaign (2023),2023-06-30,2023-07-17
+140,Moonfire Faire (2023),2023-08-10,2023-08-26
+0,Moogle Treasure Trove: The 10th Anniversary Hunt (2023),2023-08-27,2023-10-03
+141,The Rising (2023),2023-08-27,2023-10-03
+142,All Saints' Wake (2023),2023-10-27,2023-11-13
+148,Blunderville (2023),2023-10-31,2023-12-31
+143,Starlight Celebration (2023),2023-12-15,2023-12-31
+134,Heavensturn (2024),2023-12-31,2024-01-15
+30,The Maiden's Rhapsody (2024),2024-01-22,2024-02-05
+0,Moogle Treasure Trove: The First Hunt for Genesis (2024),2024-01-30,2024-03-11
+144,Valentione's Day (2024),2024-02-07,2024-02-21
+84,A Nocturne for Heroes (2024),2024-02-28,2024-03-13
+145,Little Ladies' Day & Hatching-tide (2024),2024-03-14,2024-04-01
+147,The Path Infernal (2024),2024-04-02,2024-05-08
+39,"Yo-kai Watch: Gather One, Gather All! (2024)",2024-04-24,2024-06-26
+0,Moogle Treasure Trove: The Second Hunt for Genesis (2024),2024-05-14,2024-06-24
+146,The Make It Rain Campaign (2024),2024-05-15,2024-05-31
+148,Blunderville (2024),2024-05-23,2024-06-10
+7,Breaking Brick Mountains (2024),2024-06-05,2024-06-20
+150,Moonfire Faire (2024),2024-08-08,2024-08-26
+151,The Rising (2024),2024-08-27,2024-09-11
+0,Moogle Treasure Trove: The Hunt for Goetia (2024),2024-10-15,2024-11-11
+152,All Saints' Wake (2024),2024-10-18,2024-11-04
+148,Blunderville (2024),2024-10-23,2024-11-11
+153,Starlight Celebration (2024),2024-12-16,2024-12-31
+149,Heavensturn (2025),2024-12-31,2025-01-16
+154,Valentione's Day (2025),2025-02-03,2025-02-17
+0,Moogle Treasure Trove: The Hunt for Phantasmagoria (2025),2025-02-26,2025-03-24
+155,Little Ladies' Day (2025),2025-03-03,2025-03-17
+156,Hatching-tide (2025),2025-04-09,2025-04-24
+161,The Make It Rain Campaign (2025),2025-05-19,2025-06-11
+0,Moogle Treasure Trove: The Hunt for Allegory (2025),2025-07-08,2025-08-04
+159,Moonfire Faire (2025),2025-08-13,2025-08-26
+162,The Rising (2025),2025-08-27,2025-09-11
+0,Guardian Arkveld Descends! (2025),2025-10-07,
+164,All Saints' Wake (2025),2025-10-17,2025-11-04
+148,Blunderville (2025),2025-11-06,2025-11-27
+0,Moogle Treasure Trove: The Hunt for Revelation (2025),2025-11-18,2025-12-15
+165,Starlight Celebration (2025),2025-12-17,2025-12-31
+157,Heavensturn (2026),2025-12-31,2026-01-15
+163,Valentione's Day (2026),2026-02-02,2026-02-16
+169,Little Ladies' Day (2026),2026-02-26,2026-03-12
+172,Hatching-tide (2026),2026-03-23,2026-04-06
+0,Moogle Treasure Trove: The Hunt for Aphorism (2026),2026-03-31,2026-04-27
+30,The Maiden's Rhapsody (2026),2026-05-08,2026-05-25
+173,The Make It Rain Campaign (2026),2026-05-29,2026-06-24
+7,Breaking Brick Mountains (2026),2026-06-25,2026-07-13
+39,"Yo-kai Watch: Gather One, Gather All! (2026)",2026-08-04,2026-10-05
+174,Moonfire Faire (2026),2026-08-12,2026-08-26
+175,The Rising (2026),2026-08-27,2026-09-10
+0,Moogle Treasure Trove: The First Hunt for Astronomy (2026),2026-09-09,2026-10-19
+84,A Nocturne for Heroes (2026),2026-09-24,2026-10-13
+148,Blunderville (2026),2026-10-07,2026-10-27
+176,All Saints' Wake (2026),2026-10-15,2026-11-02
+257,Keybound Brawler (2026),2026-10-28,
+147,The Path Infernal (2026),2026-11-18,2026-12-09
+0,Moogle Treasure Trove: The Second Hunt for Astronomy (2026),2026-12-01,2027-01-11
+258,Starlight Celebration (2026),2026-12-17,2026-12-31
+167,Heavensturn (2027),2026-12-31,
