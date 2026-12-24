@@ -2822,3 +2822,4 @@ Demandes de l'utilisateur le 2026-12-23, développées le 2026-12-24.
 
 - **R-1357** Le type d'une carte de Triple Triade a son symbole (celui que le jeu dessine sur la carte) devant son nom, dans la liste et en tête de la fiche. « Normale » n'a pas de symbole.
 - **R-1358** La liste des emotes a aussi celles que tout personnage connaît dès le départ (sans déblocage, avec une commande et une place dans la liste du jeu). Elles sont « obtenues » dès qu'un personnage est connu, leur source est « Disponible d'office », et elles ne comptent pas dans l'avancement. L'emporte sur R-140.
+- **R-1359** La fiche d'une coiffure montre son image sous la description, carrée, à la taille que le jeu fournit.

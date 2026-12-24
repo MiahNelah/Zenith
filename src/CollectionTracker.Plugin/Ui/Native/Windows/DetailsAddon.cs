@@ -55,13 +55,16 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
     /// <summary>Where to put the window at its next update (screen position), once.</summary>
     public Vector2? Dock { get; set; }
 
-    private static bool HasPicture(InfoTarget page) => page.Kind == InfoKind.Sources && PreviewLinks.Has(page.Tab);
+    private static bool HasPreview(InfoTarget page) => page.Kind == InfoKind.Sources && PreviewLinks.Has(page.Tab);
+
+    /// <summary>R-1359.</summary>
+    private static bool HasPortrait(InfoTarget page) => page is { Kind: InfoKind.Sources, Tab: CollectibleKind.Hairstyle };
 
     /// <summary>R-1328: its page has the image that the preview would show.</summary>
-    public bool Pictured => target is { } page && HasPicture(page);
+    public bool Pictured => target is { } page && HasPreview(page);
 
     /// <summary>R-1328: this image, 0 for none.</summary>
-    public uint Picture => target is not { } page || !HasPicture(page) ? 0
+    public uint Picture => target is not { } page || !HasPreview(page) ? 0
         : page.Tab == CollectibleKind.TripleTriadCard ? PreviewAddon.FirstCard + page.Id : sources.Title(page)?.Icon ?? 0;
 
     /// <param name="again">Opened from a list: the chosen categories start again.</param>
@@ -303,8 +306,9 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         float Deep(InsetNode? node, QuestInfoRow? text) => node?.Show(text?.Label ?? string.Empty, text?.Value, ContentSize.X, MostLines) is > 0f and var height ? height + Gap : 0f;
         var (first, second) = (Deep(inset, told), Deep(wayInset, phrase)); // R-1324, R-1343
         var deep = first + second;
-        var share = pictured ? Math.Clamp((ContentSize.Y - y - deep - rows - (3 * Gap)) / PictureNode.ImageSize.Y, 0.4f, 1f) : 0f; // R-1325: smaller under a long text
-        var image = pictured ? (PictureNode.ImageSize.Y * share) + Gap : 0f;
+        var extent = picture?.Extent ?? PictureNode.ImageSize;
+        var share = pictured ? Math.Clamp((ContentSize.Y - y - deep - rows - (3 * Gap)) / extent.Y, 0.4f, 1f) : 0f; // R-1325: smaller under a long text
+        var image = pictured ? (extent.Y * share) + Gap : 0f;
         var shares = InfoPages.Shares(ContentSize.Y - y - deep - image - (buttons ? Bar + Gap : 0f) - (searched ? Bar + Gap : 0f) - Gap, rows, moving.Total, below);
         top.IsVisible = shares.Fixed > 0f;
         if (shares.Fixed > 0f)
@@ -338,7 +342,7 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         if (picture is not null)
         {
             picture.IsVisible = pictured;
-            picture.Position = pictured ? ContentStartPosition + new Vector2(MathF.Max(0f, (ContentSize.X - (PictureNode.ImageSize.X * share)) / 2f), y) : QuestInfoRowNode.Away;
+            picture.Position = pictured ? ContentStartPosition + new Vector2(MathF.Max(0f, (ContentSize.X - (extent.X * share)) / 2f), y) : QuestInfoRowNode.Away;
             picture.Scale = pictured ? new Vector2(share, share) : Vector2.One;
             y += image;
         }
@@ -425,10 +429,11 @@ internal sealed unsafe class DetailsAddon(NativeSources sources, Action<WishLink
         var told = own ? whole[1] : sources.TextOf(asked); // R-1339
         told = told?.Label == L.T(Text.SheetDescription) && sources.HidesDescriptions() ? null : told; // R-1344
         var (phrase, rows) = ToldRows.Apart([.. whole.Skip(own ? 2 : 1)]); // R-770: the name is at the top; R-1343
-        var pictured = HasPicture(page);
+        var portrait = HasPortrait(page) ? sources.Title(asked)?.Icon ?? 0 : 0; // R-1359
+        var pictured = HasPreview(page) || portrait != 0;
         if (pictured)
         {
-            picture?.Show(Picture, sources.CardOf(Picture));
+            picture?.Show(portrait != 0 ? portrait : Picture, portrait != 0 ? null : sources.CardOf(Picture), portrait != 0);
         }
 
         var stays = head.Fit(sources.Fixed(asked)); // R-871

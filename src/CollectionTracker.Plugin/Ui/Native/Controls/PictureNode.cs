@@ -6,10 +6,16 @@ using KamiToolKit.UI.Nodes.Simplified;
 
 namespace CollectionTracker.Ui.Native;
 
-/// <summary>R-356, R-800: the image of a portrait frame, or a card with its stars, its type and its values.</summary>
+/// <summary>R-356, R-800, R-1359: the image of a portrait frame or of a hairstyle, or a card with its stars, its type and its values.</summary>
 internal sealed class PictureNode : ResNode
 {
     public static readonly Vector2 ImageSize = new(216f, 288f);
+
+    /// <summary>R-1359: that of a hairstyle.</summary>
+    public static readonly Vector2 SquareSize = new(192f, 192f);
+
+    /// <summary>The size of what is shown, before any scale.</summary>
+    public Vector2 Extent { get; private set; } = ImageSize;
 
     private static readonly Vector2 CardSize = new(104f, 128f); // in the game's drawing of a card (CardTripleTriad), whose places are used here
     private static readonly Vector2[] StarPlaces = [new(16f, 4f), new(7f, 10f), new(24f, 10f), new(11f, 19f), new(21f, 19f)];
@@ -57,11 +63,13 @@ internal sealed class PictureNode : ResNode
     private static Vector2 CardOffset => new(0f, (ImageSize.Y - (CardSize.Y * CardScale)) / 2f);
 
     /// <param name="card">Null for a frame.</param>
-    public void Show(uint icon, CardFacts? card)
+    /// <param name="square">R-1359.</param>
+    public void Show(uint icon, CardFacts? card, bool square = false)
     {
+        Extent = square ? SquareSize : ImageSize;
         image.IconId = icon;
         image.Position = card is null ? Vector2.Zero : CardOffset;
-        image.Size = card is null ? ImageSize : CardSize * CardScale;
+        image.Size = card is null ? Extent : CardSize * CardScale;
         drawing.IsVisible = card is not null;
         for (var i = 0; i < stars.Count; i++)
         {
