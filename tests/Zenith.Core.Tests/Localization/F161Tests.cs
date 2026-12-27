@@ -139,6 +139,61 @@ public sealed class F161Tests
         Assert.Equal("Sword", table.Find("ÉPÉE", Language.English));
     }
 
+    private static (SheetLanguage<string> Sheets, List<TaskCompletionSource<string>> Read) Sheets()
+    {
+        var read = new List<TaskCompletionSource<string>>();
+        return (new SheetLanguage<string>(Language.French, "French", _ =>
+        {
+            read.Add(new TaskCompletionSource<string>());
+            return read[^1].Task;
+        }), read);
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1515")]
+    public void Closing_the_last_sheet_lets_go_of_the_language()
+    {
+        var (sheets, read) = Sheets();
+        Assert.False(sheets.Holds);
+        sheets.Choose(Language.English);
+        Assert.True(sheets.Holds);
+        read[0].SetResult("English");
+        sheets.Update();
+        sheets.Choose(Language.French); // the sheet is still open
+        Assert.True(sheets.Holds);
+        sheets.Reset();
+        Assert.False(sheets.Holds);
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1515")]
+    [Trait("Category", "Adversarial")]
+    public void What_is_read_while_all_is_closed_is_not_kept()
+    {
+        var (sheets, read) = Sheets();
+        sheets.Choose(Language.English);
+        sheets.Reset();
+        Assert.True(sheets.Holds); // until it ends
+        read[0].SetResult("English");
+        sheets.Update();
+        Assert.False(sheets.Holds);
+        Assert.Equal("French", sheets.Current);
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1515")]
+    [Trait("Category", "Adversarial")]
+    public void Opened_again_meanwhile_what_was_begun_is_used()
+    {
+        var (sheets, read) = Sheets();
+        sheets.Choose(Language.English);
+        sheets.Reset();
+        sheets.Choose(Language.English);
+        read[0].SetResult("English");
+        sheets.Update();
+        Assert.Equal(("English", 1), (sheets.Current, read.Count));
+    }
+
     private async Task WaitFor(int count)
     {
         for (var i = 0; i < 200 && readings.Count < count; i++)

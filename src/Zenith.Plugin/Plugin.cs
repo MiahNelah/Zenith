@@ -149,7 +149,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
         });
-        languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage);
+        languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
         this.framework = framework;
         framework.Update += UpdateLanguage;

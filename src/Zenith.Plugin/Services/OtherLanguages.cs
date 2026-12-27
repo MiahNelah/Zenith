@@ -7,11 +7,14 @@ namespace Zenith.Services;
 /// <param name="read">The table of the names in some languages; not on the game's thread.</param>
 /// <param name="tell">The sheets in a language, while its names are read; nor is this.</param>
 internal sealed class OtherLanguages(
-    Func<bool> wanted, SearchNames search, Func<IReadOnlyCollection<Language>, CancellationToken, NameTable> read, Func<Language, Task<NameTable>, CancellationToken, NativeSources> tell) : IDisposable
+    Func<bool> wanted, SearchNames search, Func<IReadOnlyCollection<Language>, CancellationToken, NameTable> read, Func<Language, Task<NameTable>, CancellationToken, NativeSources> tell, MemoryCleanup cleanup) : IDisposable
 {
     private CancellationTokenSource? session;
     private NamesOnDemand<NameTable>? names;
     private Language client;
+    private Task? searching;
+    private bool held;
+    private bool busy;
 
     public SheetLanguage<NativeSources> In(Language client, NativeSources own)
     {
@@ -37,7 +40,13 @@ internal sealed class OtherLanguages(
 
         if (wanted() != Sheets.Enabled)
         {
+            var used = Sheets.Holds || searching is not null;
             Stop();
+            if (used)
+            {
+                cleanup.Ask("the other languages were turned off");
+            }
+
             if (wanted())
             {
                 session = new CancellationTokenSource();
@@ -49,20 +58,45 @@ internal sealed class OtherLanguages(
 
         if (names is not null && search.TakeAsked()) // R-1512
         {
-            search.Read(names.For(Enum.GetValues<Language>()), session!.Token);
+            searching = search.Read(names.For(Enum.GetValues<Language>()), session!.Token);
         }
 
         Sheets.Update();
+        LetGo(Sheets);
+    }
+
+    /// <summary>R-1515, R-1516.</summary>
+    private void LetGo(SheetLanguage<NativeSources> sheets)
+    {
+        var (hadSome, wasBusy) = (held, busy);
+        (held, busy) = (sheets.Holds, sheets.IsReading || searching is { IsCompleted: false });
+        if (hadSome && !held)
+        {
+            if (searching is null) // else the search has them
+            {
+                names?.Release();
+            }
+
+            cleanup.Ask("the last sheet was closed");
+        }
+        else if (wasBusy && !busy)
+        {
+            cleanup.Ask("names were read");
+        }
     }
 
     private void Stop()
     {
         session?.Cancel();
         session?.Dispose();
-        (session, names) = (null, null);
+        (session, names, searching, held, busy) = (null, null, null, false, false);
         search.Clear();
         Sheets?.Disable();
     }
 
-    public void Dispose() => Stop();
+    public void Dispose()
+    {
+        cleanup.Dispose();
+        Stop();
+    }
 }

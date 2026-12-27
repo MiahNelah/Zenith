@@ -44,9 +44,8 @@ internal sealed class SearchNames(GameDataCatalog catalog, IPluginLog log)
         }
     }
 
-    public void Read(Task<NameTable> table, CancellationToken token) => _ = ReadAsync(table, token);
-
-    private async Task ReadAsync(Task<NameTable> table, CancellationToken token)
+    /// <summary>Never fails.</summary>
+    public async Task Read(Task<NameTable> table, CancellationToken token)
     {
         try
         {

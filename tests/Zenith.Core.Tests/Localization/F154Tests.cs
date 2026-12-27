@@ -112,7 +112,9 @@ public sealed class F154Tests
         sheets.Update();
         Assert.Equal((Language.French, "client", 0), (sheets.Chosen, sheets.Current, sheets.Version));
         sheets.Choose(Language.English);
-        Assert.Single(read); // R-1471: what was begun is used
+        Assert.Equal(2, read.Count); // R-1515: nothing was kept
+        readings[Language.English].SetResult("anglais");
+        sheets.Update();
         Assert.Equal("anglais", sheets.Current);
         sheets.Reset();
         Assert.Equal((Language.French, "client", 2), (sheets.Chosen, sheets.Current, sheets.Version));

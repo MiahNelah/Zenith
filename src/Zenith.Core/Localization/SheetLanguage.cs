@@ -22,6 +22,7 @@ public sealed class SheetLanguage<T>
     private readonly T own;
     private readonly Func<Language, Task<T>> load;
     private (Language Language, T Sheets)? kept; // R-1471
+    private bool closed; // R-1515
     private (Language Language, Task<T> Task)? reading; // one at a time
 
     /// <param name="own">In the client's language.</param>
@@ -35,6 +36,11 @@ public sealed class SheetLanguage<T>
 
     /// <summary>R-1492: false: no other language may be chosen.</summary>
     public bool Enabled { get; private set; }
+
+    /// <summary>R-1515: whether another language takes some memory.</summary>
+    public bool Holds => kept is not null || reading is not null;
+
+    public bool IsReading => reading is not null;
 
     /// <summary>What the buttons tell; the sheets follow once it is read.</summary>
     public Language Chosen { get; private set; }
@@ -65,6 +71,7 @@ public sealed class SheetLanguage<T>
         }
 
         Chosen = language;
+        closed = false;
         if (language == client)
         {
             Show(own);
@@ -97,7 +104,7 @@ public sealed class SheetLanguage<T>
             reading = null;
             if (done.Task.IsCompletedSuccessfully)
             {
-                if (Chosen == done.Language || Chosen == client) // else it would take the place of the one that is shown
+                if (Chosen == done.Language || (Chosen == client && !closed)) // else it would take the place of the one that is shown
                 {
                     kept = (done.Language, done.Task.Result);
                 }
@@ -125,6 +132,10 @@ public sealed class SheetLanguage<T>
         return null;
     }
 
-    /// <summary>R-1446: no sheet is open any more.</summary>
-    public void Reset() => Choose(client);
+    /// <summary>R-1446, R-1515: no sheet is open any more.</summary>
+    public void Reset()
+    {
+        Choose(client);
+        (closed, kept) = (true, null);
+    }
 }
