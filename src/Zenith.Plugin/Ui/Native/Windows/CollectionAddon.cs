@@ -43,6 +43,8 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     private int shownWishes = -1;
     private int shownAdvice = -1;
     private int shownOrder = -1;
+    private IReadOnlySet<string> finished = new HashSet<string>(); // R-1590
+    private long finishedAt;
     private bool? shownHideBars;
     private int? shownTracking; // R-921
     private NodeBase? separator;
@@ -196,7 +198,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
         shownTracking = sources.Ui.TrackingVersion;
-        if (sources.Ui.WishlistVersion != shownWishes || (sources.Advice?.Current.Count ?? 0) != shownAdvice || sources.Ui.TabOrderVersion != shownOrder)
+        if (FinishedChanged() || sources.Ui.WishlistVersion != shownWishes || (sources.Advice?.Current.Count ?? 0) != shownAdvice || sources.Ui.TabOrderVersion != shownOrder)
         {
             RefreshSidebar(); // wishlist count
         }
@@ -337,6 +339,23 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         RefreshSidebar();
     }
 
+    /// <summary>R-1590: looked at once a second.</summary>
+    private bool FinishedChanged()
+    {
+        const long Pause = 1000;
+        if (Environment.TickCount64 - finishedAt < Pause)
+        {
+            return false;
+        }
+
+        finishedAt = Environment.TickCount64;
+        var now = Finished();
+        return !now.SetEquals(finished);
+    }
+
+    private IReadOnlySet<string> Finished()
+        => sources.Ui.Config.TrackingOff ? new HashSet<string>() : SubTabs.Finished(sources.Recap().Sections, sources.Ui.Config.FoldedTabs);
+
     private void RefreshSidebar()
     {
         if (sidebar is null || pinned is null)
@@ -348,6 +367,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         var folded = sources.Ui.Config.FoldedTabs;
         NavEntry Entry(string id, string label) => new(id, label, id == SubTabs.EntryOf(current, folded));
         shownAdvice = sources.Advice?.Current.Count ?? 0;
+        finished = Finished();
         var above = Pinned();
         var hasPinned = above.Count > 0; // R-923: else the tabs take their place
         if (shownPinned != above.Count)
@@ -381,7 +401,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             ];
         }
 
-        var tabs = TreeEntries(folded).ToLookup(t => Sections.IsBelow(SubTabs.LeaderOf(t.Id)), t => Entry(t.Id, t.Title) with { Under = t.Under, Folded = SubTabs.GroupOf(t.Id)?.Leader == t.Id ? folded.Contains(t.Id) : null, Fold = Fold }); // R-520, R-724
+        var tabs = TreeEntries(folded).ToLookup(t => Sections.IsBelow(SubTabs.LeaderOf(t.Id)), t => Entry(t.Id, t.Title) with { Under = t.Under, Finished = finished.Contains(t.Id), Folded = SubTabs.GroupOf(t.Id)?.Leader == t.Id ? folded.Contains(t.Id) : null, Fold = Fold }); // R-520, R-724
         sidebar.Options = [.. tabs[false], new NavEntry(string.Empty, string.Empty, false) { IsSeparator = true }, .. tabs[true]];
         shownOrder = sources.Ui.TabOrderVersion;
         shownWishes = sources.Ui.WishlistVersion;

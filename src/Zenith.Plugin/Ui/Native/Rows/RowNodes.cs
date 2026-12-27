@@ -66,6 +66,9 @@ internal sealed record NavEntry(string Id, string Label, bool Current)
     /// <summary>R-1250: under the entry above.</summary>
     public bool Under { get; init; }
 
+    /// <summary>R-1590: all its content is obtained.</summary>
+    public bool Finished { get; init; }
+
     /// <summary>R-1261: whether those under it are hidden, null when there is none.</summary>
     public bool? Folded { get; init; }
 
@@ -108,7 +111,7 @@ internal sealed class NavRowNode : ListItemNode<NavEntry>, IListItemNode
     protected override void SetNodeData(NavEntry itemData)
     {
         label.String = itemData.Label;
-        label.TextColor = itemData.Under && !itemData.Current ? Labels.Grey : Labels.White; // R-916: the highlight tells the current one
+        label.TextColor = itemData.Finished ? Labels.Green : itemData.Under && !itemData.Current ? Labels.Grey : Labels.White; // R-916: the highlight tells the current one
         label.FontSize = itemData.Under ? size - 1 : size;
         arrow.IsVisible = itemData.Folded is not null;
         arrow.Icon = itemData.Folded == true ? CircleButtonIcon.RightArrow : CircleButtonIcon.ArrowDown;

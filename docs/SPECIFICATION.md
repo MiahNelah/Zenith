@@ -3087,3 +3087,10 @@ Demande de l'utilisateur du 2026-12-27, après l'essai de F164 à F166.
 - **R-1581** La page « Quêtes » d'une tribu dit pour chaque quête la réputation gagnée et les récompenses autres que les gils et l'expérience.
 - **R-1582** La fiche d'une commande spéciale a une page « Articles », avec une recherche : rang par rang, les objets que le PNJ peut demander, s'ils se fabriquent, se récoltent ou se pêchent, la satisfaction gagnée, et les assignats et gils reçus, de la plus basse à la plus haute collectionnabilité. Les bonus de la semaine ne sont pas comptés.
 - **R-1583** La fiche d'un cristal d'âme donne son job, cliquable (réciproque de R-1564).
+
+## F169 — Onglets terminés en vert
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1590** Dans la barre latérale, le nom d'un onglet est en vert quand tout ce qu'il compte est obtenu (le 100 % du récapitulatif : ce qui est exclu ou non suivi ne compte pas). Un onglet replié ne l'est que si ceux qu'il cache le sont aussi. Un onglet vide, non suivi ou dont l'état n'est pas connu garde sa couleur. La couleur suit les changements en une seconde environ.
+- **I-1590** Un onglet en vert n'a aucun objet compté qui manque.

@@ -253,6 +253,7 @@ Ensembles de tenues :
 - **Classes et métiers (F166)** : un onglet suivi, avec le niveau et l'expérience de chaque classe, job, artisan et récolteur ; la fiche donne les liens entre classes et jobs, les PNJ, les quêtes, les tenues et les actions avec leur niveau.
 - **Instances (F167)** : un onglet qui liste tous les donjons, défis et raids ; leurs onglets sont rangés dessous.
 - **Articles et récompenses (F168)** : les boutiques et les récompenses de quêtes des tribus, les objets demandés par les commandes spéciales et ce qu'ils rapportent, et le job de chaque cristal d'âme.
+- **Onglets terminés (F169)** : le nom d'un onglet passe au vert quand tout son contenu est obtenu.
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

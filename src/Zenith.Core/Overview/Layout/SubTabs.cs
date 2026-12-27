@@ -46,5 +46,15 @@ public static class SubTabs
         return LeaderOf(section) is var leader && folded.Contains(leader) ? leader : section;
     }
 
+    /// <summary>R-1590: the entries of the side bar whose whole content is obtained; a folded one also answers for those it hides.</summary>
+    /// <param name="sections">The followed tabs, with their progress.</param>
+    public static IReadOnlySet<string> Finished(IEnumerable<SectionProgress> sections, IReadOnlySet<string> folded)
+    {
+        ArgumentNullException.ThrowIfNull(sections);
+        ArgumentNullException.ThrowIfNull(folded);
+        return sections.Where(s => s.Progress.Total > 0).GroupBy(s => EntryOf(s.Section, folded), StringComparer.Ordinal)
+            .Where(g => g.All(s => s.Known && s.Progress.Owned >= s.Progress.Total)).Select(g => g.Key).ToHashSet(StringComparer.Ordinal);
+    }
+
     private static TabGroup Group(params CollectibleKind[] kinds) => new([.. kinds.Select(k => k.ToString())]);
 }
