@@ -133,8 +133,8 @@ internal sealed class LanguageParts
                 }, // F53
                 FacetList = client is not null ? [] /* only the lists have filters */ : [.. facets ?? [], .. Core.Overview.ItemFilters.Build(catalog.Collectibles[kind].Select(c => c.Id), itemOf, catalog.Properties, catalog.Waters, L.Language, Core.Overview.ColumnChoices.Gear(kind))], // R-474, R-884
                 Note = Standings.IsRanked(kind) || kind == CollectibleKind.AetherCurrent || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? id => NoteOf(kind, id) : null,
-                NoteVersion = Standings.IsRanked(kind) || kind is CollectibleKind.AetherCurrent or CollectibleKind.Event || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? StateVersion : null,
-                Holds = kind == CollectibleKind.Event ? id => sheets?.EventState(id) : MiscItems.Kinds.Contains(kind) ? id => CraftRecipes.IsWhole(Held(kind, id)) ? Core.Overview.RowStatus.Owned : null : null, // R-1364, R-1430
+                NoteVersion = kind == CollectibleKind.PortraitKit ? () => HashCode.Combine(StateVersion(), craftState.Version) /* R-1634 */ : Standings.IsRanked(kind) || kind is CollectibleKind.AetherCurrent or CollectibleKind.Event || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? StateVersion : null,
+                Holds = kind == CollectibleKind.Event ? id => sheets?.EventState(id) : kind == CollectibleKind.PortraitKit ? id => questCards?.KitState(id) /* R-1634 */ : MiscItems.Kinds.Contains(kind) ? id => CraftRecipes.IsWhole(Held(kind, id)) ? Core.Overview.RowStatus.Owned : null : null, // R-1364, R-1430
                 Lines = kind switch { CollectibleKind.Weapon => catalog.Weapons.Lines, CollectibleKind.Tool => catalog.Tools.Lines, CollectibleKind.Armour => catalog.Armours.Lines, _ => [] }, // R-505
                 Counted = kind switch
                 {

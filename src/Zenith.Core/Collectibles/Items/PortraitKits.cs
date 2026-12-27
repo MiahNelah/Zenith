@@ -1,4 +1,5 @@
 using Zenith.Core.Localization;
+using Zenith.Core.Overview;
 
 namespace Zenith.Core.Collectibles;
 
@@ -165,6 +166,11 @@ public static class PortraitKits
         PortraitPart.PlateHeader => Text.PortraitPlateHeader,
         _ => Text.PortraitFrame,
     };
+
+    /// <summary>R-1634: null when nothing is to be told.</summary>
+    /// <param name="used">Null without character.</param>
+    /// <param name="followed">Whether the portraits are.</param>
+    public static RowStatus? StateOf(bool? used, bool followed) => !followed || used is null ? null : used.Value ? RowStatus.Owned : RowStatus.Missing;
 
     /// <summary>R-1622: the images to put one over the other, from the back to the front.</summary>
     public static IReadOnlyList<uint> Layers(IEnumerable<PortraitGift> gifts)

@@ -84,6 +84,16 @@ public sealed class F173Tests
         Assert.Equal(InfoPages.Of(InfoKind.Item, 61, spots).Except(gone), InfoPages.Of(InfoKind.Item, 61, spots, kit: true)); // nothing else goes
     }
 
+    [Theory]
+    [InlineData(true, true, RowStatus.Owned)]
+    [InlineData(false, true, RowStatus.Missing)]
+    [InlineData(null, true, null)]
+    [InlineData(true, false, null)]
+    [InlineData(false, false, null)]
+    [Trait("Spec", "R-1634")]
+    [Trait("Category", "Adversarial")]
+    public void An_item_is_told_used_only_when_that_is_known_and_followed(bool? used, bool followed, RowStatus? told) => Assert.Equal(told, PortraitKits.StateOf(used, followed));
+
     [Property]
     [Trait("Spec", "I-1630")]
     [Trait("Category", "Adversarial")]

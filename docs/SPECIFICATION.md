@@ -3130,4 +3130,5 @@ Demande de l'utilisateur du 2026-12-27 : la fiche ne montrait qu'une chose par o
 - **R-1631** La fiche d'un élément a son image dans ses proportions, sa catégorie et l'objet qui le donne. Un élément qui n'est pas une ligne de l'onglet « Portraits » n'est pas compté : il se débloque avec le reste de l'objet.
 - **R-1632** Les objets « L'Art du portrait » quittent « Autres objets » pour le sous-onglet « Arts du portrait », sous « Portraits ».
 - **R-1633** La fiche de ces objets n'a ni « Recyclage » ni « Éthérolyse » (demande de l'utilisateur).
+- **R-1634** Dans le sous-onglet « Arts du portrait », le nom d'un objet est en vert s'il a déjà été utilisé, en rouge sinon ; il garde sa couleur sans personnage, ou quand l'onglet « Portraits » n'est pas suivi.
 - **I-1630** Chaque chose qu'un objet débloque a exactement une ligne sur sa fiche, et deux éléments n'ont jamais la même fiche.
