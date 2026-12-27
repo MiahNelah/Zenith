@@ -788,7 +788,7 @@ internal sealed class GameDataCatalog
             .ToList();
         foreach (var category in data.GetExcelSheet<ClassJobCategory>(Dalamud.Game.ClientLanguage.English))
         {
-            var ids = category.Name.ExtractText().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(idOf.ContainsKey).Select(a => idOf[a]).ToList();
+            var ids = category.Name.ExtractText().Split([' ', ','], StringSplitOptions.RemoveEmptyEntries) /* "BSM, ARM, GSM" */.Where(idOf.ContainsKey).Select(a => idOf[a]).ToList();
             var bases = ids.Select(id => (Id: id, Parent: jobs.GetRow(id).ClassJobParent.RowId)).Where(j => j.Parent != j.Id).Select(j => j.Parent).ToHashSet();
             List<string> names = [.. ids.Where(id => !bases.Contains(id)).Select(NameOf).Where(n => n.Length > 0)];
             if (names.Count == 0 && local.TryGetRow(category.RowId, out var own) && own.Name.ExtractText().Trim() is { Length: > 0 } whole)
