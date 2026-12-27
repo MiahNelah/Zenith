@@ -51,6 +51,9 @@ internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui to
         }
     }
 
+    /// <summary>R-1691: an answer to the player, in their own chat window only.</summary>
+    public void Tell(string message) => chat.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = Prefix + message });
+
     /// <summary>R-428: plays a chat sound alone, to hear it before choosing it; nothing for 0 or out of range.</summary>
     public static void Preview(byte sound)
     {

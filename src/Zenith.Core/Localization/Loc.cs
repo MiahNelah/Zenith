@@ -132,6 +132,7 @@ public enum Text
     ConfigTitle,
     OpenCommandHint,
     CommandHelp,
+    CommandNoSheet,
 
     // Recap, wishlist, expansions (F20-F22)
     TabRecap,
@@ -1092,7 +1093,8 @@ public static class Loc
         [Text.GroupedEverywhere] = ["Grouped by expansion in every category (general settings)", "Groupé par extension dans toutes les catégories (paramètres généraux)", "In allen Kategorien nach Erweiterung gruppiert (allgemeine Einstellungen)", "全カテゴリで拡張パッケージ別に表示中（全般設定）"],
         [Text.ToStoreCount] = ["{0} to store", "{0} à ranger", "{0} einzulagern", "未収納 {0}"],
         [Text.ToStoreTooltip] = ["{0} piece(s) in your inventory, saddlebag or with a retainer: store them in the glamour dresser or the armoire to count them.", "{0} pièce(s) dans l'inventaire, la sacoche ou chez un servant : rangez-les dans la coiffeuse ou le bahut pour qu'elles comptent.", "{0} Teil(e) im Inventar, in der Satteltasche oder bei einem Gehilfen: in der Projektionskommode oder im Kostbarkeitenkabinett einlagern, damit sie zählen.", "所持品・チョコボかばん・リテイナーに{0}点あります。ミラージュドレッサーか愛蔵品キャビネットに収納するとカウントされます。"],
-        [Text.CommandHelp] = ["Opens or closes the collection tracker. \"config\" opens its settings.", "Ouvre ou ferme le suivi des collections. « config » ouvre ses paramètres.", "Öffnet oder schließt den Sammlungs-Tracker. „config“ öffnet seine Einstellungen.", "コレクショントラッカーを開閉します。「config」で設定を開きます。"], // R-451
+        [Text.CommandHelp] = ["Opens or closes the collection tracker. \"config\" opens its settings, an item number its sheet.", "Ouvre ou ferme le suivi des collections. « config » ouvre ses paramètres, le numéro d'un objet sa fiche.", "Öffnet oder schließt den Sammlungs-Tracker. „config“ öffnet seine Einstellungen, eine Gegenstandsnummer das zugehörige Blatt.", "コレクショントラッカーを開閉します。「config」で設定を、アイテム番号でその詳細を開きます。"], // R-451
+        [Text.CommandNoSheet] = ["No item or quest has the number {0}.", "Aucun objet ni aucune quête n'a le numéro {0}.", "Kein Gegenstand und kein Auftrag hat die Nummer {0}.", "番号{0}のアイテムやクエストはありません。"], // R-1691
         [Text.AllExpansions] = ["All expansions", "Toutes les extensions", "Alle Erweiterungen", "すべての拡張パッケージ"],
         [Text.MenuEquip] = ["Equip", "Équiper", "Anlegen", "装着する"],
         [Text.NativePreview] = ["Preview", "Aperçu", "Vorschau", "プレビュー"], // R-356

@@ -281,9 +281,21 @@ public sealed class Plugin : IAsyncDalamudPlugin
         {
             OpenConfig();
         }
+        else if (Core.Overview.Commands.Sheet(arguments) is { } id) // R-1690
+        {
+            OpenSheet(id);
+        }
         else
         {
             OpenMain();
+        }
+    }
+
+    private void OpenSheet(uint id)
+    {
+        if (!nativeUi.OpenSheet(id))
+        {
+            alerts.Tell(L.F(Core.Localization.Text.CommandNoSheet, id)); // R-1691
         }
     }
 

@@ -3194,3 +3194,11 @@ L'élément du jeu est `_TextRelicAtma` (`ui/uld/TextRelicAtma.uld`). Aucune fon
 - **R-1686** La case montre l'infobulle de l'objet qui débloque l'élément, ou celle de la tenue. Sans objet, il n'y en a pas.
 - **I-1680** À chaque instant, l'opacité et les teintes restent entre 0 et 1, et rien n'est visible au début ni à la fin.
 - **I-1681** Aucune notification n'est oubliée : elle a sa vignette ou elle est comptée dans la dernière.
+
+## F179 — Fiche par la commande
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1690** `/zenith <numéro>` ouvre la fiche de l'objet, de la tenue ou de la quête qui a ce numéro, celui que la fiche affiche (R-1381). La fenêtre principale n'est ni ouverte ni changée de page. Les objets passent avant les quêtes ; les numéros des deux ne se recouvrent pas.
+- **R-1691** Un numéro inconnu, ou celui d'une quête cachée par les réglages, le dit dans le chat du joueur, sans rien ouvrir. Tout autre texte ouvre la fenêtre, comme avant (R-451).
+- **R-1692** Une fiche seule s'ouvre au milieu de l'écran, ou à la place de la fiche qu'elle remplace ; à côté de la fenêtre principale quand celle-ci est ouverte.
