@@ -865,6 +865,10 @@ public enum Text
     StandingCurrency,
     StandingDaily,
     TabInstances,
+    PortraitFrameLabel,
+    PortraitBackground,
+    PortraitAccent,
+    PortraitPlate,
     RequestCraft,
     RequestPoints,
     JobOfCrystal,
@@ -1724,6 +1728,10 @@ public static class Loc
         [Text.RequestCraft] = ["Crafting", "Fabrication", "Herstellung", "製作"], // R-1582
         [Text.RequestPoints] = ["Satisfaction", "Satisfaction", "Zufriedenheit", "満足度"],
         [Text.JobOfCrystal] = ["Job", "Job", "Job", "ジョブ"], // R-1583
+        [Text.PortraitFrameLabel] = ["Frame", "Cadre", "Rahmen", "飾り枠"], // R-1621: the words of the game
+        [Text.PortraitBackground] = ["Background", "Arrière-plan", "Hintergrund", "背景"],
+        [Text.PortraitAccent] = ["Accent", "Décoration", "Verzierung", "装飾"],
+        [Text.PortraitPlate] = ["Adventurer Plate", "Carte de personnage", "Abenteurerpass", "アドベンチャラープレート"],
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166
         [Text.JobTank] = ["Tank", "Tank", "Verteidiger", "タンク"],

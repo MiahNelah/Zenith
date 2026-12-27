@@ -3109,3 +3109,11 @@ Demande de l'utilisateur du 2026-12-27, dans la suite de F169.
 - **R-1610** Dans le récapitulatif, le nom d'un onglet dont tout est obtenu est en vert. Un onglet vide ou dont l'état n'est pas connu garde sa couleur. Contrairement à la barre latérale (R-1590), chaque onglet ne répond que de lui-même.
 - **R-1611** Une barre de progression pleine a sa propre couleur, verte par défaut, réglable à côté des autres et montrée par une deuxième barre dans l'aperçu. Elle vaut pour toutes les barres : récapitulatif, onglets et épopée.
 - **I-1610** Une ligne n'est terminée que si rien ne lui manque : 1999 sur 2000 ne l'est pas, même arrondi à 100 %.
+
+## F172 — Ce que débloque un « Art du portrait »
+
+Demande de l'utilisateur du 2026-12-27 : ces objets n'étaient pas liés à leur portrait (exemple donné : 46767, Yok Huy).
+
+- **R-1620** Un objet « L'Art du portrait » est lié à ce qu'il débloque par le numéro de son lot (`Item.AdditionalData`, `BannerCondition.UnlockCriteria1` de type 9). Les récompenses de rang du Crystalline Conflict (type 11) ne portent pas ce numéro : le rang est lu dans les noms anglais (« Bronze », « Endless »), puis les saisons d'un même rang se suivent dans le même ordre ; rien n'est lié si leur nombre diffère. L'emporte sur R-1323 pour trouver l'objet d'un cadre. L'objet reste dans son onglet.
+- **R-1621** La fiche de l'objet dit ce qu'il débloque, avec les mots et les images du jeu : cadre, arrière-plan, décoration, puis carte de personnage. Le cadre mène à sa fiche ; les autres n'en ont pas. Les objets des tribus n'ont pas de cadre.
+- **I-1620** Une condition a au plus un objet, et deux rangs n'ont jamais le même.

@@ -81,7 +81,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     {
         QuestGainKind.Outfit => Outfits is { } outfits ? AreaCards.OutfitState(outfits, gain.Id) : null, // R-1371
         QuestGainKind.Emote => State((CollectibleKind.Emote, gain.Id)),
-        QuestGainKind.Item => OwnState(gain.Id) ?? PortraitState(gain.Id) ?? CofferState(gain.Id), // R-1201, R-1601
+        QuestGainKind.Item => PortraitState(gain.Id) ?? OwnState(gain.Id) ?? CofferState(gain.Id), // R-1201, R-1601
         _ => null,
     };
 
@@ -102,8 +102,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     /// <summary>R-1601: most of these items give no frame, so that no tab has what they give.</summary>
     private QuestState? PortraitState(uint item)
     {
-        const uint FramersKit = 29459; // ItemAction.Action
-        return data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item)?.ItemAction.ValueNullable?.Action.RowId == FramersKit
+        return data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item)?.ItemAction.ValueNullable?.Action.RowId == PortraitKits.Action
                && tabs.FirstOrDefault(t => t.Kind == CollectibleKind.PortraitFrame)?.Follows == true
                && Used(item) is { } used && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
             ? new QuestState(used ? RowStatus.Owned : RowStatus.Missing, L.T(used ? Text.Owned : Text.Missing), link) : null;

@@ -445,6 +445,9 @@ internal sealed class GameDataCatalog
             .. reserved, .. unlockItems.Values, .. weapons.Rows.Select(r => r.Id), .. tools.Rows.Select(r => r.Id), .. armours.Rows.Select(r => r.Id), .. fish.Items.Values,
             .. sets.Select(s => s.SetId), .. sets.SelectMany(s => s.Pieces).Select(p => p.ItemId),
         ];
+        // R-1620: after what is taken, so that these items stay in their tab and in the wishlists.
+        var portraits = PortraitReader.Read(data);
+        unlockItems = unlockItems.Concat(portraits.SelectMany(p => p.Where(g => g.Part == PortraitPart.Frame).Select(g => KeyValuePair.Create((CollectibleKind.PortraitFrame, g.Id), p.Key)))).DistinctBy(u => u.Key).ToDictionary(u => u.Key, u => u.Value);
         var gone = GoneItems.Load(data, supplement.Retired);
         List<MiscRow> free =
         [

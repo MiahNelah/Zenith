@@ -246,7 +246,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Fish => [.. FishOf(target.Id).Skip(1)],
         InfoKind.Outfit => EntryOf(target.Id) is { } outfit ? OutfitSheet.Fixed(outfit, Outfits is { Known: true, Follows: true }, Labels.Of, L.Language) : [], // R-1461
         InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Fixed(catalog.Monsters.Details[line], L.Language) : [],
-        InfoKind.Item => [.. Jobs.OfCrystal(catalog.Jobs, target.Id, L.Language), .. OutfitsOf(target.Id), .. GearOf(target.Id), .. VesselOf(target.Id), .. PackOf(target.Id)],
+        InfoKind.Item => [.. Jobs.OfCrystal(catalog.Jobs, target.Id, L.Language), .. sheets.PortraitOf(target.Id), .. OutfitsOf(target.Id), .. GearOf(target.Id), .. VesselOf(target.Id), .. PackOf(target.Id)],
         InfoKind.Leve => LeveOf(target.Id) is { } leve ? LeveInfo.Fixed(leve, L.Language) : [], // R-790
         InfoKind.Duty => DutyOf(target) is { } duty ? Duties.Fixed(duty, L.Language) : [], // R-1400
         InfoKind.Merchant => PersonOf(target.Id) is { } person ? [.. Npcs.Fixed(person, L.Language)] : [], // R-1030, R-1102

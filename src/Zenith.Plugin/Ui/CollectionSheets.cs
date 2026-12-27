@@ -52,17 +52,13 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
 
     private BannerCondition? FrameOf(uint frame) => data.GetExcelSheet<BannerFrame>().GetRowOrDefault(frame)?.UnlockCondition.ValueNullable;
 
-    /// <summary>R-1323: in one of two places of the condition.</summary>
-    private uint FrameItem(uint frame)
-    {
-        if (FrameOf(frame) is not { } condition)
-        {
-            return 0;
-        }
+    /// <summary>R-1620.</summary>
+    private uint FrameItem(uint frame) => catalog.UnlockItems.GetValueOrDefault((CollectibleKind.PortraitFrame, frame)) is not 0 and var item && Single(item) is not null ? item : 0;
 
-        var item = condition.UnlockCriteria4.RowId != 0 ? condition.UnlockCriteria4.RowId : condition.UnlockType2 is 6 or 14 or 35 or 55 ? condition.UnlockCriteria2.RowId : 0;
-        return item != 0 && Single(item) is not null ? item : 0;
-    }
+    private readonly Lazy<ILookup<uint, PortraitGift>> portraits = new(() => PortraitReader.Read(data));
+
+    /// <summary>R-1621: what a portrait item unlocks, none for another item.</summary>
+    public IReadOnlyList<QuestInfoRow> PortraitOf(uint item) => PortraitKits.Rows(portraits.Value[item], L.Language);
 
     /// <summary>R-1323: what a portrait frame asks for.</summary>
     private void AddFrame(uint frame, Action<Text, string?, Func<QuestInfoRow, QuestInfoRow>?> add)
