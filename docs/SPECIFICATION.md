@@ -2953,7 +2953,7 @@ Demande de l'utilisateur du 2026-12-24.
 
 - **R-1445** La fenêtre des fiches et celle des quêtes ont dans leur barre de titre quatre boutons, J, E, D et F (japonais, anglais, allemand, français). Celui de la langue du client est choisi à l'ouverture. Un clic affiche dans cette langue les textes de la fiche : titre, noms et descriptions du jeu, sources. L'interface du plugin (libellés, boutons, états, catégories) reste dans la langue du client (R-1491). Les infobulles d'objet dessinées par le jeu restent dans la langue du client.
 - **R-1446** Le choix est ponctuel et n'est pas enregistré. Il reste tant qu'on passe d'une fiche à une autre, et revient à la langue du client quand la fenêtre est fermée. La liste de la fenêtre principale ne change pas de langue.
-- **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte. La dernière langue lue est gardée (R-1471). Si la lecture échoue, le choix revient à la langue du client.
+- **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte. Les langues lues sont gardées tant qu'une fiche est ouverte (R-1471). Si la lecture échoue, le choix revient à la langue du client.
 - **R-1448** Les réglages « Divulgâcher » valent dans toutes les langues : les noms des zones cachées sont aussi retirés des textes d'une autre langue.
 - **R-1449** Changer de langue ne change pas le contenu d'une fiche : ce qui s'obtient dans une zone est ce que trouve la langue du client, car le texte des sources n'est pas aussi précis dans toutes les langues.
 
@@ -2980,7 +2980,7 @@ Demande de l'utilisateur du 2026-12-24 : le jeu se figeait à chaque changement 
 
 - **R-1470** Une langue ne refait pas le catalogue : les fiches se servent de celui du client, par identifiant, et des feuilles de l'autre langue sans rouvrir les fichiers du jeu. Le graphe des quêtes retient les quêtes requises au lieu de les recalculer.
 - **R-1473** Les noms que le catalogue garde en texte (zones, personnages, quêtes, instances…) sont remplacés par ceux de l'autre langue. Quand la ligne porte un identifiant, son nom est celui de la même ligne de la feuille. Sinon, il est cherché par son texte : le texte entier d'abord, puis chaque partie d'un texte composé. Un texte déjà dans l'autre langue, inconnu, ou un nombre, reste tel quel. Les liens gardent leur nom : ils mènent à la fenêtre principale. Les noms cachés le sont après ce remplacement (R-1448).
-- **R-1471** Seule la dernière langue lue est gardée, tant qu'une fiche est ouverte (R-1515) : y revenir est immédiat. Elle reste affichée et gardée tant que la suivante n'est pas prête. Une lecture commencée se termine ; elle ne sert que si aucune autre langue n'a été choisie entre-temps. Une seule lecture à la fois : la suivante commence quand la précédente est finie, pour le dernier choix d'abord.
+- **R-1471** Chaque langue lue est gardée tant qu'une fiche est ouverte (R-1515) : y revenir est immédiat. La fiche garde sa langue tant que la suivante n'est pas prête. Une lecture commencée se termine et sert plus tard, même si un autre choix a été fait. Une seule lecture à la fois : la suivante commence quand la précédente est finie, pour le dernier choix d'abord.
 - **R-1472** La fiche ne change de langue qu'une fois tout ce dont une page a besoin préparé en arrière-plan : le premier affichage n'attend aucune lecture en cours.
 
 ## F158 — Une table des noms, par identifiant
@@ -3022,5 +3022,5 @@ Demande de l'utilisateur du 2026-12-27 : un chargement plus rapide et moins de m
 - **R-1513** La table garde chaque texte une seule fois, en UTF-8, et ne le relit qu'à la demande. La recherche se sert de la table : elle ne retient que la place de chaque ligne d'onglet.
 - **I-1510** La table compacte répond toujours comme un dictionnaire ordinaire : par numéro, par texte, par ligne d'onglet, et pour savoir si un texte est déjà traduit.
 - **R-1514** Les fiches d'une langue sont préparées pendant la lecture de ses noms. Elles ne sont montrées qu'une fois les deux prêts : le jeu n'attend jamais.
-- **R-1515** Quand la dernière fiche se ferme, la langue gardée et sa table sont libérées. Une lecture en cours se termine, et n'est gardée que si une langue est de nouveau choisie. Les noms lus pour la recherche restent jusqu'à la désactivation de l'option.
+- **R-1515** Quand la dernière fiche se ferme, les langues gardées et leurs tables sont libérées. Une lecture en cours se termine, et n'est gardée que si une langue est de nouveau choisie. Les noms lus pour la recherche restent jusqu'à la désactivation de l'option.
 - **R-1516** Après une libération (fiches fermées ou option désactivée) et après une lecture, le nettoyage de .NET est demandé en arrière-plan, sans bloquer le jeu. Le journal donne la mémoire .NET avant et après ; elle est commune à tous les plugins. Rien n'est demandé au lancement ni à la fermeture du plugin.

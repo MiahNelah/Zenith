@@ -21,7 +21,7 @@ public sealed class SheetLanguage<T>
     private readonly Language client;
     private readonly T own;
     private readonly Func<Language, Task<T>> load;
-    private (Language Language, T Sheets)? kept; // R-1471
+    private readonly Dictionary<Language, T> kept = []; // R-1471
     private bool closed; // R-1515
     private (Language Language, Task<T> Task)? reading; // one at a time
 
@@ -38,7 +38,7 @@ public sealed class SheetLanguage<T>
     public bool Enabled { get; private set; }
 
     /// <summary>R-1515: whether another language takes some memory.</summary>
-    public bool Holds => kept is not null || reading is not null;
+    public bool Holds => kept.Count > 0 || reading is not null;
 
     public bool IsReading => reading is not null;
 
@@ -57,7 +57,8 @@ public sealed class SheetLanguage<T>
     {
         Reset();
         Enabled = false;
-        (reading, kept) = (null, null);
+        reading = null;
+        kept.Clear();
     }
 
     /// <summary>R-1510: nothing is read before a language is chosen.</summary>
@@ -76,9 +77,9 @@ public sealed class SheetLanguage<T>
         {
             Show(own);
         }
-        else if (kept is { } last && last.Language == language)
+        else if (kept.TryGetValue(language, out var sheets))
         {
-            Show(last.Sheets);
+            Show(sheets);
         }
         else
         {
@@ -104,9 +105,9 @@ public sealed class SheetLanguage<T>
             reading = null;
             if (done.Task.IsCompletedSuccessfully)
             {
-                if (Chosen == done.Language || (Chosen == client && !closed)) // else it would take the place of the one that is shown
+                if (!closed)
                 {
-                    kept = (done.Language, done.Task.Result);
+                    kept[done.Language] = done.Task.Result;
                 }
             }
             else if (done.Language == Chosen)
@@ -119,9 +120,9 @@ public sealed class SheetLanguage<T>
 
         if (Chosen != client)
         {
-            if (kept is { } last && last.Language == Chosen)
+            if (kept.TryGetValue(Chosen, out var sheets))
             {
-                Show(last.Sheets);
+                Show(sheets);
             }
             else
             {
@@ -136,6 +137,7 @@ public sealed class SheetLanguage<T>
     public void Reset()
     {
         Choose(client);
-        (closed, kept) = (true, null);
+        closed = true;
+        kept.Clear();
     }
 }

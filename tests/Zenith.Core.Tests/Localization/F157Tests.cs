@@ -27,14 +27,16 @@ public sealed class F157Tests
 
     [Fact]
     [Trait("Spec", "R-1471")]
-    public void Only_the_last_language_is_kept()
+    public void Each_language_is_read_once_until_the_sheets_are_closed()
     {
         var sheets = Ready();
-        Go(sheets, Language.English, Language.French, Language.English, Language.German, Language.French, Language.German);
-        Assert.Equal([Language.English, Language.German], read);
-        Go(sheets, Language.English);
-        Assert.Equal([Language.English, Language.German, Language.English], read);
-        Assert.Equal("English", sheets.Current);
+        Go(sheets, Language.English, Language.French, Language.English, Language.German, Language.Japanese, Language.English, Language.German);
+        Assert.Equal([Language.English, Language.German, Language.Japanese], read);
+        Assert.Equal("German", sheets.Current);
+        sheets.Reset();
+        Assert.False(sheets.Holds); // R-1515: none of the three
+        Go(sheets, Language.Japanese);
+        Assert.Equal((4, "Japanese"), (read.Count, sheets.Current));
     }
 
     [Fact]
@@ -54,7 +56,9 @@ public sealed class F157Tests
         german.SetResult("German");
         sheets.Update();
         Assert.Equal(("English", 1), (sheets.Current, sheets.Version));
-        Assert.Equal([Language.English, Language.German], read); // still there, though another was read since
+        sheets.Choose(Language.German);
+        Assert.Equal("German", sheets.Current); // at once: what was begun is used
+        Assert.Equal([Language.English, Language.German], read);
     }
 
     [Fact]
