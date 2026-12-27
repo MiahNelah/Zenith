@@ -241,9 +241,9 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         for (var i = 0; i < ranks.Count; i++)
         {
             var rank = itemData.Ranks.ElementAtOrDefault(i);
-            ranks[i].String = rank?.Shown(L.Language) ?? string.Empty;
-            ranks[i].TextColor = rank is null || rank.Value is null ? Labels.Grey : rank.Done ? Labels.Green : Soft;
-            ranks[i].TextTooltip = rank is null ? string.Empty : rank.Tooltip.Length > 0 ? rank.Tooltip : rank.Shown(L.Language);
+            ranks[i].String = rank?.Shown ?? string.Empty;
+            ranks[i].TextColor = rank?.Done == true ? Labels.Green : Soft;
+            ranks[i].TextTooltip = rank is null ? string.Empty : rank.Tooltip.Length > 0 ? rank.Tooltip : rank.Shown;
             ranks[i].IsVisible = rank is not null;
         }
 

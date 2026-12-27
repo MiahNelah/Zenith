@@ -79,10 +79,18 @@ public sealed class F175Tests
     public void A_card_shows_the_last_level_seen()
     {
         var rank = Assert.Single(SideLevels.Of(SideContent.Eureka, Seen(SideLevel.Elemental, 60), Jobs, Language.French));
-        Assert.Equal("Niveau élémentaire  60 / 60", rank.Shown(Language.French));
+        Assert.Equal("Niveau élémentaire  60 / 60", rank.Shown);
         Assert.True(rank.Done);
-        Assert.Equal("Niveau élémentaire : à lire sur place", SideLevels.Of(SideContent.Eureka, SideLevelsSeen.Empty, Jobs, Language.French)[0].Shown(Language.French));
-        Assert.Empty(SideLevels.Of(SideContent.Cosmic, SideLevelsSeen.Empty, Jobs, Language.French));
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1651")]
+    [Trait("Category", "Adversarial")]
+    public void What_was_never_seen_has_no_line()
+    {
+        Assert.All(Enum.GetValues<SideContent>(), c => Assert.Empty(SideLevels.Of(c, SideLevelsSeen.Empty, Jobs, Language.French)));
+        Assert.Empty(SideLevels.Of(SideContent.Eureka, Seen(SideLevel.Knowledge, 5, (0, 7)), Jobs, Language.French)); // of another content
+        Assert.Equal("Jobs de soutien  1 / 3", Assert.Single(SideLevels.Of(SideContent.Occult, Seen(SideLevel.Elemental, 5, (0, 7)), Jobs, Language.French)).Shown);
     }
 
     [Fact]
@@ -91,7 +99,7 @@ public sealed class F175Tests
     public void A_level_without_known_maximum_is_never_done()
     {
         var rank = SideLevels.Of(SideContent.Occult, Seen(SideLevel.Knowledge, 40), Jobs, Language.French)[0];
-        Assert.Equal("Niveau de savoir  40", rank.Shown(Language.French));
+        Assert.Equal("Niveau de savoir  40", rank.Shown);
         Assert.False(rank.Done);
     }
 
@@ -101,7 +109,7 @@ public sealed class F175Tests
     public void A_job_the_character_does_not_have_is_not_named()
     {
         var rank = SideLevels.Of(SideContent.Occult, Seen(SideLevel.Knowledge, 5, (0, 7), (1, 6), (99, 3)), Jobs, Language.French)[1];
-        Assert.Equal((2, 3), (rank.Value!.Value, rank.Max));
+        Assert.Equal((2, 3), (rank.Value, rank.Max));
         Assert.Equal("Freelance  7 / 24\nPaladin  6 / 6", rank.Tooltip);
         Assert.DoesNotContain("Berserker", rank.Tooltip);
     }

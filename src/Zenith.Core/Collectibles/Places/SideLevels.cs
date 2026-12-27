@@ -13,14 +13,12 @@ public enum SideLevel
     Knowledge,
 }
 
-/// <summary>A line of a card. <see cref="Value"/>: null when it was never seen; <see cref="Max"/>: 0 when it is not known.</summary>
-public sealed record SideRank(string Label, int? Value, int Max, string Tooltip)
+/// <summary>A line of a card. <see cref="Max"/>: 0 when it is not known.</summary>
+public sealed record SideRank(string Label, int Value, int Max, string Tooltip)
 {
     public bool Done => Max > 0 && Value >= Max;
 
-    public string Shown(Language language)
-        => Value is not { } value ? Loc.Format(language, Text.SideUnseen, Label)
-            : $"{Label}  {value.ToString(CultureInfo.InvariantCulture)}{(Max > 0 ? $" / {Max.ToString(CultureInfo.InvariantCulture)}" : string.Empty)}";
+    public string Shown => $"{Label}  {Value.ToString(CultureInfo.InvariantCulture)}{(Max > 0 ? $" / {Max.ToString(CultureInfo.InvariantCulture)}" : string.Empty)}";
 }
 
 public sealed record SupportJob(uint Id, string Name, int Max);
@@ -97,29 +95,28 @@ public static class SideLevels
         _ => null,
     };
 
-    /// <summary>R-1651: the lines of a card.</summary>
+    /// <summary>R-1651: the lines of a card; none for what was never seen.</summary>
     public static IReadOnlyList<SideRank> Of(SideContent content, SideLevelsSeen seen, IReadOnlyList<SupportJob> jobs, Language language)
     {
         ArgumentNullException.ThrowIfNull(seen);
         ArgumentNullException.ThrowIfNull(jobs);
         string T(Text text) => Loc.Get(language, text);
-        SideRank Line(Text label, SideLevel level, int max)
-            => seen.Levels.TryGetValue(level, out var value) ? new(T(label), value, max, string.Empty) : new(T(label), null, max, T(Text.SideUnseenHint));
+        IReadOnlyList<SideRank> Line(Text label, SideLevel level, int max) => seen.Levels.TryGetValue(level, out var value) ? [new(T(label), value, max, string.Empty)] : [];
         return content switch
         {
-            SideContent.Eureka => [Line(Text.SideElemental, SideLevel.Elemental, MostElemental)],
-            SideContent.Bozja => [Line(Text.SideResistance, SideLevel.Resistance, MostResistance)],
-            SideContent.Island => [Line(Text.SideSanctuary, SideLevel.Sanctuary, MostSanctuary)],
-            SideContent.Occult => [Line(Text.SideKnowledge, SideLevel.Knowledge, 0), Jobs()],
+            SideContent.Eureka => Line(Text.SideElemental, SideLevel.Elemental, MostElemental),
+            SideContent.Bozja => Line(Text.SideResistance, SideLevel.Resistance, MostResistance),
+            SideContent.Island => Line(Text.SideSanctuary, SideLevel.Sanctuary, MostSanctuary),
+            SideContent.Occult => [.. Line(Text.SideKnowledge, SideLevel.Knowledge, 0), .. Jobs()],
             _ => [],
         };
 
         // Only those the character has are named (R-1644).
-        SideRank Jobs()
+        IReadOnlyList<SideRank> Jobs()
         {
             var had = jobs.Where(j => seen.Jobs.ContainsKey(j.Id)).ToList();
-            return had.Count == 0 ? new(T(Text.SideJobs), null, jobs.Count, T(Text.SideUnseenHint))
-                : new(T(Text.SideJobs), had.Count, jobs.Count, string.Join("\n", had.Select(j => $"{j.Name}  {seen.Jobs[j.Id].ToString(CultureInfo.InvariantCulture)} / {j.Max.ToString(CultureInfo.InvariantCulture)}")));
+            return had.Count == 0 ? []
+                : [new(T(Text.SideJobs), had.Count, jobs.Count, string.Join("\n", had.Select(j => $"{j.Name}  {seen.Jobs[j.Id].ToString(CultureInfo.InvariantCulture)} / {j.Max.ToString(CultureInfo.InvariantCulture)}")))];
         }
     }
 }

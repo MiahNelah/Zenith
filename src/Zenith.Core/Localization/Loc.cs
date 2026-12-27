@@ -822,8 +822,6 @@ public enum Text
     SideSanctuary,
     SideKnowledge,
     SideJobs,
-    SideUnseen,
-    SideUnseenHint,
     SideLocked,
     SideOpen,
     AreaUnlock,
@@ -1710,8 +1708,6 @@ public static class Loc
         [Text.SideSanctuary] = ["Sanctuary rank", "Rang de félicité", "Inselstufe", "開拓ランク"],
         [Text.SideKnowledge] = ["Knowledge level", "Niveau de savoir", "Wissensstufe", "ナレッジレベル"],
         [Text.SideJobs] = ["Phantom jobs", "Jobs de soutien", "Phantomjobs", "サポートジョブ"],
-        [Text.SideUnseen] = ["{0}: visit to read", "{0} : à lire sur place", "{0}: vor Ort lesbar", "{0}：現地で確認"],
-        [Text.SideUnseenHint] = ["The game only tells it on the spot. Go there once: the last value seen is kept.", "Le jeu ne le dit que sur place. Allez-y une fois : la dernière valeur vue est gardée.", "Das Spiel verrät es nur vor Ort. Einmal hingehen genügt: Der letzte Wert bleibt erhalten.", "現地でのみ確認できます。一度訪れると、最後に確認した値が保存されます。"],
         [Text.SideLocked] = ["Locked. Quest: {0}", "Verrouillée. Quête : {0}", "Gesperrt. Auftrag: {0}", "未開放（クエスト：{0}）"],
         [Text.SideOpen] = ["Unlocked", "Débloquée", "Freigeschaltet", "開放済み"],
         [Text.AreaUnlock] = ["Unlocked by", "Débloqué par", "Freigeschaltet durch", "解放クエスト"], // R-1181
