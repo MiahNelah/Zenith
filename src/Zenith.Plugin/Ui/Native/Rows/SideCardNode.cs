@@ -36,6 +36,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private const float Speed = 5f; // of the movements, per second
     private const float Dim = 0.78f; // the picture away from the mouse
     private const int MostOthers = 3;
+    private const int MostRanks = 2;
+    private const float RankLine = 16f;
     private const float Turn = 0.25f; // s, from a picture to another
 
     private static readonly Vector4 Panel = new(0.055f, 0.060f, 0.085f, 1f);
@@ -56,6 +58,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private readonly SideBar main;
     private readonly SideBar rewards;
     private readonly List<TextNode> others = [];
+    private readonly List<TextNode> ranks = [];
     private readonly TextNode next;
     private readonly List<SideTileNode> tiles = [];
     private SideContent? content;
@@ -63,6 +66,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private float lit;
     private bool overCard; // the game does not say in which order the mouse leaves a part and enters another
     private bool overNext;
+    private bool overRank;
 
     public SideCardNode()
     {
@@ -98,6 +102,16 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             others.Add(Write(12, Soft));
         }
 
+        for (var i = 0; i < MostRanks; i++)
+        {
+            var rank = Write(12, Soft);
+            rank.ShowClickableCursor = true;
+            rank.AddEvent(AtkEventType.MouseClick, OpenZone); // its tooltip takes the mouse from the card
+            rank.AddEvent(AtkEventType.MouseOver, () => overRank = true);
+            rank.AddEvent(AtkEventType.MouseOut, () => overRank = false);
+            ranks.Add(rank);
+        }
+
         for (var i = 0; i < SideContents.MostZones; i++) // all from the start: the list looks for what can be clicked when it gets its rows
         {
             var tile = new SideTileNode { Open = zone => Links?.Zone(zone), IsVisible = false };
@@ -112,20 +126,14 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             {
                 Links?.Quest(quest.Quest);
             }
-            else if (ItemData is { Shown: { Masked: false } zone }) // as the rest of the card
+            else // as the rest of the card
             {
-                Links?.Zone(zone);
+                OpenZone();
             }
         });
         next.AddEvent(AtkEventType.MouseOver, () => OverNext(true));
         next.AddEvent(AtkEventType.MouseOut, () => OverNext(false));
-        AddEvent(AtkEventType.MouseClick, () =>
-        {
-            if (ItemData is { Shown: { Masked: false } zone })
-            {
-                Links?.Zone(zone);
-            }
-        });
+        AddEvent(AtkEventType.MouseClick, OpenZone);
         AddEvent(AtkEventType.MouseOver, () => overCard = true);
         AddEvent(AtkEventType.MouseOut, () => overCard = false);
     }
@@ -136,6 +144,14 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     public static float ItemHeight => Room;
 
     private SideLinks? Links => ReferenceData as SideLinks;
+
+    private void OpenZone()
+    {
+        if (ItemData is { Shown: { Masked: false } zone })
+        {
+            Links?.Zone(zone);
+        }
+    }
 
     /// <summary>The colour of each content.</summary>
     private static Vector4 Accent(SideContent? content) => content switch
@@ -155,6 +171,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         lit = 0f;
         overCard = false;
         overNext = false;
+        overRank = false;
         foreach (var tile in tiles)
         {
             tile.Leave();
@@ -170,7 +187,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     {
         var (in0, lit0) = (entered, lit);
         entered = SideContents.Ease(entered, 1f, seconds, Speed);
-        lit = SideContents.Ease(lit, overCard || overNext || tiles.Exists(t => t is { IsVisible: true, Under: true }) ? 1f : 0f, seconds, 2f * Speed);
+        lit = SideContents.Ease(lit, overCard || overNext || overRank || tiles.Exists(t => t is { IsVisible: true, Under: true }) ? 1f : 0f, seconds, 2f * Speed);
         main.Tick(seconds, Speed);
         rewards.Tick(seconds, Speed);
         foreach (var tile in tiles.Where(t => t.IsVisible))
@@ -219,6 +236,15 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             var count = itemData.Others.ElementAtOrDefault(i);
             others[i].String = count is null ? string.Empty : $"{count.Label}  {(itemData.Known ? count.Owned.ToString(CultureInfo.CurrentCulture) : "?")} / {count.Total.ToString(CultureInfo.CurrentCulture)}";
             others[i].TextColor = count?.Done == true ? Labels.Green : Soft;
+        }
+
+        for (var i = 0; i < ranks.Count; i++)
+        {
+            var rank = itemData.Ranks.ElementAtOrDefault(i);
+            ranks[i].String = rank?.Shown(L.Language) ?? string.Empty;
+            ranks[i].TextColor = rank is null || rank.Value is null ? Labels.Grey : rank.Done ? Labels.Green : Soft;
+            ranks[i].TextTooltip = rank is null ? string.Empty : rank.Tooltip.Length > 0 ? rank.Tooltip : rank.Shown(L.Language);
+            ranks[i].IsVisible = rank is not null;
         }
 
         next.String = itemData.Next is { } quest ? L.F(Text.SideNext, quest.Name) : itemData.Done ? L.T(Text.SideDone) : string.Empty;
@@ -353,7 +379,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         Place(title, x + Emblem + 10f, 6f, TextWidth - Emblem - 10f - PercentWidth, 34f);
         Place(subtitle, x + Emblem + 11f, 38f, TextWidth - Emblem - 11f - PercentWidth, 16f);
         Place(percent, x + TextWidth - PercentWidth, 14f, PercentWidth, 36f);
-        var step = Math.Max(30f, (Height - 60f - 48f) / 2f); // two bars between the title and the last two lines
+        var more = ItemData is { Ranks.Count: > 0, Others.Count: > 0 } ? RankLine : 0f; // R-1651: a line of their own above the counts
+        var step = Math.Max(30f, (Height - 60f - 48f - more) / 2f); // two bars between the title and the last two lines
         main.Place(x, 60f, TextWidth);
         rewards.Place(x, 60f + step, TextWidth);
         main.Alpha = entered;
@@ -364,9 +391,15 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             Place(others[i], x + (i * part0), Height - 46f, part0, 18f);
         }
 
+        var rankWidth = TextWidth / Math.Clamp(ItemData?.Ranks.Count ?? 1, 1, ranks.Count);
+        for (var i = 0; i < ranks.Count; i++)
+        {
+            Place(ranks[i], x + (i * rankWidth), Height - 46f - more, rankWidth, 18f);
+        }
+
         Place(next, x, Height - 27f, TextWidth, 20f);
         next.TextColor = ColorOfNext();
-        foreach (var part in (NodeBase[])[emblem, title, subtitle, percent, next, .. others])
+        foreach (var part in (NodeBase[])[emblem, title, subtitle, percent, next, .. others, .. ranks])
         {
             part.Alpha = entered;
         }

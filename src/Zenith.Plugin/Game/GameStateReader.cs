@@ -2,6 +2,8 @@ using Zenith.Core.Collectibles;
 using Zenith.Core.Outfits;
 using Zenith.Core.Ownership;
 using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
+using FFXIVClientStructs.FFXIV.Client.Game.MJI;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 
@@ -456,6 +458,27 @@ internal static unsafe class GameStateReader
         }
 
         return new LiveReading(items, setSlots);
+    }
+
+    /// <summary>R-1650: a value of the content the player is in; 0 when the game has none, -1 without character.</summary>
+    public static int ContentValue(uint key)
+    {
+        var state = PlayerState.Instance();
+        return state == null || !state->IsLoaded ? -1 : (int)state->GetContentValue(key);
+    }
+
+    /// <summary>R-1650: -1 away from the island.</summary>
+    public static int SanctuaryRank()
+    {
+        var island = MJIManager.Instance();
+        return island == null || !island->IsPlayerInSanctuary ? -1 : island->IslandState.CurrentRank;
+    }
+
+    /// <summary>R-1650: the level of each support job, by row; empty out of the Occult Crescent.</summary>
+    public static byte[] SupportJobLevels()
+    {
+        var state = PublicContentOccultCrescent.GetState();
+        return state == null ? [] : state->SupportJobLevels.ToArray();
     }
 
     private static LiveReading? ReadArmoire(IReadOnlyList<CabinetEntry> cabinet)
