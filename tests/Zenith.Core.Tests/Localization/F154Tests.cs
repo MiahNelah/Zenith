@@ -79,9 +79,10 @@ public sealed class F154Tests
         sheets.Choose(Language.German);
         readings[Language.German].SetResult("allemand");
         sheets.Update();
-        sheets.Choose(Language.English); // R-1471: kept
+        sheets.Choose(Language.French);
+        sheets.Choose(Language.German); // R-1471: the last one is kept
         Assert.Equal([Language.English, Language.German], read);
-        Assert.Equal("anglais", sheets.Current);
+        Assert.Equal("allemand", sheets.Current);
     }
 
     [Fact]
@@ -111,7 +112,9 @@ public sealed class F154Tests
         sheets.Update();
         Assert.Equal((Language.French, "client", 0), (sheets.Chosen, sheets.Current, sheets.Version));
         sheets.Choose(Language.English);
-        Assert.Single(read); // R-1471: what was begun is used
+        Assert.Equal(2, read.Count); // R-1515: nothing was kept
+        readings[Language.English].SetResult("anglais");
+        sheets.Update();
         Assert.Equal("anglais", sheets.Current);
         sheets.Reset();
         Assert.Equal((Language.French, "client", 2), (sheets.Chosen, sheets.Current, sheets.Version));

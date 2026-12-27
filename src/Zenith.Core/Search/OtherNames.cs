@@ -6,7 +6,7 @@ namespace Zenith.Core.Search;
 public sealed class OtherNames
 {
     private readonly Func<uint, IEnumerable<string>> items;
-    private readonly IReadOnlyList<IReadOnlyDictionary<(CollectibleKind Kind, uint Id), string>> languages;
+    private readonly IReadOnlyList<Func<CollectibleKind, uint, string?>> languages;
 
     /// <param name="items">The names of an item in the other languages.</param>
     public OtherNames(Func<uint, IEnumerable<string>> items)
@@ -14,39 +14,19 @@ public sealed class OtherNames
     {
     }
 
-    private OtherNames(Func<uint, IEnumerable<string>> items, IReadOnlyList<IReadOnlyDictionary<(CollectibleKind, uint), string>> languages) => (this.items, this.languages) = (items, languages);
+    private OtherNames(Func<uint, IEnumerable<string>> items, IReadOnlyList<Func<CollectibleKind, uint, string?>> languages) => (this.items, this.languages) = (items, languages);
 
     public static OtherNames None { get; } = new(_ => []);
 
     /// <summary>Changes with each language read.</summary>
     public int Version => languages.Count;
 
-    public OtherNames With(IReadOnlyDictionary<(CollectibleKind Kind, uint Id), string> language) => new(items, [.. languages, language]);
-
-    /// <summary>R-1441, R-1482: the names that are not those of the client.</summary>
-    /// <param name="other">In the other language, null when unknown.</param>
-    public static IReadOnlyDictionary<(CollectibleKind Kind, uint Id), string> Differing(IReadOnlyDictionary<CollectibleKind, IReadOnlyList<Collectible>> client, Func<CollectibleKind, Collectible, string?> other)
-    {
-        ArgumentNullException.ThrowIfNull(client);
-        ArgumentNullException.ThrowIfNull(other);
-        var kept = new Dictionary<(CollectibleKind, uint), string>();
-        foreach (var (kind, lines) in client)
-        {
-            foreach (var line in lines)
-            {
-                if (other(kind, line) is { Length: > 0 } name && name != line.Name)
-                {
-                    kept[(kind, line.Id)] = name;
-                }
-            }
-        }
-
-        return kept;
-    }
+    /// <param name="language">The name of a line of a tab in one more language, null when unknown.</param>
+    public OtherNames With(Func<CollectibleKind, uint, string?> language) => new(items, [.. languages, language]);
 
     /// <param name="cleanedText">From <see cref="TextSearch.Clean"/>; the empty one is never asked of the other languages.</param>
     public bool Has(CollectibleKind kind, uint id, string cleanedText)
-        => cleanedText.Length > 0 && languages.Any(l => l.TryGetValue((kind, id), out var name) && TextSearch.Contains(name, cleanedText));
+        => cleanedText.Length > 0 && languages.Any(l => l(kind, id) is { } name && TextSearch.Contains(name, cleanedText));
 
     public bool HasItem(uint item, string cleanedText) => item != 0 && cleanedText.Length > 0 && items(item).Any(n => TextSearch.Contains(n, cleanedText));
 

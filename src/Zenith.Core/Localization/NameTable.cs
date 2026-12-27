@@ -20,12 +20,16 @@ public sealed record LanguageNames(string? English, string? French, string? Germ
 /// <param name="Person">Someone may be called as anything is in another language: such a name never tells that a text is already translated.</param>
 public sealed record NameLine(NameKey Key, LanguageNames Names, bool Person = false);
 
-/// <summary>Spec F158: the number of a line → its names. Made once, then only read, from any thread.</summary>
+/// <summary>Specs F158, F161: the number of a line → its names. Made once, then only read, from any thread.</summary>
 public sealed class NameTable
 {
-    private readonly Dictionary<NameKey, LanguageNames> lines = [];
-    private readonly Dictionary<string, LanguageNames> byName = new(StringComparer.OrdinalIgnoreCase); // in the client's language
-    private readonly Dictionary<Language, HashSet<string>> told = Enum.GetValues<Language>().ToDictionary(l => l, _ => new HashSet<string>(StringComparer.OrdinalIgnoreCase));
+    private static readonly Language[] All = Enum.GetValues<Language>();
+
+    private readonly PackedTexts texts;
+    private readonly int[][] names = new int[All.Length][]; // by language, then by record: the text, -1 for none
+    private readonly Dictionary<(string Sheet, int Column), (uint[] Rows, int[] Records)> lines = [];
+    private readonly TextIndex byName; // in the client's language → the record
+    private readonly TextIndex[] told = new TextIndex[All.Length];
 
     /// <param name="same">Lines that have the names of another one.</param>
     /// <param name="read">The first of two lines with the same name is the one found by this name.</param>
@@ -33,73 +37,93 @@ public sealed class NameTable
     {
         ArgumentNullException.ThrowIfNull(read);
         Client = client;
-        var texts = new Dictionary<string, string>(StringComparer.Ordinal); // thousands of people have the same name
-        var made = new Dictionary<LanguageNames, LanguageNames>();
-        var things = new HashSet<LanguageNames>(ReferenceEqualityComparer.Instance);
-        string? Kept(string? text)
-        {
-            if (Clean(text) is not { Length: > 0 } clean)
-            {
-                return null;
-            }
-
-            return texts.TryAdd(clean, clean) ? clean : texts[clean];
-        }
+        var kept = new PackedTexts.Builder();
+        var made = new Dictionary<(int English, int French, int German, int Japanese), int>(); // thousands of people have the same name
+        var records = new List<LanguageNames>();
+        var things = new HashSet<int>();
+        var found = new Dictionary<NameKey, int>();
+        var firsts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        static string? Kept(string? text) => Clean(text) is { Length: > 0 } clean ? clean : null;
+        int Number(string? text) => text is null ? -1 : kept.Add(text);
 
         foreach (var (key, raw, person) in read)
         {
-            var names = new LanguageNames(Kept(raw.English), Kept(raw.French), Kept(raw.German), Kept(raw.Japanese));
-            if (names[client] is not { } own)
+            var cleaned = new LanguageNames(Kept(raw.English), Kept(raw.French), Kept(raw.German), Kept(raw.Japanese));
+            if (cleaned[client] is not { } own)
             {
                 continue;
             }
 
-            if (!made.TryAdd(names, names))
+            var numbers = (Number(cleaned.English), Number(cleaned.French), Number(cleaned.German), Number(cleaned.Japanese));
+            if (!made.TryGetValue(numbers, out var record))
             {
-                names = made[names];
+                made[numbers] = record = records.Count;
+                records.Add(cleaned);
             }
 
             if (!person)
             {
-                things.Add(names);
+                things.Add(record);
             }
 
-            lines.TryAdd(key, names);
+            found.TryAdd(key, record);
             if (own.Length > 1)
             {
-                byName.TryAdd(own, names);
+                firsts.TryAdd(own, record);
             }
         }
 
         foreach (var (line, named) in same ?? [])
         {
-            if (lines.TryGetValue(named, out var names))
+            if (found.TryGetValue(named, out var record))
             {
-                lines.TryAdd(line, names);
+                found.TryAdd(line, record);
             }
         }
 
-        // Only what could be taken for a name of the client, or be cut in parts.
-        foreach (var names in things)
+        foreach (var language in All)
         {
-            foreach (var (language, set) in told)
-            {
-                if (names[language] is not { } name)
-                {
-                    continue;
-                }
+            names[(int)language] = [.. records.Select(r => Number(r[language]))];
+        }
 
-                if (byName.ContainsKey(name) || Phrases.IsJoined(name))
+        texts = kept.Build();
+        byName = new TextIndex(texts, [.. firsts.Select(f => (f.Key, f.Value))], names[(int)client]);
+        foreach (var language in All)
+        {
+            // Only what could be taken for a name of the client, or be cut in parts.
+            var set = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (var record in things)
+            {
+                if (records[record][language] is { } name && (firsts.ContainsKey(name) || Phrases.IsJoined(name)))
                 {
-                    set.Add(name);
+                    set.TryAdd(name, names[(int)language][record]);
                 }
             }
+
+            told[(int)language] = new TextIndex(texts, [.. set.Select(t => (t.Key, t.Value))]);
         }
+
+        foreach (var sheet in found.GroupBy(f => (f.Key.Sheet, f.Key.Column)))
+        {
+            var sorted = sheet.OrderBy(f => f.Key.Row).ToList();
+            lines[sheet.Key] = ([.. sorted.Select(f => f.Key.Row)], [.. sorted.Select(f => f.Value)]);
+        }
+
+        Count = found.Count;
     }
 
     public Language Client { get; }
 
-    public int Count => lines.Count;
+    public int Count { get; }
+
+    /// <summary>-1 for an unknown line.</summary>
+    private int RecordOf(NameKey key)
+        => key.Sheet is not null && lines.TryGetValue((key.Sheet, key.Column), out var sheet) && Array.BinarySearch(sheet.Rows, key.Row) is >= 0 and var at ? sheet.Records[at] : -1;
+
+    private string? At(int record, Language language) => record >= 0 && names[(int)language][record] is >= 0 and var text ? texts[text] : null;
+
+    /// <summary>The record of a line whose name in the client's language is really this one; -1 for none.</summary>
+    private int RecordOf(NameKey? key, string clean) => key is { } known && RecordOf(known) is >= 0 and var record && texts.Is(names[(int)Client][record], clean) ? record : -1;
 
     /// <summary>Without the German endings that are left, nor the symbols of the quests.</summary>
     public static string Clean(string? text)
@@ -111,22 +135,27 @@ public sealed class NameTable
         => text?.Replace("[a]", gender switch { 0 => "er", 1 => "e", 2 => "es", _ => string.Empty }, StringComparison.Ordinal) ?? string.Empty;
 
     /// <summary>R-1480: null for an unknown line, or one without a name in this language.</summary>
-    public string? Of(NameKey key, Language language) => lines.GetValueOrDefault(key)?[language];
+    public string? Of(NameKey key, Language language) => At(RecordOf(key), language);
 
     /// <summary>R-1481: the name of a line, when the text is really its name in the client's language.</summary>
-    public string? Of(NameKey? key, string clean, Language language)
-        => key is { } known && lines.TryGetValue(known, out var names) && string.Equals(names[Client], clean, StringComparison.OrdinalIgnoreCase) ? names[language] : null;
+    public string? Of(NameKey? key, string clean, Language language) => At(RecordOf(key, clean), language);
 
     /// <summary>R-1481: by its text, for what has no number.</summary>
-    public string? Find(string clean, Language language) => byName.GetValueOrDefault(clean)?[language];
+    public string? Find(string clean, Language language) => At(byName.Find(clean), language);
 
     /// <summary>Whether a text is already a name of this language.</summary>
-    public bool IsTold(string clean, Language language) => told[language].Contains(clean);
+    public bool IsTold(string clean, Language language) => told[(int)language].Find(clean) >= 0;
 
     /// <summary>R-1482: a line of a tab, by its number, else by its name; null when nothing has it.</summary>
-    public string? Line(CollectibleKind kind, uint id, string name, Language language)
+    public string? Line(CollectibleKind kind, uint id, string name, Language language) => Record(kind, id, name) is >= 0 and var record ? Named(record, language) : null;
+
+    /// <summary>R-1513: where the names of a line of a tab are; -1 when nothing has it.</summary>
+    internal int Record(CollectibleKind kind, uint id, string name)
     {
         var clean = Clean(name);
-        return Names.Capitalize(Of(NameKeys.Of(kind, id), clean, language) ?? Find(clean, language));
+        return RecordOf(NameKeys.Of(kind, id), clean) is >= 0 and var record ? record : byName.Find(clean);
     }
+
+    /// <summary>The name of a record, else that of the first line called the same by the client.</summary>
+    internal string? Named(int record, Language language) => Names.Capitalize(At(record, language) ?? (At(record, Client) is { } own ? Find(own, language) : null));
 }

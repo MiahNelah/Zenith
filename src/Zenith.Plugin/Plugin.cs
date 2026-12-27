@@ -117,7 +117,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
         var craftState = new CraftState(player, unlocks); // F67
-        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Core.Localization.Phrases? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
+        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Lazy<Core.Localization.Phrases>? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
         var parts = Parts(data, catalog, metadata);
         var (outfitView, spoilers) = (parts.Outfits, parts.Spoilers);
         notifier.Counts = outfitView.Counts; // R-1121
@@ -149,26 +149,26 @@ public sealed class Plugin : IAsyncDalamudPlugin
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
         });
-        languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage);
+        languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
         this.framework = framework;
         framework.Update += UpdateLanguage;
 
-        Core.Localization.NameTable ReadNames(CancellationToken token) // R-1480
+        Core.Localization.NameTable ReadNames(IReadOnlyCollection<Core.Localization.Language> asked, CancellationToken token) // R-1480, R-1511
         {
             var since = System.Diagnostics.Stopwatch.StartNew();
             // Sheets of its own: they are let go once read, the names alone stay.
-            var own = Enum.GetValues<Core.Localization.Language>().ToDictionary(l => l, l => (IDataManager)new LanguageData(data, L.Of(l)));
-            var table = new NameReader(l => own[l], L.Language, token).Load((language, sheets) =>
+            var own = asked.ToDictionary(l => l, l => (IDataManager)new LanguageData(data, L.Of(l)));
+            var table = new NameReader(l => own[l], L.Language, asked, token).Load((language, sheets) =>
             {
                 using var spoken = L.Enter(L.Make(language, EmbeddedSources.LoadCategoryNames));
                 return language == L.Of(client.ClientLanguage) ? catalog.Events : VoyageReader.Events(sheets);
             }, catalog.SameNames);
-            log.Information("{Count} names read in four languages after {Elapsed} ms.", table.Count, since.ElapsedMilliseconds);
+            log.Information("{Count} names read in {Languages} languages after {Elapsed} ms.", table.Count, asked.Count, since.ElapsedMilliseconds);
             return table;
         }
 
-        NativeSources InLanguage(Core.Localization.Language language, Core.Localization.NameTable table, CancellationToken token) // R-1447
+        NativeSources InLanguage(Core.Localization.Language language, Task<Core.Localization.NameTable> names, CancellationToken token) // R-1447
         {
             var since = System.Diagnostics.Stopwatch.StartNew();
             log.Information("Reading the sheets in {Language}.", language);
@@ -176,8 +176,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             {
                 token.ThrowIfCancellationRequested();
                 var sheets = new LanguageData(data, L.Of(language));
-                var told = Parts(sheets, catalog.In(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.SuffixOf(language)), parts, new Core.Localization.Phrases(table, language)); // R-1470, R-1481
+                var told = Parts(sheets, catalog.In(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.SuffixOf(language)), parts, new(() => new Core.Localization.Phrases(names.GetAwaiter().GetResult(), language))); // R-1470, R-1481, R-1514
                 told.Prepare(); // R-1472
+                names.WaitAsync(token).GetAwaiter().GetResult(); // the game never waits for them
                 var made = told.Fill(native);
                 log.Information("The sheets are ready in {Language} after {Elapsed} ms.", language, since.ElapsedMilliseconds);
                 return made;
