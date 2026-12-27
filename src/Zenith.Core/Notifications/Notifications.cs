@@ -56,16 +56,13 @@ public static class NotifyChoices
 {
     public const int SoundCount = 16;
 
-    /// <summary>R-430: the item card of R-429 is kept but not offered for now.</summary>
-    public static bool CardEnabled { get; } // false: off for now
-
-    /// <summary>R-422: None, one chat entry per channel, toast, Dalamud.</summary>
+    /// <summary>R-422, R-1680: None, one chat entry per channel, toast, card, Dalamud.</summary>
     public static IReadOnlyList<(NotifyMode Mode, ChatChannel Channel)> Modes { get; } =
     [
         (NotifyMode.None, ChatChannel.SystemMessage),
         .. Enum.GetValues<ChatChannel>().Select(c => (NotifyMode.Chat, c)),
         (NotifyMode.Toast, ChatChannel.SystemMessage),
-        .. CardEnabled ? [(NotifyMode.Card, ChatChannel.SystemMessage)] : Array.Empty<(NotifyMode, ChatChannel)>(), // R-429, R-430
+        (NotifyMode.Card, ChatChannel.SystemMessage),
         (NotifyMode.Dalamud, ChatChannel.SystemMessage),
     ];
 
@@ -136,7 +133,7 @@ public static class NotifyChoices
     /// <summary>R-426: the saved setting of a type, the old outfit option when there is none.</summary>
     public static NotifySetting Resolve(IReadOnlyDictionary<string, NotifySetting>? saved, string type, bool legacyOutfit, string outfitType)
         => saved is not null && saved.TryGetValue(type, out var setting) && setting is not null
-            ? (setting.Mode == NotifyMode.Card && !CardEnabled ? setting with { Mode = NotifyMode.None } : setting) // R-430
+            ? setting
             : legacyOutfit && type == outfitType ? new NotifySetting(NotifyMode.Chat)
             : NotifySetting.Off;
 

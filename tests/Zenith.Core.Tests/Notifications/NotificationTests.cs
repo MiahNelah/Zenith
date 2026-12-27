@@ -11,7 +11,7 @@ public sealed class NotificationTests
     [Trait("Spec", "R-422")]
     public void Modes_are_none_every_channel_toast_and_dalamud()
     {
-        Assert.Equal(3 + Enum.GetValues<ChatChannel>().Length, NotifyChoices.Modes.Count); // R-430: the item card (R-429) is not offered
+        Assert.Equal(4 + Enum.GetValues<ChatChannel>().Length, NotifyChoices.Modes.Count); // R-1680: with the card
         Assert.Equal(NotifyMode.None, NotifyChoices.Modes[0].Mode);
         Assert.Equal(NotifyMode.Dalamud, NotifyChoices.Modes[^1].Mode);
     }
@@ -26,7 +26,7 @@ public sealed class NotificationTests
     public void Choosing_a_mode_keeps_the_sound()
     {
         var setting = new NotifySetting(Sound: 4);
-        var chosen = NotifyChoices.WithMode(setting, NotifyChoices.Modes.Count - 2); // R-430: the banner is just before Dalamud again
+        var chosen = NotifyChoices.WithMode(setting, NotifyChoices.Modes.Count - 3); // the banner, the card, Dalamud
         Assert.Equal(new NotifySetting(NotifyMode.Toast, ChatChannel.SystemMessage, 4), chosen);
     }
 
@@ -196,12 +196,8 @@ public sealed class NotificationAdversarialTests
 public sealed class NotificationCardTests
 {
     [Fact]
-    [Trait("Spec", "R-430")]
-    public void The_card_is_not_offered_for_now()
-    {
-        Assert.False(NotifyChoices.CardEnabled);
-        Assert.DoesNotContain(NotifyChoices.Modes, m => m.Mode == NotifyMode.Card);
-    }
+    [Trait("Spec", "R-1680")]
+    public void The_card_is_between_the_banner_and_Dalamud() => Assert.Equal([NotifyMode.Toast, NotifyMode.Card, NotifyMode.Dalamud], NotifyChoices.Modes.TakeLast(3).Select(m => m.Mode));
 
     [Fact]
     [Trait("Category", "Adversarial")]
@@ -215,12 +211,12 @@ public sealed class NotificationCardTests
 
     [Fact]
     [Trait("Category", "Adversarial")]
-    [Trait("Spec", "R-430")]
-    public void A_saved_card_counts_as_none()
+    [Trait("Spec", "R-1680")]
+    public void A_saved_card_is_kept()
     {
         var saved = new Dictionary<string, NotifySetting> { ["Mount"] = new(NotifyMode.Card, Sound: 3) };
-        Assert.Equal(NotifyMode.None, NotifyChoices.Resolve(saved, "Mount", false, "Outfit").Mode);
-        Assert.Equal(0, NotifyChoices.IndexOf(new NotifySetting(NotifyMode.Card)));
+        Assert.Equal(new NotifySetting(NotifyMode.Card, Sound: 3), NotifyChoices.Resolve(saved, "Mount", false, "Outfit"));
+        Assert.Equal(NotifyChoices.Modes.Count - 2, NotifyChoices.IndexOf(new NotifySetting(NotifyMode.Card)));
     }
 
     [Fact]

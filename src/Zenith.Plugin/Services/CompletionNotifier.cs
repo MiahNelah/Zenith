@@ -61,7 +61,7 @@ internal sealed class CompletionNotifier : IDisposable
         {
             var set = catalog.Sets.FirstOrDefault(s => s.SetId == setId);
             var icon = set?.Pieces.Select(p => catalog.Icons.GetValueOrDefault(p.ItemId)).FirstOrDefault(i => i != 0) ?? 0;
-            notifier.Send(Core.Overview.Sections.Outfit, L.F(Text.SetCompletedMessage, set?.Name ?? $"#{setId}"), icon); // R-264, R-424
+            notifier.Send(Core.Overview.Sections.Outfit, Core.Notifications.Announcement.Completed(set?.Name ?? $"#{setId}", icon, L.Language)); // R-264, R-424
         }
     }
 }

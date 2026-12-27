@@ -16,15 +16,16 @@ internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui to
 {
     private const string Prefix = "[Zenith] ";
 
-    /// <summary>R-429: shows an item card (message, icon); set once the native window is ready.</summary>
-    public Action<string, uint>? Card { get; set; }
+    /// <summary>R-1680: shows a card like those of the atmas; set once the native window is ready.</summary>
+    public Action<Announcement>? Card { get; set; }
 
     /// <summary>R-421, R-426: the setting of a type (a section key).</summary>
     public NotifySetting SettingOf(string type)
         => NotifyChoices.Resolve(config.Notifications, type, config.NotifySetCompletion, Core.Overview.Sections.Outfit);
 
-    public void Send(string type, string message, uint icon = 0)
+    public void Send(string type, Announcement notice)
     {
+        var (message, icon) = (notice.Message, notice.Icon);
         var setting = SettingOf(type);
         switch (setting.Mode)
         {
@@ -35,7 +36,7 @@ internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui to
                 toasts.ShowQuest(message, new QuestToastOptions { IconId = icon, PlaySound = false, DisplayCheckmark = icon == 0 });
                 break;
             case NotifyMode.Card:
-                Card?.Invoke(message, icon);
+                Card?.Invoke(notice);
                 break;
             case NotifyMode.Dalamud:
                 notifications.AddNotification(new Notification { Title = "Zenith", Content = message, Type = NotificationType.Success });
