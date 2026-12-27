@@ -243,6 +243,8 @@ Ensembles de tenues :
 - **Quêtes qui ne sont plus accessibles (F155)** : une quête d'un événement terminé est dite « Plus accessible » ; une quête retirée du jeu n'est plus proposée.
 - **Fiche d'une tenue (F156)** : ses pièces et ses sources s'ouvrent dans la même fenêtre que les autres fiches.
 - **Changement de langue plus léger (F157)** : les noms sont lus par identifiant dans l'autre langue, sans refaire le catalogue ; une langue déjà lue revient aussitôt.
+- **Table des noms (F158)** : identifiant → nom en quatre langues, construite en arrière-plan au lancement ; elle sert aux fiches et à la recherche dans les autres langues.
+- **Autres langues en option (F159)** : réglage général, inactif par défaut (jusqu'à environ 260 Mo) ; seuls les textes du jeu changent de langue, pas l'interface.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
 - **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.

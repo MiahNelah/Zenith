@@ -1,68 +1,55 @@
+using CollectionTracker.Core.Localization;
 using CollectionTracker.Core.Search;
 using CollectionTracker.Game;
-using Dalamud.Game;
 using Dalamud.Plugin.Services;
-using Lumina.Excel;
-using Lumina.Excel.Sheets;
 
 namespace CollectionTracker.Services;
 
-/// <summary>Spec R-1441: the names in the other languages, read in the background from the first search on.</summary>
-internal sealed class SearchNames : IDisposable
+/// <summary>Specs R-1441, R-1482: the names in the other languages for the searches, once the table of the names is made.</summary>
+internal sealed class SearchNames(GameDataCatalog catalog, IPluginLog log)
 {
-    private static readonly ClientLanguage[] All = [ClientLanguage.English, ClientLanguage.French, ClientLanguage.German, ClientLanguage.Japanese];
-
-    private readonly IDataManager data;
-    private readonly GameDataCatalog catalog;
-    private readonly IPluginLog log;
-    private readonly ClientLanguage[] others;
-    private readonly CancellationTokenSource closing = new();
-    private volatile OtherNames known;
-    private int started;
-
-    public SearchNames(IDataManager data, GameDataCatalog catalog, IPluginLog log)
-    {
-        (this.data, this.catalog, this.log) = (data, catalog, log);
-        others = [.. All.Where(l => l != data.Language)];
-        var items = new Lazy<ExcelSheet<Item>[]>(() => [.. others.Select(l => data.GetExcelSheet<Item>(l))]);
-        known = new OtherNames(id => items.Value.Select(s => s.GetRowOrDefault(id)?.Name.ExtractText() ?? string.Empty));
-    }
+    private static readonly OtherNames Nothing = new(_ => []);
+    private readonly Lock changing = new();
+    private volatile OtherNames known = Nothing;
 
     /// <summary>None for an empty search: a list that is not searched is not made again.</summary>
-    public OtherNames For(string? search)
+    public OtherNames For(string? search) => TextSearch.Clean(search).Length == 0 ? OtherNames.None : known;
+
+    /// <summary>R-1492.</summary>
+    public void Clear()
     {
-        if (TextSearch.Clean(search).Length == 0)
+        lock (changing)
         {
-            return OtherNames.None;
-        }
-
-        if (Interlocked.Exchange(ref started, 1) == 0)
-        {
-            var token = closing.Token;
-            _ = Task.Run(() => Read(token), token);
-        }
-
-        return known;
-    }
-
-    private void Read(CancellationToken token)
-    {
-        foreach (var language in others.TakeWhile(_ => !token.IsCancellationRequested))
-        {
-            try
-            {
-                known = known.With(OtherNames.Differing(catalog.Collectibles, GameDataCatalog.Load(new LanguageData(data, language)).Collectibles));
-            }
-            catch (Exception e)
-            {
-                log.Warning(e, "The names in {Language} could not be read for the search.", language);
-            }
+            known = Nothing;
         }
     }
 
-    public void Dispose()
+    public void Read(Task<NameTable> table, CancellationToken token) => _ = ReadAsync(table, token);
+
+    private async Task ReadAsync(Task<NameTable> table, CancellationToken token)
     {
-        closing.Cancel();
-        closing.Dispose();
+        try
+        {
+            var names = await table.ConfigureAwait(false);
+            Language[] others = [.. Enum.GetValues<Language>().Where(l => l != names.Client)];
+            var all = others.Aggregate(
+                new OtherNames(item => others.Select(l => names.Of(new NameKey(NameKeys.Item, item), l)).OfType<string>()),
+                (made, language) => made.With(OtherNames.Differing(catalog.Collectibles, (kind, line) => names.Line(kind, line.Id, line.Name, language))));
+            lock (changing)
+            {
+                if (!token.IsCancellationRequested) // no longer wanted
+                {
+                    known = all;
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // The setting is off, or the plugin is closing.
+        }
+        catch (Exception e)
+        {
+            log.Warning(e, "The names in the other languages could not be read for the search.");
+        }
     }
 }

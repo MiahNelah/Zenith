@@ -13,14 +13,14 @@ namespace CollectionTracker.Game;
 /// </summary>
 internal sealed class ItemOrigins
 {
-    private readonly IDataManager data;
+    private IDataManager data; // changed only by In
     private readonly IReadOnlyList<DutyRow> duties;
     private readonly IReadOnlyDictionary<uint, FateRow> fates;
     private readonly VoyageCatalog voyages;
     private readonly Dictionary<uint, List<Way>> ways = [];
     private readonly Dictionary<uint, List<(OriginKind Kind, uint Source, SalvageResult Result)>> salvaged = []; // R-741: a crystal comes from thousands of items
     private readonly Lazy<Dictionary<uint, uint>> tomestones;
-    private readonly Lazy<MerchantPlaces> merchants;
+    private Lazy<MerchantPlaces> merchants;
 
     /// <param name="duties">Those of the tabs, in the order to show.</param>
     /// <param name="people">Being read: half a second.</param>
@@ -54,6 +54,14 @@ internal sealed class ItemOrigins
         AddExchangedCoffers();
         AddQuests();
         AddLeves();
+    }
+
+    /// <summary>R-1483: the same ways, told in another language.</summary>
+    public ItemOrigins In(IDataManager language)
+    {
+        var made = (ItemOrigins)MemberwiseClone();
+        (made.data, made.merchants) = (language, new Lazy<MerchantPlaces>(() => merchants.Value.In(language)));
+        return made;
     }
 
     public Supplement Supplement { get; }

@@ -13,28 +13,29 @@ public static class SheetLanguages
     ];
 }
 
-/// <summary>Specs F154, F157: the language of the sheets, chosen for a while. Used from one thread; only the reading is elsewhere.</summary>
+/// <summary>Specs F154, F157, F158: the language of the sheets, chosen for a while. Used from one thread; only the reading is elsewhere.</summary>
 /// <typeparam name="T">What shows the sheets in a language.</typeparam>
 public sealed class SheetLanguage<T>
     where T : class
 {
-    /// <summary>R-1471.</summary>
-    public static readonly TimeSpan Kept = TimeSpan.FromMinutes(5);
-
     private readonly Language client;
     private readonly T own;
     private readonly Func<Language, Task<T>> load;
-    private readonly TimeProvider time;
     private readonly Dictionary<Language, T> known = []; // R-1471
     private (Language Language, Task<T> Task)? reading; // one at a time
-    private long since; // back to the client's language
+    private readonly Queue<Language> ahead = []; // R-1484
 
     /// <param name="own">In the client's language.</param>
-    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load, TimeProvider? time = null)
+    /// <param name="enabled">R-1490.</param>
+    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load, bool enabled = true)
     {
-        (this.client, this.own, this.load, this.time) = (client, own, load, time ?? TimeProvider.System);
+        Enabled = enabled;
+        (this.client, this.own, this.load) = (client, own, load);
         (Chosen, Current) = (client, own);
     }
+
+    /// <summary>R-1492: false: no other language may be chosen.</summary>
+    public bool Enabled { get; private set; }
 
     /// <summary>What the buttons tell; the sheets follow once it is read.</summary>
     public Language Chosen { get; private set; }
@@ -46,9 +47,30 @@ public sealed class SheetLanguage<T>
 
     public bool IsClient => ReferenceEquals(Current, own);
 
+    /// <summary>R-1492: lets go of everything; what is being read is not waited for.</summary>
+    public void Disable()
+    {
+        Reset();
+        Enabled = false;
+        reading = null;
+        known.Clear();
+        ahead.Clear();
+    }
+
+    /// <summary>R-1484: reads the other languages before they are asked for, one after the other.</summary>
+    public void Prepare()
+    {
+        Enabled = true;
+        ahead.Clear();
+        foreach (var language in Enum.GetValues<Language>().Where(l => l != client))
+        {
+            ahead.Enqueue(language);
+        }
+    }
+
     public void Choose(Language language)
     {
-        if (language == Chosen)
+        if (language == Chosen || !Enabled)
         {
             return;
         }
@@ -56,7 +78,6 @@ public sealed class SheetLanguage<T>
         Chosen = language;
         if (language == client)
         {
-            since = time.GetTimestamp();
             Show(own);
         }
         else if (known.TryGetValue(language, out var sheets))
@@ -78,7 +99,7 @@ public sealed class SheetLanguage<T>
         }
     }
 
-    /// <summary>At every update of the game: shows what has been read since, reads what was chosen meanwhile, lets go of what is not used any more.</summary>
+    /// <summary>At every update of the game: shows what has been read since, reads what was chosen meanwhile, then the others ahead.</summary>
     /// <returns>The error of a reading that failed, once.</returns>
     public Exception? Update()
     {
@@ -92,17 +113,19 @@ public sealed class SheetLanguage<T>
             else if (done.Language == Chosen)
             {
                 Chosen = client;
-                since = time.GetTimestamp();
-                Show(own);
+                    Show(own);
                 return done.Task.Exception?.GetBaseException() ?? new OperationCanceledException();
             }
         }
 
         if (Chosen == client)
         {
-            if (known.Count > 0 && time.GetElapsedTime(since) >= Kept)
+            while (reading is null && ahead.TryDequeue(out var next))
             {
-                known.Clear();
+                if (!known.ContainsKey(next))
+                {
+                    reading = (next, load(next));
+                }
             }
         }
         else if (known.TryGetValue(Chosen, out var sheets))

@@ -11,10 +11,10 @@ internal sealed class MerchantPlaces
     private const byte Person = 8; // Level.Type
     private const int MaxDepth = 4;
 
-    private readonly IDataManager data;
+    private IDataManager data; // changed only by In
     private readonly Dictionary<uint, (Map Map, float X, float Z)> places = [];
     private readonly Dictionary<uint, uint> merchantOf = [];
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<uint, (string Name, string? Zone, QuestPlace? Place)?> known = []; // R-1470: the other languages ask it from elsewhere
+    private Dictionary<uint, (string Name, string? Zone, QuestPlace? Place)?> known = [];
     private readonly ILookup<uint, uint> shopsOf;
 
     /// <param name="keepers">R-1080: a person → the shops that no sheet gives.</param>
@@ -68,6 +68,14 @@ internal sealed class MerchantPlaces
         }
     }
 
+    /// <summary>R-1483: the same places, told in another language.</summary>
+    public MerchantPlaces In(IDataManager language)
+    {
+        var made = (MerchantPlaces)MemberwiseClone();
+        (made.data, made.known) = (language, []);
+        return made;
+    }
+
     /// <summary>R-705, R-830: the merchant and his zone, or his name alone, null when unknown; the map button gives the exact place.</summary>
     public (string Name, string? Zone, QuestPlace? Place)? Of(uint shop)
     {
@@ -106,7 +114,7 @@ internal sealed class MerchantPlaces
             return null;
         }
 
-        return places.TryGetValue(npc, out var at) && at.Map.PlaceName.ValueNullable?.Name.ExtractText() is { Length: > 0 } zone
+        return places.TryGetValue(npc, out var at) && data.GetExcelSheet<Map>().GetRowOrDefault(at.Map.RowId)?.PlaceName.ValueNullable?.Name.ExtractText() is { Length: > 0 } zone
             ? (name, zone, MapPlaces.At(at.Map, at.Map.TerritoryType.RowId, at.X, at.Z))
             : (name, null, null);
     }

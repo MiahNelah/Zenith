@@ -32,8 +32,8 @@ internal sealed class SourceLinks
     private const string ChocoboAbility = "Chocobo Ability - ";
     private const string BattleOf = "Battle of ";
 
-    private readonly IDataManager data;
-    private readonly GameDataCatalog catalog;
+    private IDataManager data; // both changed only by In
+    private GameDataCatalog catalog;
     private readonly Dictionary<CollectibleKind, SourceMetadata> originals;
     private readonly SourceMetadata outfits; // R-1383
     private readonly Dictionary<string, uint> monsters;
@@ -124,6 +124,14 @@ internal sealed class SourceLinks
         flights = [.. data.GetExcelSheet<AirshipExplorationPoint>(English).Select(p => (p.Name.ExtractText().Trim(), Voyages.AirshipLine(p.RowId))).Where(p => p.Item1.Length > 0 && catalog.Voyages.Details.ContainsKey(p.Item2)).OrderByDescending(p => p.Item1.Length)];
         var territories = data.GetExcelSheet<TerritoryType>();
         zonesOf = catalog.Areas.SelectMany(a => a.Value.Details.Values.Select(z => (a.Key, z: z with { Name = territories.GetRowOrDefault(z.Id) is { } zone ? data.GetExcelSheet<PlaceName>(English).GetRowOrDefault(zone.PlaceName.RowId)?.Name.ExtractText() ?? z.Name : z.Name }))).ToLookup(a => a.z.Group, Core.Sources.SourceCategories.Comparer);
+    }
+
+    /// <summary>R-1483: the same links, told in another language.</summary>
+    public SourceLinks In(IDataManager language, GameDataCatalog told)
+    {
+        var made = (SourceLinks)MemberwiseClone();
+        (made.data, made.catalog) = (language, told);
+        return made;
     }
 
     /// <summary>R-1383: the same for the known sources of an outfit.</summary>

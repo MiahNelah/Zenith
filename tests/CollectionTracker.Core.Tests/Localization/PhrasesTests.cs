@@ -9,11 +9,18 @@ namespace CollectionTracker.Core.Tests.Localization;
 [Trait("Spec", "R-1473")]
 public sealed class PhrasesTests
 {
-    private static Phrases Make(params (string?, string?)[] pairs) => new(
+    private static LanguageNames English(string? from, string? to) => new(to, from, null, null);
+
+    private static Phrases Told(params NameLine[] lines) => new(new NameTable(Language.French, lines), Language.English);
+
+    /// <summary>Lines without a number that a page has.</summary>
+    private static NameLine[] Named(params (string?, string?)[] pairs) => [.. pairs.Select((p, i) => new NameLine(new NameKey("PlaceName", (uint)i + 1), English(p.Item1, p.Item2)))];
+
+    private static Phrases Make(params (string?, string?)[] pairs) => Told(Named(
     [
         ("Noscea centrale", "Middle La Noscea"), ("Limsa Lominsa", "Limsa Lominsa"), ("dodo", "dodo hen"), ("Marque de loup", "Wolf Mark"), ("Le Manoir des Haukke", "Haukke Manor"),
         .. pairs,
-    ], Language.English);
+    ]));
 
     [Theory]
     [InlineData("Noscea centrale", "Middle La Noscea")]
@@ -43,9 +50,10 @@ public sealed class PhrasesTests
     [Trait("Category", "Adversarial")]
     public void What_is_already_told_in_the_other_language_stays()
     {
-        var phrases = Make(("Raids", "Instanced Raids"), ("Duties", "Raids"), ("Obtained", "wrong"));
+        var phrases = Make(("Raids", "Instanced Raids"), ("Duties", "Raids"), (Loc.Get(Language.French, Text.Owned), "wrong"));
         Assert.Equal("Raids", phrases.Of("Raids"));
-        Assert.Equal("Obtained", phrases.Of(Loc.Get(Language.English, Text.Owned)));
+        var label = Loc.Get(Language.French, Text.Owned);
+        Assert.Equal((label, $"{label} : Middle La Noscea"), (phrases.Of(label), phrases.Of($"{label} : Noscea centrale"))); // R-1491
     }
 
     [Fact]
@@ -56,22 +64,42 @@ public sealed class PhrasesTests
     [Trait("Category", "Adversarial")]
     public void Empty_names_and_German_endings()
     {
-        var phrases = new Phrases([(null, "x"), ("a[p]", null), ("", ""), ("Loup", ""), ("wild[a] Dodo", "wilder Dodo"), ("Marchand", "fliegend[a] Händler[p]")], Language.German);
-        Assert.Equal(("Loup", "Wilder Dodo", "Fliegend Händler"), (phrases.Of("Loup"), phrases.Of("Wild Dodo"), phrases.Of("Marchand")));
+        static NameLine Line(uint id, string? from, string? to) => new(new NameKey("x", id), new LanguageNames(null, from, to, null));
+        var phrases = new Phrases(new NameTable(Language.French, [Line(1, null, "x"), Line(2, "a[p]", null), Line(3, "", ""), Line(4, "Loup", ""), Line(5, "wild[a] Dodo", "wilder Dodo"), Line(6, "Colporteur", "fliegend[a] Händler[p]")]), Language.German);
+        Assert.Equal(("Loup", "Wilder Dodo", "Fliegend Händler"), (phrases.Of("Loup"), phrases.Of("Wild Dodo"), phrases.Of("Colporteur")));
     }
 
     [Fact]
     [Trait("Category", "Adversarial")]
     public void The_number_of_a_line_is_surer_than_its_text()
     {
-        var phrases = new Phrases([("Soldat", "Private")], Language.English)
-        {
-            Exact = (page, quest) => page?.Id == 5 ? ("soldat", "storm soldier") : page?.Id == 6 ? ("soldat", "") : quest == 7 ? ("Soldat", "The Soldier") : null,
-        };
-        string Told(uint id) => phrases.Row(new QuestInfoRow("Rien", "Soldat") { Inside = new InfoTarget(InfoKind.Merchant, id) }).Value;
-        Assert.Equal(("Storm soldier", "Private", "Private"), (Told(5), Told(6), Told(8))); // 6: no name in the other language
-        Assert.Equal(("The Soldier", "Rien"), (phrases.Row(new QuestInfoRow("Rien", "Soldat") { Quest = 7 }).Value, phrases.Row(new QuestInfoRow("Rien") { Quest = 7 }).Label));
+        var phrases = Told(
+            new NameLine(new NameKey("PlaceName", 1), English("Soldat", "Private")),
+            new NameLine(new NameKey(NameKeys.Person, 5), English("soldat", "storm soldier"), true),
+            new NameLine(new NameKey(NameKeys.Person, 6), English("soldat", "")),
+            new NameLine(new NameKey(NameKeys.Quest, 7), English("\uE0BE Soldat", "The Soldier")),
+            new NameLine(new NameKey(NameKeys.Item, 5), English("Soldat", "Toy Soldier")),
+            new NameLine(new NameKey(NameKeys.Zone, 9), English("Soldat", "Soldier Field")));
+        string Value(QuestInfoRow row) => phrases.Row(row with { Value = "Soldat" }).Value;
+        var row = new QuestInfoRow("Rien");
+        QuestInfoRow Of(uint id) => row with { Inside = new InfoTarget(InfoKind.Merchant, id) };
+        Assert.Equal(("Storm soldier", "Private", "Private"), (Value(Of(5)), Value(Of(6)), Value(Of(8)))); // 6: no name in the other language
+        Assert.Equal(("The Soldier", "Toy Soldier", "Soldier Field"), (Value(row with { Quest = 7 }), Value(row with { ItemId = 5 }), Value(row with { Place = new QuestPlace(null, "Soldat", 0, 0, 0, 9, 1) })));
+        Assert.Equal("Rien", phrases.Row(row with { Quest = 7 }).Label); // the number is that of another text of the line
         Assert.Equal("Storm soldier", phrases.Title(new InfoTarget(InfoKind.Merchant, 5), "Soldat"));
+        Assert.Equal(("Storm soldier", "Private"), (phrases.Rows([new QuestInfoRow("Soldat")], new InfoTarget(InfoKind.Merchant, 5))[0].Label, phrases.Rows([new QuestInfoRow("Soldat")])[0].Label));
+        Assert.Equal("Toy Soldier", phrases.Line(CollectibleKind.Weapon, 5, "Soldat"));
+    }
+
+    [Fact]
+    [Trait("Category", "Adversarial")]
+    public void What_someone_does_is_told_by_their_number()
+    {
+        NameLine Work(uint id, string english) => new(new NameKey(NameKeys.Person, id, 1), English("Tenancière", english), true);
+        var phrases = Told(Work(1, "Carline Canopy Proprietress"), Work(2, "Quicksand Proprietress"));
+        string Of(uint id) => phrases.Row(new QuestInfoRow("Tenancière") { Inside = new InfoTarget(InfoKind.Merchant, id) }).Label;
+        Assert.Equal(("Carline Canopy Proprietress", "Quicksand Proprietress"), (Of(1), Of(2)));
+        Assert.Equal("Quicksand Proprietress", phrases.Title(new InfoTarget(InfoKind.Merchant, 2), "Tenancière"));
     }
 
     [Theory]
@@ -81,12 +109,12 @@ public sealed class PhrasesTests
     [InlineData("artistisch[a] Gürteltier", 2, "artistisches Gürteltier")]
     [InlineData("alt[a] X", 9, "alt X")]
     [InlineData(null, 0, "")]
-    public void German_adjectives_have_their_ending(string? text, int gender, string expected) => Assert.Equal(expected, Phrases.German(text!, gender));
+    public void German_adjectives_have_their_ending(string? text, int gender, string expected) => Assert.Equal(expected, NameTable.German(text!, gender));
 
     [Fact]
     [Trait("Category", "Adversarial")]
     public void The_name_of_someone_hides_nothing()
-        => Assert.Equal("Wildwood", new Phrases([("Sylvestre", "Wildwood")], Language.English, [("Quelqu'un", "Sylvestre"), ("Sylvestre", "Other")]).Of("Sylvestre"));
+        => Assert.Equal("Wildwood", Told([.. Named(("Sylvestre", "Wildwood")), new(new NameKey(NameKeys.Person, 1), English("Quelqu'un", "Sylvestre"), true), new(new NameKey(NameKeys.Person, 2), English("Sylvestre", "Other"), true)]).Of("Sylvestre"));
 
     [Fact]
     [Trait("Category", "Adversarial")]

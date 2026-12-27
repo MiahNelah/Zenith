@@ -14,7 +14,7 @@ using KamiToolKit.UI.Nodes.Simplified;
 namespace CollectionTracker.Ui.Native;
 
 /// <summary>Spec R-565, R-566, F58: a quest between those before and after it, then its sheet, in a window of its own.</summary>
-internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<LanguageSheets> language, Action<WishLink> open, Action<uint> go, Navigation navigation) : NativeAddon
+internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<NativeSources> language, Action<WishLink> open, Action<uint> go, Navigation navigation) : NativeAddon
 {
     private const float ButtonHeight = 28f;
     private const float Gap = 8f;
@@ -44,7 +44,7 @@ internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<Lang
     private int shownLanguage;
 
     /// <summary>F154: in the language chosen for the sheets.</summary>
-    private NativeSources sources => language.Current.Sources;
+    private NativeSources sources => language.Current;
 
     /// <summary>R-1446: the window is closed.</summary>
     public Action? Closed { get; init; }
@@ -162,10 +162,8 @@ internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<Lang
         Closed?.Invoke();
     }
 
-    /// <summary>In the language of the sheet.</summary>
     private void MakeTabs()
     {
-        using var spoken = L.Enter(language.Current.Texts);
         tabs?.Clear();
         foreach (var choice in Pages)
         {
@@ -203,13 +201,11 @@ internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<Lang
         }
 
         language.Update(); // R-1447
-        using var spoken = L.Enter(language.Current.Texts);
         back.Refresh();
         letters?.Refresh();
         if (shownLanguage != language.Version)
         {
             shownLanguage = language.Version;
-            MakeTabs();
             shown = null;
         }
 

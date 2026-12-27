@@ -16,12 +16,14 @@ internal sealed class LanguageParts
 {
     private readonly Func<NativeSources, NativeSources> fill;
     private readonly Func<uint, AreaLines?> linesOf; // R-1449
-    private readonly Action prepare;
+    private readonly DetailCards details;
+    private readonly Task<Dictionary<uint, QuestPlace>> cardPlaces; // R-1483: the same in every language
 
     public LanguageParts(
         IDataManager data, GameDataCatalog catalog, Core.Sources.SourceMetadata metadata, IReadOnlyDictionary<string, IReadOnlyDictionary<uint, string>> patches,
         Configuration config, UiContext ui, OwnershipTracker tracker, CollectibleTracker collectibles, EpicProgress epic, CraftState craftState, ISeStringEvaluator evaluator, IPluginLog log, LanguageParts? client = null, Core.Localization.Phrases? phrases = null)
     {
+        var suffix = L.SuffixOf(L.Of(data.Language)); // R-1491: the texts in this language, the labels in the client's
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
         L.AddCategoryNames(catalog.AchievementCategoryNames); // R-251
@@ -73,8 +75,8 @@ internal sealed class LanguageParts
         uint? StyleOf(uint item) => catalog.FacewearStyleOfItem.TryGetValue(item, out var style) ? style : null;
 
         var relicStages = catalog.Weapons.Lines.Concat(catalog.Tools.Lines).SelectMany(l => l.Stages).ToHashSet();
-        var cardSources = EmbeddedSources.Load(log, EmbeddedSources.Cards, L.Suffix);
-        var cardPlaces = Task.Run(() => CardPlaces.Load(data, catalog.UnlockItems, cardSources)); // R-757: ready before the first page
+        var cardSources = EmbeddedSources.Load(log, EmbeddedSources.Cards, suffix);
+        cardPlaces = client?.cardPlaces ?? Task.Run(() => CardPlaces.Load(data, catalog.UnlockItems, cardSources)); // R-757: ready before the first page
         var cards = CardReader.Load(data); // F78
         var cardOfItem = catalog.UnlockItems.Where(u => u.Key.Kind == CollectibleKind.TripleTriadCard && u.Value != 0).GroupBy(u => u.Value, u => u.Key.Id).ToDictionary(g => g.Key, g => g.First());
         var packs = Cards.Packs(catalog.Origins.Supplement.Containers, cardOfItem.GetValueOrDefault); // R-826
@@ -126,7 +128,7 @@ internal sealed class LanguageParts
                     _ when Areas.Kinds.Contains(kind) => catalog.Areas[kind].Duties, // R-1181
                     _ => new Dictionary<uint, Core.Collectibles.DutyRow>(),
                 }, // F53
-                FacetList = [.. facets ?? [], .. Core.Overview.ItemFilters.Build(catalog.Collectibles[kind].Select(c => c.Id), itemOf, catalog.Properties, catalog.Waters, L.Language, Core.Overview.ColumnChoices.Gear(kind))], // R-474, R-884
+                FacetList = client is not null ? [] /* only the lists have filters */ : [.. facets ?? [], .. Core.Overview.ItemFilters.Build(catalog.Collectibles[kind].Select(c => c.Id), itemOf, catalog.Properties, catalog.Waters, L.Language, Core.Overview.ColumnChoices.Gear(kind))], // R-474, R-884
                 Note = kind == CollectibleKind.AetherCurrent || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? id => NoteOf(kind, id) : null,
                 NoteVersion = kind is CollectibleKind.AetherCurrent or CollectibleKind.Event || MiscItems.Kinds.Contains(kind) || Areas.Kinds.Contains(kind) ? StateVersion : null,
                 Holds = kind == CollectibleKind.Event ? id => sheets?.EventState(id) : MiscItems.Kinds.Contains(kind) ? id => CraftRecipes.IsWhole(Held(kind, id)) ? Core.Overview.RowStatus.Owned : null : null, // R-1364, R-1430
@@ -148,7 +150,7 @@ internal sealed class LanguageParts
                 Tracked = kind switch { CollectibleKind.Craft => Crafting.IsTracked, CollectibleKind.Fish => Core.Collectibles.Fishing.IsLogged, _ => Core.Collectibles.Fates.HasState(kind) ? null : _ => false }, // R-652, R-697, R-721
                 Sets = kind == CollectibleKind.Armour ? catalog.Armours.Sets : new Dictionary<uint, uint>(), // R-644
                 InTotal = kind == CollectibleKind.HuntingLog ? id => catalog.HuntingLogs.Details.GetValueOrDefault(id) is not { Company: true } /* R-1415 */ : kind is CollectibleKind.Quest or CollectibleKind.Armour ? _ => false : kind is CollectibleKind.Weapon or CollectibleKind.Tool ? relicStages.Contains : _ => true, // R-507
-                NameOf = nameOf ?? (c => c.Name),
+                NameOf = nameOf ?? (c => phrases?.Line(kind, c.Id, c.Name) ?? c.Name),
             };
         }
 
@@ -169,25 +171,26 @@ internal sealed class LanguageParts
         }
 
         var zones = new ZoneNames(data);
+        IReadOnlyList<Core.Overview.Facet> Filters(Func<IDataManager, IReadOnlyList<Core.Overview.Facet>> read) => client is null ? read(data) : [];
         CollectibleTab Embedded(CollectibleKind kind, string file, IReadOnlyList<Core.Overview.Facet>? facets = null)
-            => Tab(kind, zones.Locate(EmbeddedSources.Load(log, file, L.Suffix)), EmbeddedSources.PatchesOf(patches, file), null, facets); // R-706
-        var facewearSources = EmbeddedSources.Load(log, EmbeddedSources.Facewear, L.Suffix).Remap(StyleOf); // R-174
+            => Tab(kind, zones.Locate(EmbeddedSources.Load(log, file, suffix)), EmbeddedSources.PatchesOf(patches, file), null, facets); // R-706
+        var facewearSources = EmbeddedSources.Load(log, EmbeddedSources.Facewear, suffix).Remap(StyleOf); // R-174
         var facewearPatches = Core.Overview.PatchTable.Remap(EmbeddedSources.PatchesOf(patches, EmbeddedSources.Facewear), StyleOf); // R-201
 
         var outfitView = new OutfitView(catalog, metadata, EmbeddedSources.PatchesOf(patches, EmbeddedSources.Outfits), tracker, ui) { Global = rules };
         CollectibleTab[] tabs =
         [
-            Embedded(CollectibleKind.Minion, EmbeddedSources.Minions, SheetFacets.Minions(data)),
-            Embedded(CollectibleKind.Mount, EmbeddedSources.Mounts, SheetFacets.Mounts(data)),
+            Embedded(CollectibleKind.Minion, EmbeddedSources.Minions, Filters(SheetFacets.Minions)),
+            Embedded(CollectibleKind.Mount, EmbeddedSources.Mounts, Filters(SheetFacets.Mounts)),
             Embedded(CollectibleKind.TripleTriadCard, EmbeddedSources.Cards, [Cards.Types(cards.Values, L.T(Core.Localization.Text.CardNormal)), .. Cards.Values(cards.Values)]),
-            Tab(CollectibleKind.Emote, Emotes.WithBase(zones.Locate(EmbeddedSources.Load(log, EmbeddedSources.Emotes, L.Suffix)), baseEmotes), EmbeddedSources.PatchesOf(patches, EmbeddedSources.Emotes)), // R-1358
+            Tab(CollectibleKind.Emote, Emotes.WithBase(zones.Locate(EmbeddedSources.Load(log, EmbeddedSources.Emotes, suffix)), baseEmotes), EmbeddedSources.PatchesOf(patches, EmbeddedSources.Emotes)), // R-1358
             Embedded(CollectibleKind.Hairstyle, EmbeddedSources.Hairstyles),
             Embedded(CollectibleKind.Orchestrion, EmbeddedSources.Orchestrion),
             Tab(CollectibleKind.PortraitFrame, catalog.FrameSources, new Dictionary<uint, string>()),
             Embedded(CollectibleKind.FashionAccessory, EmbeddedSources.FashionAccessories),
             Tab(CollectibleKind.Facewear, facewearSources, facewearPatches),
             Embedded(CollectibleKind.BlueMagic, EmbeddedSources.BlueMagic),
-            Embedded(CollectibleKind.Beast, EmbeddedSources.Beasts, SheetFacets.Beasts(data)),
+            Embedded(CollectibleKind.Beast, EmbeddedSources.Beasts, Filters(SheetFacets.Beasts)),
             Tab(CollectibleKind.Achievement, catalog.AchievementSources, EmbeddedSources.PatchesOf(patches, EmbeddedSources.Achievements)),
             Tab(CollectibleKind.Title, catalog.Titles.Sources, Core.Collectibles.Titles.Patches(catalog.Titles, EmbeddedSources.PatchesOf(patches, EmbeddedSources.Achievements)),
                 c => Core.Collectibles.Titles.NameFor(catalog.Titles, c.Id, tracker.Character) ?? c.Name), // F29, R-295
@@ -195,12 +198,12 @@ internal sealed class LanguageParts
             Tab(CollectibleKind.Vista, catalog.Vistas.Sources, catalog.Vistas.Patches, null, catalog.Vistas.Facets),
             Tab(CollectibleKind.HuntingLog, catalog.HuntingLogs.Sources, catalog.HuntingLogs.Patches, null, catalog.HuntingLogs.Facets), // F149
             Tab(CollectibleKind.AetherCurrent, catalog.Currents.Sources, catalog.Currents.Patches, null, catalog.Currents.Facets), // F147
-            Embedded(CollectibleKind.Barding, EmbeddedSources.Bardings, SheetFacets.Bardings(data)), // F44
+            Embedded(CollectibleKind.Barding, EmbeddedSources.Bardings, Filters(SheetFacets.Bardings)), // F44
             Tab(CollectibleKind.Leve, catalog.Leves.Sources, catalog.Leves.Patches, null, catalog.Leves.Facets),
             Tab(CollectibleKind.Dungeon, catalog.Dungeons.Sources, catalog.Dungeons.Patches, null, catalog.Dungeons.Facets), // F45
             Tab(CollectibleKind.Trial, catalog.Trials.Sources, catalog.Trials.Patches, null, catalog.Trials.Facets), // F50
             Tab(CollectibleKind.Raid, catalog.Raids.Sources, catalog.Raids.Patches, null, catalog.Raids.Facets),
-            Tab(CollectibleKind.Quest, catalog.Quests.Sources, catalog.Quests.Patches, null, [.. catalog.Quests.Facets, QuestFactsReader.Rewards(data, catalog)]), // F52
+            Tab(CollectibleKind.Quest, catalog.Quests.Sources, catalog.Quests.Patches, null, [.. catalog.Quests.Facets, .. Filters(d => [QuestFactsReader.Rewards(d, catalog)])]), // F52
             Tab(CollectibleKind.Weapon, catalog.Weapons.Sources, catalog.Weapons.Patches, null, catalog.Weapons.Facets), // F47
             Tab(CollectibleKind.Tool, catalog.Tools.Sources, catalog.Tools.Patches, null, catalog.Tools.Facets),
             Tab(CollectibleKind.Armour, catalog.Armours.Sources, catalog.Armours.Patches, null, catalog.Armours.Facets), // F59
@@ -212,19 +215,19 @@ internal sealed class LanguageParts
             Tab(CollectibleKind.Npc, catalog.Npcs.Sources, catalog.Npcs.Patches, null, catalog.Npcs.Facets), // F108
             Tab(CollectibleKind.Memento, Core.Sources.SourceMetadata.Empty, new Dictionary<uint, string>()), // F148
             .. Areas.Kinds.Select(k => Tab(k, catalog.Areas[k].Sources, catalog.Areas[k].Patches, null, catalog.Areas[k].Facets)), // F116
-            .. MiscItems.Kinds.Select(k => Tab(k, catalog.Misc[k].Sources, new Dictionary<uint, string>(), null, k == CollectibleKind.Gardening ? [.. catalog.Misc[k].Facets, Harvest()] : catalog.Misc[k].Facets)), // F68, R-1363
+            .. MiscItems.Kinds.Select(k => Tab(k, catalog.Misc[k].Sources, new Dictionary<uint, string>(), null, k == CollectibleKind.Gardening ? [.. catalog.Misc[k].Facets, .. Filters(_ => [Harvest()])] : catalog.Misc[k].Facets)), // F68, R-1363
         ];
         Core.Overview.Facet Harvest() => Gardens.Harvest(
             catalog.Collectibles[CollectibleKind.Gardening].Select(c => c.Id), catalog.Origins.Supplement.Garden, i => items.TryGetRow(i, out var item) ? (item.Name.ExtractText(), item.Icon) : null);
         var defaultOrder = Core.Overview.Sections.DefaultOrder.ToList(); // R-530
         ordered = [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))];
         questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut }; // F58
-        var details = new DetailCards(data, catalog, questCards, craftState) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState, client?.details) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
         ChainView? Chained(ChainView? view) => phrases is null ? view : phrases.Chain(view);
-        IReadOnlyList<QuestInfoRow> Said(IReadOnlyList<QuestInfoRow> rows) => phrases?.Rows(rows) ?? rows; // R-1473: before what is hidden
+        IReadOnlyList<QuestInfoRow> Said(InfoTarget page, IReadOnlyList<QuestInfoRow> rows) => phrases?.Rows(rows, page) ?? rows; // R-1473: before what is hidden
         linesOf = details.AreaLinesOf;
-        prepare = details.Prepare;
+        this.details = details;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
         fill = sources => sources with
         {
@@ -234,16 +237,16 @@ internal sealed class LanguageParts
             Chain = id => spoilers.Chain(Chained(Core.Collectibles.Quests.Chain(
                 catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone))), // R-565
             QuestCard = id => spoilers.Card(id, phrases is null ? questCards.For(id) : phrases.Card(questCards.For(id))) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
-            Details = page => page is { Kind: InfoKind.Outfit, Part: not (int)Core.Overview.OutfitPart.Sources } ? Said(details.For(page)) /* R-934: an outfit that is shown shows its pieces */ : QuestTints.Apply(page.Kind == InfoKind.Sources ? Core.Overview.Spoilers.WithoutSomeMasked(spoilers.Page(Said(details.For(page)))) /* R-1337 */ : details.OmitsHidden(page) ? Core.Overview.Spoilers.WithoutMasked(spoilers.Page(Said(details.For(page)))) : spoilers.Page(Said(details.For(page))), !config.QuestStateText), // R-1297
+            Details = page => page is { Kind: InfoKind.Outfit, Part: not (int)Core.Overview.OutfitPart.Sources } ? Said(page, details.For(page)) /* R-934: an outfit that is shown shows its pieces */ : QuestTints.Apply(page.Kind == InfoKind.Sources ? Core.Overview.Spoilers.WithoutSomeMasked(spoilers.Page(Said(page, details.For(page)))) /* R-1337 */ : details.OmitsHidden(page) ? Core.Overview.Spoilers.WithoutMasked(spoilers.Page(Said(page, details.For(page)))) : spoilers.Page(Said(page, details.For(page))), !config.QuestStateText), // R-1297
             PageOf = details.PageOf, // R-736
             ButtonsOf = page => phrases is null ? details.ButtonsOf(page) : [.. details.ButtonsOf(page).Select(b => b with { Label = phrases.Of(b.Label) })], // R-740, R-751
             TabOf = questCards.TabOf, // R-725, R-770
             Title = page => details.Title(page) is { } title ? phrases is null ? title : title with { Name = phrases.Title(page, title.Name) } : null, // R-770
             RollOf = details.RollOf, // R-1435
-            TextOf = page => details.TextOf(page) is { } told && spoilers.Page(Said([told with { Inside = page }]))[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339
+            TextOf = page => details.TextOf(page) is { } told && spoilers.Page(Said(page, [told with { Inside = page }]))[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339
             CardOf = image => cards.GetValueOrDefault(image - Ui.Native.PreviewAddon.FirstCard), // R-800
             RecipeFor = details.RecipeFor, // R-792
-            Fixed = page => QuestTints.Apply(spoilers.Page(Said(details.Fixed(page))), !config.QuestStateText && page.Kind != InfoKind.Event), // R-774, R-1370: « En cours » stays in words
+            Fixed = page => QuestTints.Apply(spoilers.Page(Said(page, details.Fixed(page))), !config.QuestStateText && page.Kind != InfoKind.Event), // R-774, R-1370: « En cours » stays in words
             HoursOf = details.HoursOf, // R-1137
             UnlockVersion = StateVersion,
         };
@@ -257,7 +260,7 @@ internal sealed class LanguageParts
     public SpoilerGuard Spoilers { get; }
 
     /// <summary>R-1472: waits until the first page has all it needs. Not on the game's thread.</summary>
-    public void Prepare() => prepare();
+    public void Prepare() => details.Prepare();
 
     /// <summary>What the windows show, in this language.</summary>
     public NativeSources Fill(NativeSources sources) => fill(sources);

@@ -26,6 +26,7 @@ internal sealed class SettingsPage(
     private const float ModeWidth = 300f;
     private const float SoundWidth = 140f;
     private const float RowHeight = 28f;
+    private const float ScrollRoom = 24f;
 
     private readonly List<(CheckboxNode Box, Func<bool> Read)> boxes = [];
     private StyledBar? preview; // R-493
@@ -73,7 +74,9 @@ internal sealed class SettingsPage(
         tabs.AddTab(L.T(Text.NativeDebug), () => Select(debug));
         Select(general);
 
-        root = general;
+        var scroll = new ScrollingNode<ResNode>(); // R-1490: more lines than the window has room for
+        scroll.AttachNode(general);
+        root = scroll.ContentNode;
         var y = 0f;
         var startY = y; // R-420: the drop-down is attached last, so that its list is drawn above the boxes
         y += RowHeight + Gap;
@@ -91,6 +94,15 @@ internal sealed class SettingsPage(
         Setting(root, L.T(Text.ExcludeGameMaster), () => config.ExcludeGameMaster, on => config.ExcludeGameMaster = on, size.X, ref y);
         y += Gap;
         BuildSpoilers(root, size.X, ref y);
+        y += Gap;
+        Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
+        Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);
+        var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Labels.Grey);
+        about.AlignmentType = AlignmentType.TopLeft;
+        about.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
+        y += 3 * Line;
+        scroll.ContentNode.Height = y; // before the size, which sets the scroll bar
+        scroll.Size = general.Size;
         AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
         var start = new DropDownNode<int>
         {

@@ -165,7 +165,21 @@ internal sealed class GameDataCatalog
             _ => UnlockItems.GetValueOrDefault((tab.Key, v)),
         })))));
 
-    public ItemOrigins Origins { get; } // F64
+    public ItemOrigins Origins { get; private set; } // F64
+
+    /// <summary>R-1482: the lines that are named by an item.</summary>
+    public IEnumerable<(Core.Localization.NameKey Line, Core.Localization.NameKey Named)> SameNames
+        => Crafts.Items.Select(c => (Core.Localization.NameKeys.Recipe, c)).Concat(Fish.Items.Select(f => (Core.Localization.NameKeys.Fish, f)))
+            .Select(l => (new Core.Localization.NameKey(l.Item1, l.Item2.Key), new Core.Localization.NameKey(Core.Localization.NameKeys.Item, l.Item2.Value)));
+
+    /// <summary>R-1483: the same lines, whose origins are told in another language.</summary>
+    public GameDataCatalog In(IDataManager language)
+    {
+        _ = ItemTabs; // made once for all
+        var made = (GameDataCatalog)MemberwiseClone();
+        made.Origins = Origins.In(language);
+        return made;
+    }
 
     /// <summary>R-699: where the lines of the tabs are.</summary>
     public IReadOnlyDictionary<(CollectibleKind Kind, uint Id), QuestPlace> Places { get; }
