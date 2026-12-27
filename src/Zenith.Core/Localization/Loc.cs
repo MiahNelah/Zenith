@@ -132,6 +132,8 @@ public enum Text
     ConfigTitle,
     OpenCommandHint,
     CommandHelp,
+    CommandNoSheet,
+    MenuSheet,
 
     // Recap, wishlist, expansions (F20-F22)
     TabRecap,
@@ -187,6 +189,8 @@ public enum Text
 
     // Native polish (F32)
     MenuTryOn,
+    MenuTryOnAll,
+    TryOnKeep,
     MenuCompare,
     NativeOrder,
     NativeAscending,
@@ -704,6 +708,9 @@ public enum Text
     CardUnlocked,
     CardCompleted,
     CardMore,
+    CardPlaceLabel,
+    CardPlaceAtma,
+    CardPlaceNotices,
     ChannelSystem,
     ChannelEcho,
     ChannelNotice,
@@ -913,7 +920,6 @@ public enum Text
     JobTraits,
     TabMementos,
     TabCurrents,
-    CurrentsField,
     CurrentName,
     CurrentsUnlocked,
     VoyageSubmersible,
@@ -1090,7 +1096,9 @@ public static class Loc
         [Text.GroupedEverywhere] = ["Grouped by expansion in every category (general settings)", "Groupé par extension dans toutes les catégories (paramètres généraux)", "In allen Kategorien nach Erweiterung gruppiert (allgemeine Einstellungen)", "全カテゴリで拡張パッケージ別に表示中（全般設定）"],
         [Text.ToStoreCount] = ["{0} to store", "{0} à ranger", "{0} einzulagern", "未収納 {0}"],
         [Text.ToStoreTooltip] = ["{0} piece(s) in your inventory, saddlebag or with a retainer: store them in the glamour dresser or the armoire to count them.", "{0} pièce(s) dans l'inventaire, la sacoche ou chez un servant : rangez-les dans la coiffeuse ou le bahut pour qu'elles comptent.", "{0} Teil(e) im Inventar, in der Satteltasche oder bei einem Gehilfen: in der Projektionskommode oder im Kostbarkeitenkabinett einlagern, damit sie zählen.", "所持品・チョコボかばん・リテイナーに{0}点あります。ミラージュドレッサーか愛蔵品キャビネットに収納するとカウントされます。"],
-        [Text.CommandHelp] = ["Opens or closes the collection tracker. \"config\" opens its settings.", "Ouvre ou ferme le suivi des collections. « config » ouvre ses paramètres.", "Öffnet oder schließt den Sammlungs-Tracker. „config“ öffnet seine Einstellungen.", "コレクショントラッカーを開閉します。「config」で設定を開きます。"], // R-451
+        [Text.CommandHelp] = ["Opens or closes the collection tracker. \"config\" opens its settings, an item number its sheet.", "Ouvre ou ferme le suivi des collections. « config » ouvre ses paramètres, le numéro d'un objet sa fiche.", "Öffnet oder schließt den Sammlungs-Tracker. „config“ öffnet seine Einstellungen, eine Gegenstandsnummer das zugehörige Blatt.", "コレクショントラッカーを開閉します。「config」で設定を、アイテム番号でその詳細を開きます。"], // R-451
+        [Text.CommandNoSheet] = ["No item or quest has the number {0}.", "Aucun objet ni aucune quête n'a le numéro {0}.", "Kein Gegenstand und kein Auftrag hat die Nummer {0}.", "番号{0}のアイテムやクエストはありません。"], // R-1691
+        [Text.MenuSheet] = ["Open its sheet", "Ouvrir la fiche", "Blatt öffnen", "詳細を開く"], // R-1700
         [Text.AllExpansions] = ["All expansions", "Toutes les extensions", "Alle Erweiterungen", "すべての拡張パッケージ"],
         [Text.MenuEquip] = ["Equip", "Équiper", "Anlegen", "装着する"],
         [Text.NativePreview] = ["Preview", "Aperçu", "Vorschau", "プレビュー"], // R-356
@@ -1330,6 +1338,8 @@ public static class Loc
         [Text.NativeByExpansion] = ["By expansion", "Par extension", "Nach Erweiterung", "拡張パッケージ別"],
         [Text.NativeLevels] = ["Card level", "Niveau des cartes", "Kartenstufe", "カードのレア度"],
         [Text.MenuTryOn] = ["Try On", "Essayer", "Anprobieren", "試着する"],
+        [Text.MenuTryOnAll] = ["Try On Whole Outfit", "Essayer toute la tenue", "Ganzes Outfit anprobieren", "セットをまとめて試着する"], // R-1710
+        [Text.TryOnKeep] = ["To see all the pieces together, turn on \"{0}\" in the fitting window: the others will follow.", "Pour voir toutes les pièces ensemble, activez « {0} » dans la fenêtre d'essayage : les autres suivront.", "Um alle Teile zusammen zu sehen, aktiviere „{0}“ im Anprobefenster: Die übrigen folgen dann.", "すべての部位をまとめて見るには、試着ウィンドウで「{0}」を有効にしてください。残りが続けて表示されます。"], // R-1711
         [Text.MenuCompare] = ["Compare", "Comparer", "Vergleichen", "比較する"],
         [Text.MenuRecipe] = ["Search for Recipe", "Chercher la recette", "Rezept suchen", "レシピを検索"],
         [Text.MenuCopyName] = ["Copy Name", "Copier le nom", "Namen kopieren", "名前をコピー"],
@@ -1602,6 +1612,9 @@ public static class Loc
         [Text.CardUnlocked] = ["New: {0}", "Nouveau : {0}", "Neu: {0}", "新規：{0}"], // F178
         [Text.CardCompleted] = ["Outfit completed", "Ensemble complété", "Outfit vervollständigt", "セット完成"],
         [Text.CardMore] = ["and {0} more", "et {0} de plus", "und {0} weitere", "他{0}件"],
+        [Text.CardPlaceLabel] = ["Position of the item card", "Emplacement de la vignette", "Position der Gegenstandskarte", "アイテムカードの位置"], // R-1685
+        [Text.CardPlaceAtma] = ["Centre, like atmas", "Au centre, comme les atmas", "Mitte, wie Atmas", "中央（アートマと同じ）"],
+        [Text.CardPlaceNotices] = ["Where the notices are", "À la place des notifications", "Bei den Mitteilungen", "通知の位置"],
         [Text.ChannelSystem] = ["system messages", "messages système", "Systemnachrichten", "システムメッセージ"],
         [Text.ChannelEcho] = ["echo", "écho", "Echo", "エコー"],
         [Text.ChannelNotice] = ["notice", "avis", "Hinweis", "お知らせ"],
@@ -1798,7 +1811,6 @@ public static class Loc
         [Text.JobTraits] = ["Traits", "Traits", "Merkmale", "特性"],
         [Text.TabMementos] = ["Collection", "Objets précieux", "Kuriositäten", "コレクション"], // F148
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147
-        [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gebiet", "フィールド"],
         [Text.CurrentName] = ["Current {0}", "Vent {0}", "Quelle {0}", "風脈{0}"],
         [Text.CurrentsUnlocked] = ["Attuned", "Débloqués", "Freigeschaltet", "交感済み"],
         [Text.VoyageSubmersible] = ["Submersible", "Sous-marin", "Tauchboot", "潜水艦"],

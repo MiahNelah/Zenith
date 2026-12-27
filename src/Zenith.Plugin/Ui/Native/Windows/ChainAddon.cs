@@ -62,6 +62,8 @@ internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<Nati
     /// <summary>Shown at the next update, not inside the event.</summary>
     public void Show(uint id) => quest = id;
 
+    public Vector2? Place => IsOpen ? RootNode.ScreenPosition : null; // R-1692
+
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
         var height = Quests.Window * ChainRowNode.ItemHeight;

@@ -102,6 +102,12 @@ internal sealed record NativeSources(
     /// <summary>R-1137.</summary>
     public Func<Core.Collectibles.InfoTarget, int> HoursOf { get; init; } = _ => 0;
 
+    /// <summary>R-1711: the option of the fitting window, in the words of the game.</summary>
+    public string KeepsPieces { get; init; } = string.Empty;
+
+    /// <summary>R-1685: where the notices of the game are.</summary>
+    public Func<(System.Numerics.Vector2 Position, System.Numerics.Vector2 Size)?> NoticePlace { get; init; } = () => null;
+
     /// <summary>F40: the notifications, for their test buttons.</summary>
     public Services.Notifier? Notifier { get; init; }
 }
@@ -192,7 +198,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     public async Task InitializeAsync(IDalamudPluginInterface pluginInterface)
     {
         await KamiToolKitLibrary.InitializeAsync(pluginInterface, "Zenith");
-        ItemMenu.Initialize(sources.ItemFacts); // R-326
+        ItemMenu.Initialize(sources.ItemFacts, () => sources.Notifier?.Tell(L.F(Core.Localization.Text.TryOnKeep, sources.KeepsPieces))); // R-326, R-1711
         overlay = new KamiToolKit.UI.Overlays.UiOverlay.OverlayController(); // R-1680
         await overlay.EnableAsync();
         ready = true;
@@ -208,11 +214,20 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
 
         if (card is null)
         {
-            card = new NotificationCard();
+            card = new NotificationCard((size, screen) => Core.Notifications.CardPlaces.At(sources.Ui.Config.CardPlace, size, screen, sources.NoticePlace()));
             overlay.AddNode(card);
         }
 
         card.Add(notice);
+    }
+
+    /// <summary>R-1710: at every update of the game.</summary>
+    public void Tick()
+    {
+        if (ready)
+        {
+            ItemMenu.Tick();
+        }
     }
 
     /// <summary>R-451: "/zenith" opens or closes the window. Ignored until the toolkit is initialized.</summary>
@@ -290,6 +305,40 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         var screen = Dalamud.Bindings.ImGui.ImGui.GetMainViewport().Size;
         var scale = frame.Size.X / Math.Max(1f, addon.Size.X);
         return WindowDock.Place(frame.Position, frame.Size, size * scale, screen);
+    }
+
+    /// <summary>R-1692: next to the main window; without it, where the sheet it takes the place of is, else in the middle.</summary>
+    private System.Numerics.Vector2 PlaceOfSheet(System.Numerics.Vector2 size)
+        => Docked(size) ?? details?.Frame?.Position ?? chain?.Place ?? stages?.Place ?? WindowDock.Centre(size, Dalamud.Bindings.ImGui.ImGui.GetMainViewport().Size);
+
+    /// <summary>R-1690: the sheet of an item, of an outfit or of a quest, without opening the main window. Main thread only.</summary>
+    /// <returns>False when nothing has this number.</returns>
+    public bool OpenSheet(uint id)
+    {
+        if (!ready)
+        {
+            return true; // nothing can be told yet
+        }
+
+        var outfit = new Core.Collectibles.InfoTarget(Core.Collectibles.InfoKind.Outfit, id);
+        if (sources.ButtonsOf(outfit).Count > 0)
+        {
+            Open(new DetailsSide(outfit));
+        }
+        else if (sources.ItemFacts(id).Known)
+        {
+            Open(new DetailsSide(sources.PageOf(new Core.Collectibles.InfoTarget(Core.Collectibles.InfoKind.Item, id))));
+        }
+        else if (!sources.Spoilers.HidesQuest(id) && (sources.Chain(id) is not null || sources.QuestCard(id) is not null))
+        {
+            Open(new QuestSide(id));
+        }
+        else
+        {
+            return false;
+        }
+
+        return true;
     }
 
     /// <summary>R-356: a portrait frame in the preview window, opened next to the main window when closed.</summary>
@@ -392,8 +441,9 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
                 window.Close();
             }
 
+            var place = PlaceOfSheet(chain.Size);
             CloseSide(); // R-671
-            chain.Dock = Docked(chain.Size);
+            chain.Dock = place;
             chain.Open();
         }
     }
@@ -422,8 +472,9 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
                 window.Close();
             }
 
+            var place = PlaceOfSheet(stages.Size);
             CloseSide();
-            stages.Dock = Docked(stages.Size);
+            stages.Dock = place;
             stages.Open();
         }
     }
@@ -515,8 +566,9 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
                 window.Close();
             }
 
+            var place = PlaceOfSheet(details.Size);
             CloseSide();
-            details.Dock = Docked(details.Size);
+            details.Dock = place;
             details.Open();
             if (preview?.IsOpen == true)
             {

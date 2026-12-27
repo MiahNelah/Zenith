@@ -13,6 +13,9 @@ public static class WindowDock
         return Place(start with { Y = mainPosition.Y }, end - start, ownSize, screen);
     }
 
+    /// <summary>R-1692: a sheet alone, without the main window.</summary>
+    public static Vector2 Centre(Vector2 ownSize, Vector2 screen) => Vector2.Max(Vector2.Zero, (screen - ownSize) / 2f);
+
     /// <summary>Right of the main window if it fits on screen, else left, else against the right edge; always clamped to the screen.</summary>
     public static Vector2 Place(Vector2 mainPosition, Vector2 mainSize, Vector2 ownSize, Vector2 screen)
     {

@@ -2895,7 +2895,7 @@ Demandes de l'utilisateur notées le 2026-12-23.
 Demande de l'utilisateur notée le 2026-12-23 : un onglet, une ligne par carte, une fiche avec la carte et les vents, d'une autre icône une fois débloqués ; compte dans l'avancement global.
 
 - **R-1405** Une ligne par zone de `AetherCurrentCompFlgSet` qui a au moins un vent, par extension puis dans l'ordre du jeu ; région, extension, et nombre de vents débloqués sur le total. La ligne est obtenue quand tous ses vents le sont. L'onglet est suivi et compte dans l'avancement global.
-- **R-1406** La fiche a deux pages. « Détails » : les vents de terrain avec leurs coordonnées, puis les quêtes qui en donnent un ; chacun dit s'il est débloqué. « Emplacements » : la carte, avec un cristal vert pour un vent de terrain, un point de quête au départ d'une quête, et une coche pour ceux déjà débloqués.
+- **R-1406** La fiche a deux pages. « Détails » : les quêtes qui en donnent un, avec leur état ; les vents de terrain ne sont que sur la carte (demande de l'utilisateur du 2026-12-27). « Emplacements » : la carte, avec un cristal vert pour un vent de terrain, un point de quête au départ d'une quête, et une coche pour ceux déjà débloqués.
 - **R-1407** L'état vient de `IUnlockState.IsAetherCurrentUnlocked`, rien d'autre n'est lu en mémoire. Sans personnage, les vents sont listés sans état et sans coche. La place d'un vent de terrain vient des fichiers de zone du jeu (`EObj` dont `Data` est le vent) ; un vent sans place connue reste dans la liste, sans coordonnées.
 
 ## F148 — Objets précieux
@@ -3176,6 +3176,8 @@ Demande de l'utilisateur du 2026-12-27, sur une branche à part, pour juger du r
 
 - **R-1670** La fiche d'un objet, d'un poisson, d'une recette, d'un projet d'atelier ou d'une ALEA montre la description du jeu, sous les champs d'en-tête, avec son titre (R-1339). Une fiche de collection sans texte à elle montre celle de l'objet qui la débloque. Rien n'est montré quand le jeu n'a pas de texte : c'est le cas des tenues. Les quêtes et les objets de quête n'en ont jamais, pour ne rien révéler.
 - **R-1671** Une description a au plus trois lignes en vue pour un poisson, quatre pour un objet, une recette ou un projet, six ailleurs ; le reste défile. Le réglage qui masque les descriptions (R-1344) vaut pour toutes.
+- **R-1672** La description vient après les champs d'en-tête : chiffres, métier, niveau, lieu, obtention. Pour une recette et une ALEA, dont les chiffres étaient en tête de la liste, ils sont maintenant au-dessus d'elle (demande de l'utilisateur du 2026-12-27).
+- **R-1673** Pour un poisson, l'ordre est : appât et technique, description, conditions, poissons à prendre avant, lieux.
 
 ## F178 — Vignette des atmas
 
@@ -3187,5 +3189,30 @@ L'élément du jeu est `_TextRelicAtma` (`ui/uld/TextRelicAtma.uld`). Aucune fon
 - **R-1681** Elle a les images, les places, les tailles et les polices du fichier du jeu : cartouche beige arrondi, titre en majuscules, case de l'objet, nom. Le titre est « Nouveau : <onglet> » ou « Ensemble complété ». Sans icône, le nom prend la place de la case. Un titre en japonais prend la police ordinaire, l'autre n'ayant pas ces caractères.
 - **R-1682** Son animation est celle du fichier, à 30 images par seconde : deux cartouches arrivent d'en haut et d'en bas, un éclat, puis le texte ; 3,7 secondes en tout. Elle est centrée, aux sept dixièmes de la hauteur de l'écran (la place exacte dans le jeu n'est pas établie).
 - **R-1683** Les vignettes se suivent, une à la fois. Au-delà de cinq en attente, la dernière dit combien il y en a de plus.
+- **R-1684** Le son choisi pour la notification accompagne sa vignette, un dixième de seconde après son arrivée (demande de l'utilisateur du 2026-12-27) ; une vignette qui attend n'est pas encore entendue.
+- **R-1685** Un réglage place la vignette au centre, comme les atmas, ou à l'emplacement que le joueur a donné aux notifications du jeu (`_Notification`), centrée dessus et ramenée dans l'écran. Cet emplacement est seulement lu ; s'il est inconnu, la vignette est au centre.
+- **R-1686** La case montre l'infobulle de l'objet qui débloque l'élément, ou celle de la tenue. Sans objet, il n'y en a pas.
 - **I-1680** À chaque instant, l'opacité et les teintes restent entre 0 et 1, et rien n'est visible au début ni à la fin.
 - **I-1681** Aucune notification n'est oubliée : elle a sa vignette ou elle est comptée dans la dernière.
+
+## F179 — Fiche par la commande
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1690** `/zenith <numéro>` ouvre la fiche de l'objet, de la tenue ou de la quête qui a ce numéro, celui que la fiche affiche (R-1381). La fenêtre principale n'est ni ouverte ni changée de page. Les objets passent avant les quêtes ; les numéros des deux ne se recouvrent pas.
+- **R-1691** Un numéro inconnu, ou celui d'une quête cachée par les réglages, le dit dans le chat du joueur, sans rien ouvrir. Tout autre texte ouvre la fenêtre, comme avant (R-451).
+- **R-1692** Une fiche seule s'ouvre au milieu de l'écran, ou à la place de la fiche qu'elle remplace ; à côté de la fenêtre principale quand celle-ci est ouverte.
+
+## F180 — Fiche par le clic droit du jeu
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1700** Le menu qu'ouvre le jeu au clic droit sur un objet a une entrée de plus, « Ouvrir la fiche », marquée d'un Z. Elle ouvre la seule fiche, comme R-1690. Une seule classe (`GameItemMenu`) touche à ces menus, et n'y fait qu'ajouter cette entrée ; rien n'est envoyé.
+- **R-1701** L'objet est celui de l'inventaire cliqué ; dans le chat, le journal d'artisanat, les listes de matériaux et le carnet de récolte, celui que la fenêtre du jeu désigne ; ailleurs, celui qui est sous la souris. Sa qualité ne compte pas. Un objet de quête, un joueur ou un objet inconnu n'a pas l'entrée. Simples lectures.
+
+## F181 — Essayer toute une tenue
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1710** Le menu d'une tenue, dans la liste comme dans sa fiche, a l'entrée « Essayer toute la tenue » : ses pièces vont une à une, dans l'ordre des emplacements, dans la fenêtre d'essayage du jeu, par la même fonction que pour une seule pièce. Une autre tenue demandée entre-temps prend sa place.
+- **R-1711** Cette fenêtre ne garde les pièces ensemble que si son option « Mémoriser/Effacer les données d'essayage » est active. Le plugin lit cette option sans la changer : quand elle ne l'est pas, il essaie la première pièce, le dit dans le chat du joueur, et les autres suivent dès qu'elle est activée, pendant une minute.

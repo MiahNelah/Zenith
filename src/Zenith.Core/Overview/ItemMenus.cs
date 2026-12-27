@@ -29,6 +29,9 @@ public enum ItemAction : byte
     Gather,
     Owned,
     Link,
+
+    /// <summary>R-1710: all the pieces of an outfit.</summary>
+    TryOnAll,
 }
 
 /// <summary>Spec R-326: what the game data says about an item.</summary>
@@ -48,6 +51,9 @@ public sealed record ItemFacts(bool Equippable, bool Craftable)
     public bool Fished { get; init; }
 
     public bool Speared { get; init; }
+
+    /// <summary>R-1710: the pieces of an outfit, none for another item.</summary>
+    public IReadOnlyList<uint> Pieces { get; init; } = [];
 
     /// <summary>R-1070: its first recipe, 0 for none.</summary>
     public uint Recipe { get; init; }
@@ -98,6 +104,11 @@ public static class ItemMenus
 
         if (itemId != 0)
         {
+            if (facts.Pieces.Count > 0)
+            {
+                entries.Add(ItemAction.TryOnAll);
+            }
+
             if (facts.Equippable)
             {
                 entries.Add(ItemAction.TryOn);

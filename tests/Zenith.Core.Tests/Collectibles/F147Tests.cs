@@ -59,27 +59,20 @@ public sealed class F147Tests
 
     [Fact]
     [Trait("Spec", "R-1406")]
-    public void The_sheet_tells_the_field_then_the_quests()
+    public void The_sheet_tells_the_quests()
     {
         var link = new WishLink("Quest", 0, "Une quête");
-        var rows = AetherCurrents.Rows(Clouds, i => i == 900, q => q == 77 ? new QuestState(RowStatus.Available, "Disponible", link) : null, Language.French);
-        Assert.Equal(["L'Écume des cieux", "Sur le terrain", "Vent 1", "Vent 2", "Quêtes", "", ""], rows.Select(r => r.Label));
-        Assert.Equal([RowStatus.Owned, RowStatus.Missing], rows.Skip(2).Take(2).Select(r => r.Status!.Value));
-        Assert.NotNull(rows[2].Place);
-        Assert.Equal((77u, "Une quête", RowStatus.Available), (rows[5].Quest, rows[5].Value, rows[5].Status!.Value));
-        Assert.Null(rows[6].Status);
+        var rows = AetherCurrents.Rows(Clouds, q => q == 77 ? new QuestState(RowStatus.Available, "Disponible", link) : null, Language.French);
+        Assert.Equal(["L'Écume des cieux", "Quêtes", "", ""], rows.Select(r => r.Label));
+        Assert.Equal((77u, "Une quête", RowStatus.Available), (rows[2].Quest, rows[2].Value, rows[2].Status!.Value));
+        Assert.Null(rows[3].Status);
     }
 
     [Fact]
-    [Trait("Spec", "R-1407")]
+    [Trait("Spec", "R-1406")]
     [Trait("Category", "Adversarial")]
-    public void A_current_without_place_is_still_told()
-    {
-        var row = AetherCurrents.Rows(Clouds, null, _ => null, Language.French)[3];
-        Assert.Equal(("Vent 2", string.Empty), (row.Label, row.Value));
-        Assert.Null(row.Place);
-        Assert.Null(row.Status); // no character
-    }
+    public void A_zone_without_quest_has_no_details_so_its_map_is_shown()
+        => Assert.False(InfoPages.Useful(AetherCurrents.Rows(Clouds with { Spots = [.. Clouds.Spots.Where(s => s.Quest == 0)] }, _ => null, Language.French)));
 
     [Fact]
     [Trait("Spec", "R-1406")]

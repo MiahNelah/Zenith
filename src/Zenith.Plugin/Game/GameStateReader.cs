@@ -5,6 +5,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using FFXIVClientStructs.FFXIV.Client.Game.MJI;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 
 namespace Zenith.Game;
@@ -506,6 +507,33 @@ internal static unsafe class GameStateReader
         }
 
         return new LiveReading(items);
+    }
+
+    /// <summary>R-1701. A number rather than a nullable, which this class may not make (R-95).</summary>
+    public const uint Unsaid = uint.MaxValue;
+
+    /// <summary>R-1701: the item of the menu that a window of the game opens; 0 for no item, <see cref="Unsaid"/> when this window does not say.</summary>
+    public static uint MenuItem(string? window)
+    {
+        const uint ItemMenu = 3; // the chat has other menus, for a player or a quest
+        const int KindAfterItem = 2; // the kind of the chat's menu is two numbers after its item
+        switch (window)
+        {
+            case "ChatLog":
+                var chat = AgentChatLog.Instance();
+                return chat is null || (&chat->ContextItemId)[KindAfterItem] != ItemMenu ? 0 : chat->ContextItemId;
+            case "RecipeNote":
+                var recipes = AgentRecipeNote.Instance();
+                return recipes is null || recipes->ContextMenuResultItemId == 0 ? Unsaid : recipes->ContextMenuResultItemId;
+            case "RecipeTree" or "RecipeMaterialList" or "RecipeProductList":
+                var parts = AgentRecipeItemContext.Instance();
+                return parts is null || parts->ResultItemId == 0 ? Unsaid : parts->ResultItemId;
+            case "GatheringNote":
+                var log = AgentGatheringNote.Instance();
+                return log is null || log->ContextMenuItemId == 0 ? Unsaid : log->ContextMenuItemId;
+            default:
+                return Unsaid;
+        }
     }
 }
 

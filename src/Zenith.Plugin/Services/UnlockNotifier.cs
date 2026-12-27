@@ -71,7 +71,7 @@ internal sealed class UnlockNotifier : IDisposable
                     continue; // R-1121
                 }
 
-                notifier.Send(tab.Section, Announcement.Unlocked(tab.Title, tab.NameOf(entry.Item), entry.Item.Icon, L.Language));
+                notifier.Send(tab.Section, Announcement.Unlocked(tab.Title, tab.NameOf(entry.Item), entry.Item.Icon, L.Language, tab.ItemOf(entry.Item.Id)));
             }
         }
     }

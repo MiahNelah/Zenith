@@ -401,7 +401,7 @@ internal sealed class SettingsPage(
             (Sections.Outfit, OutfitView.Title, () =>
             {
                 var set = sources.Outfits.View.Entries.FirstOrDefault()?.Set;
-                return Announcement.Completed(set?.Name ?? L.T(Text.NotifyTestItem), set is null ? 0 : sources.Outfits.IconOf(set.SetId), L.Language);
+                return Announcement.Completed(set?.Name ?? L.T(Text.NotifyTestItem), set is null ? 0 : sources.Outfits.IconOf(set.SetId), L.Language, set?.SetId ?? 0);
             }),
         };
         foreach (var tab in sources.Tabs.Where(t => !Sections.IsInformation(t.Section) && !Core.Collectibles.Duties.Repeats(t.Kind))) // R-421, R-1571
@@ -409,7 +409,7 @@ internal sealed class SettingsPage(
             types.Add((tab.Section, tab.Title, () =>
             {
                 var entry = tab.View.Entries.FirstOrDefault(e => e.Item.Icon != 0);
-                return Announcement.Unlocked(tab.Title, entry is null ? L.T(Text.NotifyTestItem) : tab.NameOf(entry.Item), entry?.Item.Icon ?? 0u, L.Language);
+                return Announcement.Unlocked(tab.Title, entry is null ? L.T(Text.NotifyTestItem) : tab.NameOf(entry.Item), entry?.Item.Icon ?? 0u, L.Language, entry is null ? 0 : tab.ItemOf(entry.Item.Id));
             }));
         }
 
@@ -426,6 +426,8 @@ internal sealed class SettingsPage(
         var modes = NotifyChoices.Modes;
         var sounds = NotifyChoices.Sounds(L.Language);
         const float Pitch = RowHeight + 4f;
+        var (page, placeY) = (root, y);
+        y += Pitch + Gap;
         var top = y;
         var scroll = new TallArea { Position = new Vector2(0f, top) }; // an open list is drawn over the window, not cut by the area
         scroll.Tall = types.Count * Pitch;
@@ -477,6 +479,23 @@ internal sealed class SettingsPage(
             mode.AttachNode(root);
             mode.SetValueSilent(NotifyChoices.IndexOf(setting));
         }
+
+        AddText(page, new Vector2(0f, placeY), new Vector2(LabelWidth, RowHeight), L.T(Text.CardPlaceLabel)); // R-1685
+        var place = new DropDownNode<int> // the last one: its open list is over the others
+        {
+            Position = new Vector2(LabelWidth + Gap, placeY),
+            Size = new Vector2(ModeWidth, RowHeight),
+            MaxListOptions = 2,
+            Options = [(int)CardPlace.Atma, (int)CardPlace.Notices],
+            GetLabelFunction = p => L.T(p == (int)CardPlace.Notices ? Text.CardPlaceNotices : Text.CardPlaceAtma),
+            OnOptionSelected = p =>
+            {
+                config.CardPlace = (CardPlace)p;
+                sources.Ui.Save();
+            },
+        };
+        place.AttachNode(page);
+        place.SetValueSilent((int)config.CardPlace);
     }
 
     protected override void ReleaseNodes()

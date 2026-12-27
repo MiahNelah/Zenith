@@ -39,6 +39,8 @@ internal sealed unsafe class StagesAddon(NativeSources sources, Action<WishLink>
         target = (tab, line);
     }
 
+    public Vector2? Place => IsOpen ? RootNode.ScreenPosition : null; // R-1692
+
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
         back = BackButton.In(this, WindowNode, Size.X, navigation);

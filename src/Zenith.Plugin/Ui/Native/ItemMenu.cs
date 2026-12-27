@@ -30,14 +30,29 @@ internal static unsafe class ItemMenu
     private static GameMenu? menu;
     private static Func<uint, ItemFacts> facts = _ => new ItemFacts(false, false);
 
-    public static void Initialize(Func<uint, ItemFacts> itemFacts)
+    private static readonly OutfitTryOn fitting = new(); // F181
+    private static Action askToKeep = () => { };
+
+    /// <param name="keep">R-1711: tells the player which option of the fitting window shows the pieces together.</param>
+    public static void Initialize(Func<uint, ItemFacts> itemFacts, Action keep)
     {
         facts = itemFacts;
+        askToKeep = keep;
         menu ??= new GameMenu();
+    }
+
+    /// <summary>R-1710: at every update, on the game's thread; does nothing unless the player asked for an outfit.</summary>
+    public static void Tick()
+    {
+        if (fitting.Waits && AgentTryon.Instance() is var room && room is not null && fitting.Next(room->SaveDeleteOutfit, Environment.TickCount64) is var piece and not 0)
+        {
+            AgentTryon.TryOn(0, piece);
+        }
     }
 
     public static void Dispose()
     {
+        fitting.Start([], 0);
         menu?.Dispose();
         menu = null;
     }
@@ -167,6 +182,7 @@ internal static unsafe class ItemMenu
     private static string Label(ItemAction action, MenuTarget target) => L.T(action switch
     {
         ItemAction.TryOn => Text.MenuTryOn,
+        ItemAction.TryOnAll => Text.MenuTryOnAll,
         ItemAction.Compare => Text.MenuCompare,
         ItemAction.Recipe => Text.MenuRecipe,
         ItemAction.CopyName => Text.MenuCopyName,
@@ -192,6 +208,14 @@ internal static unsafe class ItemMenu
         {
             case ItemAction.TryOn:
                 AgentTryon.TryOn(0, target.ItemId);
+                break;
+            case ItemAction.TryOnAll: // R-1710
+                fitting.Start(facts(target.ItemId).Pieces, Environment.TickCount64);
+                if (AgentTryon.Instance() is var room && (room is null || !room->SaveDeleteOutfit))
+                {
+                    askToKeep();
+                }
+
                 break;
             case ItemAction.Compare:
                 AgentItemComp.Instance()->CompareItem(0, target.ItemId, 0, 0); // R-630: shows the window

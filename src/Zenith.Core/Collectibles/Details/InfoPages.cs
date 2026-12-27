@@ -68,6 +68,18 @@ public static class InfoPages
         return (stay, Math.Min(left, all));
     }
 
+    /// <summary>R-1672, R-1673: the lines before the first heading, the figures of the page, then all the others.</summary>
+    /// <param name="rows">Without the title of the page.</param>
+    public static (IReadOnlyList<QuestInfoRow> Lead, IReadOnlyList<QuestInfoRow> Others) Lead(IReadOnlyList<QuestInfoRow> rows)
+    {
+        ArgumentNullException.ThrowIfNull(rows);
+        var lead = rows.TakeWhile(r => !r.IsHeader).ToList();
+        return (lead, [.. rows.Skip(lead.Count)]);
+    }
+
+    /// <summary>R-1672: these pages have their figures at the head of their list.</summary>
+    public static bool Leads(InfoKind kind) => kind is InfoKind.Recipe or InfoKind.Fate;
+
     /// <summary>R-772: at least one line besides the headings.</summary>
     public static bool Useful(IEnumerable<QuestInfoRow> rows)
     {

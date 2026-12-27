@@ -36,8 +36,8 @@ internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui to
                 toasts.ShowQuest(message, new QuestToastOptions { IconId = icon, PlaySound = false, DisplayCheckmark = icon == 0 });
                 break;
             case NotifyMode.Card:
-                Card?.Invoke(notice);
-                break;
+                Card?.Invoke(notice with { Sound = setting.Sound });
+                return; // R-1684: the card plays it
             case NotifyMode.Dalamud:
                 notifications.AddNotification(new Notification { Title = "Zenith", Content = message, Type = NotificationType.Success });
                 break;
@@ -50,6 +50,9 @@ internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui to
             Sound.Play(setting.Sound);
         }
     }
+
+    /// <summary>R-1691: an answer to the player, in their own chat window only.</summary>
+    public void Tell(string message) => chat.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = Prefix + message });
 
     /// <summary>R-428: plays a chat sound alone, to hear it before choosing it; nothing for 0 or out of range.</summary>
     public static void Preview(byte sound)
