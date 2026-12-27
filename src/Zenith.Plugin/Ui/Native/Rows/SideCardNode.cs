@@ -32,10 +32,11 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private const float FadeWidth = 280f;
     private const float FadeStep = 7f;
     private const float GlowWidth = 90f;
-    private const float Slide = 26f;
+    private const float Slide = 9f; // no further than the band at the left
     private const float Speed = 5f; // of the movements, per second
     private const float Dim = 0.78f; // the picture away from the mouse
     private const int MostOthers = 3;
+    private const float Turn = 0.25f; // s, from a picture to another
 
     private static readonly Vector4 Panel = new(0.055f, 0.060f, 0.085f, 1f);
     private static readonly Vector4 Gold = new(1f, 0.82f, 0.38f, 1f);
@@ -43,6 +44,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
 
     private readonly ColorImageNode panel = new() { DisplayedColor = Panel };
     private readonly IconImageNode art = new() { FitTexture = true };
+    private readonly IconImageNode artOver = new() { FitTexture = true };
+    private readonly Crossfade pictures = new();
     private readonly List<ColorImageNode> fade = [];
     private readonly List<ColorImageNode> glow = [];
     private readonly List<ColorImageNode> frame = [];
@@ -65,6 +68,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     {
         panel.AttachNode(this);
         art.AttachNode(this);
+        artOver.AttachNode(this);
         for (var x = 0f; x < FadeWidth; x += FadeStep)
         {
             var left = 1f - (x / FadeWidth);
@@ -107,6 +111,10 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             if (ItemData?.Next is { Quest: not 0 } quest)
             {
                 Links?.Quest(quest.Quest);
+            }
+            else if (ItemData is { Shown: { Masked: false } zone }) // as the rest of the card
+            {
+                Links?.Zone(zone);
             }
         });
         next.AddEvent(AtkEventType.MouseOver, () => OverNext(true));
@@ -170,7 +178,9 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             tile.Tick(seconds, 2f * Speed);
         }
 
-        if (entered != in0 || lit != lit0)
+        var over = tiles.Find(t => t is { IsVisible: true, Under: true })?.Image ?? 0;
+        var turned = pictures.Step(over != 0 ? over : ItemData?.Shown.Image ?? 0, seconds, Turn); // R-1647
+        if (turned || entered != in0 || lit != lit0)
         {
             Move();
         }
@@ -183,10 +193,9 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         ShowClickableCursor = !itemData.Shown.Masked;
         var another = content != itemData.Id;
         content = itemData.Id;
-        art.IsVisible = itemData.Shown.Image != 0;
-        if (itemData.Shown.Image != 0)
+        if (another)
         {
-            art.IconId = itemData.Shown.Image;
+            pictures.Reset(itemData.Shown.Image);
         }
 
         emblem.IsVisible = itemData.Shown.Area.Icon != 0;
@@ -212,7 +221,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             others[i].TextColor = count?.Done == true ? Labels.Green : Soft;
         }
 
-        next.String = itemData.Next is { } quest ? L.F(Text.SideNext, quest.Name) : !itemData.Known ? string.Empty : L.T(itemData.Done ? Text.SideDone : Text.SideStoryDone);
+        next.String = itemData.Next is { } quest ? L.F(Text.SideNext, quest.Name) : itemData.Done ? L.T(Text.SideDone) : string.Empty;
+        next.IsVisible = itemData.Next is not null || itemData.Done; // or it would take the clicks of the card
         next.TextTooltip = itemData.Next?.Name ?? string.Empty;
         next.ShowClickableCursor = itemData.Next is { Quest: not 0 };
         for (var i = 0; i < tiles.Count; i++)
@@ -264,7 +274,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         next.TextColor = ColorOfNext();
     }
 
-    private Vector4 ColorOfNext() => overNext ? Labels.White : ItemData is { Next: null, Known: true } card ? card.Done ? Gold : Labels.Green : Labels.Yellow;
+    private Vector4 ColorOfNext() => overNext ? Labels.White : ItemData is { Next: null } ? Gold : Labels.Yellow;
 
     private static void Place(NodeBase node, float x, float y, float width, float height)
     {
@@ -299,6 +309,18 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         Move();
     }
 
+    private void Paint(IconImageNode node, uint image, float alpha, float start)
+    {
+        node.IsVisible = image != 0 && alpha > 0f;
+        if (image != 0 && node.IconId != image)
+        {
+            node.IconId = image;
+        }
+
+        node.Alpha = alpha;
+        Place(node, start, Edge, Width - Edge - start, Height - (2f * Edge));
+    }
+
     /// <summary>R-1643: the places and the colours of what moves.</summary>
     private void Move()
     {
@@ -307,8 +329,9 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         var away = (1f - entered) * Slide;
         var pictured = (Height - (2f * Edge)) * SideContents.PictureRatio;
         var start = MathF.Floor(Math.Max(Edge, Width - Edge - pictured)); // whole: no line between the strips
-        Place(art, start, Edge, Width - Edge - start, Height - (2f * Edge));
-        art.Alpha = entered * (Dim + ((1f - Dim) * lit));
+        var seen = entered * (Dim + ((1f - Dim) * lit));
+        Paint(art, pictures.Under, pictures.UnderAlpha * seen, start);
+        Paint(artOver, pictures.Over, pictures.OverAlpha * seen, start);
         for (var i = 0; i < fade.Count; i++)
         {
             Place(fade[i], start + (i * FadeStep), Edge, FadeStep, Height - (2f * Edge));
@@ -333,9 +356,12 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         var step = Math.Max(30f, (Height - 60f - 48f) / 2f); // two bars between the title and the last two lines
         main.Place(x, 60f, TextWidth);
         rewards.Place(x, 60f + step, TextWidth);
+        main.Alpha = entered;
+        rewards.Alpha = entered;
+        var part0 = TextWidth / Math.Clamp(ItemData?.Others.Count ?? 1, 1, others.Count); // the whole width for those there are
         for (var i = 0; i < others.Count; i++)
         {
-            Place(others[i], x + (i * (TextWidth / others.Count)), Height - 46f, TextWidth / others.Count, 18f);
+            Place(others[i], x + (i * part0), Height - 46f, part0, 18f);
         }
 
         Place(next, x, Height - 27f, TextWidth, 20f);
@@ -389,6 +415,11 @@ internal sealed class SideBar
         count.TextColor = known && value?.Done == true ? Labels.Green : Labels.White;
         target = known ? value?.Ratio ?? 0f : 0f;
         bar.Sync();
+    }
+
+    public float Alpha
+    {
+        set => label.Alpha = count.Alpha = bar.Alpha = value;
     }
 
     public void Restart()
@@ -462,6 +493,9 @@ internal sealed class SideTileNode : ResNode
     }
 
     public Action<SideZone>? Open { get; init; }
+
+    /// <summary>0 for a hidden zone.</summary>
+    public uint Image => zone?.Image ?? 0;
 
     /// <summary>The mouse is on it.</summary>
     public bool Under { get; private set; }

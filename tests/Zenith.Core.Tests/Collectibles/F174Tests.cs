@@ -159,6 +159,61 @@ public sealed class F174Tests
     public void A_clock_that_goes_back_moves_nothing() => Assert.Equal(0.5f, SideContents.Ease(0.5f, 1f, -3f, 5f));
 
     [Fact]
+    [Trait("Spec", "R-1647")]
+    public void The_background_turns_into_the_picture_under_the_mouse_and_back()
+    {
+        var fade = new Crossfade();
+        fade.Reset(1);
+        Assert.False(fade.Step(1, 0.1f, 0.25f));
+        Assert.True(fade.Step(2, 0.1f, 0.25f));
+        Assert.Equal((1u, 2u, 1f), (fade.Under, fade.Over, fade.UnderAlpha));
+        fade.Step(2, 1f, 0.25f);
+        Assert.Equal((0f, 1f), (fade.UnderAlpha, fade.OverAlpha));
+        fade.Step(1, 1f, 0.25f);
+        Assert.Equal((1f, 0f), (fade.UnderAlpha, fade.OverAlpha));
+        Assert.False(fade.Step(1, 1f, 0.25f));
+    }
+
+    [Property]
+    [Trait("Spec", "I-1647")]
+    [Trait("Category", "Adversarial")]
+    public bool A_picture_that_is_seen_is_never_replaced_and_the_last_one_asked_comes(byte[] asked)
+    {
+        var fade = new Crossfade();
+        fade.Reset(1);
+        foreach (var ask in asked ?? [])
+        {
+            var (under, over, underAlpha, overAlpha, mix) = (fade.Under, fade.Over, fade.UnderAlpha, fade.OverAlpha, fade.Mix);
+            fade.Step((uint)(ask % 5), 0.02f + (ask / 2000f), 0.25f);
+            var hidden = overAlpha >= 1f; // the one above covers the one below
+            if ((fade.Under != under && underAlpha > 0f && !hidden) || (fade.Over != over && overAlpha > 0f) || Math.Abs(fade.Mix - mix) > 0.7f)
+            {
+                return false;
+            }
+        }
+
+        for (var i = 0; i < 40; i++)
+        {
+            fade.Step(3, 0.02f, 0.25f);
+        }
+
+        return (fade.OverAlpha >= 1f ? fade.Over : fade.Under) == 3;
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1647")]
+    [Trait("Category", "Adversarial")]
+    public void Without_picture_the_other_one_fades_away()
+    {
+        var fade = new Crossfade();
+        fade.Reset(1);
+        fade.Step(0, 0.125f, 0.25f);
+        Assert.Equal((0.5f, 0f), (fade.UnderAlpha, fade.OverAlpha));
+        fade.Step(0, -5f, 0.25f);
+        Assert.Equal(0.5f, fade.UnderAlpha);
+    }
+
+    [Fact]
     [Trait("Spec", "R-1646")]
     [Trait("Category", "Adversarial")]
     public void The_old_tabs_lead_to_the_cards()

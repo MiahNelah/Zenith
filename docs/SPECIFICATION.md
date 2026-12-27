@@ -3144,6 +3144,9 @@ Demande de l'utilisateur du 2026-12-27 : de grandes cartes, une par contenu, tro
 - **R-1644** Une quête ou une zone cachée (F92) est « ??? », sans lien ni image. Aucun texte d'histoire.
 - **R-1645** Une carte dont tout ce qui est compté est obtenu est dorée.
 - **R-1646** Les sous-onglets Eurêka, Bozja, île de Lunule et exploration cosmique disparaissent (l'emporte sur R-1250 et R-1366) ; un lien ou une page de démarrage qui y menait mène aux cartes.
+- **R-1647** Sur une carte de plusieurs zones, survoler une vignette change le fond pour l'illustration de cette zone, en fondu enchaîné ; il revient ensuite à la zone la plus avancée. Une zone cachée ne change rien (demande de l'utilisateur du 2026-12-27).
+- **R-1648** Quand l'histoire est finie, rien ne le dit en plus des barres ; seule une carte entièrement terminée porte « Tout est terminé » (demande de l'utilisateur).
+- **I-1647** Une image visible n'est jamais remplacée d'un coup par une autre.
 - **I-1640** Une quête n'est comptée que dans une ligne d'une seule carte, et chaque zone est dans une seule carte.
 
 Pas encore : niveau élémentaire, rang de l'île, jobs fantômes. Leur lecture est à confirmer en jeu.
