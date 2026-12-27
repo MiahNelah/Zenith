@@ -45,6 +45,9 @@ public sealed class Configuration : IPluginConfiguration
 
     public SetSortOrder Sort { get; set; } = SetSortOrder.Name;
 
+    /// <summary>R-1663: the column that sorts the outfits instead of <see cref="Sort"/>.</summary>
+    public string? OutfitSortColumn { get; set; }
+
     public bool Descending { get; set; }
 
     /// <summary>R-1110: the global filters; content left out of every count.</summary>

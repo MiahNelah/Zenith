@@ -118,7 +118,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>F156.</summary>
     private IReadOnlyList<QuestInfoRow> OutfitOf(Core.Outfits.SetEntry entry, OutfitPart part)
         => part == OutfitPart.Sources ? [new QuestInfoRow(entry.Set.Name) { IsHeader = true }, .. SourcesOf(entry.Set, entry.Sources)]
-            : OutfitSheet.Pieces(entry.Set.Name, OutfitRows.Pieces(entry, Outfits!.IconOf, Wished()), Outfits is { Known: true, Follows: true }, L.Language);
+            : OutfitSheet.Pieces(entry.Set.Name, OutfitRows.Pieces(entry, Outfits!.IconOf, Wished(), Outfits!.PropertiesOf), Outfits is { Known: true, Follows: true }, L.Language);
 
     /// <summary>R-1382: where an outfit comes from.</summary>
     private IReadOnlyList<QuestInfoRow> SourcesOf(Core.Outfits.OutfitSet set, IReadOnlyList<Core.Sources.SetSource> sources)

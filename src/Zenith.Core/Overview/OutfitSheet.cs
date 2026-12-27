@@ -50,7 +50,7 @@ public static class OutfitSheet
             new QuestInfoRow(name) { IsHeader = true },
             .. pieces.Count == 0 ? [] : InfoTable.Section(
                 string.Empty,
-                [new(Text.ColumnPiece, 0f, true), new(Text.ColumnSlot, 0.55f), new(Text.ColumnStatus, 0.8f)],
+                [new(Text.ColumnPiece, 0f, true), new(Text.ColumnSlot, 0.45f), new(Text.InfoLevel, 0.6f), new(Text.ColumnItemLevel, 0.68f), new(Text.ColumnDyes, 0.76f), new(Text.ColumnStatus, 0.84f)] /* R-1664 */,
                 [.. pieces.Select(p => (new QuestInfoRow(string.Empty, p.Name)
                 {
                     Name = p.Name,
@@ -59,10 +59,14 @@ public static class OutfitSheet
                     Inside = new InfoTarget(InfoKind.Item, p.ItemId),
                     Wish = p.Wish,
                     Tint = known && p.Counting == PieceCounting.Counted ? TintOf(p.State) : null,
-                }, (IReadOnlyList<InfoCell>)[new InfoCell(p.Name, p.Icon), new InfoCell(Loc.Get(language, Armours.SlotLabel(p.Slot))), new InfoCell(known ? PieceTexts.Of(p.State, language) : string.Empty)]))],
+                }, (IReadOnlyList<InfoCell>)[new InfoCell(p.Name, p.Icon), new InfoCell(Loc.Get(language, Armours.SlotLabel(p.Slot))), Number(p.Item?.Wear), Number(p.Item?.Level), Number(p.Item is { } dyed ? DyesOf(dyed.Traits) : 0), new InfoCell(known ? PieceTexts.Of(p.State, language) : string.Empty)]))],
                 language),
         ];
     }
+
+    private static InfoCell Number(int? value) => new(value is > 0 and var known ? known.ToString(System.Globalization.CultureInfo.InvariantCulture) : string.Empty);
+
+    private static int DyesOf(ItemTraits traits) => traits.HasFlag(ItemTraits.TwoDyes) ? 2 : traits.HasFlag(ItemTraits.Dye) ? 1 : 0;
 
     private static RowStatus? TintOf(CompletionState state) => state switch
     {

@@ -260,6 +260,7 @@ Ensembles de tenues :
 - **Contenu des Arts du portrait (F173)** : la fiche de l'objet liste tout ce qu'il débloque (cadre, arrière-plan, décoration, éléments de carte de personnage), chaque élément a sa fiche avec son image, et ces objets ont leur sous-onglet sous « Portraits ».
 - **Cartes des contenus annexes (F174)** : une grande carte illustrée par contenu, avec sa progression, ses récompenses, sa prochaine quête et ses zones.
 - **Niveaux des contenus annexes (F175)** : niveau élémentaire, rangs et jobs de soutien, lus sur place puis gardés.
+- **Colonnes des tenues (F176)** : source, métier, niveau, niveau d'objet et d'autres au choix, avec tri, filtres et regroupements ; niveaux et teintures de chaque pièce dans la fiche.
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

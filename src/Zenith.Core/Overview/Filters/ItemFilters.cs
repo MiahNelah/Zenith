@@ -35,6 +35,9 @@ public readonly record struct ItemProperties(ItemTraits Traits, int Rarity = 0, 
     /// <summary>R-1112.</summary>
     public Outfits.GenderRestriction Restriction { get; init; }
 
+    /// <summary>R-1660: the level to wear it, 0 for what is not worn.</summary>
+    public int Wear { get; init; }
+
     /// <summary>R-1122: who wears it (ClassJobCategory), 0 for what is not worn.</summary>
     public uint Jobs { get; init; }
 }

@@ -43,7 +43,9 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
     private ResNode? body;
     private WarningPanel? warning;
     private CollectionView? shownView;
-    private (string Search, int Filters, ExpansionChoice Expansion, int Wishes, uint Selected, Gender? Character, string? Unread, string Grouping, int Spoilers, bool Coloured, int Names)? shownFilters;
+    private (string Search, int Filters, ExpansionChoice Expansion, int Wishes, uint Selected, Gender? Character, string? Unread, string Grouping, int Spoilers, bool Coloured, int Names, int Columns)? shownFilters;
+    private OutfitLayout? layout;
+    private int columnsVersion;
 
     private OutfitView Outfits => sources.Outfits;
 
@@ -57,19 +59,83 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
     {
         FiltersOnly = false,
         Caption = L.T(Text.NativeSettings),
-        Tracking = [sources.Ui.TrackingToggle(Sections.Outfit, L.T(Text.TrackingHere))],
+        Tracking = sources.Ui.Config.TrackingOff ? [] : [sources.Ui.TrackingToggle(Sections.Outfit, L.T(Text.TrackingHere))],
+        Columns = [.. OutfitColumns.For(OutfitColumns.Sets, Followed && !Coloured).Where(c => c.Kind != ListColumnKind.Name).Concat(Outfits.Cells.Select(c => c.Column)).Select(ColumnToggle)], // R-1660
+        DefaultColumns = () => SetColumns(saved => saved.Clear()),
     };
 
-    /// <summary>R-1012: the column that sorts, if there is one.</summary>
-    private HeadingSort Sorting => new(OutfitColumns.Sets.FirstOrDefault(c => HeadingSorts.OutfitSort(c, true) == Outfits.Sort)?.Id ?? string.Empty, Outfits.Descending);
+    private Dictionary<string, bool>? SavedColumns => sources.Ui.Config.Columns.GetValueOrDefault(Sections.Outfit);
 
-    private void ShowSetHeadings() => setHeadings?.Show(TwoLines.Columns(OutfitColumns.For(OutfitColumns.Sets, Followed && !Coloured), setHeadings.LineWidth), Sorting);
+    private Toggle ColumnToggle(ListColumn column)
+        => new(column.Title(L.Language), () => ColumnChoices.Shown(column, SavedColumns), on => SetColumns(saved => ColumnChoices.Set(saved, column, on)));
+
+    /// <summary>R-912, as the other tabs.</summary>
+    private void SetColumns(Action<Dictionary<string, bool>> change)
+    {
+        var saved = SavedColumns ?? [];
+        change(saved);
+        if (saved.Count == 0)
+        {
+            sources.Ui.Config.Columns.Remove(Sections.Outfit);
+        }
+        else
+        {
+            sources.Ui.Config.Columns[Sections.Outfit] = saved;
+        }
+
+        sources.Ui.Save();
+        columnsVersion++;
+    }
+
+    /// <summary>R-1663: every column sorts, shown or not.</summary>
+    private IReadOnlyList<ListCell> SortCells => field ??= RowSorts.Choices(Outfits.Cells, new SortColumns(Outfits.ExpansionOf), false);
+
+    private ListCell? SortCell => Outfits.SortColumn is { } id ? SortCells.FirstOrDefault(c => c.Column.Id == id) : null;
+
+    private Choice SortChoice()
+    {
+        SetSortOrder[] Sorts() => [.. Enum.GetValues<SetSortOrder>().Where(s => HeadingSorts.Effective(s, Followed) == s)]; // R-1014
+        return new Choice(
+            L.T(Text.SortBy),
+            () => [.. Sorts().Select(Labels.Of), .. SortCells.Select(c => c.Column.Title(L.Language))],
+            () => SortCell is { } by ? Sorts().Length + NativeToolbar.IndexOf(SortCells, by) : Math.Max(0, Array.IndexOf(Sorts(), Outfits.Sort)),
+            i =>
+            {
+                var sorts = Sorts();
+                if (i < sorts.Length)
+                {
+                    (Outfits.SortColumn, Outfits.Sort) = (null, sorts[i]);
+                }
+                else if (i - sorts.Length < SortCells.Count)
+                {
+                    Outfits.SortColumn = SortCells[i - sorts.Length].Column.Id;
+                }
+            });
+    }
+
+    /// <summary>R-1662: "all", then the options of the filter.</summary>
+    private Choice FacetChoice(Facet facet)
+    {
+        IReadOnlyList<string> labels = [L.T(Text.FacetAll), .. facet.Options.Select(o => o.Label)];
+        return new Choice(
+            L.T(facet.Label),
+            () => labels,
+            () => Outfits.ChosenFacets.TryGetValue(facet.Id, out var key) ? facet.Options.ToList().FindIndex(o => o.Key == key) + 1 : 0,
+            i => Outfits.ChooseFacet(facet.Id, i <= 0 ? null : facet.Options[i - 1].Key));
+    }
+
+    /// <summary>R-1012: the column that sorts, if there is one.</summary>
+    private HeadingSort Sorting => new(SortCell?.Column.Id ?? OutfitColumns.Sets.FirstOrDefault(c => HeadingSorts.OutfitSort(c, true) == Outfits.Sort)?.Id ?? string.Empty, Outfits.Descending);
+
+    private void ShowSetHeadings() => setHeadings?.Show(TwoLines.Columns(layout?.Columns ?? OutfitColumns.Sets, setHeadings.LineWidth), Sorting);
 
     /// <summary>R-1011.</summary>
     private void SortBy(ListColumn column)
     {
         var next = HeadingSorts.Next(Sorting, column.Id, string.Empty);
-        Outfits.Sort = next.Column.Length == 0 ? SetSortOrder.SetId : HeadingSorts.OutfitSort(column, Followed) ?? SetSortOrder.SetId;
+        var own = HeadingSorts.OutfitSort(column, Followed);
+        Outfits.SortColumn = next.Column.Length == 0 || own is not null ? null : next.Column; // R-1663
+        Outfits.Sort = next.Column.Length == 0 ? SetSortOrder.SetId : own ?? Outfits.Sort;
         Outfits.Descending = next.Descending;
     }
 
@@ -90,11 +156,8 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         var x = SearchWidth + Gap;
         filtersButton = NativeToolbar.FiltersButton(root, x, () => openOptions(CollectionAddon.FiltersOf(Sections.Outfit, Followed), () => MakeOptions() with { Reset = ResetFilters })); // R-382
         x += Bar + Gap;
-        if (!sources.Ui.Config.TrackingOff)
-        {
-            NativeToolbar.SettingsButton(root, x, () => openOptions(CollectionAddon.SettingsOf(Sections.Outfit, true), MakeSettings)); // R-924
-            x += Bar + Gap;
-        }
+        NativeToolbar.SettingsButton(root, x, () => openOptions(CollectionAddon.SettingsOf(Sections.Outfit, !sources.Ui.Config.TrackingOff), MakeSettings)); // R-924, R-1660
+        x += Bar + Gap;
 
         resetButton = NativeToolbar.ResetButton(root, x, ResetFilters); // R-973
         banner = new ProgressBanner(root, new Vector2(0f, Bar + 2f), size.X, x + Bar + Gap, Followed && !sources.Ui.Config.HideTabBars); // R-365, R-379, R-431, R-432
@@ -105,7 +168,14 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         body = new ResNode { Size = size }; // R-390: everything below the header, hidden behind a reading warning
         body.AttachNode(root);
         warning = new WarningPanel(root, new Vector2(0f, top), new Vector2(size.X, height)); // R-393: nothing to open from here
-        setHeadings = new ColumnHeadings(body, new Vector2(0f, top), size.X) { OnSort = SortBy, Sorts = c => HeadingSorts.OutfitSort(c, Followed) is not null }; // R-903, R-1011
+        setHeadings = new ColumnHeadings(body, new Vector2(0f, top), size.X) { OnSort = SortBy, Sorts = c => HeadingSorts.OutfitSort(c, Followed) is not null || SortCells.Any(s => s.Column.Id == c.Id) }; // R-903, R-1011
+        layout = new OutfitLayout((row, on) =>
+        {
+            if (OutfitRows.Selected(Outfits.View, row.SetId) is { } entry)
+            {
+                sources.Ui.ToggleSetWish(entry); // R-303
+            }
+        });
         ShowSetHeadings();
         var bottom = size.Y - FooterLine.Height; // R-972
         footer = new FooterLine(body, new Vector2(0f, bottom), size.X);
@@ -123,13 +193,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
                     preview.Details(new InfoTarget(InfoKind.Outfit, row.SetId)); // R-1460
                 }
             },
-            NodeReferenceData = (Action<SetRow, bool>)((row, on) =>
-            {
-                if (OutfitRows.Selected(Outfits.View, row.SetId) is { } entry)
-                {
-                    sources.Ui.ToggleSetWish(entry); // R-303
-                }
-            }),
+            NodeReferenceData = layout,
         };
         sets.AttachNode(body);
     }
@@ -145,6 +209,7 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         setHeadings = null;
         body = null;
         warning = null;
+        layout = null;
         shownView = null;
         shownFilters = null;
     }
@@ -156,9 +221,15 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
             () => NativeToolbar.IndexOf(StateChoices.Options(States, CurrentState()), CurrentState()), SetStateChoice)] : [], // R-921
         new Choice(L.T(Text.NativeExpansion), () => [.. expansionChoices.Select(c => c.All ? L.T(Text.AllExpansions) : sources.ExpansionName(c.Expansion))],
             () => NativeToolbar.IndexOf(expansionChoices, expansion), i => expansion = expansionChoices[i]),
+        .. Outfits.FacetList.Where(f => !f.GroupOnly && !f.YesNo).Select(FacetChoice), // R-1662
         new Choice(L.T(Text.NativeGrouping), () => [.. GroupingChoices.Select(g => Groupings.Name(g, false, Outfits.FacetList, L.Language))],
             () => NativeToolbar.IndexOf(GroupingChoices, CurrentGrouping), i => grouping = GroupingChoices[i]), // R-531
-    ]);
+    ],
+    SortChoice()) with
+    {
+        Properties = [.. Outfits.FacetList.Where(f => f.YesNo).Select(f => new PropertyChoice(
+            L.T(f.Label), () => ItemFilters.ChoiceOf(Outfits.ChosenFacets.GetValueOrDefault(f.Id)), c => Outfits.ChooseFacet(f.Id, ItemFilters.KeyOf(c))))], // R-1662
+    };
 
     private IReadOnlyList<string> GroupingChoices => Groupings.For(Outfits.FacetList, false, Followed);
 
@@ -237,10 +308,17 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
         var unread = sources.Ui.SimulateUnread && character is not null
             ? string.Join(", ", Enum.GetValues<OwnershipSource>().Select(Labels.Of)) // R-375
             : Outfits.UnreadSources;
-        var filters = (search, Outfits.FilterVersion, expansion, sources.Ui.WishlistVersion, selected, character, unread, grouping, sources.Spoilers.Version, Coloured, sources.Ui.NamesFor(search).Version);
+        var filters = (search, Outfits.FilterVersion, expansion, sources.Ui.WishlistVersion, selected, character, unread, grouping, sources.Spoilers.Version, Coloured, sources.Ui.NamesFor(search).Version, columnsVersion);
         if (ReferenceEquals(view, shownView) && filters == shownFilters)
         {
             return;
+        }
+
+        var chosen = ColumnChoices.Chosen(Outfits.Cells, SavedColumns);
+        if (layout is not null)
+        {
+            var columns = OutfitCells.Columns(chosen, SavedColumns, Followed && !Coloured, CurrentGrouping);
+            layout.Columns = layout.Columns.SequenceEqual(columns) ? layout.Columns : columns; // the lines are arranged again for another list
         }
 
         ShowSetHeadings();
@@ -248,23 +326,29 @@ internal sealed class OutfitPage(NativeSources sources, Action<string, Func<Sect
                              || (old.Search, old.Filters, old.Expansion, old.Grouping) != (search, Outfits.FilterVersion, expansion, grouping);
         var known = character is not null;
         var wishlist = sources.Ui.CurrentWishlist;
-        var options = new SetRowOptions(Outfits.ExpansionOf, expansion, wishlist is null ? null : id => sources.Ui.IsWished(Sections.OutfitPiece, id), selected);
-        var ungrouped = OutfitRows.Sets(view, Outfits.Query(search), character, Outfits.IconOf, options);
+        var options = new SetRowOptions(Outfits.ExpansionOf, expansion, wishlist is null ? null : id => sources.Ui.IsWished(Sections.OutfitPiece, id), selected)
+        {
+            Listed = Outfits.FacetsActive ? id => Facets.Matches(Outfits.FacetList, Outfits.ChosenFacets, id) : null, // R-1662
+        };
+        var by = SortCell;
+        var query = Outfits.Query(search);
+        var ungrouped = OutfitRows.Sets(view, by is null ? query : query with { Sort = SetSortOrder.Name, Descending = false }, character, Outfits.IconOf, options);
+        ungrouped = by is null ? ungrouped : RowSorts.Apply(ungrouped, by, Outfits.Descending, r => Outfits.FactsOf(r.SetId)); // R-1663
         var setRows = Grouped(ungrouped);
-        setRows = !Outfits.Descending && Outfits.Sort is SetSortOrder.SetId or SetSortOrder.Name ? setRows : RowOrder.Sections(setRows, r => r.IsHeader, ungrouped, r => r.SetId); // R-1024
+        setRows = by is null && !Outfits.Descending && Outfits.Sort is SetSortOrder.SetId or SetSortOrder.Name ? setRows : RowOrder.Sections(setRows, r => r.IsHeader, ungrouped, r => r.SetId); // R-1024
         if (sources.Spoilers.Version != 0) // R-934
         {
             var secret = view.Entries.Where(e => sources.Spoilers.Hides(e, Outfits.ExpansionOf(e.Set.SetId))).Select(e => e.Set.SetId).ToHashSet();
             setRows = Spoilers.Apply(setRows, secret.Contains, sources.Spoilers.Remove || search.Length > 0);
         }
 
-        NativeLists.Show(sets, [.. setRows.Select(r => (Followed ? r : OutfitRows.Unfollowed(r)) with { Coloured = Coloured })], filtersChanged);
+        NativeLists.Show(sets, [.. setRows.Select(r => (Followed ? r : OutfitRows.Unfollowed(r)) with { Coloured = Coloured, Cells = r.IsHeader || r.Masked ? [] : RowCells.Values(chosen, Outfits.FactsOf(r.SetId)) })], filtersChanged);
 
         var notices = Followed ? OutfitRows.Notices(view, known, unread, L.Language) : []; // R-284, R-921
         WarningPanel.Apply(warning, body, DisplayRows.Warnings(notices)); // R-390
         var s = view.Summary;
         var filtering = FilterChoices.Active(!Followed || CurrentState() == StateChoice.Every, expansion, Outfits.IncludedCategories.Count, Outfits.ExcludedCategories.Count)
-                        || Outfits.Gender != GenderFilter.Any;
+                        || Outfits.Gender != GenderFilter.Any || Outfits.FacetsActive;
         var narrowed = filtering || TextSearch.Clean(search).Length > 0;
         NativeToolbar.Enable(resetButton, narrowed); // R-973
         var share = Followed && narrowed

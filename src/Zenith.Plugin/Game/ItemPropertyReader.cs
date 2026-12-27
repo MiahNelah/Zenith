@@ -47,6 +47,7 @@ internal static class ItemPropertyReader
                 water,
                 (int)Math.Min(item.PriceLow, int.MaxValue))
             {
+                Wear = worn ? item.LevelEquip : 0,
                 Jobs = worn ? item.ClassJobCategory.RowId : 0,
                 Restriction = worn && item.EquipRestriction.RowId != 0 && item.EquipRestriction.ValueNullable is { } who && who.Male != who.Female ? who.Male ? GenderRestriction.MaleOnly : GenderRestriction.FemaleOnly : GenderRestriction.Unisex, // R-1112
             };

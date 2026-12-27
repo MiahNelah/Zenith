@@ -16,6 +16,9 @@ public sealed record SetRow(uint SetId, uint Icon, string Name, string Pieces, i
     /// <summary>R-933.</summary>
     public bool Masked { get; init; }
 
+    /// <summary>R-1660: a text per chosen column.</summary>
+    public IReadOnlyList<string> Cells { get; init; } = [];
+
     /// <summary>R-330: the selected set.</summary>
     public bool Selected { get; init; }
 
@@ -28,10 +31,17 @@ public sealed record PieceRow(uint ItemId, uint Icon, string Name, EquipSlot Slo
 {
     /// <summary>R-303.</summary>
     public WishState Wish { get; init; }
+
+    /// <summary>R-1664: null for what is not known.</summary>
+    public ItemProperties? Item { get; init; }
 }
 
 /// <summary>Expansion filter (R-277) and wish box (R-303, <see cref="IsWished"/> takes piece item ids) of the outfit list.</summary>
-public sealed record SetRowOptions(Func<uint, int?>? ExpansionOf = null, ExpansionChoice? Expansion = null, Func<uint, bool>? IsWished = null, uint Selected = 0);
+public sealed record SetRowOptions(Func<uint, int?>? ExpansionOf = null, ExpansionChoice? Expansion = null, Func<uint, bool>? IsWished = null, uint Selected = 0)
+{
+    /// <summary>R-1662: the other filters, null for none.</summary>
+    public Func<uint, bool>? Listed { get; init; }
+}
 
 /// <summary>Spec R-282 to R-286: what the native outfit page shows.</summary>
 public static class OutfitRows
@@ -50,6 +60,7 @@ public static class OutfitRows
         [
             .. SetQueryEngine.Apply(view.Entries, query, character)
                 .Where(e => expansionOf is null || expansion is null || expansion.All || expansionOf(e.Set.SetId) == expansion.Expansion)
+                .Where(e => options?.Listed?.Invoke(e.Set.SetId) != false)
                 .Select(e =>
                 {
                     var p = e.Progress;
@@ -141,7 +152,7 @@ public static class OutfitRows
     }
 
     /// <summary>R-286, I-273: one line per piece, in the set order.</summary>
-    public static IReadOnlyList<PieceRow> Pieces(SetEntry entry, Func<uint, uint> icon, Func<uint, bool>? isWished = null)
+    public static IReadOnlyList<PieceRow> Pieces(SetEntry entry, Func<uint, uint> icon, Func<uint, bool>? isWished = null, Func<uint, ItemProperties?>? item = null)
     {
         ArgumentNullException.ThrowIfNull(entry);
         ArgumentNullException.ThrowIfNull(icon);
@@ -150,6 +161,7 @@ public static class OutfitRows
             .. entry.Progress.Pieces.Select(p => new PieceRow(p.Piece.ItemId, icon(p.Piece.ItemId), p.Piece.Name, p.Piece.Slot, p.State, p.Counting)
             {
                 Wish = isWished is null ? WishState.None : PieceWishes.PieceState(p, isWished), // R-303
+                Item = item?.Invoke(p.Piece.ItemId),
             }),
         ];
     }
