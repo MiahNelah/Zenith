@@ -8,6 +8,9 @@ namespace Zenith.Core.Overview;
 /// <summary>Spec R-271: one progress line of the native recap. <see cref="Section"/> is set for section lines only.</summary>
 public sealed record ProgressRow(string Label, float Ratio, string Percent, string Count, string? Section)
 {
+    /// <summary>R-1610: everything is obtained.</summary>
+    public bool Done { get; init; }
+
     /// <summary>R-1023: a part of the line above that is not one.</summary>
     public bool Step { get; init; }
 }
@@ -194,7 +197,7 @@ public static class DisplayRows
         }
 
         var ratio = Ratio(progress);
-        return new ProgressRow(label, ratio, Percent(ratio, culture), Loc.Format(language, Text.Progress, progress.Owned, progress.Total), section);
+        return new ProgressRow(label, ratio, Percent(ratio, culture), Loc.Format(language, Text.Progress, progress.Owned, progress.Total), section) { Done = progress.Total > 0 && progress.Owned >= progress.Total };
     }
 
     /// <summary>R-272.</summary>

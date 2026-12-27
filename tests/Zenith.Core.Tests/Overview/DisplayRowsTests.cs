@@ -61,7 +61,7 @@ public sealed class DisplayRowsTests
             sections);
         Assert.Equal(
             [
-                new ProgressRow("Ex0", 1f, "100.0 %", "1 / 1", null),
+                new ProgressRow("Ex0", 1f, "100.0 %", "1 / 1", null) { Done = true },
                 new ProgressRow("Ex2", 0f, "0.0 %", "0 / 1", null),
                 new ProgressRow("Unknown", 0f, "0.0 %", "0 / 1", null),
             ],

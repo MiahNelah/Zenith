@@ -31,6 +31,7 @@ internal sealed class SettingsPage(
     private readonly List<(CheckboxNode Box, Func<bool> Read)> boxes = [];
     private readonly List<TallArea> areas = []; // R-1522
     private StyledBar? preview; // R-493
+    private StyledBar? previewDone; // R-1611
     private readonly List<TextNode> tabLabels = []; // R-522
     private DropDownNode<int>? startPage;
     private IReadOnlyList<(string Id, string Title)> startPages = [];
@@ -328,6 +329,7 @@ internal sealed class SettingsPage(
         var shapeY = y;
         y += RowHeight + Gap;
         Color(L.T(Text.BarCustomColor), Configuration.DefaultBarColor, () => config.BarColor, c => config.BarColor = c);
+        Color(L.T(Text.BarCustomDone), Configuration.DefaultBarDoneColor, () => config.BarDoneColor, c => config.BarDoneColor = c); // R-1611
         Color(L.T(Text.BarCustomBack), Configuration.DefaultBarBackColor, () => config.BarBackColor, c => config.BarBackColor = c);
         Color(L.T(Text.BarCustomFilter), Configuration.DefaultBarFilterColor, () => config.BarFilterColor, c => config.BarFilterColor = c); // R-963
 
@@ -339,8 +341,10 @@ internal sealed class SettingsPage(
         Fill(new Vector2(0f, y + FrameHeight - Edge), new Vector2(width, Edge), Labels.Grey);
         Fill(new Vector2(0f, y), new Vector2(Edge, FrameHeight), Labels.Grey);
         Fill(new Vector2(width - Edge, y), new Vector2(Edge, FrameHeight), Labels.Grey);
-        preview = new StyledBar { Position = new Vector2(20f, y + ((FrameHeight - 16f) / 2f)), Size = new Vector2(width - 40f, 16f), Progress = 0.62f, Filter = new FilterShare(0.12f, 0.08f, string.Empty) };
+        preview = new StyledBar { Position = new Vector2(20f, y + 12f), Size = new Vector2(width - 40f, 16f), Progress = 0.62f, Filter = new FilterShare(0.12f, 0.08f, string.Empty) };
         preview.AttachNode(root);
+        previewDone = new StyledBar { Position = new Vector2(20f, y + FrameHeight - 28f), Size = new Vector2(width - 40f, 16f), Progress = 1f };
+        previewDone.AttachNode(root);
 
         // The drop-down last: its list is drawn above the rest.
         AddText(root, new Vector2(0f, shapeY), new Vector2(LabelWidth, RowHeight), L.T(Text.BarCustomShape));
@@ -477,6 +481,7 @@ internal sealed class SettingsPage(
         boxes.Clear();
         areas.Clear();
         preview = null;
+        previewDone = null;
         tabLabels.Clear();
         startPage = null;
         shownOrder = -1;
@@ -485,6 +490,7 @@ internal sealed class SettingsPage(
     public override void Refresh()
     {
         SyncTabOrder();
+        previewDone?.Sync();
         preview?.Sync(); // R-492, R-493
         areas.ForEach(a => a.Tick());
 

@@ -158,6 +158,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public static readonly System.Numerics.Vector4 DefaultBarColor = new(0.36f, 0.62f, 0.95f, 1f);
 
+    public static readonly System.Numerics.Vector4 DefaultBarDoneColor = new(0.35f, 0.75f, 0.38f, 1f);
+
     public static readonly System.Numerics.Vector4 DefaultBarBackColor = new(0.10f, 0.10f, 0.13f, 0.85f);
 
     public static readonly System.Numerics.Vector4 DefaultBarFilterColor = new(1f, 0xDB / 255f, 0x38 / 255f, 1f); // R-963: #FFDB38FF
@@ -166,6 +168,9 @@ public sealed class Configuration : IPluginConfiguration
     public Core.Overview.BarShape BarShape { get; set; } = Core.Overview.BarShape.Flat;
 
     public System.Numerics.Vector4 BarColor { get; set; } = DefaultBarColor;
+
+    /// <summary>R-1611: when everything is obtained.</summary>
+    public System.Numerics.Vector4 BarDoneColor { get; set; } = DefaultBarDoneColor;
 
     public System.Numerics.Vector4 BarBackColor { get; set; } = DefaultBarBackColor;
 

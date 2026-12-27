@@ -42,17 +42,17 @@ internal sealed record PreviewLinks(Action<uint, string> Show, Action<uint, stri
 }
 
 /// <summary>R-490, R-493: the look of every progress bar.</summary>
-internal sealed record BarLook(BarShape Shape, Vector4 Color, Vector4 Back, Vector4 Filter);
+internal sealed record BarLook(BarShape Shape, Vector4 Color, Vector4 Done, Vector4 Back, Vector4 Filter);
 
 /// <summary>Spec R-384, R-493: the chosen look of the bars and the game's title font for totals.</summary>
 internal static class NativeBars
 {
     /// <summary>Read from the configuration at each update of the main window.</summary>
-    public static BarLook Current { get; private set; } = new(BarShape.Flat, Configuration.DefaultBarColor, Configuration.DefaultBarBackColor, Configuration.DefaultBarFilterColor);
+    public static BarLook Current { get; private set; } = new(BarShape.Flat, Configuration.DefaultBarColor, Configuration.DefaultBarDoneColor, Configuration.DefaultBarBackColor, Configuration.DefaultBarFilterColor);
 
     public static void Use(Configuration config)
     {
-        var look = new BarLook(config.BarShape, config.BarColor, config.BarBackColor, config.BarFilterColor);
+        var look = new BarLook(config.BarShape, config.BarColor, config.BarDoneColor, config.BarBackColor, config.BarFilterColor);
         if (look != Current)
         {
             Current = look;

@@ -3101,3 +3101,11 @@ Demande de l'utilisateur du 2026-12-27.
 
 - **R-1600** La fiche d'une tribu dit combien le personnage a de sa devise, devant le nom (« 42x »), zéro compris ; rien sans personnage. Le nombre suit les changements en une seconde environ. C'est une simple lecture (`GetInventoryItemCount`).
 - **R-1601** Un objet « L'Art du portrait » dit s'il a déjà été utilisé, partout où l'état d'un objet est montré. L'état vient du jeu et non de l'onglet « Cadres de portrait » : plus de la moitié de ces objets, dont ceux de toutes les tribus, ne donnent qu'un fond et une décoration, sans cadre. Rien quand l'onglet des cadres n'est pas suivi.
+
+## F171 — Les 100 % en couleur
+
+Demande de l'utilisateur du 2026-12-27, dans la suite de F169.
+
+- **R-1610** Dans le récapitulatif, le nom d'un onglet dont tout est obtenu est en vert. Un onglet vide ou dont l'état n'est pas connu garde sa couleur. Contrairement à la barre latérale (R-1590), chaque onglet ne répond que de lui-même.
+- **R-1611** Une barre de progression pleine a sa propre couleur, verte par défaut, réglable à côté des autres et montrée par une deuxième barre dans l'aperçu. Elle vaut pour toutes les barres : récapitulatif, onglets et épopée.
+- **I-1610** Une ligne n'est terminée que si rien ne lui manque : 1999 sur 2000 ne l'est pas, même arrondi à 100 %.

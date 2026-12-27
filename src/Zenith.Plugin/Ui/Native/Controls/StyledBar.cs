@@ -79,7 +79,7 @@ internal sealed class StyledBar : ResNode
     {
         var layout = BarShapes.Layout(look.Shape, Width, Height, Progress);
         Place(back, track, layout.Track, look.Back);
-        Place(front, fill, layout.Fill, look.Color);
+        Place(front, fill, layout.Fill, Progress >= 1f ? look.Done : look.Color);
         var part = Filter is { } filter ? BarShapes.Part(look.Shape, Width, Height, Progress, filter.Owned, filter.Missing) : new BarPart([], []);
         Place(over, filterOwned, part.Owned, look.Filter);
         Place(over, filterMissing, part.Missing, look.Filter with { W = look.Filter.W * 0.45f }); // the background shows through

@@ -629,6 +629,7 @@ public enum Text
     BarCustomShape,
     BarCustomColor,
     BarCustomBack,
+    BarCustomDone,
     BarCustomFilter,
     FilterProgress,
     StatsTitle,
@@ -1500,6 +1501,7 @@ public static class Loc
         [Text.RelicCosmic] = ["Cosmic tools", "Outils cosmiques", "Kosmo-Werkzeuge", "コスモツール"],
         [Text.BarCustomShape] = ["Shape", "Forme", "Form", "形"],
         [Text.BarCustomColor] = ["Bar color", "Couleur de la barre", "Balkenfarbe", "バーの色"],
+        [Text.BarCustomDone] = ["Bar color at 100%", "Couleur de la barre à 100 %", "Balkenfarbe bei 100 %", "100%のバーの色"], // R-1611
         [Text.BarCustomBack] = ["Background color", "Couleur du fond", "Hintergrundfarbe", "背景の色"],
         [Text.BarCustomFilter] = ["Filter color", "Couleur des filtres", "Filterfarbe", "フィルターの色"], // R-963
         [Text.FilterProgress] = ["Filter: {0}", "Filtre : {0}", "Filter: {0}", "フィルター：{0}"], // R-961

@@ -255,6 +255,7 @@ Ensembles de tenues :
 - **Articles et récompenses (F168)** : les boutiques et les récompenses de quêtes des tribus, les objets demandés par les commandes spéciales et ce qu'ils rapportent, et le job de chaque cristal d'âme.
 - **Onglets terminés (F169)** : le nom d'un onglet passe au vert quand tout son contenu est obtenu.
 - **Monnaie et portraits des tribus (F170)** : la fiche d'une tribu dit combien tu as de sa devise, et les objets « L'Art du portrait » disent s'ils ont été utilisés.
+- **Les 100 % en couleur (F171)** : les onglets terminés sont en vert dans le récapitulatif, et une barre pleine a sa propre couleur, réglable.
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
