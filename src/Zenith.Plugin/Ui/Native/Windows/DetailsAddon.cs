@@ -20,7 +20,6 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
     private const float Bar = 28f;
     private const float Gap = 8f;
     private const float IconSize = 48f;
-    private const int MostLines = 6; // R-1339, R-1344
 
     private BackButton? back; // R-1141
     private LanguageBar? letters; // R-1445
@@ -368,8 +367,8 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         }
 
         var y = IconSize + Gap; // R-770
-        float Deep(InsetNode? node, QuestInfoRow? text) => node?.Show(text?.Label ?? string.Empty, text?.Value, ContentSize.X, MostLines) is > 0f and var height ? height + Gap : 0f;
-        var (first, second) = (Deep(inset, told), Deep(wayInset, phrase)); // R-1324, R-1343
+        float Deep(InsetNode? node, QuestInfoRow? text, InfoKind page) => node?.Show(text?.Label ?? string.Empty, text?.Value, ContentSize.X, InfoHeights.TextLines(page)) is > 0f and var height ? height + Gap : 0f;
+        var (first, second) = (Deep(inset, told, target?.Kind ?? InfoKind.Item), Deep(wayInset, phrase, InfoKind.Sources)); // R-1324, R-1343
         var deep = first + second;
         var extent = picture?.Extent ?? PictureNode.ImageSize;
         var share = pictured ? Math.Clamp((ContentSize.Y - y - deep - rows - before - (3 * Gap)) / extent.Y, 0.4f, 1f) : 0f; // R-1325: smaller under a long text

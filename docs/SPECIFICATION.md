@@ -3169,3 +3169,10 @@ Demande de l'utilisateur du 2026-12-27 : plus de colonnes sur les tenues, dans l
 - **R-1663** Chaque colonne trie, par son titre ou par la fenêtre des filtres, affichée ou non ; ce qui n'a pas de valeur reste en dernier. Le tri enregistré auparavant est conservé. La colonne que le regroupement répète n'est pas montrée.
 - **R-1664** Dans la fiche, le tableau des pièces donne aussi leur niveau, leur niveau d'objet et leur nombre de teintures. Une colonne sans aucune valeur n'est pas montrée.
 - **I-1660** Trier n'ajoute ni ne retire aucune tenue.
+
+## F177 — Descriptions partout (à l'essai)
+
+Demande de l'utilisateur du 2026-12-27, sur une branche à part, pour juger du résultat ; il craint surtout pour les poissons.
+
+- **R-1670** La fiche d'un objet, d'un poisson, d'une recette, d'un projet d'atelier ou d'une ALEA montre la description du jeu, sous les champs d'en-tête, avec son titre (R-1339). Une fiche de collection sans texte à elle montre celle de l'objet qui la débloque. Rien n'est montré quand le jeu n'a pas de texte : c'est le cas des tenues. Les quêtes et les objets de quête n'en ont jamais, pour ne rien révéler.
+- **R-1671** Une description a au plus trois lignes en vue pour un poisson, quatre pour un objet, une recette ou un projet, six ailleurs ; le reste défile. Le réglage qui masque les descriptions (R-1344) vaut pour toutes.

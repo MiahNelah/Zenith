@@ -13,6 +13,14 @@ public static class InfoHeights
     /// <summary>R-851: the headings of the columns, under a title.</summary>
     public const float Headings = 18f;
 
+    /// <summary>R-1671: the lines of a description in sight, the others are scrolled to: fewer where the page has more to show.</summary>
+    public static int TextLines(InfoKind page) => page switch
+    {
+        InfoKind.Fish => 3,
+        InfoKind.Item or InfoKind.Recipe or InfoKind.Workshop => 4,
+        _ => 6, // R-1344
+    };
+
     public static InfoPlan Plan(IReadOnlyList<QuestInfoRow> rows)
     {
         ArgumentNullException.ThrowIfNull(rows);

@@ -149,9 +149,7 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
             CollectibleKind.Orchestrion => $"{(ItemOf(line) is not 0 and var roll ? data.GetExcelSheet<Item>().GetRowOrDefault(roll)?.Description.ExtractText() : null)}\n{data.GetExcelSheet<Orchestrion>().GetRowOrDefault(id)?.Description.ExtractText()}", // R-1339
             CollectibleKind.PortraitFrame => Names.Capitalize(catalog.FrameSources.For(id).Select(s => s.Label).FirstOrDefault()),
             CollectibleKind.Beast => BeastText(id, 8),
-            CollectibleKind.Emote or CollectibleKind.Hairstyle or CollectibleKind.Facewear or CollectibleKind.Barding
-                => ItemOf(line) is not 0 and var item ? data.GetExcelSheet<Item>().GetRowOrDefault(item)?.Description.ExtractText() : null,
-            _ => null,
+            _ => ItemOf(line) is not 0 and var item ? data.GetExcelSheet<Item>().GetRowOrDefault(item)?.Description.ExtractText() : null, // R-1670
         };
     }
 

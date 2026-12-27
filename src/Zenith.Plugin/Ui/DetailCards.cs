@@ -172,11 +172,13 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>R-1339: what the game says of a page, under what stays at its top; null for the pages that have it with their lines, and for the others.</summary>
     public QuestInfoRow? TextOf(InfoTarget page)
     {
-        const uint Rolls = 94; // ItemUICategory
         const uint FirstHappening = 2_000_000; // a raid of Bozja that is not of the duty finder
         var text = page.Kind switch
         {
-            InfoKind.Item when TypeOf(page.Id) is var type && (type == Rolls || MiscItems.KindOf(type) == CollectibleKind.Tackle) => data.GetExcelSheet<Item>().GetRowOrDefault(page.Id)?.Description,
+            InfoKind.Item or InfoKind.Fish => data.GetExcelSheet<Item>().GetRowOrDefault(page.Id)?.Description, // R-1670
+            InfoKind.Recipe => data.GetExcelSheet<Recipe>().GetRowOrDefault(page.Id)?.ItemResult.ValueNullable?.Description,
+            InfoKind.Workshop => data.GetExcelSheet<CompanyCraftSequence>().GetRowOrDefault(page.Id)?.ResultItem.ValueNullable?.Description,
+            InfoKind.Fate => data.GetExcelSheet<Fate>().GetRowOrDefault(page.Id)?.Description,
             InfoKind.Leve => data.GetExcelSheet<Leve>().GetRowOrDefault(page.Id)?.Description,
             InfoKind.Duty when page.Id > FirstHappening => data.GetExcelSheet<DynamicEvent>().GetRowOrDefault(page.Id - FirstHappening)?.Description,
             InfoKind.Duty => data.GetExcelSheet<ContentFinderConditionTransient>().GetRowOrDefault(page.Id)?.Description,
