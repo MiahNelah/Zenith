@@ -35,6 +35,9 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         return result;
     });
 
+    /// <summary>R-1571: each line once.</summary>
+    private static bool Gathered(CollectibleTab tab) => Fates.HasState(tab.Kind) && !Duties.Repeats(tab.Kind);
+
     private readonly Lazy<ILookup<uint, (CollectibleKind Kind, uint Id)>> unlockedBy = new(() => catalog.UnlockItems.ToLookup(u => u.Value, u => u.Key));
 
     private readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<uint>>> rollsFrom = new(() => CraftRecipes.MadeFrom(catalog.Collectibles[CollectibleKind.Orchestrion]));
@@ -103,7 +106,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     /// <summary>R-1183: the lines of the collections whose source is one of these, by tab.</summary>
     public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<CollectibleKind, CollectibleEntry, bool> given)
-        => [.. tabs.Where(t => Fates.HasState(t.Kind)).Select(t => (Labels.Of(t.Kind), (IReadOnlyList<QuestInfoRow>)
+        => [.. tabs.Where(Gathered).Select(t => (Labels.Of(t.Kind), (IReadOnlyList<QuestInfoRow>)
             [.. t.View.Entries.Where(e => given(t.Kind, e) && !LeavesOut(t.ItemOf(e.Item.Id))).Select(e => new QuestInfoRow(string.Empty, t.NameOf(e.Item))
             {
                 Icon = e.Item.Icon,
@@ -113,11 +116,11 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     /// <summary>R-1449.</summary>
     public IEnumerable<(CollectibleKind Kind, uint Id)> LinesFrom(Func<Core.Sources.SetSource, bool> source)
-        => tabs.Where(t => Fates.HasState(t.Kind)).SelectMany(t => t.View.Entries.Where(e => e.Sources.Any(source)).Select(e => (t.Kind, e.Item.Id)));
+        => tabs.Where(Gathered).SelectMany(t => t.View.Entries.Where(e => e.Sources.Any(source)).Select(e => (t.Kind, e.Item.Id)));
 
     /// <summary>R-1430: the lines of the collections that an event gives, once for each event their sources name.</summary>
     public IEnumerable<(uint Event, (CollectibleKind Kind, uint Id) Line, uint Item)> FromEvents()
-        => tabs.Where(t => Fates.HasState(t.Kind)).SelectMany(t => t.View.Entries.SelectMany(e => e.Sources.Where(s => s.Event != 0).Select(s => (s.Event, (t.Kind, e.Item.Id), t.ItemOf(e.Item.Id)))));
+        => tabs.Where(Gathered).SelectMany(t => t.View.Entries.SelectMany(e => e.Sources.Where(s => s.Event != 0).Select(s => (s.Event, (t.Kind, e.Item.Id), t.ItemOf(e.Item.Id)))));
 
     /// <summary>R-725, R-770: what a page shows, in its tab; null when no tab has it.</summary>
     public WishLink? TabOf(InfoTarget page)

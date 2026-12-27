@@ -124,6 +124,7 @@ internal sealed class LanguageParts
                 StatsOf = id => catalog.Stats.Values.GetValueOrDefault(itemOf(id)) ?? [],
                 Duties = kind switch
                 {
+                    CollectibleKind.Instance => catalog.AllDuties.Details,
                     CollectibleKind.Dungeon => catalog.Dungeons.Details,
                     CollectibleKind.Raid => catalog.Raids.Details,
                     CollectibleKind.Trial => catalog.Trials.Details,
@@ -140,7 +141,7 @@ internal sealed class LanguageParts
                     CollectibleKind.Quest => collectibles.QuestCounted, // R-564
                     CollectibleKind.Emote => id => !baseEmotes.Contains(id), // R-1358
                     CollectibleKind.Job => collectibles.CountsJob, // R-1563
-                    CollectibleKind.Dungeon => id => catalog.Dungeons.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
+                    CollectibleKind.Instance or CollectibleKind.Dungeon => id => catalog.AllDuties.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
                     _ => null,
                 },
                 QuestLine = id => spoilers.HidesQuest(id) ? null : catalog.Quests.LineOf(id), // R-612, R-934
@@ -152,7 +153,7 @@ internal sealed class LanguageParts
                 TypeColumn = kind == CollectibleKind.Craft ? Core.Overview.FacetBuilder.JobFacet : Core.Overview.FacetBuilder.TypeFacet,
                 Tracked = kind switch { CollectibleKind.Craft => Crafting.IsTracked, CollectibleKind.Fish => Core.Collectibles.Fishing.IsLogged, _ => Core.Collectibles.Fates.HasState(kind) ? null : _ => false }, // R-652, R-697, R-721
                 Sets = kind == CollectibleKind.Armour ? catalog.Armours.Sets : new Dictionary<uint, uint>(), // R-644
-                InTotal = kind == CollectibleKind.HuntingLog ? id => catalog.HuntingLogs.Details.GetValueOrDefault(id) is not { Company: true } /* R-1415 */ : kind is CollectibleKind.Quest or CollectibleKind.Armour ? _ => false : kind is CollectibleKind.Weapon or CollectibleKind.Tool ? relicStages.Contains : _ => true, // R-507
+                InTotal = kind == CollectibleKind.HuntingLog ? id => catalog.HuntingLogs.Details.GetValueOrDefault(id) is not { Company: true } /* R-1415 */ : kind is CollectibleKind.Quest or CollectibleKind.Armour || Core.Collectibles.Duties.Repeats(kind) /* R-1571 */ ? _ => false : kind is CollectibleKind.Weapon or CollectibleKind.Tool ? relicStages.Contains : _ => true, // R-507
                 NameOf = nameOf ?? (c => phrases?.Value.Line(kind, c.Id, c.Name) ?? c.Name),
             };
         }
@@ -205,6 +206,7 @@ internal sealed class LanguageParts
             Tab(CollectibleKind.AetherCurrent, catalog.Currents.Sources, catalog.Currents.Patches, null, catalog.Currents.Facets), // F147
             Embedded(CollectibleKind.Barding, EmbeddedSources.Bardings, Filters(SheetFacets.Bardings)), // F44
             Tab(CollectibleKind.Leve, catalog.Leves.Sources, catalog.Leves.Patches, null, catalog.Leves.Facets),
+            Tab(CollectibleKind.Instance, catalog.AllDuties.Sources, catalog.AllDuties.Patches, null, catalog.AllDuties.Facets), // F167
             Tab(CollectibleKind.Dungeon, catalog.Dungeons.Sources, catalog.Dungeons.Patches, null, catalog.Dungeons.Facets), // F45
             Tab(CollectibleKind.Trial, catalog.Trials.Sources, catalog.Trials.Patches, null, catalog.Trials.Facets), // F50
             Tab(CollectibleKind.Raid, catalog.Raids.Sources, catalog.Raids.Patches, null, catalog.Raids.Facets),

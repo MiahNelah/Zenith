@@ -563,15 +563,16 @@ public static class DisplayRows
         (_, RowStatus.Owned) when Standings.IsRanked(kind) => Text.StatusMax, // R-1541
         (_, RowStatus.Available) when Standings.IsRanked(kind) => Text.CompletionInProgress,
         (_, RowStatus.Missing) when Standings.IsRanked(kind) => Text.StatusLocked,
-        (CollectibleKind.Leve or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid, RowStatus.Owned) => Text.StatusDone,
+        (CollectibleKind.Leve, RowStatus.Owned) => Text.StatusDone,
+        (_, RowStatus.Owned) when Duties.IsDuty(kind) => Text.StatusDone,
         (CollectibleKind.Craft, RowStatus.Owned) => Text.CraftDone, // R-652
         (CollectibleKind.Craft, RowStatus.Missing) => Text.CraftToDo,
         (CollectibleKind.Quest, RowStatus.Owned) => Text.QuestDone, // R-562
         (CollectibleKind.Quest, RowStatus.Available) => Text.QuestAvailable,
         (CollectibleKind.Quest, RowStatus.Missing) => Text.QuestLocked,
         (CollectibleKind.Leve, RowStatus.Missing or RowStatus.Available) => Text.StatusToDo,
-        (CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid, RowStatus.Available) => Text.StatusUnlocked,
-        (CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid, RowStatus.Missing) => Text.StatusLocked,
+        (_, RowStatus.Available) when Duties.IsDuty(kind) => Text.StatusUnlocked,
+        (_, RowStatus.Missing) when Duties.IsDuty(kind) => Text.StatusLocked,
         _ => null,
     };
 

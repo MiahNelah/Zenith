@@ -177,6 +177,9 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Raid] = ReadUnlocked(catalog.Raids),
         };
 
+        CollectibleKind[] duties = [CollectibleKind.Dungeon, CollectibleKind.Trial, CollectibleKind.Raid]; // R-1571
+        live[CollectibleKind.Instance] = duties.SelectMany(k => live[k].Concat(cache.For(k))).ToHashSet();
+        available[CollectibleKind.Instance] = duties.SelectMany(k => available[k].Concat(cache.AvailableFor(k) ?? available[k])).ToHashSet();
         foreach (var (kind, states) in ReadStandings()) // R-1542
         {
             (live[kind], available[kind]) = states;

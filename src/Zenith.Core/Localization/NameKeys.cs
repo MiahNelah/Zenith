@@ -49,7 +49,7 @@ public static class NameKeys
         CollectibleKind.Vista => "Adventure",
         CollectibleKind.Barding => "BuddyEquip",
         CollectibleKind.Leve => Leve,
-        CollectibleKind.Dungeon or CollectibleKind.Raid or CollectibleKind.Trial => Duty,
+        CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.Raid or CollectibleKind.Trial => Duty,
         CollectibleKind.Quest => Quest,
         CollectibleKind.Fate => Fate,
         CollectibleKind.Monster => Monster,

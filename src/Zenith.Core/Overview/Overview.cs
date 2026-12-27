@@ -20,6 +20,7 @@ public static class Sections
         nameof(CollectibleKind.Weapon),
         nameof(CollectibleKind.Tool),
         nameof(CollectibleKind.Craft), // R-650
+        nameof(CollectibleKind.Instance), // F167
         nameof(CollectibleKind.Dungeon),
         nameof(CollectibleKind.Trial),
         nameof(CollectibleKind.Raid),

@@ -42,6 +42,7 @@ internal sealed class GameDataCatalog
         HuntingLogs = collectibles.Extra.HuntingLogs;
         Standings = collectibles.Extra.Standings;
         Jobs = collectibles.Extra.Jobs;
+        AllDuties = collectibles.Extra.AllDuties;
         Events = collectibles.Extra.Events;
         Places = collectibles.Extra.Places;
         RelicSeries = collectibles.Extra.Series;
@@ -155,6 +156,9 @@ internal sealed class GameDataCatalog
 
     public JobCatalog Jobs { get; } // F166
 
+    /// <summary>F167: those of the three tabs.</summary>
+    public DutyCatalog AllDuties { get; }
+
     public EventCatalog Events { get; } // F131
 
     /// <summary>R-1183: the quests that start in each zone.</summary>
@@ -262,7 +266,7 @@ internal sealed class GameDataCatalog
     private sealed record ExtraData(
         LeveCatalog Leves, DutyCatalog Dungeons, DutyCatalog Trials, DutyCatalog Raids, RelicCatalog Weapons, RelicCatalog Tools, IReadOnlyList<RelicSeries> Series, Dictionary<string, string> Names, QuestCatalog Quests, ArmourCatalog Armours, CraftCatalog Crafts, FateCatalog Fates, ItemOrigins Origins,
         IReadOnlyDictionary<(CollectibleKind Kind, uint Id), QuestPlace> Places,
-        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, LogCatalog HuntingLogs, IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings, JobCatalog Jobs);
+        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, LogCatalog HuntingLogs, IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings, JobCatalog Jobs, DutyCatalog AllDuties);
 
     private static CollectibleData LoadCollectibles(IDataManager data, IReadOnlyList<OutfitSet> sets)
     {
@@ -385,6 +389,8 @@ internal sealed class GameDataCatalog
         var raids = Duties.Build(CollectibleKind.Raid, duties, Ui.L.Language);
         catalogs[CollectibleKind.Dungeon] = Build(CollectibleKind.Dungeon, dungeons.Rows);
         catalogs[CollectibleKind.Raid] = Build(CollectibleKind.Raid, raids.Rows);
+        var allDuties = Duties.Build(CollectibleKind.Instance, duties, Ui.L.Language); // F167
+        catalogs[CollectibleKind.Instance] = Build(CollectibleKind.Instance, allDuties.Rows);
         var series = Services.EmbeddedSources.LoadRelics();
         var fates = FateReader.Load(data, supplement);
         catalogs[CollectibleKind.Fate] = Build(CollectibleKind.Fate, fates.Rows);
@@ -473,7 +479,7 @@ internal sealed class GameDataCatalog
             catalogs[kind] = Build(kind, area.Rows);
         }
 
-        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs, standings, jobs);
+        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs, standings, jobs, allDuties);
 
         return new CollectibleData(catalogs, hairRows, new SourceMetadata(frameSources), styleOfItem, achievementSources, achievementNames, titles, unlockItems, fish, vistas, extra);
     }

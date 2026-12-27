@@ -13,6 +13,7 @@ public static class SubTabs
 {
     public static IReadOnlyList<TabGroup> Groups { get; } =
     [
+        Group(CollectibleKind.Instance, CollectibleKind.Dungeon, CollectibleKind.Trial, CollectibleKind.Raid), // R-1570
         Group(CollectibleKind.Fish, CollectibleKind.Tackle),
         Group(CollectibleKind.Orchestrion, CollectibleKind.FadedRoll),
         Group([.. Areas.Kinds]),

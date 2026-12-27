@@ -85,7 +85,10 @@ public static partial class Duties
     public const string UnrealTrial = "Unreal Trial";
 
     /// <summary>R-541: unlocked, then done.</summary>
-    public static bool IsDuty(CollectibleKind kind) => kind is CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid;
+    public static bool IsDuty(CollectibleKind kind) => kind is CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid;
+
+    /// <summary>R-1571: the tab that shows again the lines of others; what gathers the lines of all tabs leaves it out.</summary>
+    public static bool Repeats(CollectibleKind kind) => kind == CollectibleKind.Instance;
 
     private const uint TreasureType = 9;
     private const uint NoviceType = 20;
@@ -306,7 +309,7 @@ public static partial class Duties
     {
         ArgumentNullException.ThrowIfNull(rows);
         var duties = rows
-            .Where(r => r.Id != 0 && r.Instance != 0 && !string.IsNullOrWhiteSpace(r.Name) && KindOf(r.ContentType) == kind && !IsSpecialEvent(r) && r.Public == (r.ContentType == FieldType))
+            .Where(r => r.Id != 0 && r.Instance != 0 && !string.IsNullOrWhiteSpace(r.Name) && KindOf(r.ContentType) is { } own && (own == kind || Repeats(kind)) /* R-1570 */ && !IsSpecialEvent(r) && r.Public == (r.ContentType == FieldType))
             .DistinctBy(r => r.Id)
             .OrderBy(r => r.Expansion ?? int.MaxValue).ThenBy(r => r.ContentType).ThenBy(r => r.SortKey).ThenBy(r => r.Id)
             .ToList();

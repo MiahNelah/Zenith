@@ -19,7 +19,7 @@ internal sealed class UnlockNotifier : IDisposable
     public UnlockNotifier(IFramework framework, IReadOnlyList<CollectibleTab> tabs, Notifier notifier, IPlayerState player)
     {
         this.framework = framework;
-        this.tabs = [.. tabs.Where(t => Core.Collectibles.Fates.HasState(t.Kind))]; // R-421: nothing to obtain in the others
+        this.tabs = [.. tabs.Where(t => Core.Collectibles.Fates.HasState(t.Kind) && !Core.Collectibles.Duties.Repeats(t.Kind))]; // R-1571, R-421: nothing to obtain in the others
         this.notifier = notifier;
         this.player = player;
         framework.Update += OnUpdate;

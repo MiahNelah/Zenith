@@ -131,7 +131,11 @@ internal sealed class CollectibleTab
     public IReadOnlyDictionary<uint, uint> Sets { get; init; } = new Dictionary<uint, uint>();
 
     /// <summary>R-644: where the wish for an item is kept.</summary>
-    public string WishSection(uint id) => Sets.ContainsKey(id) ? Sections.OutfitPiece : Section;
+    public string WishSection(uint id) => Sets.ContainsKey(id) ? Sections.OutfitPiece : Sections.Of(KindOf(id));
+
+    /// <summary>R-1571: the tab a line comes from, this one but for the duties shown together.</summary>
+    public CollectibleKind KindOf(uint id)
+        => Core.Collectibles.Duties.Repeats(Kind) && Duties.GetValueOrDefault(id) is { } duty ? Core.Collectibles.Duties.KindOf(duty.ContentType) ?? Kind : Kind;
 
     /// <summary>R-512: the tab has two categories, regular items and relics.</summary>
     public bool Split => Lines.Count > 0;

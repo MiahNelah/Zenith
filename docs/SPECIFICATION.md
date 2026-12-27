@@ -3070,3 +3070,11 @@ Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre toutes le
 - **R-1566** Page « Tenues » : les tenues que seuls cette classe ou ce job (et la classe ou les jobs liés) peuvent porter en entier, par niveau, avec leur état.
 - **R-1567** Page « Actions » : les actions, celles du rôle, puis les traits, chacun avec le niveau qui le donne ; un job a aussi ceux de sa classe qu'il garde. Ce que le personnage a déjà est coloré, quête comprise s'il en faut une. Les sorts du mage bleu restent dans leur onglet.
 - **I-1560** Une ligne est au plus dans un état, et une classe et son job débloqué ne comptent jamais tous les deux.
+
+## F167 — Instances
+
+Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : un onglet qui liste tout, sans filtre, et les onglets « Donjons », « Défis » et « Raids » en dessous. Les contenus annexes restent où ils sont.
+
+- **R-1570** Onglet « Instances » : toutes les lignes de « Donjons », « Défis » et « Raids », par extension puis dans l'ordre du jeu, avec leur type, leur détail et leur niveau. Les trois onglets passent dessous et se replient comme les autres (R-1261) ; l'emporte sur R-1250, où l'onglet du dessus ne montre pas ce que montrent les siens.
+- **R-1571** L'onglet a l'état de ses trois onglets, mais ses lignes ne sont comptées qu'une fois : rien de plus dans l'avancement global, une seule notification, un souhait rangé dans l'onglet d'origine, une fiche qui est celle de l'onglet d'origine. Il a son propre réglage de suivi.
+- **I-1570** Une instance est dans « Instances » si et seulement si elle est dans un des trois onglets, et dans un seul.

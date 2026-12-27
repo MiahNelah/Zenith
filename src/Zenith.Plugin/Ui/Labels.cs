@@ -110,6 +110,7 @@ internal static class Labels
         CollectibleKind.Vista => Text.TabVistas,
         CollectibleKind.Barding => Text.TabBardings,
         CollectibleKind.Leve => Text.TabLeves,
+        CollectibleKind.Instance => Text.TabInstances, // F167
         CollectibleKind.Dungeon => Text.TabDungeons,
         CollectibleKind.Trial => Text.TabTrials,
         CollectibleKind.Raid => Text.TabRaids,

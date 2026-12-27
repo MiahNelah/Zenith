@@ -251,6 +251,7 @@ Ensembles de tenues :
 - **Commandes spéciales (F164)** : un onglet suivi, avec le rang de satisfaction de chaque PNJ, les points vers le rang suivant et les livraisons de la semaine ; la fiche montre ce que donne chaque rang.
 - **Tribus (F165)** : un onglet suivi, avec l'emblème, le rang et la réputation de chaque tribu ; la fiche donne sa devise et ses quêtes, rang par rang.
 - **Classes et métiers (F166)** : un onglet suivi, avec le niveau et l'expérience de chaque classe, job, artisan et récolteur ; la fiche donne les liens entre classes et jobs, les PNJ, les quêtes, les tenues et les actions avec leur niveau.
+- **Instances (F167)** : un onglet qui liste tous les donjons, défis et raids ; leurs onglets sont rangés dessous.
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

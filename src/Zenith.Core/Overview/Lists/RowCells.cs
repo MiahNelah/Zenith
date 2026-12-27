@@ -62,6 +62,7 @@ public static class RowCells
         [CollectibleKind.Tool] = Gear,
         [CollectibleKind.Armour] = Numbered(Text(Localization.Text.ColumnCategory, 90f, 1f, Categories), Level, Number(Localization.Text.ColumnItemLevel, 72f, f => f.ItemLevel)),
         [CollectibleKind.Trial] = Trials,
+        [CollectibleKind.Instance] = Numbered(DutyType(), Text(Localization.Text.ColumnDetail, 110f, 2f, f => f.Extra ?? string.Empty), Level), // R-1570
         [CollectibleKind.Dungeon] = Dungeons,
         [CollectibleKind.Raid] = Raids,
         [CollectibleKind.Quest] = Numbered(

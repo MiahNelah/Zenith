@@ -397,7 +397,7 @@ internal sealed class SettingsPage(
         {
             (Sections.Outfit, OutfitView.Title, () => (L.F(Text.SetCompletedMessage, L.T(Text.NotifyTestItem)), 0u)),
         };
-        foreach (var tab in sources.Tabs.Where(t => !Sections.IsInformation(t.Section))) // R-421
+        foreach (var tab in sources.Tabs.Where(t => !Sections.IsInformation(t.Section) && !Core.Collectibles.Duties.Repeats(t.Kind))) // R-421, R-1571
         {
             types.Add((tab.Section, tab.Title, () =>
             {
