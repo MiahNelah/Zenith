@@ -57,7 +57,7 @@ internal sealed class CollectibleTracker : IDisposable
     public bool TitleListLoaded { get; private set; }
 
     /// <summary>R-374: whether a portrait frame was ever read (the game gives them only in the portrait editor); null without character.</summary>
-    public bool? FramesRead => cache is { } c ? c.For(CollectibleKind.PortraitFrame).Count > 0 : null;
+    public bool? FramesRead => cache is { } c ? c.For(CollectibleKind.PortraitFrame).Any(id => id < PortraitKits.FirstBackground) : null;
 
     /// <summary>Unlock test for one kind, or null when no character is loaded (spec R-121). Includes cached unlocks (R-161).</summary>
     public Func<uint, bool>? UnlockTest(CollectibleKind kind)
@@ -147,7 +147,7 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Emote] = Read(CollectibleKind.Emote, data.GetExcelSheet<Emote>(), e => GameDataCatalog.IsBase(e) || unlocks.IsEmoteUnlocked(e)), // R-1358
             [CollectibleKind.Orchestrion] = Read(CollectibleKind.Orchestrion, data.GetExcelSheet<Orchestrion>(), unlocks.IsOrchestrionUnlocked),
             // Only readable while the portrait editor is open: the cache keeps them afterwards (F17).
-            [CollectibleKind.PortraitFrame] = Read(CollectibleKind.PortraitFrame, data.GetExcelSheet<BannerFrame>(), unlocks.IsBannerFrameUnlocked),
+            [CollectibleKind.PortraitFrame] = Read(CollectibleKind.PortraitFrame, data.GetExcelSheet<BannerFrame>(), unlocks.IsBannerFrameUnlocked).Concat(ReadPortraits()).ToHashSet(),
             [CollectibleKind.Hairstyle] = ReadHairstyles(),
             [CollectibleKind.FashionAccessory] = Read(CollectibleKind.FashionAccessory, data.GetExcelSheet<Ornament>(), unlocks.IsOrnamentUnlocked),
             [CollectibleKind.Facewear] = Read(CollectibleKind.Facewear, data.GetExcelSheet<GlassesStyle>(), unlocks.IsGlassesStyleUnlocked),
@@ -201,6 +201,13 @@ internal sealed class CollectibleTracker : IDisposable
         UpdateAvailableQuests(cache.For(CollectibleKind.Quest));
         UpdateRoutes();
         UpdateZones();
+    }
+
+    /// <summary>R-1624: the portraits without frame, by the item that gives them.</summary>
+    private IEnumerable<uint> ReadPortraits()
+    {
+        var items = data.GetExcelSheet<Item>();
+        return catalog.UnlockItems.Where(u => u.Key is { Kind: CollectibleKind.PortraitFrame, Id: >= PortraitKits.FirstBackground } && items.TryGetRow(u.Value, out var item) && unlocks.IsItemUnlocked(item)).Select(u => u.Key.Id);
     }
 
     /// <summary>R-651: a recipe once made stays so, only the others are read again.</summary>

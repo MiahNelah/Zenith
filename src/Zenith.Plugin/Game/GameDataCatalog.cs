@@ -313,21 +313,22 @@ internal sealed class GameDataCatalog
         catalogs[CollectibleKind.Hairstyle] = Build(CollectibleKind.Hairstyle, hairs);
 
         // R-144: portrait frames, sources from the game's category and obtain hint.
-        var frames = data.GetExcelSheet<BannerFrame>();
-        catalogs[CollectibleKind.PortraitFrame] = Build(CollectibleKind.PortraitFrame, frames
-            .Select(f => new RawCollectible(f.RowId, f.Name.ExtractText(), (uint)(f.Image != 0 ? f.Image : f.Icon), f.SortKey)));
+        var portraits = PortraitReader.Read(data);
+        var frames = data.GetExcelSheet<BannerFrame>().Select(f => f.RowId).Concat(portraits.SelectMany(PortraitKits.Lines)).Distinct() // R-1623
+            .Select(id => (Id: id, Row: PortraitReader.RowOf(data, id))).Where(f => f.Row is not null).Select(f => (f.Id, Row: f.Row!)).ToList();
+        catalogs[CollectibleKind.PortraitFrame] = Build(CollectibleKind.PortraitFrame, frames.Select(f => new RawCollectible(f.Id, f.Row.Name, (uint)Math.Max(0, f.Row.Image), f.Row.Order)));
         var frameSources = new Dictionary<uint, IReadOnlyList<SetSource>>();
-        foreach (var frame in frames)
+        foreach (var (id, frame) in frames)
         {
-            var category = frame.Category.ValueNullable?.Name.ExtractText().Trim();
+            var category = frame.Category?.Trim();
             if (string.IsNullOrEmpty(category))
             {
                 continue;
             }
 
-            var hint = frame.UnlockCondition.ValueNullable?.UnlockHint.ValueNullable?.Text.ExtractText() ?? string.Empty;
+            var hint = frame.Condition?.UnlockHint.ValueNullable?.Text.ExtractText() ?? string.Empty;
             var colon = hint.IndexOf(':', StringComparison.Ordinal);
-            frameSources[frame.RowId] = [new SetSource(category, (colon >= 0 ? hint[(colon + 1)..] : hint).Trim())];
+            frameSources[id] = [new SetSource(category, (colon >= 0 ? hint[(colon + 1)..] : hint).Trim())];
         }
 
         // R-170: fashion accessories, without the former glasses sharing a generic icon.
@@ -446,8 +447,7 @@ internal sealed class GameDataCatalog
             .. sets.Select(s => s.SetId), .. sets.SelectMany(s => s.Pieces).Select(p => p.ItemId),
         ];
         // R-1620: after what is taken, so that these items stay in their tab and in the wishlists.
-        var portraits = PortraitReader.Read(data);
-        unlockItems = unlockItems.Concat(portraits.SelectMany(p => p.Where(g => g.Part == PortraitPart.Frame).Select(g => KeyValuePair.Create((CollectibleKind.PortraitFrame, g.Id), p.Key)))).DistinctBy(u => u.Key).ToDictionary(u => u.Key, u => u.Value);
+        unlockItems = unlockItems.Concat(portraits.SelectMany(p => PortraitKits.Lines(p).Select(line => KeyValuePair.Create((CollectibleKind.PortraitFrame, line), p.Key)))).DistinctBy(u => u.Key).ToDictionary(u => u.Key, u => u.Value);
         var gone = GoneItems.Load(data, supplement.Retired);
         List<MiscRow> free =
         [

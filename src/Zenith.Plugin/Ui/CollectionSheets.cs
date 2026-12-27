@@ -50,7 +50,7 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
         return found;
     });
 
-    private BannerCondition? FrameOf(uint frame) => data.GetExcelSheet<BannerFrame>().GetRowOrDefault(frame)?.UnlockCondition.ValueNullable;
+    private BannerCondition? FrameOf(uint frame) => PortraitReader.RowOf(data, frame)?.Condition;
 
     /// <summary>R-1620.</summary>
     private uint FrameItem(uint frame) => catalog.UnlockItems.GetValueOrDefault((CollectibleKind.PortraitFrame, frame)) is not 0 and var item && Single(item) is not null ? item : 0;
@@ -217,7 +217,7 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
                 Add(Text.FacetType, card.TypeId == 0 ? L.T(Text.CardNormal) : Cards.TypeOf(card), r => r with { Symbol = (uint)(Cards.Symbol(card) ?? 0) }); // R-1357
                 break;
             case CollectibleKind.PortraitFrame:
-                Add(Text.ColumnCategory, data.GetExcelSheet<BannerFrame>().GetRowOrDefault(id)?.Category.ValueNullable?.Name.ExtractText());
+                Add(Text.ColumnCategory, PortraitReader.RowOf(data, id)?.Category);
                 AddFrame(id, Add);
                 break;
             case CollectibleKind.Facewear when data.GetExcelSheet<GlassesStyle>().GetRowOrDefault(id) is { } style:

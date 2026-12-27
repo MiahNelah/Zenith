@@ -30,7 +30,8 @@ public static class NameKeys
     public const string Event = "Event";
 
     /// <summary>Null when the number of a tab is not that of a sheet: its name is then found by its text.</summary>
-    public static NameKey? Of(CollectibleKind kind, uint id) => SheetOf(kind) is { } sheet && id != 0 ? new NameKey(sheet, id) : null;
+    public static NameKey? Of(CollectibleKind kind, uint id) => kind == CollectibleKind.PortraitFrame && PortraitKits.PartOf(id) is { Part: not PortraitPart.Frame } part ? new NameKey(PortraitKits.SheetOf(part.Part), part.Row) // R-1623
+            : SheetOf(kind) is { } sheet && id != 0 ? new NameKey(sheet, id) : null;
 
     private static string? SheetOf(CollectibleKind kind) => kind switch
     {

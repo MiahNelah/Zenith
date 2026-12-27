@@ -60,6 +60,8 @@ public static class PortraitKits
         return links;
     }
 
+    private static readonly PortraitPart[] InOrder = [PortraitPart.Background, PortraitPart.Frame, PortraitPart.Accent];
+
     private static readonly string[] AfterGrade = [" Conflict", " Framer"];
 
     /// <summary>"Season Two Endless Conflict Framer's Kit" and "Endless Conflict 2" → "Endless".</summary>
@@ -69,21 +71,58 @@ public static class PortraitKits
         return ends.Count == 0 ? string.Empty : name[..ends.Min()].Split(' ')[^1];
     }
 
-    /// <summary>R-1621: the way to each frame, or that there is none.</summary>
+    /// <summary>R-1623: the lines of the tab from this number have no frame; those with one keep the number of the frame.</summary>
+    public const uint FirstBackground = 100000;
+    public const uint FirstAccent = 200000;
+    public const uint FirstPlate = 300000;
+
+    /// <summary>R-1623: the lines of the tab that an item unlocks: its frames, else one for all it gives.</summary>
+    public static IReadOnlyList<uint> Lines(IEnumerable<PortraitGift> gifts)
+    {
+        ArgumentNullException.ThrowIfNull(gifts);
+        var all = gifts.Where(g => !string.IsNullOrWhiteSpace(g.Name)).OrderBy(g => g.Part).ToList();
+        return all is [{ Part: not PortraitPart.Frame } only, ..] ? [LineOf(only)] : [.. all.Where(g => g.Part == PortraitPart.Frame).Select(g => g.Id).Distinct()];
+    }
+
+    private static uint LineOf(PortraitGift gift) => gift.Id + gift.Part switch
+    {
+        PortraitPart.Background => FirstBackground,
+        PortraitPart.Accent => FirstAccent,
+        PortraitPart.Plate => FirstPlate,
+        _ => 0,
+    };
+
+    /// <summary>What a line of the tab stands for, and its row in the sheet of this part.</summary>
+    public static (PortraitPart Part, uint Row) PartOf(uint line) => line switch
+    {
+        >= FirstPlate => (PortraitPart.Plate, line - FirstPlate),
+        >= FirstAccent => (PortraitPart.Accent, line - FirstAccent),
+        >= FirstBackground => (PortraitPart.Background, line - FirstBackground),
+        _ => (PortraitPart.Frame, line),
+    };
+
+    /// <summary>The sheet of a part.</summary>
+    public static string SheetOf(PortraitPart part) => part switch
+    {
+        PortraitPart.Background => "BannerBg",
+        PortraitPart.Accent => "BannerDecoration",
+        PortraitPart.Plate => "CharaCardBase",
+        _ => "BannerFrame",
+    };
+
+    /// <summary>The image of an adventurer plate, wider than high.</summary>
+    public static bool IsWide(uint image) => image is >= 193000 and < 194000;
+
+    /// <summary>R-1621: the way to each portrait.</summary>
     public static IReadOnlyList<QuestInfoRow> Rows(IEnumerable<PortraitGift> gifts, Language language)
     {
         ArgumentNullException.ThrowIfNull(gifts);
         var all = gifts.ToList();
-        if (all.Count == 0)
-        {
-            return [];
-        }
-
-        var label = Loc.Get(language, Text.PortraitFrameLabel);
-        var frames = all.Where(g => g.Part == PortraitPart.Frame && !string.IsNullOrWhiteSpace(g.Name)).DistinctBy(g => g.Id).ToList();
-        return frames.Count == 0
-            ? [new QuestInfoRow(label, Loc.Get(language, all.Any(g => g.Part is PortraitPart.Background or PortraitPart.Accent) ? Text.PortraitNoFrame : Text.PortraitPlateOnly))]
-            : [.. frames.Select((g, i) => new QuestInfoRow(i == 0 ? label : " ", g.Name.Trim()) { Icon = g.Icon, Inside = new InfoTarget(InfoKind.Sources, g.Id, CollectibleKind.PortraitFrame) })];
+        return
+        [
+            .. Lines(all).Select((line, i) => (Line: line, First: i == 0, Gift: all.First(g => LineOf(g) == line))).Select(l =>
+                new QuestInfoRow(l.First ? Loc.Get(language, Text.PortraitLabel) : " ", l.Gift.Name.Trim()) { Icon = l.Gift.Icon, Inside = new InfoTarget(InfoKind.Sources, l.Line, CollectibleKind.PortraitFrame) }),
+        ];
     }
 
     /// <summary>R-1622: the images to put one over the other, from the back to the front.</summary>
@@ -91,6 +130,7 @@ public static class PortraitKits
     {
         ArgumentNullException.ThrowIfNull(gifts);
         var all = gifts.Where(g => g.Image != 0).ToList();
-        return [.. new[] { PortraitPart.Background, PortraitPart.Frame, PortraitPart.Accent }.Select(p => all.Find(g => g.Part == p)).OfType<PortraitGift>().Select(g => g.Image)];
+        var layers = InOrder.Select(p => all.Find(g => g.Part == p)).OfType<PortraitGift>().Select(g => g.Image).ToList();
+        return layers.Count > 0 ? layers : [.. all.Where(g => IsWide(g.Image)).Select(g => g.Image).Take(1)];
     }
 }

@@ -54,15 +54,38 @@ public sealed class F172Tests
         => Assert.Empty(PortraitKits.Link([(1, 24, "Bronze Framer's Kit"), (2, 35, "Season Two Bronze Framer's Kit")], [Rank(1, "Bronze Conflict 1"), Rank(2, string.Empty)]));
 
     [Fact]
-    [Trait("Spec", "R-1621")]
+    [Trait("Spec", "R-1623")]
     [Trait("Category", "Adversarial")]
-    public void Without_frame_the_page_says_so()
+    public void A_portrait_without_frame_has_its_line_too()
     {
-        var row = Assert.Single(PortraitKits.Rows([new(PortraitPart.Accent, 293, "Quêtes"), new(PortraitPart.Background, 338, "Quêtes"), new(PortraitPart.Plate, 140, "Quêtes")], Language.French));
-        Assert.Equal(("Cadre", "Aucun (arrière-plan et décoration)"), (row.Label, row.Value));
-        Assert.Null(row.Inside);
-        Assert.Equal("Aucun", Assert.Single(PortraitKits.Rows([new(PortraitPart.Plate, 140, "Quêtes")], Language.French)).Value);
+        PortraitGift[] yokHuy = [new(PortraitPart.Plate, 140, "Quêtes"), new(PortraitPart.Accent, 293, "Quêtes"), new(PortraitPart.Background, 338, "Quêtes")];
+        Assert.Equal([100338u], PortraitKits.Lines(yokHuy));
+        var row = Assert.Single(PortraitKits.Rows(yokHuy, Language.French));
+        Assert.Equal(("Portrait", "Quêtes", new InfoTarget(InfoKind.Sources, 100338, CollectibleKind.PortraitFrame)), (row.Label, row.Value, row.Inside));
+        Assert.Equal([300097u], PortraitKits.Lines([new(PortraitPart.Plate, 97, "Tarufacture")]));
         Assert.Empty(PortraitKits.Rows([], Language.French)); // another item
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1623")]
+    [Trait("Category", "Adversarial")]
+    public void A_line_is_named_by_the_sheet_of_its_part()
+    {
+        Assert.Equal(new NameKey("BannerFrame", 12), NameKeys.Of(CollectibleKind.PortraitFrame, 12));
+        Assert.Equal(new NameKey("BannerBg", 338), NameKeys.Of(CollectibleKind.PortraitFrame, 100338));
+        Assert.Equal(new NameKey("CharaCardBase", 97), NameKeys.Of(CollectibleKind.PortraitFrame, 300097));
+        Assert.Null(NameKeys.Of(CollectibleKind.PortraitFrame, 0));
+    }
+
+    [Property]
+    [Trait("Spec", "I-1623")]
+    [Trait("Category", "Adversarial")]
+    public bool Every_item_that_gives_something_has_a_line(ushort row, bool frame, bool background, bool accent)
+    {
+        var gifts = new List<PortraitGift> { new(PortraitPart.Plate, row, "p") };
+        gifts.AddRange(new[] { (frame, PortraitPart.Frame), (background, PortraitPart.Background), (accent, PortraitPart.Accent) }.Where(p => p.Item1).Select(p => new PortraitGift(p.Item2, row, "x")));
+        var line = PortraitKits.Lines(gifts).Single();
+        return PortraitKits.PartOf(line) is var (part, back) && back == row && part == gifts.Min(g => g.Part);
     }
 
     [Fact]

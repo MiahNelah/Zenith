@@ -541,7 +541,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         var below = buttons.Count == 0 ? rows.Count > 0 || !pictured : on is not null;
         var moving = stays.Where(r => r.Scrolls).ToList();
         var still = stays.Where(r => !r.Scrolls).ToList();
-        Arrange(head, places, bar, list, told, phrase, pictured, portrait == 0 || rows.Count == 0 ? 0f : InfoHeights.Plan(list.Fit(rows)).Total /* R-1376 */, InfoHeights.Plan(still).Total, InfoHeights.Plan(moving), buttons.Count > 0, below, searched, layers.Count > 0 ? 0.65f : 1f /* room for the ways to get it */);
+        Arrange(head, places, bar, list, told, phrase, pictured, portrait == 0 || rows.Count == 0 ? 0f : InfoHeights.Plan(list.Fit(rows)).Total /* R-1376 */, InfoHeights.Plan(still).Total, InfoHeights.Plan(moving), buttons.Count > 0, below, searched, layers.Count > 0 && page.Kind == InfoKind.Item ? 0.65f : 1f /* room for the ways to get it */);
         ShowBar(bar, buttons, on);
         head.Show(still, anotherTarget, true);
         places.Show(moving, anotherTarget, true);

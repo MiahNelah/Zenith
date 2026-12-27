@@ -160,7 +160,8 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     /// <summary>R-1622.</summary>
-    public IReadOnlyList<uint> LayersOf(InfoTarget page) => page.Kind == InfoKind.Item ? sheets.LayersOf(page.Id) : [];
+    public IReadOnlyList<uint> LayersOf(InfoTarget page) => page.Kind == InfoKind.Item ? sheets.LayersOf(page.Id)
+        : page is { Kind: InfoKind.Sources, Tab: CollectibleKind.PortraitFrame, Id: >= PortraitKits.FirstBackground } ? sheets.LayersOf(sheets.ItemOf(page)) : [];
 
     /// <summary>R-1435.</summary>
     public uint RollOf(InfoTarget page)

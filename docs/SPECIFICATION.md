@@ -3115,6 +3115,9 @@ Demande de l'utilisateur du 2026-12-27, dans la suite de F169.
 Demande de l'utilisateur du 2026-12-27 : ces objets n'étaient pas liés à leur portrait (exemple donné : 46767, Yok Huy).
 
 - **R-1620** Un objet « L'Art du portrait » est lié à ce qu'il débloque par le numéro de son lot (`Item.AdditionalData`, `BannerCondition.UnlockCriteria1` de type 9). Les récompenses de rang du Crystalline Conflict (type 11) ne portent pas ce numéro : le rang est lu dans les noms anglais (« Bronze », « Endless »), puis les saisons d'un même rang se suivent dans le même ordre ; rien n'est lié si leur nombre diffère. L'emporte sur R-1323 pour trouver l'objet d'un cadre. L'objet reste dans son onglet.
-- **R-1621** La fiche de l'objet a une ligne « Cadre » qui mène à la fiche du cadre, ou qui dit qu'il n'y en a pas (« Aucun (arrière-plan et décoration) ») : c'est le cas de 30 objets, dont ceux des tribus. Ce que l'objet donne d'autre n'a pas de fiche, donc pas de ligne.
+- **R-1621** La fiche de l'objet a une ligne « Portrait » qui mène à la fiche du portrait qu'il débloque ; il y en a toujours une.
 - **R-1622** La fiche de l'objet montre le portrait : l'arrière-plan, le cadre et la décoration l'un sur l'autre, comme en jeu mais sans le personnage. L'image laisse la place aux moyens d'obtention.
 - **I-1620** Une condition a au plus un objet, et deux rangs n'ont jamais le même.
+- **R-1623** L'onglet « Cadres de portrait » devient « Portraits ». Il gardait les seuls cadres ; il a maintenant aussi les portraits qu'un objet débloque et qui n'ont pas de cadre à eux : 28 ensembles (arrière-plan et décoration, dont ceux des tribus) et un décor de carte de personnage. Les lignes déjà là gardent leur numéro, donc leurs souhaits et leurs réglages. Les arrière-plans « standard » des classes, qu'aucun objet ne donne, n'y sont pas.
+- **R-1624** Un portrait sans cadre est obtenu quand son objet a été utilisé ; le jeu le dit sans ouvrir l'éditeur de portrait.
+- **I-1623** Chaque « Art du portrait » a au moins une ligne dans l'onglet, et deux objets n'ont jamais la même.

@@ -865,9 +865,7 @@ public enum Text
     StandingCurrency,
     StandingDaily,
     TabInstances,
-    PortraitFrameLabel,
-    PortraitNoFrame,
-    PortraitPlateOnly,
+    PortraitLabel,
     RequestCraft,
     RequestPoints,
     JobOfCrystal,
@@ -931,7 +929,7 @@ public static class Loc
         [Text.TabEmotes] = ["Emotes", "Emotes", "Emotes", "エモート"],
         [Text.TabHairstyles] = ["Hairstyles", "Coiffures", "Frisuren", "髪型"],
         [Text.TabOrchestrion] = ["Orchestrion", "Orchestrion", "Orchestrion", "オーケストリオン"],
-        [Text.TabPortraitFrames] = ["Portrait Frames", "Cadres de portrait", "Porträtrahmen", "ポートレートの飾り枠"],
+        [Text.TabPortraitFrames] = ["Portraits", "Portraits", "Porträts", "ポートレート"],
         [Text.TabFashionAccessories] = ["Fashion Accessories", "Accessoires de mode", "Modeaccessoires", "ファッションアクセサリー"],
         [Text.TabFacewear] = ["Facewear", "Accessoires de visage", "Gesichtsaccessoires", "フェイスアクセサリー"],
         [Text.TabBlueMagic] = ["Blue Magic", "Magies bleues", "Blaumagie", "青魔法"],
@@ -1516,7 +1514,7 @@ public static class Loc
         [Text.BarShapeThin] = ["Thin", "Fine", "Schmal", "細型"],
         [Text.TitlePrefix] = ["Title shown before the name", "Titre placé avant le nom", "Titel vor dem Namen", "名前の前に表示される称号"],
         [Text.TitleSuffix] = ["Title shown after the name", "Titre placé après le nom", "Titel nach dem Namen", "名前の後に表示される称号"],
-        [Text.FramesNotLoaded] = ["Open the portrait editor once to read your frames.", "Ouvrez une fois l'éditeur de portrait pour lire vos cadres.", "Öffne einmal den Porträt-Editor, um deine Rahmen zu lesen.", "ポートレート編集を一度開くと、フレームが読み込まれます。"], // R-374
+        [Text.FramesNotLoaded] = ["Open the portrait editor once to read your portraits.", "Ouvrez une fois l'éditeur de portrait pour lire vos portraits.", "Öffne einmal den Porträt-Editor, um deine Porträts zu lesen.", "ポートレート編集を一度開くと、フレームが読み込まれます。"], // R-374
         [Text.NativeDebug] = ["Debug", "Débogage", "Debug", "デバッグ"], // R-375
         [Text.NativeSimulateUnread] = ["Simulate unread game data (not saved)", "Simuler les données non lues (non enregistré)", "Ungelesene Spieldaten simulieren (nicht gespeichert)", "未読込のデータを再現（保存されません）"],
         [Text.SimulateStory] = ["Simulate story progress", "Simuler l'avancement", "Fortschritt simulieren", "進行状況を再現"], // R-946
@@ -1727,9 +1725,7 @@ public static class Loc
         [Text.RequestCraft] = ["Crafting", "Fabrication", "Herstellung", "製作"], // R-1582
         [Text.RequestPoints] = ["Satisfaction", "Satisfaction", "Zufriedenheit", "満足度"],
         [Text.JobOfCrystal] = ["Job", "Job", "Job", "ジョブ"], // R-1583
-        [Text.PortraitNoFrame] = ["None (background and accent)", "Aucun (arrière-plan et décoration)", "Keiner (Hintergrund, Verzierung)", "なし（背景と装飾のみ）"],
-        [Text.PortraitPlateOnly] = ["None", "Aucun", "Keiner", "なし"],
-        [Text.PortraitFrameLabel] = ["Frame", "Cadre", "Rahmen", "飾り枠"], // R-1621: the words of the game
+        [Text.PortraitLabel] = ["Portrait", "Portrait", "Porträt", "ポートレート"], // R-1621
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166
         [Text.JobTank] = ["Tank", "Tank", "Verteidiger", "タンク"],

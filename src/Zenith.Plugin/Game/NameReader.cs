@@ -22,7 +22,7 @@ internal sealed class NameReader(Func<Language, IDataManager> sheets, Language c
     ];
 
     /// <summary>The sheets whose first text is the name of the line; the others are never shown as names.</summary>
-    private static readonly string[] Named = ["Fate", "Leve", "Achievement", "Emote", "Orchestrion", "TripleTriadCard", "BuddyEquip", "BannerFrame", "Adventure"];
+    private static readonly string[] Named = ["Fate", "Leve", "Achievement", "Emote", "Orchestrion", "TripleTriadCard", "BuddyEquip", "BannerFrame", "BannerBg", "BannerDecoration", "CharaCardBase", "Adventure"];
 
     /// <param name="events">Their names in a language: not those of one sheet.</param>
     /// <param name="same">Lines of the tabs that are named by another one: a recipe by its item.</param>
