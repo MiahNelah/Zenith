@@ -92,7 +92,7 @@ public sealed class F157Tests
             switch (step % 7)
             {
                 case 6:
-                    sheets.Reset();
+                    sheets.Enable();
                     break;
                 case 4:
                     open.LastOrDefault()?.TrySetResult("read");

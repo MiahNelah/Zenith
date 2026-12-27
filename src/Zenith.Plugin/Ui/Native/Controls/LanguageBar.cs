@@ -21,7 +21,7 @@ internal sealed class LanguageBar
     private readonly List<(Language Language, TextButtonNode Button)> buttons = [];
     private readonly SheetLanguage<NativeSources> language;
     private readonly TextNode loading; // R-1531
-    private (Language Chosen, bool Free)? told;
+    private (Language Chosen, bool Enabled, bool Free)? told;
 
     private LanguageBar(SheetLanguage<NativeSources> language)
     {
@@ -69,18 +69,19 @@ internal sealed class LanguageBar
         }
     }
 
-    /// <summary>The chosen one is yellow; none answers while a language is read (R-1531).</summary>
+    /// <summary>The chosen one is yellow; none without the setting, none answers while a language is read (R-1531).</summary>
     public void Refresh()
     {
-        if (told == (language.Chosen, language.CanChoose))
+        if (told == (language.Chosen, language.Enabled, language.CanChoose))
         {
             return;
         }
 
-        told = (language.Chosen, language.CanChoose);
-        loading.IsVisible = !language.CanChoose;
+        told = (language.Chosen, language.Enabled, language.CanChoose);
+        loading.IsVisible = language.Enabled && !language.CanChoose;
         foreach (var (choice, button) in buttons)
         {
+            button.IsVisible = language.Enabled; // R-1492
             button.IsEnabled = language.CanChoose;
             button.TextColor = choice == language.Chosen ? Labels.Yellow : Labels.White;
         }

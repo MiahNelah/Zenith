@@ -9,6 +9,7 @@ namespace Zenith.Services;
 internal sealed class SearchNames(GameDataCatalog catalog, IPluginLog log)
 {
     private static readonly OtherNames Nothing = new(_ => []);
+    private readonly Lock changing = new();
     private volatile OtherNames known = Nothing;
     private bool asked; // from the game's thread, as what follows
     private bool reading;
@@ -33,6 +34,16 @@ internal sealed class SearchNames(GameDataCatalog catalog, IPluginLog log)
         return first;
     }
 
+    /// <summary>R-1492.</summary>
+    public void Clear()
+    {
+        (asked, reading) = (false, false);
+        lock (changing)
+        {
+            known = Nothing;
+        }
+    }
+
     /// <summary>Never fails.</summary>
     public async Task Read(Task<NameTable> table, CancellationToken token)
     {
@@ -44,12 +55,17 @@ internal sealed class SearchNames(GameDataCatalog catalog, IPluginLog log)
             var all = others.Aggregate(
                 new OtherNames(item => others.Select(l => names.Of(new NameKey(NameKeys.Item, item), l)).OfType<string>()),
                 (made, language) => made.With((kind, id) => lines.Of(kind, id, language)));
-            token.ThrowIfCancellationRequested();
-            known = all;
+            lock (changing)
+            {
+                if (!token.IsCancellationRequested) // no longer wanted
+                {
+                    known = all;
+                }
+            }
         }
         catch (OperationCanceledException)
         {
-            // The plugin is closing.
+            // The setting is off, or the plugin is closing.
         }
         catch (Exception e)
         {

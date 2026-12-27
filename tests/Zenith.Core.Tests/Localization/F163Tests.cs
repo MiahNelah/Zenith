@@ -43,6 +43,21 @@ public sealed class F163Tests
         Assert.Equal((true, Language.French), (sheets.CanChoose, sheets.Chosen));
     }
 
+    [Fact]
+    [Trait("Spec", "R-1531")]
+    [Trait("Category", "Adversarial")]
+    public void Turned_off_and_on_while_reading_the_buttons_are_free()
+    {
+        var sheets = Make();
+        sheets.Choose(Language.English);
+        sheets.Disable();
+        sheets.Enable();
+        Assert.True(sheets.CanChoose);
+        readings[0].SetResult("too late");
+        sheets.Update();
+        Assert.Equal((true, "French"), (sheets.CanChoose, sheets.Current));
+    }
+
     [Property]
     [Trait("Spec", "R-1531")]
     [Trait("Category", "Adversarial")]

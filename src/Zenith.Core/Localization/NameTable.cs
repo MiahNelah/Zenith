@@ -110,15 +110,11 @@ public sealed class NameTable
         }
 
         Count = found.Count;
-        Size = texts.Size + byName.Size + told.Sum(t => t.Size) + (sizeof(int) * (names.Sum(n => (long)n.Length) + lines.Values.Sum(l => 2L * l.Rows.Length)));
     }
 
     public Language Client { get; }
 
     public int Count { get; }
-
-    /// <summary>R-1521: in bytes.</summary>
-    public long Size { get; }
 
     /// <summary>-1 for an unknown line.</summary>
     private int RecordOf(NameKey key)
