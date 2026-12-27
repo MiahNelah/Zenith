@@ -47,19 +47,13 @@ public static class AetherCurrents
         return [Count(zone, unlocked) is { } count ? new QuestInfoRow(Loc.Get(language, Text.CurrentsUnlocked), $"{count.Owned} / {count.Total}") : new QuestInfoRow(Loc.Get(language, Text.TabCurrents), $"{zone.Spots.Count}")];
     }
 
-    /// <summary>R-1406.</summary>
-    public static IReadOnlyList<QuestInfoRow> Rows(CurrentZone zone, Func<uint, bool>? unlocked, Func<uint, QuestState?> questState, Language language)
+    /// <summary>R-1406: the quests; the currents of the field are on the map.</summary>
+    public static IReadOnlyList<QuestInfoRow> Rows(CurrentZone zone, Func<uint, QuestState?> questState, Language language)
     {
         ArgumentNullException.ThrowIfNull(zone);
         ArgumentNullException.ThrowIfNull(questState);
         return Areas.Sections(zone.Name?.Trim() ?? string.Empty,
         [
-            (Loc.Get(language, Text.CurrentsField), (IReadOnlyList<QuestInfoRow>)[.. Field(zone, language).Select(f => new QuestInfoRow(f.Name, f.Spot.Place is { Map: not 0 } place ? TreasureMaps.Coordinates(place, language) : string.Empty)
-            {
-                Place = f.Spot.Place,
-                Status = unlocked is null ? null : unlocked(f.Spot.Id) ? RowStatus.Owned : RowStatus.Missing,
-                StatusText = unlocked is null ? null : Loc.Get(language, unlocked(f.Spot.Id) ? Text.Owned : Text.Missing),
-            })]),
             (Loc.Get(language, Text.TabQuests), [.. zone.Spots.Where(s => s.Quest != 0).Select(s => new QuestInfoRow(string.Empty, s.QuestName?.Trim() ?? string.Empty) { Icon = SpotMap.Quest, Quest = s.Quest, State = questState(s.Quest) })]),
         ]);
     }

@@ -51,6 +51,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
     private PictureNode? picture; // R-1325
     private InfoListNode? head; // R-774
     private InfoListNode? places; // R-802
+    private InfoListNode? under; // R-1673: what stays, but below the description
     private InfoListNode? list;
     private SpotMapNode? map; // R-1191
     private TextInputNode? searchInput; // R-1171
@@ -113,7 +114,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         SetWindowSize(Size with { X = width });
         back?.Place(width);
         letters?.Place(width);
-        foreach (var node in new[] { head, places, list })
+        foreach (var node in new[] { head, places, under, list })
         {
             node!.Size = node.Size with { X = ContentSize.X }; // before they measure their lines
         }
@@ -164,6 +165,8 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         head.IsVisible = false;
         places = List();
         places.IsVisible = false;
+        under = List();
+        under.IsVisible = false;
         list = List();
         map = new SpotMapNode(client, () => RootNode.Scale.X) { Position = ContentStartPosition, Size = ContentSize, IsVisible = false };
         map.AttachNode(this);
@@ -210,6 +213,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         picture = null;
         head = null;
         places = null;
+        under = null;
         list = null;
         map = null;
         searchInput = null;
@@ -351,7 +355,8 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
 
     /// <summary>R-774, R-802: the rows that stay, the list of places, the buttons, then the category.</summary>
     /// <param name="before">R-1376: the height of the lines of the page that are above the picture, 0 when it is above them.</param>
-    private void Arrange(InfoListNode top, InfoListNode scrolled, TabBarNode shownBar, InfoListNode rest, QuestInfoRow? told, QuestInfoRow? phrase, bool pictured, float before, float rows, InfoPlan moving, bool buttons, bool below, bool searched)
+    /// <param name="later">R-1673: the height of the rows that stay below the description, 0 for none.</param>
+    private void Arrange(InfoListNode top, InfoListNode scrolled, TabBarNode shownBar, InfoListNode rest, QuestInfoRow? told, QuestInfoRow? phrase, bool pictured, float before, float rows, float later, InfoPlan moving, bool buttons, bool below, bool searched)
     {
         static void Place(NodeBase node, Vector2 position, Vector2 size)
         {
@@ -371,25 +376,28 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         var (first, second) = (Deep(inset, told, target?.Kind ?? InfoKind.Item), Deep(wayInset, phrase, InfoKind.Sources)); // R-1324, R-1343
         var deep = first + second;
         var extent = picture?.Extent ?? PictureNode.ImageSize;
-        var share = pictured ? Math.Clamp((ContentSize.Y - y - deep - rows - before - (3 * Gap)) / extent.Y, 0.4f, 1f) : 0f; // R-1325: smaller under a long text
+        var share = pictured ? Math.Clamp((ContentSize.Y - y - deep - rows - later - before - (3 * Gap)) / extent.Y, 0.4f, 1f) : 0f; // R-1325: smaller under a long text
         var image = pictured ? (extent.Y * share) + Gap : 0f;
-        var shares = InfoPages.Shares(ContentSize.Y - y - deep - image - (buttons ? Bar + Gap : 0f) - (searched ? Bar + Gap : 0f) - Gap, rows, moving.Total, below);
-        top.IsVisible = shares.Fixed > 0f;
-        if (shares.Fixed > 0f)
+        var shares = InfoPages.Shares(ContentSize.Y - y - deep - image - (buttons ? Bar + Gap : 0f) - (searched ? Bar + Gap : 0f) - (later > 0f ? 2 * Gap : Gap), rows + later, moving.Total, below);
+        var early = later > 0f ? Math.Min(rows, shares.Fixed) : shares.Fixed;
+        void Stay(InfoListNode? node, float high)
         {
-            Place(top, ContentStartPosition + new Vector2(0f, y), new Vector2(ContentSize.X, shares.Fixed));
-            y += shares.Fixed;
+            node?.IsVisible = high > 0f;
+            if (node is not null && high > 0f)
+            {
+                Place(node, ContentStartPosition + new Vector2(0f, y), new Vector2(ContentSize.X, high));
+                y += high;
+            }
         }
 
-        scrolled.IsVisible = shares.Scrolled > 0f;
-        if (shares.Scrolled > 0f)
+        var whole = shares.Scrolled > 0f ? MathF.Floor(shares.Scrolled / moving.Heights[^1]) * moving.Heights[^1] : 0f; // R-832
+        Stay(top, early);
+        if (later <= 0f)
         {
-            var whole = MathF.Floor(shares.Scrolled / moving.Heights[^1]) * moving.Heights[^1]; // R-832
-            Place(scrolled, ContentStartPosition + new Vector2(0f, y), new Vector2(ContentSize.X, whole));
-            y += whole;
+            Stay(scrolled, whole);
         }
 
-        if (shares.Fixed + shares.Scrolled > 0f)
+        if (early + (later <= 0f ? shares.Scrolled : 0f) > 0f)
         {
             y += Gap;
         }
@@ -401,6 +409,13 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
                 node.Position = ContentStartPosition + new Vector2(0f, y);
                 y += high;
             }
+        }
+
+        Stay(under, shares.Fixed - early); // R-1673
+        if (later > 0f)
+        {
+            Stay(scrolled, whole);
+            y += Gap;
         }
 
         if (before > 0f)
@@ -507,6 +522,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
             inset?.Tick();
             wayInset?.Tick();
             places.Tick();
+            under?.Tick();
             list.Tick();
             map?.Tick();
             return;
@@ -524,6 +540,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         var told = own ? whole[1] : sources.TextOf(asked); // R-1339
         told = told?.Label == L.T(Text.SheetDescription) && sources.HidesDescriptions() ? null : told; // R-1344
         var (phrase, rows) = ToldRows.Apart([.. whole.Skip(own ? 2 : 1)]); // R-770: the name is at the top; R-1343
+        rows = InfoPages.Leads(asked.Kind) ? InfoPages.Lead(rows).Others : rows; // R-1672: already above
         var portrait = HasPortrait(page) ? sources.Title(asked)?.Icon ?? 0 : 0; // R-1359
         var layers = sources.LayersOf(page); // R-1622
         var pictured = HasPreview(page) || portrait != 0 || layers.Count > 0;
@@ -539,11 +556,12 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         var stays = head.Fit(sources.Fixed(asked.Kind == InfoKind.Event ? page : asked)); // R-871, R-1370
         var below = buttons.Count == 0 ? rows.Count > 0 || !pictured : on is not null;
         var moving = stays.Where(r => r.Scrolls).ToList();
-        var still = stays.Where(r => !r.Scrolls).ToList();
-        Arrange(head, places, bar, list, told, phrase, pictured, portrait == 0 || rows.Count == 0 ? 0f : InfoHeights.Plan(list.Fit(rows)).Total /* R-1376 */, InfoHeights.Plan(still).Total, InfoHeights.Plan(moving), buttons.Count > 0, below, searched);
+        var (still, after) = asked.Kind == InfoKind.Fish && told is not null ? InfoPages.Lead([.. stays.Where(r => !r.Scrolls)]) : ([.. stays.Where(r => !r.Scrolls)], []); // R-1673
+        Arrange(head, places, bar, list, told, phrase, pictured, portrait == 0 || rows.Count == 0 ? 0f : InfoHeights.Plan(list.Fit(rows)).Total /* R-1376 */, InfoHeights.Plan(still).Total, InfoHeights.Plan(after).Total, InfoHeights.Plan(moving), buttons.Count > 0, below, searched);
         ShowBar(bar, buttons, on);
         head.Show(still, anotherTarget, true);
         places.Show(moving, anotherTarget, true);
+        under?.Show(after, anotherTarget, true);
         ShowMap(page, list, anotherPage);
         if (page.Kind != InfoKind.Spots && stays.Count == 0 && told is null && phrase is null && !pictured && ((on is null && buttons.Count > 0) || rows.Count == 0))
         {

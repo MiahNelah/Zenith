@@ -2895,7 +2895,7 @@ Demandes de l'utilisateur notées le 2026-12-23.
 Demande de l'utilisateur notée le 2026-12-23 : un onglet, une ligne par carte, une fiche avec la carte et les vents, d'une autre icône une fois débloqués ; compte dans l'avancement global.
 
 - **R-1405** Une ligne par zone de `AetherCurrentCompFlgSet` qui a au moins un vent, par extension puis dans l'ordre du jeu ; région, extension, et nombre de vents débloqués sur le total. La ligne est obtenue quand tous ses vents le sont. L'onglet est suivi et compte dans l'avancement global.
-- **R-1406** La fiche a deux pages. « Détails » : les vents de terrain avec leurs coordonnées, puis les quêtes qui en donnent un ; chacun dit s'il est débloqué. « Emplacements » : la carte, avec un cristal vert pour un vent de terrain, un point de quête au départ d'une quête, et une coche pour ceux déjà débloqués.
+- **R-1406** La fiche a deux pages. « Détails » : les quêtes qui en donnent un, avec leur état ; les vents de terrain ne sont que sur la carte (demande de l'utilisateur du 2026-12-27). « Emplacements » : la carte, avec un cristal vert pour un vent de terrain, un point de quête au départ d'une quête, et une coche pour ceux déjà débloqués.
 - **R-1407** L'état vient de `IUnlockState.IsAetherCurrentUnlocked`, rien d'autre n'est lu en mémoire. Sans personnage, les vents sont listés sans état et sans coche. La place d'un vent de terrain vient des fichiers de zone du jeu (`EObj` dont `Data` est le vent) ; un vent sans place connue reste dans la liste, sans coordonnées.
 
 ## F148 — Objets précieux
@@ -3176,6 +3176,8 @@ Demande de l'utilisateur du 2026-12-27, sur une branche à part, pour juger du r
 
 - **R-1670** La fiche d'un objet, d'un poisson, d'une recette, d'un projet d'atelier ou d'une ALEA montre la description du jeu, sous les champs d'en-tête, avec son titre (R-1339). Une fiche de collection sans texte à elle montre celle de l'objet qui la débloque. Rien n'est montré quand le jeu n'a pas de texte : c'est le cas des tenues. Les quêtes et les objets de quête n'en ont jamais, pour ne rien révéler.
 - **R-1671** Une description a au plus trois lignes en vue pour un poisson, quatre pour un objet, une recette ou un projet, six ailleurs ; le reste défile. Le réglage qui masque les descriptions (R-1344) vaut pour toutes.
+- **R-1672** La description vient après les champs d'en-tête : chiffres, métier, niveau, lieu, obtention. Pour une recette et une ALEA, dont les chiffres étaient en tête de la liste, ils sont maintenant au-dessus d'elle (demande de l'utilisateur du 2026-12-27).
+- **R-1673** Pour un poisson, l'ordre est : appât et technique, description, conditions, poissons à prendre avant, lieux.
 
 ## F178 — Vignette des atmas
 

@@ -48,7 +48,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Fate => catalog.Fates.Details.TryGetValue(target.Id, out var fate) ? FateOf(fate) : [],
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Rows(sector, catalog.Voyages, Single, i => data.GetExcelSheet<Item>().GetRowOrDefault(i)?.PriceLow ?? 0, L.Language) : [], // R-1331
         InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Rows(shown.Line, shown.Run, catalog.Events, Given(shown.Run), QuestStateOf, L.Language) : [], // R-1370
-        InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Rows(zone, OwnedCurrents(), QuestStateOf, L.Language) : [], // R-1406
+        InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Rows(zone, QuestStateOf, L.Language) : [], // R-1406
         InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Rows(log, LogOf(log), LogDone(log), L.Language) : [], // R-1417
         InfoKind.Standing when target.Part == Standings.QuestPage => RankedOf(target) is { } ranked ? Standings.Quests(ranked, QuestStateOf, L.Language) : [], // R-1552
         InfoKind.Standing when target.Part == Standings.GoodsPage => RankedOf(target) is { } ranked ? GoodsOf(ranked) : [], // R-1580, R-1582
@@ -249,6 +249,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     private IReadOnlyList<QuestInfoRow> FixedOf(InfoTarget target) => target.Kind switch
     {
         InfoKind.Fish => [.. FishOf(target.Id).Skip(1)],
+        _ when InfoPages.Leads(target.Kind) => InfoPages.Lead([.. For(target).Skip(1)]).Lead, // R-1672
         InfoKind.Outfit => EntryOf(target.Id) is { } outfit ? OutfitSheet.Fixed(outfit, Outfits is { Known: true, Follows: true }, Labels.Of, L.Language) : [], // R-1461
         InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Fixed(catalog.Monsters.Details[line], L.Language) : [],
         InfoKind.Item => [.. Jobs.OfCrystal(catalog.Jobs, target.Id, L.Language), .. sheets.PortraitOf(target.Id), .. OutfitsOf(target.Id), .. GearOf(target.Id), .. VesselOf(target.Id), .. PackOf(target.Id)],

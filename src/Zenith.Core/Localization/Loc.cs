@@ -916,7 +916,6 @@ public enum Text
     JobTraits,
     TabMementos,
     TabCurrents,
-    CurrentsField,
     CurrentName,
     CurrentsUnlocked,
     VoyageSubmersible,
@@ -1804,7 +1803,6 @@ public static class Loc
         [Text.JobTraits] = ["Traits", "Traits", "Merkmale", "特性"],
         [Text.TabMementos] = ["Collection", "Objets précieux", "Kuriositäten", "コレクション"], // F148
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147
-        [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gebiet", "フィールド"],
         [Text.CurrentName] = ["Current {0}", "Vent {0}", "Quelle {0}", "風脈{0}"],
         [Text.CurrentsUnlocked] = ["Attuned", "Débloqués", "Freigeschaltet", "交感済み"],
         [Text.VoyageSubmersible] = ["Submersible", "Sous-marin", "Tauchboot", "潜水艦"],
