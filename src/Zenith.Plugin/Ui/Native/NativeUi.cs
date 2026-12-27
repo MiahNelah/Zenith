@@ -56,6 +56,9 @@ internal sealed record NativeSources(
     /// <summary>R-1435: the orchestrion roll of a page, 0 for none.</summary>
     public Func<Core.Collectibles.InfoTarget, uint> RollOf { get; init; } = _ => 0;
 
+    /// <summary>R-1622: the images of the portrait an item unlocks, from the back to the front.</summary>
+    public Func<Core.Collectibles.InfoTarget, IReadOnlyList<uint>> LayersOf { get; init; } = _ => [];
+
     /// <summary>R-1344.</summary>
     public Func<bool> HidesDescriptions { get; init; } = () => false;
 

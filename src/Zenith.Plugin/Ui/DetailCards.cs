@@ -159,6 +159,9 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         return rows;
     }
 
+    /// <summary>R-1622.</summary>
+    public IReadOnlyList<uint> LayersOf(InfoTarget page) => page.Kind == InfoKind.Item ? sheets.LayersOf(page.Id) : [];
+
     /// <summary>R-1435.</summary>
     public uint RollOf(InfoTarget page)
         => (page.Kind switch { InfoKind.Sources => page, InfoKind.Item => sheets.LineOf(page.Id), _ => null }) is { Tab: CollectibleKind.Orchestrion } roll ? roll.Id : 0;

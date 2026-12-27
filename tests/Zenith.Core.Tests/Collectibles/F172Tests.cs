@@ -55,11 +55,23 @@ public sealed class F172Tests
 
     [Fact]
     [Trait("Spec", "R-1621")]
-    public void The_page_says_what_is_unlocked()
+    [Trait("Category", "Adversarial")]
+    public void Without_frame_the_page_says_so()
     {
-        var rows = PortraitKits.Rows([new(PortraitPart.Plate, 140, "Quêtes"), new(PortraitPart.Accent, 293, "Quêtes", 82093), new(PortraitPart.Background, 338, "Quêtes", 82091), new(PortraitPart.Plate, 630, "Quêtes ")], Language.French);
-        Assert.Equal(["Arrière-plan", "Décoration", "Carte de personnage"], rows.Select(r => r.Label));
-        Assert.All(rows, r => Assert.Null(r.Inside)); // no frame, so no page
+        var row = Assert.Single(PortraitKits.Rows([new(PortraitPart.Accent, 293, "Quêtes"), new(PortraitPart.Background, 338, "Quêtes"), new(PortraitPart.Plate, 140, "Quêtes")], Language.French));
+        Assert.Equal(("Cadre", "Aucun (arrière-plan et décoration)"), (row.Label, row.Value));
+        Assert.Null(row.Inside);
+        Assert.Equal("Aucun", Assert.Single(PortraitKits.Rows([new(PortraitPart.Plate, 140, "Quêtes")], Language.French)).Value);
+        Assert.Empty(PortraitKits.Rows([], Language.French)); // another item
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1622")]
+    [Trait("Category", "Adversarial")]
+    public void The_images_go_from_the_back_to_the_front()
+    {
+        Assert.Equal([1u, 2u, 3u], PortraitKits.Layers([new(PortraitPart.Accent, 1, "a", 0, 3), new(PortraitPart.Frame, 1, "f", 0, 2), new(PortraitPart.Frame, 2, "g", 0, 9), new(PortraitPart.Background, 1, "b", 0, 1)]));
+        Assert.Equal([3u], PortraitKits.Layers([new(PortraitPart.Accent, 1, "a", 0, 3), new(PortraitPart.Background, 1, "b"), new(PortraitPart.Plate, 1, "p", 0, 8)])); // no image, no layer
     }
 
     [Fact]

@@ -250,6 +250,7 @@ internal sealed class LanguageParts
             TabOf = questCards.TabOf, // R-725, R-770
             Title = page => details.Title(page) is { } title ? phrases is null ? title : title with { Name = phrases.Value.Title(page, title.Name) } : null, // R-770
             RollOf = details.RollOf, // R-1435
+            LayersOf = details.LayersOf, // R-1622
             TextOf = page => details.TextOf(page) is { } told && spoilers.Page(Said(page, [told with { Inside = page }]))[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339
             CardOf = image => cards.GetValueOrDefault(image - Ui.Native.PreviewAddon.FirstCard), // R-800
             RecipeFor = details.RecipeFor, // R-792

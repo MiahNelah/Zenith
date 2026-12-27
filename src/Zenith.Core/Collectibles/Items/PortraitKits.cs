@@ -14,7 +14,7 @@ public enum PortraitPart
 }
 
 /// <summary>Something a portrait item unlocks. <see cref="Id"/>: its row, for a frame.</summary>
-public sealed record PortraitGift(PortraitPart Part, uint Id, string Name, uint Icon = 0);
+public sealed record PortraitGift(PortraitPart Part, uint Id, string Name, uint Icon = 0, uint Image = 0);
 
 /// <summary>The condition of a part: its type, then its first number.</summary>
 public readonly record struct PortraitCondition(byte Type, uint Number);
@@ -69,26 +69,28 @@ public static class PortraitKits
         return ends.Count == 0 ? string.Empty : name[..ends.Min()].Split(' ')[^1];
     }
 
-    /// <summary>R-1621: a line for each thing unlocked, those of the plate together.</summary>
+    /// <summary>R-1621: the way to each frame, or that there is none.</summary>
     public static IReadOnlyList<QuestInfoRow> Rows(IEnumerable<PortraitGift> gifts, Language language)
     {
         ArgumentNullException.ThrowIfNull(gifts);
-        return
-        [
-            .. gifts.Where(g => !string.IsNullOrWhiteSpace(g.Name)).DistinctBy(g => (g.Part, g.Name.Trim())).GroupBy(g => g.Part).OrderBy(g => g.Key).SelectMany(part => part.Select((g, i) =>
-                new QuestInfoRow(i == 0 ? Loc.Get(language, LabelOf(g.Part)) : " ", g.Name.Trim())
-                {
-                    Icon = g.Icon,
-                    Inside = g.Part == PortraitPart.Frame ? new InfoTarget(InfoKind.Sources, g.Id, CollectibleKind.PortraitFrame) : null,
-                })),
-        ];
+        var all = gifts.ToList();
+        if (all.Count == 0)
+        {
+            return [];
+        }
+
+        var label = Loc.Get(language, Text.PortraitFrameLabel);
+        var frames = all.Where(g => g.Part == PortraitPart.Frame && !string.IsNullOrWhiteSpace(g.Name)).DistinctBy(g => g.Id).ToList();
+        return frames.Count == 0
+            ? [new QuestInfoRow(label, Loc.Get(language, all.Any(g => g.Part is PortraitPart.Background or PortraitPart.Accent) ? Text.PortraitNoFrame : Text.PortraitPlateOnly))]
+            : [.. frames.Select((g, i) => new QuestInfoRow(i == 0 ? label : " ", g.Name.Trim()) { Icon = g.Icon, Inside = new InfoTarget(InfoKind.Sources, g.Id, CollectibleKind.PortraitFrame) })];
     }
 
-    private static Text LabelOf(PortraitPart part) => part switch
+    /// <summary>R-1622: the images to put one over the other, from the back to the front.</summary>
+    public static IReadOnlyList<uint> Layers(IEnumerable<PortraitGift> gifts)
     {
-        PortraitPart.Frame => Text.PortraitFrameLabel,
-        PortraitPart.Background => Text.PortraitBackground,
-        PortraitPart.Accent => Text.PortraitAccent,
-        _ => Text.PortraitPlate,
-    };
+        ArgumentNullException.ThrowIfNull(gifts);
+        var all = gifts.Where(g => g.Image != 0).ToList();
+        return [.. new[] { PortraitPart.Background, PortraitPart.Frame, PortraitPart.Accent }.Select(p => all.Find(g => g.Part == p)).OfType<PortraitGift>().Select(g => g.Image)];
+    }
 }

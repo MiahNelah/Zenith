@@ -28,12 +28,20 @@ internal sealed class PictureNode : ResNode
     private readonly SimpleImageNode shade;
     private readonly SimpleImageNode symbol;
     private readonly IconImageNode image;
+    private readonly List<IconImageNode> layers = []; // R-1622
 
     public PictureNode()
     {
         Size = ImageSize;
         image = new IconImageNode { Size = ImageSize, FitTexture = true };
         image.AttachNode(this);
+        for (var i = 0; i < 2; i++)
+        {
+            var layer = new IconImageNode { Size = ImageSize, FitTexture = true, IsVisible = false };
+            layer.AttachNode(this);
+            layers.Add(layer);
+        }
+
         drawing = new ResNode { Position = CardOffset, Size = CardSize, Scale = new Vector2(CardScale, CardScale), IsVisible = false };
         drawing.AttachNode(this);
         stars.AddRange(StarPlaces.Select(at => Part(drawing, at, 0f, 128f, 16f)));
@@ -64,8 +72,18 @@ internal sealed class PictureNode : ResNode
 
     /// <param name="card">Null for a frame.</param>
     /// <param name="square">R-1359.</param>
-    public void Show(uint icon, CardFacts? card, bool square = false)
+    /// <param name="over">R-1622: what is over the image.</param>
+    public void Show(uint icon, CardFacts? card, bool square = false, IReadOnlyList<uint>? over = null)
     {
+        for (var i = 0; i < layers.Count; i++)
+        {
+            layers[i].IsVisible = i < (over?.Count ?? 0);
+            if (over is not null && i < over.Count)
+            {
+                layers[i].IconId = over[i];
+            }
+        }
+
         Extent = square ? SquareSize : ImageSize;
         image.IconId = icon;
         image.Position = card is null ? Vector2.Zero : CardOffset;

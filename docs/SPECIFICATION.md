@@ -3115,5 +3115,6 @@ Demande de l'utilisateur du 2026-12-27, dans la suite de F169.
 Demande de l'utilisateur du 2026-12-27 : ces objets n'étaient pas liés à leur portrait (exemple donné : 46767, Yok Huy).
 
 - **R-1620** Un objet « L'Art du portrait » est lié à ce qu'il débloque par le numéro de son lot (`Item.AdditionalData`, `BannerCondition.UnlockCriteria1` de type 9). Les récompenses de rang du Crystalline Conflict (type 11) ne portent pas ce numéro : le rang est lu dans les noms anglais (« Bronze », « Endless »), puis les saisons d'un même rang se suivent dans le même ordre ; rien n'est lié si leur nombre diffère. L'emporte sur R-1323 pour trouver l'objet d'un cadre. L'objet reste dans son onglet.
-- **R-1621** La fiche de l'objet dit ce qu'il débloque, avec les mots et les images du jeu : cadre, arrière-plan, décoration, puis carte de personnage. Le cadre mène à sa fiche ; les autres n'en ont pas. Les objets des tribus n'ont pas de cadre.
+- **R-1621** La fiche de l'objet a une ligne « Cadre » qui mène à la fiche du cadre, ou qui dit qu'il n'y en a pas (« Aucun (arrière-plan et décoration) ») : c'est le cas de 30 objets, dont ceux des tribus. Ce que l'objet donne d'autre n'a pas de fiche, donc pas de ligne.
+- **R-1622** La fiche de l'objet montre le portrait : l'arrière-plan, le cadre et la décoration l'un sur l'autre, comme en jeu mais sans le personnage. L'image laisse la place aux moyens d'obtention.
 - **I-1620** Une condition a au plus un objet, et deux rangs n'ont jamais le même.

@@ -60,6 +60,9 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
     /// <summary>R-1621: what a portrait item unlocks, none for another item.</summary>
     public IReadOnlyList<QuestInfoRow> PortraitOf(uint item) => PortraitKits.Rows(portraits.Value[item], L.Language);
 
+    /// <summary>R-1622.</summary>
+    public IReadOnlyList<uint> LayersOf(uint item) => PortraitKits.Layers(portraits.Value[item]);
+
     /// <summary>R-1323: what a portrait frame asks for.</summary>
     private void AddFrame(uint frame, Action<Text, string?, Func<QuestInfoRow, QuestInfoRow>?> add)
     {
