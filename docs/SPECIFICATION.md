@@ -2945,7 +2945,7 @@ Demande de l'utilisateur du 2026-12-24.
 Demande de l'utilisateur du 2026-12-24 : jouer en français et trouver un objet par son nom anglais.
 
 - **R-1440** La recherche des onglets, des tenues (et de leurs pièces), de la liste de souhaits, des recommandations et des fiches trouve aussi une ligne par son nom dans les trois autres langues du jeu. La ligne garde son nom dans la langue du client. Mêmes règles que la recherche ordinaire (casse, accents, texte vide).
-- **R-1441** Les noms des autres langues viennent de la table des noms (R-1482), quand l'option est active (R-1490) ; sinon la recherche se fait dans la langue du client. Seuls les noms différents de ceux du client sont gardés.
+- **R-1441** Les noms des autres langues viennent de la table des noms (R-1482), quand l'option est active (R-1490) ; sinon la recherche se fait dans la langue du client. La recherche n'en garde pas de copie (R-1513).
 
 ## F154 — Fiches dans une autre langue
 
@@ -3019,3 +3019,5 @@ Demande de l'utilisateur du 2026-12-27 : un chargement plus rapide et moins de m
 - **R-1510** Rien n'est lu au lancement ni quand l'option est activée. Une langue est lue au premier clic sur son bouton.
 - **R-1511** La table des noms ne contient que ce qui est demandé : la langue du client et celle de la fiche, ou toutes pour la recherche. Une table qui contient déjà les langues demandées sert de nouveau. Deux tables ne sont jamais lues en même temps. Une lecture qui a échoué est recommencée à la demande suivante.
 - **R-1512** Les noms des autres langues sont lus pour la recherche à la première recherche non vide, si l'option est active.
+- **R-1513** La table garde chaque texte une seule fois, en UTF-8, et ne le relit qu'à la demande. La recherche se sert de la table : elle ne retient que la place de chaque ligne d'onglet.
+- **I-1510** La table compacte répond toujours comme un dictionnaire ordinaire : par numéro, par texte, par ligne d'onglet, et pour savoir si un texte est déjà traduit.

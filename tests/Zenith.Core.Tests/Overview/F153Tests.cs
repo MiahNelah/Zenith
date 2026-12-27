@@ -13,7 +13,7 @@ namespace Zenith.Core.Tests.Overview;
 public sealed class F153Tests
 {
     private static readonly OtherNames English = new OtherNames(i => i == 7 ? ["Wind-up Cursor"] : [])
-        .With(new Dictionary<(CollectibleKind, uint), string> { [(CollectibleKind.Minion, 1)] = "Wind-up Cursor", [(CollectibleKind.Quest, 1)] = "Close to Home" });
+        .With((kind, id) => (kind, id) switch { (CollectibleKind.Minion, 1) => "Wind-up Cursor", (CollectibleKind.Quest, 1) => "Close to Home", _ => null });
 
     private static IReadOnlyList<Collectible> Named(CollectibleKind kind, params (uint Id, string Name)[] lines)
         => CollectibleCatalogBuilder.Build(kind, [.. lines.Select(l => new RawCollectible(l.Id, l.Name, 1, (int)l.Id))]);
@@ -67,19 +67,9 @@ public sealed class F153Tests
     [Fact]
     [Trait("Spec", "R-1441")]
     [Trait("Category", "Adversarial")]
-    public void Only_the_names_that_differ_are_kept()
-    {
-        Dictionary<CollectibleKind, IReadOnlyList<Collectible>> mine = new() { [CollectibleKind.Minion] = Named(CollectibleKind.Minion, (1, "Curseur"), (2, "Moogle")) };
-        Assert.Equal([((CollectibleKind.Minion, 1u), "Cursor")], OtherNames.Differing(mine, (_, line) => line.Id switch { 1 => "Cursor", 2 => "Moogle", _ => null }).Select(n => (n.Key, n.Value)));
-        Assert.Empty(OtherNames.Differing(mine, (_, line) => line.Id == 1 ? string.Empty : null));
-    }
-
-    [Fact]
-    [Trait("Spec", "R-1441")]
-    [Trait("Category", "Adversarial")]
     public void Each_language_is_added_to_the_former_ones()
     {
-        var both = English.With(new Dictionary<(CollectibleKind, uint), string> { [(CollectibleKind.Minion, 1)] = "Kursor" });
+        var both = English.With((kind, id) => (kind, id) == (CollectibleKind.Minion, 1) ? "Kursor" : null);
         Assert.NotEqual(English.Version, both.Version); // the lists are made again
         Assert.True(both.Has(CollectibleKind.Minion, 1, "cursor"));
         Assert.True(both.Has(CollectibleKind.Minion, 1, "kursor"));

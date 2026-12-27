@@ -51,10 +51,11 @@ internal sealed class SearchNames(GameDataCatalog catalog, IPluginLog log)
         try
         {
             var names = await table.ConfigureAwait(false);
+            var lines = new LineNames(names, catalog.Collectibles); // R-1513
             Language[] others = [.. Enum.GetValues<Language>().Where(l => l != names.Client)];
             var all = others.Aggregate(
                 new OtherNames(item => others.Select(l => names.Of(new NameKey(NameKeys.Item, item), l)).OfType<string>()),
-                (made, language) => made.With(OtherNames.Differing(catalog.Collectibles, (kind, line) => names.Line(kind, line.Id, line.Name, language))));
+                (made, language) => made.With((kind, id) => lines.Of(kind, id, language)));
             lock (changing)
             {
                 if (!token.IsCancellationRequested) // no longer wanted

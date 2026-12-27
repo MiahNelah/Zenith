@@ -1,3 +1,4 @@
+using Zenith.Core.Collectibles;
 using Zenith.Core.Localization;
 using FsCheck.Xunit;
 
@@ -83,6 +84,59 @@ public sealed class F161Tests
             Language[] wanted = [.. Enum.GetValues<Language>().Where(l => (a >> (int)l & 1) == 1)];
             return names.For(wanted).GetAwaiter().GetResult().IsSupersetOf(wanted);
         });
+    }
+
+    private static readonly string[] Words = ["Épée", "épée", "Sword", "Le Val", "The Vale", "Sword (The Vale)", "カーソル", "Moogle", "moogle", "É", " ", "", "Fée[p]", "a, b", "🗡 Épée", new string('é', 700)];
+
+    /// <summary>Few words for many lines: the same names meet often.</summary>
+    private static List<NameLine> Lines(int seed)
+    {
+        var random = new Random(seed);
+        string? Word() => random.Next(Words.Length + 3) is var at && at < Words.Length ? Words[at] : null;
+        string[] sheets = [NameKeys.Item, NameKeys.Minion, NameKeys.Person];
+        return [.. Enumerable.Range(0, random.Next(40)).Select(_ => new NameLine(
+            new NameKey(sheets[random.Next(3)], (uint)random.Next(1, 9) * 1000, random.Next(4) / 3), new LanguageNames(Word(), Word(), Word(), Word()), random.Next(3) == 0))];
+    }
+
+    [Property(MaxTest = 500)]
+    [Trait("Spec", "I-1510")]
+    [Trait("Category", "Adversarial")]
+    public bool The_packed_table_answers_as_a_plain_one(int seed, bool german)
+    {
+        var client = german ? Language.German : Language.French;
+        var lines = Lines(seed);
+        var same = Enumerable.Range(0, 10).Select(i => (new NameKey("Recipe", (uint)i), new NameKey(NameKeys.Item, (uint)i * 1000))).ToList();
+        var (packed, plain) = (new NameTable(client, lines, same), new PlainNameTable(client, lines, same));
+        NameKey[] keys = [.. lines.Select(l => l.Key), .. same.Select(l => l.Item1), new("Nowhere", 0), new(NameKeys.Item, 5)];
+        return packed.Count == plain.Count && Enum.GetValues<Language>().All(l => keys.All(k => packed.Of(k, l) == plain.Of(k, l))
+            && Words.Append("unknown").All(w => packed.Find(w, l) == plain.Find(w, l) && packed.IsTold(w, l) == plain.IsTold(w, l)
+                && keys.All(k => packed.Of(k, w, l) == plain.Of(k, w, l))
+                && Enumerable.Range(0, 10).All(i => packed.Line(CollectibleKind.Minion, (uint)i * 1000, w, l) == plain.Line(CollectibleKind.Minion, (uint)i * 1000, w, l))));
+    }
+
+    [Property]
+    [Trait("Spec", "R-1513")]
+    [Trait("Category", "Adversarial")]
+    public bool A_line_of_a_tab_keeps_its_names_without_a_copy(int seed)
+    {
+        var table = new NameTable(Language.French, Lines(seed));
+        var lines = Words.SelectMany((w, i) => new[] { new RawCollectible((uint)(i + 1) * 1000, w, 1, i), new RawCollectible((uint)i + 100, w, 1, i) }).Where(r => r.Name!.Trim().Length > 0);
+        var tab = CollectibleCatalogBuilder.Build(CollectibleKind.Minion, [.. lines]);
+        var names = new LineNames(table, new Dictionary<CollectibleKind, IReadOnlyList<Collectible>> { [CollectibleKind.Minion] = tab });
+        return tab.All(c => Enum.GetValues<Language>().All(l => names.Of(CollectibleKind.Minion, c.Id, l) == table.Line(CollectibleKind.Minion, c.Id, c.Name, l)))
+            && names.Of(CollectibleKind.Minion, 999, Language.English) is null && names.Of(CollectibleKind.Mount, 1, Language.English) is null;
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1511")]
+    [Trait("Category", "Adversarial")]
+    public void A_language_that_was_not_asked_has_no_name()
+    {
+        var table = new NameTable(Language.French, [new NameLine(new NameKey(NameKeys.Item, 1), new LanguageNames("Sword", "Épée", null, null))]);
+        Assert.Null(table.Of(new NameKey(NameKeys.Item, 1), Language.Japanese));
+        Assert.Null(table.Find("Épée", Language.German));
+        Assert.False(table.IsTold("Sword", Language.German));
+        Assert.Equal("Sword", table.Find("ÉPÉE", Language.English));
     }
 
     private async Task WaitFor(int count)
