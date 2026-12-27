@@ -38,14 +38,20 @@ public static class SubTabs
     /// <summary>R-1250, R-1261: the side bar, each tab followed by those under it, but for the folded ones.</summary>
     /// <param name="folded">The tabs whose own are not shown.</param>
     public static IReadOnlyList<(string Section, bool Under)> Tree(IEnumerable<string> order, IReadOnlySet<string>? folded = null)
-        => [.. Leaders(order).SelectMany(s => (GroupOf(s) is { } group && folded?.Contains(s) != true ? group.Members : [s]).Select(m => (m, m != s)))];
+        => [.. Leaders(order).SelectMany(s => (GroupOf(s) is { } group && folded?.Contains(s) != true ? [.. group.Members.Where(m => !SideContents.Replaced(m))] : (IReadOnlyList<string>)[s]).Select(m => (m, m != s)))]; // R-1646
 
     /// <summary>R-1261: the entry of a tab, the one above when it is folded.</summary>
     public static string EntryOf(string section, IReadOnlySet<string> folded)
     {
         ArgumentNullException.ThrowIfNull(folded);
-        return LeaderOf(section) is var leader && folded.Contains(leader) ? leader : section;
+        return LeaderOf(section) is var leader && (folded.Contains(leader) || SideContents.Replaced(section)) ? leader : section;
     }
+
+    /// <summary>R-1646: the page that shows a tab: the cards for one they replace.</summary>
+    public static string PageOf(string section) => SideContents.Replaced(section) ? LeaderOf(section) : section;
+
+    /// <summary>R-1261: whether an entry has others under it.</summary>
+    public static bool Folds(string section) => GroupOf(section) is { } group && group.Leader == section && group.Members.Any(m => m != section && !SideContents.Replaced(m));
 
     /// <summary>R-1590: the entries of the side bar whose whole content is obtained; a folded one also answers for those it hides.</summary>
     /// <param name="sections">The followed tabs, with their progress.</param>

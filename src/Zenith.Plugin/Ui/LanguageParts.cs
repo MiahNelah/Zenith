@@ -234,6 +234,7 @@ internal sealed class LanguageParts
         ChainView? Chained(ChainView? view) => phrases is null ? view : phrases.Value.Chain(view);
         IReadOnlyList<QuestInfoRow> Said(InfoTarget page, IReadOnlyList<QuestInfoRow> rows) => phrases?.Value.Rows(rows, page) ?? rows; // R-1473: before what is hidden
         linesOf = details.AreaLinesOf;
+        var contents = new SideCards(data, catalog, craftState, spoilers, details, questCards, () => ordered, ui); // F174
         this.details = details;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
         fill = sources => sources with
@@ -249,6 +250,8 @@ internal sealed class LanguageParts
             ButtonsOf = page => phrases is null ? details.ButtonsOf(page) : [.. details.ButtonsOf(page).Select(b => b with { Label = phrases.Value.Of(b.Label) })], // R-740, R-751
             TabOf = questCards.TabOf, // R-725, R-770
             Title = page => details.Title(page) is { } title ? phrases is null ? title : title with { Name = phrases.Value.Title(page, title.Name) } : null, // R-770
+            SideContents = contents.All, // F174
+            SideVersion = () => HashCode.Combine(StateVersion(), contents.Version),
             RollOf = details.RollOf, // R-1435
             LayersOf = details.LayersOf, // R-1622
             TextOf = page => details.TextOf(page) is { } told && spoilers.Page(Said(page, [told with { Inside = page }]))[0] is var shown && shown.Value != Core.Overview.Spoilers.Mask ? shown : null, // R-1339

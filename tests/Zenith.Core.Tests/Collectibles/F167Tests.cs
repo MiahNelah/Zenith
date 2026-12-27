@@ -41,7 +41,7 @@ public sealed class F167Tests
         var tree = SubTabs.Tree(TabOrder.Apply(["Raid", "Mount", "Dungeon", "Trial"], Sections.DefaultOrder)).Select(t => t.Section).ToList();
         var at = tree.IndexOf("Instance");
         Assert.Equal(["Instance", "Dungeon", "Trial", "Raid"], tree.Skip(at).Take(4));
-        Assert.Equal(Sections.DefaultOrder.Count, tree.Count);
+        Assert.Equal(Sections.DefaultOrder.Count(s => !SideContents.Replaced(s)) /* R-1646 */, tree.Count);
     }
 
     [Fact]

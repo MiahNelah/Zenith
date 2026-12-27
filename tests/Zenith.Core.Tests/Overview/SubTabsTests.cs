@@ -78,7 +78,7 @@ public sealed class SubTabsTests
     public void The_side_bar_has_every_tab_once_under_its_own()
     {
         var tree = SubTabs.Tree(Sections.DefaultOrder.Reverse());
-        Assert.Equal(Sections.DefaultOrder.Order(), tree.Select(t => t.Section).Order());
+        Assert.Equal(Sections.DefaultOrder.Where(s => !SideContents.Replaced(s)).Order() /* R-1646 */, tree.Select(t => t.Section).Order());
         for (var i = 0; i < tree.Count; i++)
         {
             Assert.Equal(tree[i].Under, SubTabs.LeaderOf(tree[i].Section) != tree[i].Section);

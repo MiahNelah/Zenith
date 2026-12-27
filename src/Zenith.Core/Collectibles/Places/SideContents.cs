@@ -1,0 +1,145 @@
+using Zenith.Core.Localization;
+
+namespace Zenith.Core.Collectibles;
+
+/// <summary>F174: a card of the side contents.</summary>
+public enum SideContent
+{
+    Eureka,
+    Bozja,
+    Ishgard,
+    Island,
+    Occult,
+    Cosmic,
+}
+
+/// <summary>Quests of a content that follow each other.</summary>
+/// <param name="Genre">JournalGenre row.</param>
+/// <param name="First">The first order in the journal, then the last one.</param>
+/// <param name="Within">0, or the number of orders of a chapter: the bounds are then those of each chapter.</param>
+public sealed record SideChain(Text Label, uint Genre, int First = 0, int Last = int.MaxValue, int Within = 0)
+{
+    /// <param name="order">Quest.SortKey.</param>
+    public bool Has(uint genre, int order) => genre == Genre && (Within > 0 ? order % Within : order) is var at && at >= First && at <= Last;
+}
+
+/// <summary>What a card is made of. <see cref="Groups"/>: those of <see cref="AreaRow.Group"/>, their zones in this order.</summary>
+/// <param name="Story">Null for a content whose progress is that of its zones.</param>
+public sealed record SideSource(SideContent Id, IReadOnlyList<string> Groups, SideChain? Story, IReadOnlyList<SideChain> Others);
+
+public sealed record SideQuest(uint Id, string Name, int Order);
+
+public sealed record SideCount(string Label, int Owned, int Total)
+{
+    public bool Done => Total > 0 && Owned >= Total;
+
+    public float Ratio => Total <= 0 ? 0f : Math.Clamp((float)Owned / Total, 0f, 1f);
+}
+
+/// <summary>A zone of a card. <see cref="Open"/>: null without character.</summary>
+public sealed record SideZone(AreaRow Area, CollectibleKind Tab, bool? Open, bool Masked = false)
+{
+    public string Name => Masked ? Overview.Spoilers.Mask : Area.Name?.Trim() ?? string.Empty;
+
+    public uint Image => Masked ? 0 : Area.Image;
+}
+
+/// <summary>The next quest of the main progress; 0 when it is not to be named.</summary>
+public sealed record SideNext(uint Quest, string Name);
+
+/// <summary>R-1640.</summary>
+/// <param name="Known">False without character: no progress is told.</param>
+/// <param name="Shown">The zone that gives its picture and its page.</param>
+public sealed record SideCard(SideContent Id, string Title, bool Known, SideCount Main, SideCount? Rewards, IReadOnlyList<SideCount> Others, SideNext? Next, IReadOnlyList<SideZone> Zones, SideZone Shown)
+{
+    public int Level { get; init; }
+
+    public int? Expansion { get; init; }
+
+    /// <summary>R-1645: everything the card counts.</summary>
+    public bool Done => Known && Main.Done && Rewards?.Done != false && Others.All(o => o.Done);
+}
+
+/// <summary>Spec F174.</summary>
+public static class SideContents
+{
+    /// <summary>Of the pictures of the duties and of the quests.</summary>
+    public const float PictureRatio = 1128f / 360f;
+
+    private const int Chapter = 100;
+    private const int Weapons = 50; // in a chapter of the Bozjan quests
+
+    public static IReadOnlyList<SideSource> All { get; } =
+    [
+        new(SideContent.Eureka, [Areas.Eureka], null, []),
+        new(SideContent.Bozja, [Areas.Bozja], new(Text.SideStory, 91, 1, 11, Chapter), [new(Text.TabWeapons, 91, Weapons, Chapter, Chapter)]),
+        new(SideContent.Ishgard, [Areas.Diadem, Areas.Firmament], new(Text.SideStory, 100), [new(Text.SideQuests, 101, 0, 9999), new(Text.TabTools, 101, 10000)]),
+        new(SideContent.Island, [Areas.Island], new(Text.SideStory, 107), []),
+        new(SideContent.Occult, [Areas.Occult], new(Text.SideStory, 111), [new(Text.TabWeapons, 92)]),
+        new(SideContent.Cosmic, [Areas.Cosmic], new(Text.SideStory, 109), [new(Text.SideQuests, 110)]),
+    ];
+
+    /// <summary>The zones of the card that has the most.</summary>
+    public static int MostZones { get; } = All.Max(s => Areas.All.Count(a => s.Groups.Contains(a.Group)));
+
+    /// <summary>R-1646: whether a tab is replaced by the cards.</summary>
+    public static bool Replaced(string? section) => Areas.Kinds.Any(k => k != CollectibleKind.SideContent && k.ToString() == section);
+
+    /// <param name="zones">In the order they are opened.</param>
+    /// <param name="chain">The quests of a chain.</param>
+    /// <param name="done">Null without character.</param>
+    /// <param name="hides">The quests that are not to be named.</param>
+    /// <param name="rewards">Null when nothing is followed.</param>
+    /// <param name="more">Other counts.</param>
+    public static SideCard? Card(
+        SideSource source, string title, IReadOnlyList<SideZone> zones, Func<SideChain, IReadOnlyList<SideQuest>> chain, Func<uint, bool>? done, Func<uint, bool> hides,
+        (int Owned, int Total)? rewards, IReadOnlyList<SideCount> more, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        ArgumentNullException.ThrowIfNull(zones);
+        ArgumentNullException.ThrowIfNull(chain);
+        ArgumentNullException.ThrowIfNull(hides);
+        ArgumentNullException.ThrowIfNull(more);
+        if (zones.Count == 0)
+        {
+            return null;
+        }
+
+        SideCount Count(Text label, IReadOnlyList<SideQuest> quests) => new(Loc.Get(language, label), done is null ? 0 : quests.Count(q => done(q.Id)), quests.Count);
+        IReadOnlyList<SideQuest> story = source.Story is { } told ? [.. chain(told).OrderBy(q => q.Order)] : [.. zones.Where(z => z.Area.Quest != 0).Select((z, i) => new SideQuest(z.Area.Quest, z.Area.QuestName?.Trim() ?? string.Empty, i))];
+        var next = done is null ? null : story.FirstOrDefault(q => !done(q.Id));
+        var shown = zones.LastOrDefault(z => z is { Open: true, Masked: false }) ?? zones[0];
+        return new SideCard(
+            source.Id,
+            zones.All(z => z.Masked) ? Overview.Spoilers.Mask : title,
+            done is not null,
+            Count(source.Story?.Label ?? Text.SideZones, story),
+            rewards is { Total: > 0 } r ? new SideCount(Loc.Get(language, Text.InfoRewards), r.Owned, r.Total) : null,
+            [.. source.Others.Select(o => Count(o.Label, chain(o))).Concat(more).Where(c => c.Total > 0)],
+            next is null ? null : hides(next.Id) ? new SideNext(0, Overview.Spoilers.Mask) : new SideNext(next.Id, next.Name),
+            zones,
+            shown)
+        {
+            Level = zones.Where(z => z.Area.Level > 0).Select(z => z.Area.Level).DefaultIfEmpty(0).Min(),
+            Expansion = zones.Min(z => z.Area.Expansion),
+        };
+    }
+
+    /// <summary>R-1642: the size of the pictures of the zones, in a column of this height.</summary>
+    public static (float Width, float Height) Tile(int zones, float room, float gap)
+    {
+        const int Least = 3; // no larger for a single zone
+        var rows = Math.Max(Least, zones);
+        var height = MathF.Floor(Math.Max(1f, room - ((rows - 1) * gap)) / rows);
+        return (MathF.Round(height * PictureRatio), height);
+    }
+
+    /// <summary>R-1643: a step of a movement that slows down as it ends; exactly there at the end.</summary>
+    public static float Ease(float now, float target, float seconds, float speed)
+    {
+        const float Near = 0.002f;
+        var left = target - now;
+        var next = now + (left * Math.Clamp(Math.Max(0f, seconds) * speed, 0f, 1f));
+        return Math.Abs(target - next) <= Near ? target : next;
+    }
+}

@@ -3132,3 +3132,21 @@ Demande de l'utilisateur du 2026-12-27 : la fiche ne montrait qu'une chose par o
 - **R-1633** La fiche de ces objets n'a ni « Recyclage » ni « Éthérolyse » (demande de l'utilisateur).
 - **R-1634** Dans le sous-onglet « Arts du portrait », le nom d'un objet est en vert s'il a déjà été utilisé, en rouge sinon ; il garde sa couleur sans personnage, ou quand l'onglet « Portraits » n'est pas suivi.
 - **I-1630** Chaque chose qu'un objet débloque a exactement une ligne sur sa fiche, et deux éléments n'ont jamais la même fiche.
+
+## F174 — Les contenus annexes en cartes
+
+Demande de l'utilisateur du 2026-12-27 : de grandes cartes, une par contenu, trois par écran, avec sa progression ; un clic ouvre la fiche comme avant. « Aussi fancy que possible. »
+
+- **R-1640** L'onglet « Contenus annexes » montre six cartes : Eurêka, Bozja, reconstruction d'Ishgard (Azurée et le Diadème), Félicité insulaire, île de Lunule, exploration cosmique. Trois tiennent dans la fenêtre, la liste défile.
+- **R-1641** Une carte a une barre pour la progression principale : les quêtes d'histoire, ou les zones débloquées pour Eurêka, qui n'a qu'une quête. Une deuxième barre compte les récompenses obtenues, une seule fois si deux zones donnent la même. S'y ajoutent, selon le contenu, les quêtes annexes, les armes ou outils et les raids. Les quêtes à refaire ne sont pas comptées ; à Bozja, l'ordre du journal sépare l'histoire des armes. Sans personnage, aucun nombre obtenu n'est donné.
+- **R-1642** Le fond est l'illustration de la zone débloquée la plus avancée, la première sinon. Chaque zone a sa vignette, sombre si elle est verrouillée, avec dans l'infobulle la quête qui l'ouvre. Un clic sur une vignette ouvre la fiche de la zone, un clic ailleurs celle de la zone du fond, un clic sur la prochaine quête sa chaîne.
+- **R-1643** Chaque contenu a sa couleur. Les textes glissent, les images apparaissent et les barres se remplissent à l'ouverture de l'onglet ; la carte et la vignette survolées s'éclairent. Un mouvement s'arrête exactement à sa fin.
+- **R-1644** Une quête ou une zone cachée (F92) est « ??? », sans lien ni image. Aucun texte d'histoire.
+- **R-1645** Une carte dont tout ce qui est compté est obtenu est dorée.
+- **R-1646** Les sous-onglets Eurêka, Bozja, île de Lunule et exploration cosmique disparaissent (l'emporte sur R-1250 et R-1366) ; un lien ou une page de démarrage qui y menait mène aux cartes.
+- **R-1647** Sur une carte de plusieurs zones, survoler une vignette change le fond pour l'illustration de cette zone, en fondu enchaîné ; il revient ensuite à la zone la plus avancée. Une zone cachée ne change rien (demande de l'utilisateur du 2026-12-27).
+- **R-1648** Quand l'histoire est finie, rien ne le dit en plus des barres ; seule une carte entièrement terminée porte « Tout est terminé » (demande de l'utilisateur).
+- **I-1647** Une image visible n'est jamais remplacée d'un coup par une autre.
+- **I-1640** Une quête n'est comptée que dans une ligne d'une seule carte, et chaque zone est dans une seule carte.
+
+Pas encore : niveau élémentaire, rang de l'île, jobs fantômes. Leur lecture est à confirmer en jeu.

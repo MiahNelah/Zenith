@@ -111,6 +111,10 @@ internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
     /// <summary>R-1367: how much of it is obtained, null when nothing is followed.</summary>
     public (int Owned, int Total)? Count(AreaRow area) => CraftRecipes.Opened(Obtained(area).SelectMany(s => s.Rows).Select(r => r.State));
 
+    /// <summary>R-1641: the same for several zones, what two of them give being counted once.</summary>
+    public (int Owned, int Total)? Count(IReadOnlyList<AreaRow> zones)
+        => CraftRecipes.Opened(zones.SelectMany(Obtained).SelectMany(s => s.Rows).Select(r => r.State).OfType<QuestState>().DistinctBy(s => (s.Link.Section, s.Link.SetId, s.Link.Item, s.Link.Search)));
+
     /// <summary>The outfits, then the lines of the collections, whose source is one of these.</summary>
     public IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> ObtainedFrom(Func<Core.Sources.SetSource, bool> source)
         => ObtainedFrom(e => e.Sources.Any(source), (_, e) => e.Sources.Any(source));

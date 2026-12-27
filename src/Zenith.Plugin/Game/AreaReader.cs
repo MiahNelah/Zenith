@@ -32,6 +32,7 @@ internal static class AreaReader
         return new AreaRow(source.Territories[0], NameOf(zone), source.Group)
         {
             Icon = data.GetExcelSheet<ContentType>().GetRowOrDefault(source.Type)?.Icon ?? 0,
+            Image = content is { Image: not 0 } pictured ? (uint)pictured.Image : (uint)(quest?.Icon ?? 0),
             Level = content?.ClassJobLevelRequired ?? quest?.ClassJobLevel[0] ?? 0,
             Expansion = (int)Math.Max(zone.ExVersion.RowId, quest?.Expansion.RowId ?? 0),
             Region = zone.PlaceNameRegion.ValueNullable?.Name.ExtractText(),

@@ -812,6 +812,13 @@ public enum Text
     PrizeRare,
     PrizeVeryRare,
     TabSideContents,
+    SideStory,
+    SideZones,
+    SideQuests,
+    SideNext,
+    SideDone,
+    SideLocked,
+    SideOpen,
     AreaUnlock,
     AreaCollections,
     PageSpots,
@@ -1686,6 +1693,13 @@ public static class Loc
         [Text.PrizeRare] = ["Rare", "Rare", "Selten", "レア"],
         [Text.PrizeVeryRare] = ["Very rare", "Très rare", "Sehr selten", "激レア"],
         [Text.TabSideContents] = ["Side contents", "Contenus annexes", "Nebeninhalte", "サブコンテンツ"],
+        [Text.SideStory] = ["Story", "Histoire", "Geschichte", "ストーリー"], // F174
+        [Text.SideZones] = ["Areas unlocked", "Zones débloquées", "Freigeschaltete Gebiete", "開放エリア"],
+        [Text.SideQuests] = ["Side quests", "Quêtes annexes", "Nebenaufträge", "サブクエスト"],
+        [Text.SideNext] = ["Next quest: {0}", "Prochaine quête : {0}", "Nächster Auftrag: {0}", "次のクエスト：{0}"],
+        [Text.SideDone] = ["Everything is complete", "Tout est terminé", "Alles abgeschlossen", "すべて完了"],
+        [Text.SideLocked] = ["Locked. Quest: {0}", "Verrouillée. Quête : {0}", "Gesperrt. Auftrag: {0}", "未開放（クエスト：{0}）"],
+        [Text.SideOpen] = ["Unlocked", "Débloquée", "Freigeschaltet", "開放済み"],
         [Text.AreaUnlock] = ["Unlocked by", "Débloqué par", "Freigeschaltet durch", "解放クエスト"], // R-1181
         [Text.AreaCollections] = ["Collections", "Collections", "Sammlungen", "コレクション"], // R-1183
         [Text.HuntPortal] = ["Magic portal", "Portail magique", "Magisches Portal", "転送魔紋"],

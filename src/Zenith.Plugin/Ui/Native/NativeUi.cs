@@ -53,6 +53,11 @@ internal sealed record NativeSources(
     /// <summary>R-1381: Ctrl, Alt or Shift is held.</summary>
     public Func<bool> ShowsIds { get; init; } = () => false;
 
+    /// <summary>F174: the cards of the side contents, then what changes with them.</summary>
+    public Func<IReadOnlyList<Core.Collectibles.SideCard>> SideContents { get; init; } = () => [];
+
+    public Func<int> SideVersion { get; init; } = () => 0;
+
     /// <summary>R-1435: the orchestrion roll of a page, 0 for none.</summary>
     public Func<Core.Collectibles.InfoTarget, uint> RollOf { get; init; } = _ => 0;
 

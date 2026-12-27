@@ -36,6 +36,8 @@ internal sealed class CraftState(IPlayerState player, IUnlockState unlocks, IDat
         private set;
     }
 
+    public bool HasLoaded => player.IsLoaded;
+
     /// <summary>R-834: GrandCompany row, 0 for none.</summary>
     public uint Company => player.IsLoaded ? player.GrandCompany.RowId : 0;
 
