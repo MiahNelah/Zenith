@@ -103,10 +103,12 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     private QuestState? PortraitState(uint item)
     {
         return data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item)?.ItemAction.ValueNullable?.Action.RowId == PortraitKits.Action
-               && tabs.FirstOrDefault(t => t.Kind == CollectibleKind.PortraitFrame)?.Follows == true
-               && Used(item) is { } used && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
-            ? new QuestState(used ? RowStatus.Owned : RowStatus.Missing, L.T(used ? Text.Owned : Text.Missing), link) : null;
+               && KitState(item) is { } state && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
+            ? new QuestState(state, L.T(state == RowStatus.Owned ? Text.Owned : Text.Missing), link) : null;
     }
+
+    /// <summary>R-1634: whether a portrait item was used.</summary>
+    public RowStatus? KitState(uint item) => PortraitKits.StateOf(Used(item), tabs.FirstOrDefault(t => t.Kind == CollectibleKind.PortraitFrame)?.Follows == true);
 
     private QuestState? CofferState(uint item)
         => OpenedOf(item) is { } opened && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link

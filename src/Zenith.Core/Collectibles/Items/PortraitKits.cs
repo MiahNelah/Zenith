@@ -1,4 +1,5 @@
 using Zenith.Core.Localization;
+using Zenith.Core.Overview;
 
 namespace Zenith.Core.Collectibles;
 
@@ -9,11 +10,13 @@ public enum PortraitPart
     Background,
     Accent,
 
-    /// <summary>Any part of the adventurer plate.</summary>
+    /// <summary>The base of the adventurer plate.</summary>
     Plate,
+    PlateDecoration,
+    PlateHeader,
 }
 
-/// <summary>Something a portrait item unlocks. <see cref="Id"/>: its row, for a frame.</summary>
+/// <summary>Something a portrait item unlocks. <see cref="Id"/>: its row in the sheet of its part.</summary>
 public sealed record PortraitGift(PortraitPart Part, uint Id, string Name, uint Icon = 0, uint Image = 0);
 
 /// <summary>The condition of a part: its type, then its first number.</summary>
@@ -75,6 +78,8 @@ public static class PortraitKits
     public const uint FirstBackground = 100000;
     public const uint FirstAccent = 200000;
     public const uint FirstPlate = 300000;
+    public const uint FirstPlateDecoration = 400000;
+    public const uint FirstPlateHeader = 500000;
 
     /// <summary>R-1623: the lines of the tab that an item unlocks: its frames, else one for all it gives.</summary>
     public static IReadOnlyList<uint> Lines(IEnumerable<PortraitGift> gifts)
@@ -84,8 +89,11 @@ public static class PortraitKits
         return all is [{ Part: not PortraitPart.Frame } only, ..] ? [LineOf(only)] : [.. all.Where(g => g.Part == PortraitPart.Frame).Select(g => g.Id).Distinct()];
     }
 
-    private static uint LineOf(PortraitGift gift) => gift.Id + gift.Part switch
+    /// <summary>R-1630: every part has a number of its own, also those that are no line of the tab.</summary>
+    public static uint LineOf(PortraitGift gift) => (gift ?? throw new ArgumentNullException(nameof(gift))).Id + gift.Part switch
     {
+        PortraitPart.PlateDecoration => FirstPlateDecoration,
+        PortraitPart.PlateHeader => FirstPlateHeader,
         PortraitPart.Background => FirstBackground,
         PortraitPart.Accent => FirstAccent,
         PortraitPart.Plate => FirstPlate,
@@ -95,6 +103,8 @@ public static class PortraitKits
     /// <summary>What a line of the tab stands for, and its row in the sheet of this part.</summary>
     public static (PortraitPart Part, uint Row) PartOf(uint line) => line switch
     {
+        >= FirstPlateHeader => (PortraitPart.PlateHeader, line - FirstPlateHeader),
+        >= FirstPlateDecoration => (PortraitPart.PlateDecoration, line - FirstPlateDecoration),
         >= FirstPlate => (PortraitPart.Plate, line - FirstPlate),
         >= FirstAccent => (PortraitPart.Accent, line - FirstAccent),
         >= FirstBackground => (PortraitPart.Background, line - FirstBackground),
@@ -107,23 +117,60 @@ public static class PortraitKits
         PortraitPart.Background => "BannerBg",
         PortraitPart.Accent => "BannerDecoration",
         PortraitPart.Plate => "CharaCardBase",
+        PortraitPart.PlateDecoration => "CharaCardDecoration",
+        PortraitPart.PlateHeader => "CharaCardHeader",
         _ => "BannerFrame",
     };
 
-    /// <summary>The image of an adventurer plate, wider than high.</summary>
-    public static bool IsWide(uint image) => image is >= 193000 and < 194000;
+    /// <summary>The images of the bases of the adventurer plates.</summary>
+    private static bool IsPlate(uint image) => image / 1000 == 193;
 
-    /// <summary>R-1621: the way to each portrait.</summary>
+    /// <summary>R-1631: the size of an image of an adventurer plate in the files of the game, null for the others.</summary>
+    public static (float Width, float Height)? SizeOf(uint image) => (image / 1000) switch
+    {
+        193 or 194 => (1480f, 840f),
+        195 => (2560f, 1440f),
+        196 => (1920f, 256f),
+        197 => (880f, 1440f),
+        198 => (1920f, 1040f),
+        199 or 234 => (512f, 512f),
+        _ => null,
+    };
+
+    /// <summary>R-1630: from this number of lines, they scroll.</summary>
+    public const int Many = 9;
+
+    /// <summary>R-1630: all that an item unlocks, each thing with the way to its page.</summary>
     public static IReadOnlyList<QuestInfoRow> Rows(IEnumerable<PortraitGift> gifts, Language language)
     {
         ArgumentNullException.ThrowIfNull(gifts);
-        var all = gifts.ToList();
+        var all = gifts.Where(g => !string.IsNullOrWhiteSpace(g.Name)).DistinctBy(LineOf).OrderBy(LineOf).ToList();
         return
         [
-            .. Lines(all).Select((line, i) => (Line: line, First: i == 0, Gift: all.First(g => LineOf(g) == line))).Select(l =>
-                new QuestInfoRow(l.First ? Loc.Get(language, Text.PortraitLabel) : " ", l.Gift.Name.Trim()) { Icon = l.Gift.Icon, Inside = new InfoTarget(InfoKind.Sources, l.Line, CollectibleKind.PortraitFrame) }),
+            .. all.GroupBy(g => g.Part).SelectMany(p => p.Select((g, i) => new QuestInfoRow(i == 0 ? Loc.Get(language, LabelOf(p.Key)) : " ", g.Name.Trim())
+            {
+                Icon = g.Icon,
+                Inside = new InfoTarget(InfoKind.Sources, LineOf(g), CollectibleKind.PortraitFrame),
+                Scrolls = all.Count >= Many,
+            })),
         ];
     }
+
+    /// <summary>What a part is called.</summary>
+    public static Text LabelOf(PortraitPart part) => part switch
+    {
+        PortraitPart.Background => Text.PortraitBackground,
+        PortraitPart.Accent => Text.PortraitAccent,
+        PortraitPart.Plate => Text.PortraitPlate,
+        PortraitPart.PlateDecoration => Text.PortraitPlateDecoration,
+        PortraitPart.PlateHeader => Text.PortraitPlateHeader,
+        _ => Text.PortraitFrame,
+    };
+
+    /// <summary>R-1634: null when nothing is to be told.</summary>
+    /// <param name="used">Null without character.</param>
+    /// <param name="followed">Whether the portraits are.</param>
+    public static RowStatus? StateOf(bool? used, bool followed) => !followed || used is null ? null : used.Value ? RowStatus.Owned : RowStatus.Missing;
 
     /// <summary>R-1622: the images to put one over the other, from the back to the front.</summary>
     public static IReadOnlyList<uint> Layers(IEnumerable<PortraitGift> gifts)
@@ -131,6 +178,6 @@ public static class PortraitKits
         ArgumentNullException.ThrowIfNull(gifts);
         var all = gifts.Where(g => g.Image != 0).ToList();
         var layers = InOrder.Select(p => all.Find(g => g.Part == p)).OfType<PortraitGift>().Select(g => g.Image).ToList();
-        return layers.Count > 0 ? layers : [.. all.Where(g => IsWide(g.Image)).Select(g => g.Image).Take(1)];
+        return layers.Count > 0 ? layers : [.. all.Where(g => IsPlate(g.Image)).Select(g => g.Image).Take(1)];
     }
 }

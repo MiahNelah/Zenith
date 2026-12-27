@@ -95,6 +95,7 @@ public static class MiscItems
         CollectibleKind.TreasureMap,
         CollectibleKind.Tackle, // R-1221: under the fish
         CollectibleKind.FadedRoll, // under the orchestrion
+        CollectibleKind.PortraitKit, // R-1632: under the portraits
     ];
 
     /// <summary>R-720: the tab of a type (ItemUICategory row).</summary>

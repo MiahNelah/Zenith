@@ -257,6 +257,7 @@ Ensembles de tenues :
 - **Monnaie et portraits des tribus (F170)** : la fiche d'une tribu dit combien tu as de sa devise, et les objets « L'Art du portrait » disent s'ils ont été utilisés.
 - **Les 100 % en couleur (F171)** : les onglets terminés sont en vert dans le récapitulatif, et une barre pleine a sa propre couleur, réglable.
 - **Portraits débloqués (F172)** : la fiche d'un « Art du portrait » mène à sa ligne dans l'onglet « Portraits », qui a maintenant aussi les portraits sans cadre, dont ceux des tribus.
+- **Contenu des Arts du portrait (F173)** : la fiche de l'objet liste tout ce qu'il débloque (cadre, arrière-plan, décoration, éléments de carte de personnage), chaque élément a sa fiche avec son image, et ces objets ont leur sous-onglet sous « Portraits ».
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

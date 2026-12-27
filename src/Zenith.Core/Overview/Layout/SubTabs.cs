@@ -16,6 +16,7 @@ public static class SubTabs
         Group(CollectibleKind.Instance, CollectibleKind.Dungeon, CollectibleKind.Trial, CollectibleKind.Raid), // R-1570
         Group(CollectibleKind.Fish, CollectibleKind.Tackle),
         Group(CollectibleKind.Orchestrion, CollectibleKind.FadedRoll),
+        Group(CollectibleKind.PortraitFrame, CollectibleKind.PortraitKit), // R-1632
         Group([.. Areas.Kinds]),
         Group([.. MiscItems.Furnishings]),
         Group(CollectibleKind.Misc, CollectibleKind.OtherMisc, CollectibleKind.Currency, CollectibleKind.Coffer, CollectibleKind.TreasureMap),

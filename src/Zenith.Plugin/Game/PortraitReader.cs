@@ -21,6 +21,8 @@ internal static class PortraitReader
             PortraitPart.Background => data.GetExcelSheet<BannerBg>().GetRowOrDefault(id) is { } r ? new(r.Name.ExtractText(), r.Image, r.SortKey, r.Category.ValueNullable?.Name.ExtractText(), r.UnlockCondition.ValueNullable) : null,
             PortraitPart.Accent => data.GetExcelSheet<BannerDecoration>().GetRowOrDefault(id) is { } r ? new(r.Name.ExtractText(), r.Image, r.SortKey, r.Category.ValueNullable?.Name.ExtractText(), r.UnlockCondition.ValueNullable) : null,
             PortraitPart.Plate => data.GetExcelSheet<CharaCardBase>().GetRowOrDefault(id) is { } r ? new(r.Name.ExtractText(), r.Image, r.SortKey, r.Category.ValueNullable?.Name.ExtractText(), r.UnlockCondition.ValueNullable) : null,
+            PortraitPart.PlateDecoration => data.GetExcelSheet<CharaCardDecoration>().GetRowOrDefault(id) is { } r ? new(r.Name.ExtractText(), r.Image, r.SortKey, r.Category.ValueNullable?.Name.ExtractText(), r.UnlockCondition.ValueNullable) : null,
+            PortraitPart.PlateHeader => data.GetExcelSheet<CharaCardHeader>().GetRowOrDefault(id) is { } r ? new(r.Name.ExtractText(), r.TopImage, 0, r.Category.ValueNullable?.Name.ExtractText(), r.UnlockCondition.ValueNullable) : null,
             _ => data.GetExcelSheet<BannerFrame>().GetRowOrDefault(id) is { } r ? new(r.Name.ExtractText(), r.Image != 0 ? r.Image : r.Icon, r.SortKey, r.Category.ValueNullable?.Name.ExtractText(), r.UnlockCondition.ValueNullable) : null,
         };
     }
@@ -58,12 +60,12 @@ internal static class PortraitReader
 
         foreach (var plate in data.GetExcelSheet<CharaCardDecoration>())
         {
-            Add(PortraitPart.Plate, plate.RowId, plate.Name.ExtractText(), 0, 0, plate.UnlockCondition);
+            Add(PortraitPart.PlateDecoration, plate.RowId, plate.Name.ExtractText(), 0, plate.Image, plate.UnlockCondition);
         }
 
         foreach (var plate in data.GetExcelSheet<CharaCardHeader>())
         {
-            Add(PortraitPart.Plate, plate.RowId, plate.Name.ExtractText(), 0, 0, plate.UnlockCondition);
+            Add(PortraitPart.PlateHeader, plate.RowId, plate.Name.ExtractText(), 0, plate.TopImage, plate.UnlockCondition);
         }
 
         var english = data.GetExcelSheet<Item>(ClientLanguage.English);

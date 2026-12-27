@@ -459,6 +459,7 @@ internal sealed class GameDataCatalog
         {
             const uint TreasureMaps = 18; // FilterGroup
             return item.FilterGroup == TreasureMaps ? CollectibleKind.TreasureMap
+                : item.ItemAction.ValueNullable?.Action.RowId == PortraitKits.Action ? CollectibleKind.PortraitKit // R-1632
                 : MiscItems.KindOf(item.ItemUICategory.RowId) is CollectibleKind.Misc or CollectibleKind.OtherMisc && supplement.Containers.ContainsKey(item.RowId) ? CollectibleKind.Coffer : null;
         }
 
