@@ -157,6 +157,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             NoticePlace = new NoticePlace(gameGui).Read, // R-1685
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
+            Raids = parts.Raids, // F182
         });
         languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28

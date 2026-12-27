@@ -132,6 +132,12 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-920: sections left out.</summary>
     public HashSet<string> UntrackedTabs { get; set; } = [];
 
+    /// <summary>R-1723.</summary>
+    public RaidMode RaidMode { get; set; }
+
+    /// <summary>R-1727: the tabs shown as a list although they have cards.</summary>
+    public HashSet<string> ListTabs { get; set; } = [];
+
     /// <summary>R-1261: the entries of the side bar whose own are hidden.</summary>
     public HashSet<string> FoldedTabs { get; set; } = [];
 

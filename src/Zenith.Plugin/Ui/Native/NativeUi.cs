@@ -25,6 +25,9 @@ internal sealed record NativeSources(
     /// <summary>F92.</summary>
     public required SpoilerGuard Spoilers { get; init; }
 
+    /// <summary>F182.</summary>
+    public required RaidOverview Raids { get; init; }
+
     /// <summary>F39: the recommendations tab.</summary>
     public AdviceView? Advice { get; init; }
 

@@ -620,7 +620,7 @@ internal sealed class GameDataCatalog
                     c.SortKey,
                     c.ContentType.RowId == TreasureType ? Duties.TreasureExpansion(c.ClassJobLevelSync)
                         : c.TerritoryType.ValueNullable is { } territory ? (int)territory.ExVersion.RowId : null,
-                    english.TryGetRow(c.RowId, out var named) ? named.Name.ExtractText() : null) { Support = supported.Contains(c.RowId) }),
+                    english.TryGetRow(c.RowId, out var named) ? named.Name.ExtractText() : null) { Support = supported.Contains(c.RowId), Image = c.Image }),
             .. LoadVariantDungeons(data),
             .. LoadDeepDungeons(data),
             .. LoadBozjaRaids(data),

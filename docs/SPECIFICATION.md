@@ -3216,3 +3216,18 @@ Demande de l'utilisateur du 2026-12-27.
 
 - **R-1710** Le menu d'une tenue, dans la liste comme dans sa fiche, a l'entrée « Essayer toute la tenue » : ses pièces vont une à une, dans l'ordre des emplacements, dans la fenêtre d'essayage du jeu, par la même fonction que pour une seule pièce. Une autre tenue demandée entre-temps prend sa place.
 - **R-1711** Cette fenêtre ne garde les pièces ensemble que si son option « Mémoriser/Effacer les données d'essayage » est active. Le plugin lit cette option sans la changer : quand elle ne l'est pas, il essaie la première pièce, le dit dans le chat du joueur, et les autres suivent dès qu'elle est activée, pendant une minute.
+
+## F182 — Les raids en cartes, par série
+
+Demande de l'utilisateur du 2026-12-27 : une interface sur mesure pour les raids et les raids en alliance, dans la fenêtre principale, sans passer par une fiche ; un filtre global normal / sadique.
+
+- **R-1720** L'onglet « Raids » montre une grande carte par série : pour chaque extension, celle à huit joueurs puis celle en alliance. Deux tiennent dans la fenêtre. Une carte a le nom que le journal donne à la série, une barre par difficulté, une pour le butin, et l'illustration de chaque combat, par palier ; un carré dit l'état de chaque version. Le fond est l'illustration du dernier combat terminé, sinon du premier ; survoler une vignette le change (comme R-1647). Mêmes mouvements que R-1643, une couleur par série, dorée quand tout est terminé.
+- **R-1721** Le nom d'un palier et celui de ses combats viennent des noms du jeu, dans toutes les langues.
+- **R-1722** Le butin compté est ce qui se collectionne et que le mod suit (mascottes, montures, cartes, rouleaux…), une fois par série ; l'équipement n'est pas compté.
+- **R-1723** « Tous », « Normal » ou « Sadique » vaut pour toutes les cartes et toutes les pages de série, et il est retenu. Ce qu'un mode ne montre pas n'est pas compté ; une série sans rien à montrer n'a pas de carte. Un raid en alliance est normal.
+- **R-1724** Un clic sur une vignette ouvre la série à son palier, un clic ailleurs sur la carte au premier palier non terminé. La page de la série remplace les cartes, avec un onglet par palier et un bouton de retour ; choisir de nouveau « Raids » dans la barre latérale revient aussi aux cartes.
+- **R-1725** Un combat y a son illustration, l'état de chaque version et son butin : ce qui se collectionne d'abord, puis coffres et matériaux, puis l'équipement. Ce qui manque a un cadre doré, ce qui est obtenu un cadre vert et une image atténuée. Un clic sur un objet ouvre sa fiche, un clic sur le combat celle du raid. Ce qui ne tient pas est compté, avec un lien vers la fiche.
+- **R-1726** Un lien vers un raid ouvre sa série ; un raid qui n'est dans aucune (Bozja, chaotiques) est montré dans la liste, sans changer l'affichage choisi.
+- **R-1727** Un bouton passe des cartes à la liste et inversement ; le choix est retenu. Les cartes sont l'affichage d'origine.
+- **I-1720** Un raid est dans une seule série, une seule fois ; toute version sadique est avec sa version normale.
+- **I-1721** Un combat caché (F92) est « ??? », sans image, sans lien ni butin.

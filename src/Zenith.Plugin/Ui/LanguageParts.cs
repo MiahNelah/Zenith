@@ -235,6 +235,7 @@ internal sealed class LanguageParts
         IReadOnlyList<QuestInfoRow> Said(InfoTarget page, IReadOnlyList<QuestInfoRow> rows) => phrases?.Value.Rows(rows, page) ?? rows; // R-1473: before what is hidden
         linesOf = details.AreaLinesOf;
         var contents = new SideCards(data, catalog, craftState, spoilers, details, questCards, () => ordered, ui); // F174
+        Raids = new RaidOverview(data, catalog, spoilers, details, questCards, () => ordered); // F182
         this.details = details;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
         fill = sources => sources with
@@ -242,6 +243,7 @@ internal sealed class LanguageParts
             Outfits = outfitView,
             Tabs = ordered,
             Spoilers = spoilers, // F92
+            Raids = Raids, // F182
             Chain = id => spoilers.Chain(Chained(Core.Collectibles.Quests.Chain(
                 catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone))), // R-565
             QuestCard = id => spoilers.Card(id, phrases is null ? questCards.For(id) : phrases.Value.Card(questCards.For(id))) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
@@ -269,6 +271,8 @@ internal sealed class LanguageParts
     public IReadOnlyList<CollectibleTab> Tabs { get; }
 
     public SpoilerGuard Spoilers { get; }
+
+    public RaidOverview Raids { get; }
 
     /// <summary>R-1472: waits until the first page has all it needs. Not on the game's thread.</summary>
     public void Prepare() => details.Prepare();

@@ -20,6 +20,9 @@ public sealed record DutyRow(uint Id, uint Instance, string? Name, uint Icon, in
     /// <summary>R-574: the achievements that prove a floor, deep dungeons only.</summary>
     public IReadOnlyList<DutyFloor> Floors { get; init; } = [];
 
+    /// <summary>R-1720: its picture, 0 for none.</summary>
+    public uint Image { get; init; }
+
     /// <summary>R-571: the quest that asks to complete it, 0 when the game gives its state.</summary>
     public uint ProofQuest { get; init; }
 
@@ -214,7 +217,7 @@ public static partial class Duties
     private static string Without(string? name, string suffix) => (name ?? string.Empty).Replace(suffix, string.Empty, StringComparison.OrdinalIgnoreCase).Trim();
 
     /// <summary>"Eden's Gate: Descent (Savage)", "Deltascape V2.0 (Savage)", "AAC Heavyweight M1 (Savage)", "… Coil of Bahamut - Turn 1 (Savage)", "Alexander - The Fist of the Son (Savage)".</summary>
-    private static string TierOf(string? name) => TierPattern().Match(name ?? string.Empty) is { Success: true } match ? match.Groups[1].Value + match.Groups[2].Value : name ?? string.Empty;
+    public static string TierOf(string? name) => TierPattern().Match(name ?? string.Empty) is { Success: true } match ? match.Groups[1].Value + match.Groups[2].Value : name ?? string.Empty;
 
     [GeneratedRegex(@"of the (Father|Son|Creator)\b|^(.+?)(?:: | - Turn \d| [VM]\d)", RegexOptions.CultureInvariant)]
     private static partial Regex TierPattern();

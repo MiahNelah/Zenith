@@ -1005,6 +1005,9 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             ? item with { Contents = [.. contents.Select(Won).OfType<LootItem>()] }
             : Single(id);
 
+    /// <summary>R-1722: these items of a duty, without what the settings leave out.</summary>
+    public IReadOnlyList<LootItem> DutyLoot(IEnumerable<uint> items) => [.. items.Select(Won).OfType<LootItem>()];
+
     /// <summary>R-1425: a reward, null when the settings leave it out.</summary>
     private LootItem? Won(uint id) => states.LeavesOut(id) ? null : Single(id);
 
