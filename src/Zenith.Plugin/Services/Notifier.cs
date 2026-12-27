@@ -36,8 +36,8 @@ internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui to
                 toasts.ShowQuest(message, new QuestToastOptions { IconId = icon, PlaySound = false, DisplayCheckmark = icon == 0 });
                 break;
             case NotifyMode.Card:
-                Card?.Invoke(notice);
-                break;
+                Card?.Invoke(notice with { Sound = setting.Sound });
+                return; // R-1684: the card plays it
             case NotifyMode.Dalamud:
                 notifications.AddNotification(new Notification { Title = "Zenith", Content = message, Type = NotificationType.Success });
                 break;

@@ -148,6 +148,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             HidesDescriptions = () => config.HideDescriptions, // R-1344
             StockVersion = () => craftState.Version, // R-711
             ShowOnMap = questMap.Show,
+            NoticePlace = new NoticePlace(gameGui).Read, // R-1685
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
         });

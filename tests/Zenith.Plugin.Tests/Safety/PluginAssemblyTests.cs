@@ -62,15 +62,15 @@ public sealed class MapAssemblyTests
 
     [Fact]
     [Trait("Spec", "R-626")]
-    public void Only_the_quest_map_uses_the_game_s_interface_service()
+    [Trait("Spec", "R-1685")]
+    public void The_game_s_interface_service_has_only_these_uses()
     {
         var uses = IlScanner.Scan(PluginPath).Where(i => i.Target is { } t && t.Type == "Dalamud.Plugin.Services.IGameGui" && t.Kind != TargetKind.Type).ToList();
-        Assert.Single(uses);
-        Assert.All(uses, i =>
-        {
-            Assert.Equal("Zenith.Services.QuestMap", i.CallerType);
-            Assert.Equal("OpenMapWithMapLink", i.Target!.Name);
-        });
+        Assert.Equal(
+        [
+            ("Zenith.Services.NoticePlace", "GetAddonByName"), // R-1685: where the player put the notices, only read
+            ("Zenith.Services.QuestMap", "OpenMapWithMapLink"),
+        ], uses.Select(i => (i.CallerType, i.Target!.Name)).Order());
     }
 }
 

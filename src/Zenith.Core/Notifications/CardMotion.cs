@@ -51,6 +51,9 @@ public sealed class CardTrack
 /// <summary>Spec R-1682: the animation of the game's own notice (ui/uld/TextRelicAtma.uld), as its file describes it.</summary>
 public static class CardMotion
 {
+    /// <summary>R-1684: seconds before the sound of a card.</summary>
+    public const double SoundDelay = 0.1;
+
     public const float FramesPerSecond = 30f;
 
     private const float First = 109f;

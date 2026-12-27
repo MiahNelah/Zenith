@@ -3187,5 +3187,8 @@ L'élément du jeu est `_TextRelicAtma` (`ui/uld/TextRelicAtma.uld`). Aucune fon
 - **R-1681** Elle a les images, les places, les tailles et les polices du fichier du jeu : cartouche beige arrondi, titre en majuscules, case de l'objet, nom. Le titre est « Nouveau : <onglet> » ou « Ensemble complété ». Sans icône, le nom prend la place de la case. Un titre en japonais prend la police ordinaire, l'autre n'ayant pas ces caractères.
 - **R-1682** Son animation est celle du fichier, à 30 images par seconde : deux cartouches arrivent d'en haut et d'en bas, un éclat, puis le texte ; 3,7 secondes en tout. Elle est centrée, aux sept dixièmes de la hauteur de l'écran (la place exacte dans le jeu n'est pas établie).
 - **R-1683** Les vignettes se suivent, une à la fois. Au-delà de cinq en attente, la dernière dit combien il y en a de plus.
+- **R-1684** Le son choisi pour la notification accompagne sa vignette, un dixième de seconde après son arrivée (demande de l'utilisateur du 2026-12-27) ; une vignette qui attend n'est pas encore entendue.
+- **R-1685** Un réglage place la vignette au centre, comme les atmas, ou à l'emplacement que le joueur a donné aux notifications du jeu (`_Notification`), centrée dessus et ramenée dans l'écran. Cet emplacement est seulement lu ; s'il est inconnu, la vignette est au centre.
+- **R-1686** La case montre l'infobulle de l'objet qui débloque l'élément, ou celle de la tenue. Sans objet, il n'y en a pas.
 - **I-1680** À chaque instant, l'opacité et les teintes restent entre 0 et 1, et rien n'est visible au début ni à la fin.
 - **I-1681** Aucune notification n'est oubliée : elle a sa vignette ou elle est comptée dans la dernière.

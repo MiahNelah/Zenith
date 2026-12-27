@@ -704,6 +704,9 @@ public enum Text
     CardUnlocked,
     CardCompleted,
     CardMore,
+    CardPlaceLabel,
+    CardPlaceAtma,
+    CardPlaceNotices,
     ChannelSystem,
     ChannelEcho,
     ChannelNotice,
@@ -1602,6 +1605,9 @@ public static class Loc
         [Text.CardUnlocked] = ["New: {0}", "Nouveau : {0}", "Neu: {0}", "新規：{0}"], // F178
         [Text.CardCompleted] = ["Outfit completed", "Ensemble complété", "Outfit vervollständigt", "セット完成"],
         [Text.CardMore] = ["and {0} more", "et {0} de plus", "und {0} weitere", "他{0}件"],
+        [Text.CardPlaceLabel] = ["Position of the item card", "Emplacement de la vignette", "Position der Gegenstandskarte", "アイテムカードの位置"], // R-1685
+        [Text.CardPlaceAtma] = ["Centre, like atmas", "Au centre, comme les atmas", "Mitte, wie Atmas", "中央（アートマと同じ）"],
+        [Text.CardPlaceNotices] = ["Where the notices are", "À la place des notifications", "Bei den Mitteilungen", "通知の位置"],
         [Text.ChannelSystem] = ["system messages", "messages système", "Systemnachrichten", "システムメッセージ"],
         [Text.ChannelEcho] = ["echo", "écho", "Echo", "エコー"],
         [Text.ChannelNotice] = ["notice", "avis", "Hinweis", "お知らせ"],

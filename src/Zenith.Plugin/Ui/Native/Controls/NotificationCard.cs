@@ -26,6 +26,8 @@ internal sealed class NotificationCard : OverlayNode
     private const float NameRoom = 254f;
     private const float IconLeft = 28f;
 
+    private readonly Func<Vector2, Vector2, Vector2> place;
+
     private readonly WaitingCards queue = new();
     private readonly Stopwatch clock = new();
     private readonly ResNode panel;
@@ -34,12 +36,16 @@ internal sealed class NotificationCard : OverlayNode
     private readonly SimpleNineGridNode glow;
     private readonly ResNode content;
     private readonly ResNode slot;
+    private readonly ItemZoneNode zone; // R-1686
+    private byte sound; // R-1684: still to be heard
     private readonly IconImageNode icon;
     private readonly TextNode title;
     private readonly TextNode name;
 
-    public NotificationCard()
+    /// <param name="place">R-1685: from the size of the card and that of the screen.</param>
+    public NotificationCard(Func<Vector2, Vector2, Vector2> place)
     {
+        this.place = place;
         Size = new Vector2(CardWidth, CardHeight);
         panel = Shape();
         halo = Shape();
@@ -70,6 +76,8 @@ internal sealed class NotificationCard : OverlayNode
         icon = new IconImageNode { FitTexture = true, Position = new Vector2(4f, 3f), Size = new Vector2(40f, 40f) };
         icon.AttachNode(slot);
         new SimpleImageNode { TexturePath = "ui/uld/IconA_Frame.tex", TextureCoordinates = Vector2.Zero, TextureSize = new Vector2(48f, 48f), Size = new Vector2(48f, 48f) }.AttachNode(slot);
+        zone = new ItemZoneNode { Size = new Vector2(48f, 48f) };
+        zone.AttachNode(slot);
         title = new TextNode
         {
             Position = new Vector2(0f, 8f),
@@ -105,10 +113,22 @@ internal sealed class NotificationCard : OverlayNode
         {
             Move();
         }
+
+        if (sound != 0 && clock.Elapsed.TotalSeconds >= CardMotion.SoundDelay)
+        {
+            Services.Notifier.Preview(sound);
+            sound = 0;
+        }
     }
 
     private void Next()
     {
+        if (zone.ItemTooltip != 0)
+        {
+            zone.HideTooltip(); // the mouse may still be over a card that goes away
+            zone.SetTooltip(0, string.Empty);
+        }
+
         if (queue.Next(L.Language) is not { } notice)
         {
             clock.Reset();
@@ -134,13 +154,17 @@ internal sealed class NotificationCard : OverlayNode
         clock.Restart();
         Move();
         IsVisible = true;
+        sound = notice.Sound;
+        if (notice.Icon != 0 && notice.Item != 0)
+        {
+            zone.SetTooltip(notice.Item, string.Empty); // once visible: the game then takes note of where the mouse can be
+        }
     }
 
     /// <summary>R-1682.</summary>
     private void Move()
     {
-        var screen = ImGuiHelpers.MainViewport.Size;
-        Position = new Vector2((screen.X - CardWidth) / 2f, (screen.Y * 0.7f) - (CardHeight / 2f));
+        Position = place(new Vector2(CardWidth, CardHeight), ImGuiHelpers.MainViewport.Size);
         var frame = CardMotion.FrameAt(clock.Elapsed.TotalSeconds);
         Set(panel, CardMotion.Panel.At(frame));
         Set(halo, CardMotion.Halo.At(frame));
@@ -152,28 +176,41 @@ internal sealed class NotificationCard : OverlayNode
     private static void Set(NodeBase node, CardFrame at)
         => (node.Position, node.Scale, node.Alpha, node.MultiplyColor, node.AddColor) = (at.Position, at.Scale, at.Alpha, at.Multiply, at.Add);
 
-    /// <summary>The rounded panel of the game: a corner and a piece of edge, turned over and repeated.</summary>
+    /// <summary>
+    /// The rounded panel of the game: a corner and a piece of edge, turned over and repeated. The last column of the corner is left out:
+    /// smoothed with the empty side of the picture, it drew a dark line.
+    /// </summary>
     private ResNode Shape()
     {
         const float Side = 32f;
-        const int Across = 8;
-        var shape = new ResNode { Size = new Vector2(Across * Side, 2f * Side), Origin = new Vector2(Across * Side / 2f, Side) };
+        const float Corner = Side - 1f;
+        const float Whole = 8f * Side;
+        var shape = new ResNode { Size = new Vector2(Whole, 2f * Side), Origin = new Vector2(Whole / 2f, Side) };
         shape.AttachNode(this);
-        for (var i = 0; i < Across * 2; i++)
+        void Piece(float x, float width, bool corner, bool low, bool turned)
         {
-            var (x, low) = (i % Across, i >= Across);
-            var corner = x is 0 or Across - 1;
-            var flags = x == Across - 1 ? ImageNodeFlags.FlipH : 0;
+            var flags = turned ? ImageNodeFlags.FlipH : 0;
             flags |= corner == low ? ImageNodeFlags.FlipV : 0; // the corner is an upper one, the edge a lower one
             new SimpleImageNode
             {
                 TexturePath = Board,
                 TextureCoordinates = new Vector2(0f, corner ? Side : 0f),
-                TextureSize = new Vector2(Side, Side),
-                Size = new Vector2(Side, Side),
-                Position = new Vector2(x * Side, low ? Side : 0f),
+                TextureSize = new Vector2(width, Side),
+                Size = new Vector2(width, Side),
+                Position = new Vector2(x, low ? Side : 0f),
                 ImageNodeFlags = flags,
             }.AttachNode(shape);
+        }
+
+        foreach (var low in new[] { false, true })
+        {
+            Piece(0f, Corner, true, low, false);
+            for (var x = Corner; x < Whole - Corner; x += Side)
+            {
+                Piece(x, Math.Min(Side, Whole - Corner - x), false, low, false);
+            }
+
+            Piece(Whole - Corner, Corner, true, low, true);
         }
 
         return shape;

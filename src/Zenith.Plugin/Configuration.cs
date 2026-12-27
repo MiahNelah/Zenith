@@ -117,6 +117,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-421: notification of each type (section key); a missing type is off (R-426 for outfits).</summary>
     public Dictionary<string, Core.Notifications.NotifySetting> Notifications { get; set; } = [];
 
+    /// <summary>R-1685.</summary>
+    public Core.Notifications.CardPlace CardPlace { get; set; }
+
     /// <summary>R-420: the page opened with the native window; empty for the recap.</summary>
     public string StartPage { get; set; } = string.Empty;
 

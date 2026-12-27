@@ -102,6 +102,9 @@ internal sealed record NativeSources(
     /// <summary>R-1137.</summary>
     public Func<Core.Collectibles.InfoTarget, int> HoursOf { get; init; } = _ => 0;
 
+    /// <summary>R-1685: where the notices of the game are.</summary>
+    public Func<(System.Numerics.Vector2 Position, System.Numerics.Vector2 Size)?> NoticePlace { get; init; } = () => null;
+
     /// <summary>F40: the notifications, for their test buttons.</summary>
     public Services.Notifier? Notifier { get; init; }
 }
@@ -208,7 +211,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
 
         if (card is null)
         {
-            card = new NotificationCard();
+            card = new NotificationCard((size, screen) => Core.Notifications.CardPlaces.At(sources.Ui.Config.CardPlace, size, screen, sources.NoticePlace()));
             overlay.AddNode(card);
         }
 
