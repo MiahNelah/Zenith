@@ -37,6 +37,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly IFramework framework;
     private readonly OtherLanguages languages; // F159
     private readonly NativeUi nativeUi;
+    private readonly GameItemMenu gameItemMenu; // F180
 
     public Plugin(
         IDalamudPluginInterface pluginInterface,
@@ -49,6 +50,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         IToastGui toasts,
         INotificationManager notifications,
         IGameGui gameGui,
+        IContextMenu gameMenus,
         IFramework framework,
         ISeStringEvaluator evaluator,
         ITextureProvider textures,
@@ -156,6 +158,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
         this.framework = framework;
         framework.Update += UpdateLanguage;
+        gameItemMenu = new GameItemMenu(gameMenus, gameGui, id => ItemFacts(id).Known, id => framework.RunOnTick(() => OpenSheet(id))); // F180: once the menu is closed
 
         Core.Localization.NameTable ReadNames(IReadOnlyCollection<Core.Localization.Language> asked, CancellationToken token) // R-1480, R-1511
         {
@@ -244,6 +247,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
     public async ValueTask DisposeAsync()
     {
+        gameItemMenu.Dispose();
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read
         foreach (var alias in CommandAliases)

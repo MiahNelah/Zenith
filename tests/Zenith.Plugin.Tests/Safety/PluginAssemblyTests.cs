@@ -68,9 +68,27 @@ public sealed class MapAssemblyTests
         var uses = IlScanner.Scan(PluginPath).Where(i => i.Target is { } t && t.Type == "Dalamud.Plugin.Services.IGameGui" && t.Kind != TargetKind.Type).ToList();
         Assert.Equal(
         [
+            ("Zenith.Services.GameItemMenu", "get_HoveredItem"), // R-1701
             ("Zenith.Services.NoticePlace", "GetAddonByName"), // R-1685: where the player put the notices, only read
             ("Zenith.Services.QuestMap", "OpenMapWithMapLink"),
         ], uses.Select(i => (i.CallerType, i.Target!.Name)).Order());
+    }
+}
+
+/// <summary>Spec R-1700: the menus of the game get one entry, from one class.</summary>
+[Trait("Feature", "F180")]
+public sealed class GameMenuAssemblyTests
+{
+    [Fact]
+    [Trait("Spec", "R-1700")]
+    [Trait("Category", "Adversarial")]
+    public void Only_one_class_uses_the_menus_of_the_game()
+    {
+        var path = typeof(GameMenuAssemblyTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == "PluginAssemblyPath").Value!;
+        var uses = IlScanner.Scan(path).Where(i => i.Target is { } t && t.Kind != TargetKind.Type && t.Type is "Dalamud.Plugin.Services.IContextMenu" or "Dalamud.Game.Gui.ContextMenu.IMenuOpenedArgs").ToList();
+        Assert.Contains(uses, i => i.Target!.Name == "AddMenuItem");
+        Assert.All(uses, i => Assert.StartsWith("Zenith.Services.GameItemMenu", i.CallerType, StringComparison.Ordinal));
+        Assert.All(uses, i => Assert.Contains(i.Target!.Name, new[] { "add_OnMenuOpened", "remove_OnMenuOpened", "AddMenuItem" }));
     }
 }
 

@@ -133,6 +133,7 @@ public enum Text
     OpenCommandHint,
     CommandHelp,
     CommandNoSheet,
+    MenuSheet,
 
     // Recap, wishlist, expansions (F20-F22)
     TabRecap,
@@ -1095,6 +1096,7 @@ public static class Loc
         [Text.ToStoreTooltip] = ["{0} piece(s) in your inventory, saddlebag or with a retainer: store them in the glamour dresser or the armoire to count them.", "{0} pièce(s) dans l'inventaire, la sacoche ou chez un servant : rangez-les dans la coiffeuse ou le bahut pour qu'elles comptent.", "{0} Teil(e) im Inventar, in der Satteltasche oder bei einem Gehilfen: in der Projektionskommode oder im Kostbarkeitenkabinett einlagern, damit sie zählen.", "所持品・チョコボかばん・リテイナーに{0}点あります。ミラージュドレッサーか愛蔵品キャビネットに収納するとカウントされます。"],
         [Text.CommandHelp] = ["Opens or closes the collection tracker. \"config\" opens its settings, an item number its sheet.", "Ouvre ou ferme le suivi des collections. « config » ouvre ses paramètres, le numéro d'un objet sa fiche.", "Öffnet oder schließt den Sammlungs-Tracker. „config“ öffnet seine Einstellungen, eine Gegenstandsnummer das zugehörige Blatt.", "コレクショントラッカーを開閉します。「config」で設定を、アイテム番号でその詳細を開きます。"], // R-451
         [Text.CommandNoSheet] = ["No item or quest has the number {0}.", "Aucun objet ni aucune quête n'a le numéro {0}.", "Kein Gegenstand und kein Auftrag hat die Nummer {0}.", "番号{0}のアイテムやクエストはありません。"], // R-1691
+        [Text.MenuSheet] = ["Open its sheet", "Ouvrir la fiche", "Blatt öffnen", "詳細を開く"], // R-1700
         [Text.AllExpansions] = ["All expansions", "Toutes les extensions", "Alle Erweiterungen", "すべての拡張パッケージ"],
         [Text.MenuEquip] = ["Equip", "Équiper", "Anlegen", "装着する"],
         [Text.NativePreview] = ["Preview", "Aperçu", "Vorschau", "プレビュー"], // R-356

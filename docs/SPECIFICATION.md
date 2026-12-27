@@ -3202,3 +3202,10 @@ Demande de l'utilisateur du 2026-12-27.
 - **R-1690** `/zenith <numéro>` ouvre la fiche de l'objet, de la tenue ou de la quête qui a ce numéro, celui que la fiche affiche (R-1381). La fenêtre principale n'est ni ouverte ni changée de page. Les objets passent avant les quêtes ; les numéros des deux ne se recouvrent pas.
 - **R-1691** Un numéro inconnu, ou celui d'une quête cachée par les réglages, le dit dans le chat du joueur, sans rien ouvrir. Tout autre texte ouvre la fenêtre, comme avant (R-451).
 - **R-1692** Une fiche seule s'ouvre au milieu de l'écran, ou à la place de la fiche qu'elle remplace ; à côté de la fenêtre principale quand celle-ci est ouverte.
+
+## F180 — Fiche par le clic droit du jeu
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1700** Le menu qu'ouvre le jeu au clic droit sur un objet a une entrée de plus, « Ouvrir la fiche », marquée d'un Z. Elle ouvre la seule fiche, comme R-1690. Une seule classe (`GameItemMenu`) touche à ces menus, et n'y fait qu'ajouter cette entrée ; rien n'est envoyé.
+- **R-1701** L'objet est celui de l'inventaire cliqué ; dans le chat, le journal d'artisanat, les listes de matériaux et le carnet de récolte, celui que la fenêtre du jeu désigne ; ailleurs, celui qui est sous la souris. Sa qualité ne compte pas. Un objet de quête, un joueur ou un objet inconnu n'a pas l'entrée. Simples lectures.

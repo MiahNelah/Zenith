@@ -94,6 +94,16 @@ public static class PluginPolicy
         new($"{Game}.UI.PlayerState", "get_CaughtSpearfish", "System.Span`1<byte>()"),
         new($"{Game}.UI.PlayerState", "IsFishCaught", "boolean(uint32)"),
         new($"{Game}.UI.PlayerState", "IsSpearfishCaught", "boolean(uint32)"),
+
+        // R-1701: the item of a menu of the game, for the user's request of 2026-12-27. The address of the first one gives the kind of the chat's menu, next to it.
+        new($"{Agent}.AgentChatLog", "Instance", $"{Agent}.AgentChatLog*()"),
+        new($"{Agent}.AgentChatLog", "ContextItemId", "uint32", AddressAllowed: true),
+        new($"{Agent}.AgentRecipeNote", "Instance", $"{Agent}.AgentRecipeNote*()"),
+        new($"{Agent}.AgentRecipeNote", "ContextMenuResultItemId", "uint32"),
+        new($"{Agent}.AgentRecipeItemContext", "Instance", $"{Agent}.AgentRecipeItemContext*()"),
+        new($"{Agent}.AgentRecipeItemContext", "ResultItemId", "uint32"),
+        new($"{Agent}.AgentGatheringNote", "Instance", $"{Agent}.AgentGatheringNote*()"),
+        new($"{Agent}.AgentGatheringNote", "ContextMenuItemId", "uint32"),
     ]);
 
     private const string Reputation = "FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions.BeastReputationWork";
