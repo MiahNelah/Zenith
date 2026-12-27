@@ -91,12 +91,15 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var gathered = data.GetExcelSheet<Lumina.Excel.Sheets.GatheringNotebookList>().SelectMany(l => l.GatheringItem).Select(g => g.ValueNullable?.Item.RowId ?? 0).Where(i => i is not 0 and <= ushort.MaxValue).ToHashSet();
         var fished = data.GetExcelSheet<Lumina.Excel.Sheets.FishParameter>().Where(f => f.IsInLog).Select(f => f.Item.RowId).ToHashSet();
         var speared = data.GetExcelSheet<Lumina.Excel.Sheets.SpearfishingItem>().Where(f => f.IsVisible).Select(f => f.Item.RowId).ToHashSet();
+        const uint FittingKeeps = 2419; // Addon
+        var outfitPieces = catalog.Sets.ToDictionary(s => s.SetId, s => (IReadOnlyList<uint>)[.. s.Pieces.OrderBy(p => p.Slot).Select(p => p.ItemId)]); // R-1710
         Core.Overview.ItemFacts ItemFacts(uint id) // R-326
             => items.TryGetRow(id, out var item)
                 ? new Core.Overview.ItemFacts(item.EquipSlotCategory.RowId != 0 || catalog.FacewearStyleOfItem.ContainsKey(id), recipes.HasRow(id)) // R-337: facewear can be tried on
                 {
                     Comparable = item.EquipSlotCategory.RowId is not (0 or SoulCrystalSlot), // R-630
                     Known = !item.Name.IsEmpty, // R-1070
+                    Pieces = outfitPieces.GetValueOrDefault(id, []),
                     Material = materials.Contains(id),
                     Recipe = UseReader.FirstRecipe(data, id),
                     Gathered = gathered.Contains(id) || fished.Contains(id) || speared.Contains(id),
@@ -150,6 +153,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             HidesDescriptions = () => config.HideDescriptions, // R-1344
             StockVersion = () => craftState.Version, // R-711
             ShowOnMap = questMap.Show,
+            KeepsPieces = data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRowOrDefault(FittingKeeps)?.Text.ExtractText() ?? string.Empty, // R-1711
             NoticePlace = new NoticePlace(gameGui).Read, // R-1685
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
@@ -240,7 +244,11 @@ public sealed class Plugin : IAsyncDalamudPlugin
     }
 
     /// <summary>R-1492: also without any window, to follow the setting.</summary>
-    private void UpdateLanguage(IFramework _) => languages.Update();
+    private void UpdateLanguage(IFramework _)
+    {
+        languages.Update();
+        nativeUi.Tick(); // R-1710
+    }
 
     /// <summary>F28: KamiToolKit is initialized here, as its documentation requires.</summary>
     public Task LoadAsync(CancellationToken cancellationToken) => nativeUi.InitializeAsync(pluginInterface);

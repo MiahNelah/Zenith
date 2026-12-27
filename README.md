@@ -265,6 +265,7 @@ Ensembles de tenues :
 - **Vignette des atmas (F178)** : une notification à choisir dans les paramètres, copie de celle du jeu avec ses images et son animation.
 - **Fiche par la commande (F179)** : `/zenith <numéro>` ouvre la seule fiche d'un objet, d'une tenue ou d'une quête.
 - **Fiche par le clic droit (F180)** : « Ouvrir la fiche » dans les menus d'objets du jeu.
+- **Essayer toute une tenue (F181)** : toutes les pièces à la fois dans la fenêtre d'essayage, au clic droit sur une tenue.
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

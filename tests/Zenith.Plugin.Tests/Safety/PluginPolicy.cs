@@ -118,6 +118,9 @@ public static class PluginPolicy
     public static ReadOnlyPolicy Menu { get; } = new(MenuGateway,
     [
         new(ReadOnlyPolicy.EventDelegate, ".ctor", "void(object,intptr)"),
+        // R-1710: whether the fitting window keeps the pieces, only read.
+        new($"{Agent}.AgentTryon", "Instance", $"{Agent}.AgentTryon*()"),
+        new($"{Agent}.AgentTryon", "SaveDeleteOutfit", "boolean"),
         new($"{Agent}.AgentTryon", "TryOn", "boolean(uint32,uint32,byte,byte,uint32,boolean)"),
         new($"{Agent}.AgentRecipeNote", "Instance", $"{Agent}.AgentRecipeNote*()"),
         new($"{Agent}.AgentRecipeNote", "SearchRecipeByItemId", "void(uint32,uint32)"),

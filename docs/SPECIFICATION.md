@@ -3209,3 +3209,10 @@ Demande de l'utilisateur du 2026-12-27.
 
 - **R-1700** Le menu qu'ouvre le jeu au clic droit sur un objet a une entrée de plus, « Ouvrir la fiche », marquée d'un Z. Elle ouvre la seule fiche, comme R-1690. Une seule classe (`GameItemMenu`) touche à ces menus, et n'y fait qu'ajouter cette entrée ; rien n'est envoyé.
 - **R-1701** L'objet est celui de l'inventaire cliqué ; dans le chat, le journal d'artisanat, les listes de matériaux et le carnet de récolte, celui que la fenêtre du jeu désigne ; ailleurs, celui qui est sous la souris. Sa qualité ne compte pas. Un objet de quête, un joueur ou un objet inconnu n'a pas l'entrée. Simples lectures.
+
+## F181 — Essayer toute une tenue
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1710** Le menu d'une tenue, dans la liste comme dans sa fiche, a l'entrée « Essayer toute la tenue » : ses pièces vont une à une, dans l'ordre des emplacements, dans la fenêtre d'essayage du jeu, par la même fonction que pour une seule pièce. Une autre tenue demandée entre-temps prend sa place.
+- **R-1711** Cette fenêtre ne garde les pièces ensemble que si son option « Mémoriser/Effacer les données d'essayage » est active. Le plugin lit cette option sans la changer : quand elle ne l'est pas, il essaie la première pièce, le dit dans le chat du joueur, et les autres suivent dès qu'elle est activée, pendant une minute.
