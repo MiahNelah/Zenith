@@ -134,6 +134,7 @@ internal sealed class CollectibleTracker : IDisposable
             questProgress = null;
             UnlockedJobs = null;
             standings.Clear();
+            JobLevels = null;
             Version++;
         }
 
@@ -179,6 +180,11 @@ internal sealed class CollectibleTracker : IDisposable
         foreach (var (kind, states) in ReadStandings()) // R-1542
         {
             (live[kind], available[kind]) = states;
+        }
+
+        if (ReadJobs() is { } levels)
+        {
+            (live[CollectibleKind.Job], available[CollectibleKind.Job]) = levels;
         }
 
         var merged = cache.Merge(live, available); // R-160, R-483
@@ -410,6 +416,32 @@ internal sealed class CollectibleTracker : IDisposable
 
     /// <summary>R-1540: what was last read of a line, null when nothing is known.</summary>
     public Standing? StandingOf(CollectibleKind kind, StandingRow row) => cache is null ? null : standings.GetValueOrDefault(kind)?.GetValueOrDefault(row.Index);
+
+    /// <summary>R-1562: by ClassJob row, null when nothing is known.</summary>
+    public IReadOnlyDictionary<uint, JobLevel>? JobLevels { get => cache is null ? null : field; private set; }
+
+    /// <summary>R-1563.</summary>
+    public bool CountsJob(uint id) => JobLevels is not { } levels || Jobs.Counts(catalog.Jobs, id, levels);
+
+    private (IReadOnlySet<uint> Done, IReadOnlySet<uint> Begun)? ReadJobs()
+    {
+        var quests = data.GetExcelSheet<Quest>();
+        var now = data.GetExcelSheet<ClassJob>().Where(j => catalog.Jobs.Details.ContainsKey(j.RowId)).ToDictionary(
+            j => j.RowId,
+            j => new JobLevel(player.GetClassJobLevel(j), player.GetClassJobExperience(j), quests.TryGetRow(j.UnlockQuest.RowId, out var quest) && unlocks.IsQuestCompleted(quest)));
+        if (!Jobs.IsRead(now))
+        {
+            return null;
+        }
+
+        if (JobLevels is not { } old || now.Any(l => old.GetValueOrDefault(l.Key) != l.Value))
+        {
+            JobLevels = now;
+            Version++;
+        }
+
+        return Jobs.States(catalog.Jobs, now);
+    }
 
     /// <summary>R-1545: nothing for a tab whose reading only has zeros.</summary>
     private Dictionary<CollectibleKind, (IReadOnlySet<uint> Done, IReadOnlySet<uint> Begun)> ReadStandings()

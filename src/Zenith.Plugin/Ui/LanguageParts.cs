@@ -97,7 +97,8 @@ internal sealed class LanguageParts
         (int Owned, int Total)? Held(CollectibleKind kind, uint id) // R-1201, R-826, R-1364
             => Cards.Count(packs.GetValueOrDefault(id), OwnedCards()) ?? (kind == CollectibleKind.TreasureMap ? sheets?.HuntCount(id) : questCards?.OpenedOf(id));
         string? NoteOf(CollectibleKind kind, uint id)
-            => Standings.IsRanked(kind) ? sheets?.StandingNote(kind, id) // R-1540
+            => kind == CollectibleKind.Job ? sheets?.JobNote(id) // R-1561
+                : Standings.IsRanked(kind) ? sheets?.StandingNote(kind, id) // R-1540
                 : kind == CollectibleKind.AetherCurrent ? sheets?.CurrentCount(id) is { } currents ? $"{currents.Owned} / {currents.Total}" : null // R-1405
                 : Areas.Kinds.Contains(kind) ? sheets?.AreaCount(kind, id) is { } area ? $"{area.Owned} / {area.Total}" : null // R-1367
                 : Held(kind, id) is { } held ? L.F(packs.ContainsKey(id) ? Core.Localization.Text.PackCount : Core.Localization.Text.ContentsCount, held.Owned, held.Total) : null;
@@ -138,6 +139,7 @@ internal sealed class LanguageParts
                 {
                     CollectibleKind.Quest => collectibles.QuestCounted, // R-564
                     CollectibleKind.Emote => id => !baseEmotes.Contains(id), // R-1358
+                    CollectibleKind.Job => collectibles.CountsJob, // R-1563
                     CollectibleKind.Dungeon => id => catalog.Dungeons.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
                     _ => null,
                 },
@@ -199,6 +201,7 @@ internal sealed class LanguageParts
             Tab(CollectibleKind.Vista, catalog.Vistas.Sources, catalog.Vistas.Patches, null, catalog.Vistas.Facets),
             Tab(CollectibleKind.HuntingLog, catalog.HuntingLogs.Sources, catalog.HuntingLogs.Patches, null, catalog.HuntingLogs.Facets), // F149
             .. catalog.Standings.Select(s => Tab(s.Key, s.Value.Sources, s.Value.Patches, null, s.Value.Facets)), // F164
+            Tab(CollectibleKind.Job, catalog.Jobs.Sources, new Dictionary<uint, string>(), null, catalog.Jobs.Facets), // F166
             Tab(CollectibleKind.AetherCurrent, catalog.Currents.Sources, catalog.Currents.Patches, null, catalog.Currents.Facets), // F147
             Embedded(CollectibleKind.Barding, EmbeddedSources.Bardings, Filters(SheetFacets.Bardings)), // F44
             Tab(CollectibleKind.Leve, catalog.Leves.Sources, catalog.Leves.Patches, null, catalog.Leves.Facets),
@@ -224,7 +227,7 @@ internal sealed class LanguageParts
         var defaultOrder = Core.Overview.Sections.DefaultOrder.ToList(); // R-530
         ordered = [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))];
         questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut }; // F58
-        var details = new DetailCards(data, catalog, questCards, craftState, client?.details) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, StandingOf = (kind, row) => ui.Follows(Core.Overview.Sections.Of(kind)) ? collectibles.StandingOf(kind, row) : null, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState, client?.details) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, StandingOf = (kind, row) => ui.Follows(Core.Overview.Sections.Of(kind)) ? collectibles.StandingOf(kind, row) : null, JobLevels = () => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.Job)) ? collectibles.JobLevels : null, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
         ChainView? Chained(ChainView? view) => phrases is null ? view : phrases.Value.Chain(view);
         IReadOnlyList<QuestInfoRow> Said(InfoTarget page, IReadOnlyList<QuestInfoRow> rows) => phrases?.Value.Rows(rows, page) ?? rows; // R-1473: before what is hidden

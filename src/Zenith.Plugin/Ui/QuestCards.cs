@@ -130,7 +130,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         (CollectibleKind Kind, uint Id)? OfItem(uint item) => catalog.ItemTabs.TryGetValue(item, out var line) ? line : null;
         var key = page.Kind switch
         {
-            InfoKind.Duty or InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing => (page.Tab, page.Id),
+            InfoKind.Duty or InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => (page.Tab, page.Id),
             InfoKind.Fate => (CollectibleKind.Fate, page.Id),
             InfoKind.Recipe => (CollectibleKind.Craft, page.Id),
             InfoKind.Leve => (CollectibleKind.Leve, page.Id),

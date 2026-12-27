@@ -216,7 +216,7 @@ internal sealed class SpoilerGuard(IDataManager data, GameDataCatalog catalog, C
         bool Line(CollectibleKind kind, uint id) => TabOf(kind) is { } tab && Hides(tab, id);
         return page.Kind switch
         {
-            InfoKind.Duty or InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing => Line(page.Tab, page.Id),
+            InfoKind.Duty or InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => Line(page.Tab, page.Id),
             InfoKind.Fate => Line(CollectibleKind.Fate, page.Id),
             InfoKind.Recipe => Line(CollectibleKind.Craft, page.Id),
             InfoKind.Leve => Line(CollectibleKind.Leve, page.Id),

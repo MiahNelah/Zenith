@@ -52,6 +52,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Rows(log, LogOf(log), LogDone(log), L.Language) : [], // R-1417
         InfoKind.Standing when target.Part == Standings.QuestPage => RankedOf(target) is { } ranked ? Standings.Quests(ranked, QuestStateOf, L.Language) : [], // R-1552
         InfoKind.Standing => RankedOf(target) is { } ranked ? Standings.Rows(ranked, StandingOf(target.Tab, ranked), i => Single(i) is { } gift ? (gift.Name, gift.Icon) : null, L.Language) : [], // R-1543
+        InfoKind.Job => JobOf(target.Id) is { } job ? JobPage(job, target.Part ?? 0) : [], // F166
         InfoKind.Container => ItemOf(target.Id) is { } coffer ? Loot.Contents(coffer, L.Language) : [],
         InfoKind.Item when ProjectOf(target.Id) is { } project => WorkshopOf(project), // R-1295
         InfoKind.Item => ItemOf(target.Id) is { } item ? WithTold(item, OriginsOf(target.Id), sheets.LineOf(target.Id)) : [], // R-1322
@@ -213,7 +214,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         uint IconOf(CollectibleKind kind) => catalog.Collectibles[kind].FirstOrDefault(c => c.Id == target.Id || c.Variants.Contains(target.Id))?.Icon ?? 0;
         var item = target.Kind switch
         {
-            InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing => 0u,
+            InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => 0u,
             InfoKind.Recipe => data.GetExcelSheet<Recipe>().GetRowOrDefault(target.Id)?.ItemResult.RowId ?? 0,
             InfoKind.Workshop => data.GetExcelSheet<CompanyCraftSequence>().GetRowOrDefault(target.Id)?.ResultItem.RowId ?? 0,
             _ => target.Id,
@@ -223,7 +224,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             InfoKind.Duty => DutyOf(target)?.Icon ?? 0,
             InfoKind.Fate => catalog.Fates.Details.GetValueOrDefault(target.Id)?.Icon ?? 0,
             InfoKind.Leve => IconOf(CollectibleKind.Leve),
-            InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing => IconOf(target.Tab),
+            InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => IconOf(target.Tab),
             _ => 0u,
         };
         var shown = item == 0 ? null : Single(item);
@@ -252,6 +253,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Prizes => GameOf(target.Id) is { } game ? KeeperOf(game) : [], // R-1151
         InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Fixed(log, L.Language) : [],
         InfoKind.Standing => RankedOf(target) is { } ranked ? Standings.Fixed(ranked, StandingOf(target.Tab, ranked), QuestStateOf, L.Language) : [], // R-1543
+        InfoKind.Job => JobOf(target.Id) is { } job ? Jobs.Fixed(job, LevelOf(job.Id), catalog.Jobs.Experience, QuestStateOf, L.Language) : [], // R-1564
         InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Fixed(zone, OwnedCurrents(), L.Language) : [],
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Fixed(sector, catalog.Voyages, L.Language) : [],
         InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Fixed(shown.Line, shown.Run, DateOnly.FromDateTime(DateTime.UtcNow), L.Language, r => GameEvents.Obtained([RunCount(r)])) : [],
@@ -278,6 +280,24 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     private StandingRow? RankedOf(InfoTarget target) => catalog.Standings.GetValueOrDefault(target.Tab)?.Details.GetValueOrDefault(target.Id);
 
     public string? StandingNote(CollectibleKind kind, uint id) => RankedOf(new InfoTarget(InfoKind.Standing, id, kind)) is { } row ? Standings.Note(row, StandingOf(kind, row)) : null;
+
+    /// <summary>R-1562: null when nothing is known, or followed.</summary>
+    public Func<IReadOnlyDictionary<uint, JobLevel>?> JobLevels { get; init; } = () => null;
+
+    private JobRow? JobOf(uint id) => catalog.Jobs.Details.GetValueOrDefault(id);
+
+    private JobLevel? LevelOf(uint job) => JobLevels()?.GetValueOrDefault(job);
+
+    public string? JobNote(uint id) => JobOf(id) is { } job ? Jobs.Note(job, LevelOf(id), catalog.Jobs.Experience) : null;
+
+    private IReadOnlyList<QuestInfoRow> JobPage(JobRow job, int page) => page switch
+    {
+        Jobs.QuestPage => Jobs.Quests(job, QuestStateOf, L.Language),
+        Jobs.OutfitPage => Jobs.OutfitRows(job, id => Outfits is { } outfits && EntryOf(id) is { } entry
+            ? new QuestInfoRow(string.Empty, entry.Set.Name) { Icon = outfits.IconOf(id), ItemId = id, State = AreaCards.OutfitState(outfits, id) } : null),
+        Jobs.ActionPage => Jobs.Actions(job, LevelOf(job.Id), q => QuestStateOf(q)?.Status == RowStatus.Owned, L.Language),
+        _ => Jobs.Rows(job, catalog.Jobs, LevelOf, L.Language),
+    };
 
     private LogPage? PageOf(uint id) => catalog.HuntingLogs.Details.GetValueOrDefault(id);
 
@@ -704,6 +724,8 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                 return InfoPages.Useful(For(SpotsFrom(target))) ? [Button(0, L.T(Text.PageDetails), target), Button(1, L.T(Text.PageSpots), SpotsFrom(target))] : []; // R-1230
             case InfoKind.Standing:
                 return [Button(0, L.T(Text.PageDetails), target with { Part = 0 }), .. RankedOf(target) is { Quests.Count: > 0 } ? [Button(Standings.QuestPage, L.T(Text.TabQuests), target with { Part = Standings.QuestPage })] : Array.Empty<InfoButton>(), Button(2, L.T(Text.PageSpots), SpotsFrom(target))]; // R-1543, R-1552
+            case InfoKind.Job: // R-1564 to R-1567
+                return [.. new[] { (0, Text.PageDetails), (Jobs.QuestPage, Text.TabQuests), (Jobs.OutfitPage, Text.TabOutfits), (Jobs.ActionPage, Text.JobActions) }.Select(p => Button(p.Item1, L.T(p.Item2), target with { Part = p.Item1 }))];
             case InfoKind.Merchant:
                 return [.. Enum.GetValues<MerchantPage>().Select(p => Button((int)p, L.T(p switch { MerchantPage.Goods => Text.PageGoods, MerchantPage.Quests => Text.TabQuests, MerchantPage.Prizes => Text.PagePrizes, MerchantPage.Spots => Text.PageSpots, _ => Text.TabCards }), p == MerchantPage.Spots ? SpotsFrom(target) : target with { Part = (int)p }))]; // R-1030
             case InfoKind.Item or InfoKind.Fish:

@@ -863,6 +863,21 @@ public enum Text
     TabTribes,
     StandingCurrency,
     StandingDaily,
+    TabJobs,
+    JobTank,
+    JobHealer,
+    JobMelee,
+    JobRanged,
+    JobCaster,
+    JobCrafter,
+    JobGatherer,
+    JobLimited,
+    JobCrystal,
+    JobBase,
+    JobJobs,
+    JobActions,
+    JobRoleActions,
+    JobTraits,
     TabMementos,
     TabCurrents,
     CurrentsField,
@@ -1700,6 +1715,21 @@ public static class Loc
         [Text.TabTribes] = ["Allied societies", "Tribus", "Freundesvölker", "友好部族"], // F165
         [Text.StandingCurrency] = ["Currency", "Devise", "Währung", "通貨"],
         [Text.StandingDaily] = ["Daily quests", "Quêtes quotidiennes", "Tägliche Aufträge", "デイリークエスト"], // R-1552
+        [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166
+        [Text.JobTank] = ["Tank", "Tank", "Verteidiger", "タンク"],
+        [Text.JobHealer] = ["Healer", "Soigneur", "Heiler", "ヒーラー"],
+        [Text.JobMelee] = ["Melee DPS", "DPS de mêlée", "Nahkämpfer", "近接物理DPS"],
+        [Text.JobRanged] = ["Physical ranged DPS", "DPS physique à distance", "Physischer Fernkämpfer", "遠隔物理DPS"],
+        [Text.JobCaster] = ["Magical ranged DPS", "DPS magique à distance", "Magischer Fernkämpfer", "遠隔魔法DPS"],
+        [Text.JobCrafter] = ["Crafter", "Artisan", "Handwerker", "クラフター"],
+        [Text.JobGatherer] = ["Gatherer", "Récolteur", "Sammler", "ギャザラー"],
+        [Text.JobLimited] = ["limited job", "job restreint", "limitierter Job", "リミテッドジョブ"],
+        [Text.JobCrystal] = ["Soul crystal", "Cristal d'âme", "Job-Kristall", "ソウルクリスタル"],
+        [Text.JobBase] = ["Base class", "Classe de base", "Grundklasse", "基本クラス"], // R-1564
+        [Text.JobJobs] = ["Jobs", "Jobs", "Jobs", "ジョブ"],
+        [Text.JobActions] = ["Actions", "Actions", "Kommandos", "アクション"], // R-1567
+        [Text.JobRoleActions] = ["Role actions", "Actions de rôle", "Rollenkommandos", "ロールアクション"],
+        [Text.JobTraits] = ["Traits", "Traits", "Merkmale", "特性"],
         [Text.TabMementos] = ["Collection", "Objets précieux", "Kuriositäten", "コレクション"], // F148
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gebiet", "フィールド"],

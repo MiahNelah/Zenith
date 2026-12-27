@@ -123,6 +123,7 @@ internal static class Labels
         CollectibleKind.HuntingLog => Text.TabHuntingLog,
         CollectibleKind.Delivery => Text.NpcDeliveries, // F164
         CollectibleKind.Tribe => Text.TabTribes, // F165
+        CollectibleKind.Job => Text.TabJobs, // F166
         CollectibleKind.AetherCurrent => Text.TabCurrents,
         CollectibleKind.Event => Text.TabEvents,
         CollectibleKind.Fate => Text.TabFates, // R-696

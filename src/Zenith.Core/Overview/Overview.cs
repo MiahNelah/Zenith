@@ -43,6 +43,7 @@ public static class Sections
         nameof(CollectibleKind.HuntingLog), // F149
         nameof(CollectibleKind.Delivery), // F164
         nameof(CollectibleKind.Tribe), // F165
+        nameof(CollectibleKind.Job), // F166
         nameof(CollectibleKind.BlueMagic),
         nameof(CollectibleKind.Beast),
         nameof(CollectibleKind.Achievement),

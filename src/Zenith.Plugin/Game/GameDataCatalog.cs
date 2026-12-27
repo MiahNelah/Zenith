@@ -41,6 +41,7 @@ internal sealed class GameDataCatalog
         Currents = collectibles.Extra.Currents;
         HuntingLogs = collectibles.Extra.HuntingLogs;
         Standings = collectibles.Extra.Standings;
+        Jobs = collectibles.Extra.Jobs;
         Events = collectibles.Extra.Events;
         Places = collectibles.Extra.Places;
         RelicSeries = collectibles.Extra.Series;
@@ -152,6 +153,8 @@ internal sealed class GameDataCatalog
     /// <summary>F164.</summary>
     public IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings { get; }
 
+    public JobCatalog Jobs { get; } // F166
+
     public EventCatalog Events { get; } // F131
 
     /// <summary>R-1183: the quests that start in each zone.</summary>
@@ -259,7 +262,7 @@ internal sealed class GameDataCatalog
     private sealed record ExtraData(
         LeveCatalog Leves, DutyCatalog Dungeons, DutyCatalog Trials, DutyCatalog Raids, RelicCatalog Weapons, RelicCatalog Tools, IReadOnlyList<RelicSeries> Series, Dictionary<string, string> Names, QuestCatalog Quests, ArmourCatalog Armours, CraftCatalog Crafts, FateCatalog Fates, ItemOrigins Origins,
         IReadOnlyDictionary<(CollectibleKind Kind, uint Id), QuestPlace> Places,
-        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, LogCatalog HuntingLogs, IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings);
+        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, LogCatalog HuntingLogs, IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings, JobCatalog Jobs);
 
     private static CollectibleData LoadCollectibles(IDataManager data, IReadOnlyList<OutfitSet> sets)
     {
@@ -462,13 +465,15 @@ internal sealed class GameDataCatalog
         catalogs[CollectibleKind.Monster] = Build(CollectibleKind.Monster, monsters.Rows);
         var npcs = NpcReader.Load(data, people.GetAwaiter().GetResult(), origins.Games.Values.Select(g => g.Npc).Where(n => n != 0).ToHashSet());
         catalogs[CollectibleKind.Npc] = Build(CollectibleKind.Npc, npcs.Rows);
+        var jobs = JobReader.Load(data, LoadJobs(data).IdsOf, sets, npcs); // F166
+        catalogs[CollectibleKind.Job] = Build(CollectibleKind.Job, jobs.Rows);
         var areas = AreaReader.Load(data); // F116
         foreach (var (kind, area) in areas)
         {
             catalogs[kind] = Build(kind, area.Rows);
         }
 
-        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs, standings);
+        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs, standings, jobs);
 
         return new CollectibleData(catalogs, hairRows, new SourceMetadata(frameSources), styleOfItem, achievementSources, achievementNames, titles, unlockItems, fish, vistas, extra);
     }

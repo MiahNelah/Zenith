@@ -57,8 +57,8 @@ public static class Standings
     /// <summary>What separates the rank from the points in the note of a line.</summary>
     public const string Joint = " · ";
 
-    /// <summary>R-1541: locked, in progress, then at the last rank.</summary>
-    public static bool IsRanked(CollectibleKind kind) => kind is CollectibleKind.Delivery or CollectibleKind.Tribe;
+    /// <summary>R-1541: locked, in progress, then at the last rank; a job has levels (R-1562).</summary>
+    public static bool IsRanked(CollectibleKind kind) => kind is CollectibleKind.Delivery or CollectibleKind.Tribe or CollectibleKind.Job;
 
     public static StandingCatalog Build(IEnumerable<StandingRow> rows)
     {

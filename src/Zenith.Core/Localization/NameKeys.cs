@@ -20,6 +20,7 @@ public static class NameKeys
     public const string Spell = "AozAction";
     public const string Hairstyle = "CharaMakeCustomize";
     public const string Tribe = "BeastTribe";
+    public const string Job = "ClassJob";
 
     /// <summary>The recipes and the fish have the names of their items.</summary>
     public const string Recipe = "Recipe";
@@ -55,6 +56,7 @@ public static class NameKeys
         CollectibleKind.Npc or CollectibleKind.Delivery => Person,
         CollectibleKind.Memento => Memento,
         CollectibleKind.Tribe => Tribe,
+        CollectibleKind.Job => Job,
         CollectibleKind.Craft => Recipe,
         CollectibleKind.Fish => Fish,
         CollectibleKind.Event => Event,
@@ -74,7 +76,7 @@ public static class NameKeys
         InfoKind.Duty => new NameKey(Duty, at.Id),
         InfoKind.Area => new NameKey(Zone, at.Id),
         InfoKind.Event => new NameKey(Event, at.Id),
-        InfoKind.Sources or InfoKind.Standing => Of(at.Tab, at.Id),
+        InfoKind.Sources or InfoKind.Standing or InfoKind.Job => Of(at.Tab, at.Id),
         InfoKind.Item or InfoKind.Use or InfoKind.Container or InfoKind.Desynthesis or InfoKind.Reduction or InfoKind.Outfit => new NameKey(Item, at.Id),
         _ => null,
     };

@@ -3056,3 +3056,17 @@ Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre les tribu
 - **R-1551** La fiche ajoute à celle de F164 le nom du rang (« Reconnu (2 / 8) ») et la devise de la tribu, cliquable.
 - **R-1552** Une page « Quêtes » liste les quêtes de la tribu, chacune avec le rang qu'elle demande : d'abord celles de son histoire, puis les quêtes quotidiennes ; dans chaque partie, par rang puis dans l'ordre du jeu. Aucun texte de journal.
 - **R-1553** La lecture passe par `GameStateReader` : `QuestManager` (instance, réputations : rang et points), lecture seule, ajoutée à la liste permise pour cette demande. Seuls les sept premiers bits du rang comptent, le dernier est un marqueur du jeu.
+
+## F166 — Classes et métiers
+
+Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre toutes les classes, tous les jobs et tous les métiers, avec leur icône et l'avancement des niveaux ; les niveaux de la classe de base ne comptent plus une fois son job débloqué.
+
+- **R-1560** Onglet « Classes et métiers », suivi : une ligne par classe, job, artisan et récolteur de `ClassJob`, dans l'ordre du jeu, avec son icône.
+- **R-1561** Colonnes : type (tank, soigneur, DPS de mêlée, DPS physique ou magique à distance, artisan, récolteur), aussi en filtre ; niveau (« 87 / 100 ») ; expérience vers le niveau suivant, vide au dernier niveau.
+- **R-1562** Trois états, comme F164 (R-1541, R-1542) : « Verrouillé », « En cours », « Au maximum ». Une classe est débloquée dès le niveau 1 ; un job l'est quand sa quête est faite, car le jeu lui donne le niveau de sa classe même avant. Le niveau maximal vient de `ParamGrow` ; pour un job restreint, c'est le plus haut niveau de l'équipement que lui seul porte, de ses actions et de ses traits. Une lecture sans aucun niveau est ignorée. La lecture passe par les services de Dalamud, rien d'autre n'est lu en mémoire.
+- **R-1563** Une classe dont un job est débloqué reste dans la liste mais ne compte plus dans l'avancement, ni de l'onglet ni global.
+- **R-1564** La fiche donne le type, le niveau, l'expérience, la quête qui débloque et le cristal ; la page « Détails », la classe de base ou les jobs, puis les PNJ qui donnent les quêtes, tous cliquables.
+- **R-1565** Page « Quêtes » : celles du genre du journal dont plus de la moitié sont réservées à cette classe ou à ce job, par niveau. Aucun texte de journal.
+- **R-1566** Page « Tenues » : les tenues que seuls cette classe ou ce job (et la classe ou les jobs liés) peuvent porter en entier, par niveau, avec leur état.
+- **R-1567** Page « Actions » : les actions, celles du rôle, puis les traits, chacun avec le niveau qui le donne ; un job a aussi ceux de sa classe qu'il garde. Ce que le personnage a déjà est coloré, quête comprise s'il en faut une. Les sorts du mage bleu restent dans leur onglet.
+- **I-1560** Une ligne est au plus dans un état, et une classe et son job débloqué ne comptent jamais tous les deux.

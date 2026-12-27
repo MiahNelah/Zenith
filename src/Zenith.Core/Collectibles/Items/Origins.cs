@@ -76,6 +76,9 @@ public enum InfoKind
     /// <summary>F164: ranks to earn.</summary>
     Standing,
 
+    /// <summary>F166.</summary>
+    Job,
+
     /// <summary>F156.</summary>
     Outfit,
 }

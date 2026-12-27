@@ -112,6 +112,9 @@ public enum CollectibleKind : byte
 
     /// <summary>F165.</summary>
     Tribe,
+
+    /// <summary>F166.</summary>
+    Job,
 }
 
 /// <summary>A raw sheet row (Companion, Mount, TripleTriadCard + Resident).</summary>
