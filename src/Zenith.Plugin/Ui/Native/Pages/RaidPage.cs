@@ -11,10 +11,9 @@ namespace Zenith.Ui.Native;
 
 /// <summary>Spec F182: the raids by series: a large card for each one, then its floors in the same place.</summary>
 /// <param name="toList">Shows the usual list instead.</param>
-internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Action toList) : NativePage
+internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Action toList) : CardPage
 {
     private const int Shown = 2; // cards in the window
-    private const float Longest = 0.1f; // s: after a pause of the game, the movement goes on from where it was
     private const float ModesWidth = 360f;
 
     private readonly RaidOverview raids = sources.Raids;
@@ -29,7 +28,6 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
     private (RaidSeries Series, int Tier)? open; // R-1724
     private (int Version, RaidMode Mode, RaidSeries? Series, int Tier, BarLook Bars)? shown;
     private bool choosing; // the bars tell their own choices as clicks
-    private long last;
 
     private RaidMode Mode
     {
@@ -109,16 +107,16 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
             floor.Leave();
         }
 
-        last = 0;
+        base.OnHidden();
     }
 
     /// <summary>R-1724: back to the series.</summary>
-    public void Home() => open = null;
+    public override void Home() => open = null;
 
     /// <summary>R-1726: the tier of a raid; false when no series has it.</summary>
-    public bool Reveal(uint duty)
+    public override bool Reveal(uint id)
     {
-        if (RaidCards.Find(raids.Series, duty) is not { } found)
+        if (RaidCards.Find(raids.Series, id) is not { } found)
         {
             return false;
         }
@@ -142,9 +140,7 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
             Show(before?.Series != now.Series || before?.Tier != now.Item4 || before?.Mode != now.Mode, before?.Mode != now.Mode);
         }
 
-        var time = Environment.TickCount64;
-        var seconds = last == 0 ? 0f : Math.Min(Longest, (time - last) / 1000f);
-        last = time;
+        var seconds = Elapsed();
         if (open is null)
         {
             foreach (var card in cards.OptionNodes.Where(c => c.IsVisible))
@@ -218,11 +214,4 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
     }
 
     private static string LabelOf(RaidMode mode) => L.T(mode switch { RaidMode.Normal => Text.RaidModeNormal, RaidMode.Savage => Text.RaidModeSavage, _ => Text.FacetAll });
-
-    private static CircleButtonNode Button(ResNode root, CircleButtonIcon icon, Text tooltip, Action click)
-    {
-        var button = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = icon, TextTooltip = L.T(tooltip), OnClick = click };
-        button.AttachNode(root);
-        return button;
-    }
 }

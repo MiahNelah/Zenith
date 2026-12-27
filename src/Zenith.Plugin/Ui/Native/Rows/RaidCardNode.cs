@@ -7,7 +7,6 @@ using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
-using KamiToolKit.UI.Nodes.Simplified;
 using Zenith.Core.Collectibles;
 using Zenith.Core.Localization;
 using Zenith.Core.Overview;
@@ -17,12 +16,25 @@ namespace Zenith.Ui.Native;
 /// <summary>Where the parts of a card lead: a series and one of its tiers.</summary>
 internal sealed record RaidLinks(Action<RaidSeries, int> Open, Func<int?, string> Expansion);
 
-/// <summary>The colours of the raids.</summary>
-internal static class RaidColours
+/// <summary>The colours of the cards.</summary>
+internal static class CardColours
 {
     public static readonly Vector4 Gold = new(1f, 0.82f, 0.38f, 1f);
     public static readonly Vector4 Soft = new(0.78f, 0.80f, 0.86f, 1f);
 
+    public static Vector4 Of(RowStatus? status) => status switch
+    {
+        RowStatus.Owned => Labels.Green,
+        RowStatus.Available => Labels.Yellow,
+        RowStatus.Missing => Labels.Red,
+        _ => Labels.Grey,
+    };
+
+}
+
+/// <summary>What the cards and the pages of the raids have in common.</summary>
+internal static class RaidLooks
+{
     public static Vector4 Accent(RaidSeries? series) => (series?.Expansion ?? 0, series?.Alliance ?? false) switch
     {
         (0, false) => new Vector4(0.95f, 0.36f, 0.22f, 1f),
@@ -39,18 +51,23 @@ internal static class RaidColours
         _ => new Vector4(0.44f, 0.86f, 0.72f, 1f),
     };
 
-    public static Vector4 Of(RowStatus? status) => status switch
-    {
-        RowStatus.Owned => Labels.Green,
-        RowStatus.Available => Labels.Yellow,
-        RowStatus.Missing => Labels.Red,
-        _ => Labels.Grey,
-    };
-
     /// <summary>What a version says of its state, null for nothing.</summary>
     public static string? State(RaidVersion version) => version.State is { Status: not RowStatus.Unknown, Text: { Length: > 0 } text } ? text : null;
 
     public static string Mode(RaidSeries series, DutyRow duty) => L.T(series.Floors.Any(f => f.Savage?.Id == duty.Id) ? Text.RaidModeSavage : Text.RaidModeNormal);
+
+    public static PictureTile Tile(RaidSeries series, RaidTile tile) => new(
+        tile.Image,
+        tile.Name,
+        string.Join("\n",
+        [
+            Names.Capitalize(tile.Versions[0].Duty.Name) ?? tile.Name,
+            .. tile.Versions.Where(v => !v.Masked && State(v) is not null).Select(v => series.Alliance ? State(v)! : $"{Mode(series, v.Duty)} : {State(v)}"),
+        ]),
+        tile.Locked,
+        tile.Done,
+        tile.Masked,
+        tile.Versions.Count > 1 ? [.. tile.Versions.Select(v => v.State?.Status)] : []);
 }
 
 /// <summary>Spec R-1720: the card of a series: the picture of its most advanced floor, its progress, and a picture for each floor.</summary>
@@ -77,7 +94,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
     private readonly TextNode finished;
     private readonly List<SideBar> bars = [];
     private readonly List<TextNode> tiers = [];
-    private readonly List<RaidTileNode> tiles = [];
+    private readonly List<PictureTileNode> tiles = [];
     private RaidCard? shown; // ItemData still holds the former card while the new one is set
     private float entered;
     private float lit;
@@ -88,11 +105,11 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         back = new CardBackdrop(this, FadeWidth);
         emblem.AttachNode(this);
         title = Write(34, Labels.White);
-        subtitle = Write(12, RaidColours.Soft);
+        subtitle = Write(12, CardColours.Soft);
         percent = Write(34, Labels.White);
         percent.AlignmentType = AlignmentType.Right;
         percent.FontType = FontType.TrumpGothic;
-        finished = Write(13, RaidColours.Gold);
+        finished = Write(13, CardColours.Gold);
         for (var i = 0; i < RaidCards.MostCounts; i++)
         {
             bars.Add(new SideBar(this));
@@ -100,12 +117,13 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
 
         for (var i = 0; i < RaidCards.MostTiers; i++)
         {
-            tiers.Add(Write(12, RaidColours.Soft));
+            tiers.Add(Write(12, CardColours.Soft));
         }
 
         for (var i = 0; i < RaidCards.MostTiers * RaidCards.MostFloors; i++) // all from the start (R-594)
         {
-            var tile = new RaidTileNode { Open = floor => Open(floor.Tier), IsVisible = false };
+            var index = i;
+            var tile = new PictureTileNode { Open = () => Open(shown?.Tiles[index].Tier ?? 0), IsVisible = false };
             tile.AttachNode(this);
             tiles.Add(tile);
         }
@@ -200,7 +218,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? 34u : 20u;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? RaidColours.Gold : Labels.White;
+        title.TextColor = itemData.Done ? CardColours.Gold : Labels.White;
         var culture = CultureInfo.CurrentCulture;
         subtitle.String = string.Join("  ·  ", new[]
         {
@@ -210,7 +228,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         }.Where(t => !string.IsNullOrEmpty(t)));
         var versions = itemData.Tiles.SelectMany(t => t.Versions).ToList();
         percent.String = itemData.Known ? $"{(versions.Count(v => v.Done) * 100 / versions.Count).ToString(culture)} %" : string.Empty;
-        percent.TextColor = versions.TrueForAll(v => v.Done) ? RaidColours.Gold : RaidColours.Accent(itemData.Series);
+        percent.TextColor = versions.TrueForAll(v => v.Done) ? CardColours.Gold : RaidLooks.Accent(itemData.Series);
         finished.String = itemData.Done ? L.T(Text.SideDone) : string.Empty;
         for (var i = 0; i < bars.Count; i++)
         {
@@ -222,7 +240,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
             tiles[i].IsVisible = i < itemData.Tiles.Count;
             if (i < itemData.Tiles.Count)
             {
-                tiles[i].Show(itemData.Series, itemData.Tiles[i]);
+                tiles[i].Show(RaidLooks.Tile(itemData.Series, itemData.Tiles[i]));
             }
         }
 
@@ -290,7 +308,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
     private void Move()
     {
         const float Emblem = 40f;
-        back.Paint(shown?.Done == true ? RaidColours.Gold : RaidColours.Accent(shown?.Series), entered, lit);
+        back.Paint(shown?.Done == true ? CardColours.Gold : RaidLooks.Accent(shown?.Series), entered, lit);
         var x = Pad - ((1f - entered) * Slide);
         CardBackdrop.Place(emblem, x, 10f, Emblem, Emblem);
         CardBackdrop.Place(title, x + Emblem + 10f, 6f, TextWidth - Emblem - 10f - PercentWidth, 34f);
@@ -308,129 +326,5 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         {
             part.Alpha = entered;
         }
-    }
-}
-
-/// <summary>The picture of a floor, dark while it is locked, with a mark for each of its versions.</summary>
-internal sealed class RaidTileNode : ResNode
-{
-    private const float Edge = 1f;
-    private const float NameHeight = 16f;
-    private const float Named = 44f; // from this height the name is written on it
-    private const float Mark = 8f;
-    private const float Locked = 0.28f;
-    private const float Open0 = 0.82f;
-
-    private readonly ColorImageNode border = new();
-    private readonly ColorImageNode back = new() { DisplayedColor = new Vector4(0.03f, 0.03f, 0.05f, 1f) };
-    private readonly IconImageNode image = new() { FitTexture = true, ShowClickableCursor = true };
-    private readonly ColorImageNode shade = new() { DisplayedColor = new Vector4(0f, 0f, 0f, 0.62f) };
-    private readonly TextNode name = new()
-    {
-        FontSize = 12,
-        AlignmentType = AlignmentType.Center,
-        TextFlags = TextFlags.Ellipsis | TextFlags.Edge,
-        TextOutlineColor = new Vector4(0f, 0f, 0f, 1f),
-    };
-
-    private readonly (ColorImageNode Around, ColorImageNode Inside)[] marks = [(new(), new()), (new(), new())];
-    private RaidTile? floor;
-    private float lit;
-
-    public RaidTileNode()
-    {
-        foreach (var node in (NodeBase[])[border, back, image, shade, name, .. marks.SelectMany(m => (NodeBase[])[m.Around, m.Inside])])
-        {
-            node.AttachNode(this);
-        }
-
-        image.AddEvent(AtkEventType.MouseClick, () =>
-        {
-            if (floor is { Masked: false } known)
-            {
-                Open?.Invoke(known);
-            }
-        });
-        image.AddEvent(AtkEventType.MouseOver, () => Under = true);
-        image.AddEvent(AtkEventType.MouseOut, () => Under = false);
-    }
-
-    public Action<RaidTile>? Open { get; init; }
-
-    public uint Image => floor?.Image ?? 0;
-
-    /// <summary>The mouse is on it.</summary>
-    public bool Under { get; private set; }
-
-    public void Leave() => Under = false;
-
-    public void Show(RaidSeries series, RaidTile tile)
-    {
-        floor = tile;
-        image.IsVisible = tile.Image != 0;
-        if (tile.Image != 0)
-        {
-            image.IconId = tile.Image;
-        }
-
-        name.String = tile.Name;
-        name.TextColor = tile.Locked ? Labels.Grey : Labels.White;
-        image.TextTooltip = tile.Masked ? string.Empty : string.Join("\n",
-        [
-            Names.Capitalize(tile.Versions[0].Duty.Name) ?? tile.Name,
-            .. tile.Versions.Where(v => !v.Masked && RaidColours.State(v) is not null).Select(v => series.Alliance ? RaidColours.State(v)! : $"{RaidColours.Mode(series, v.Duty)} : {RaidColours.State(v)}"),
-        ]);
-        for (var i = 0; i < marks.Length; i++)
-        {
-            var version = i < tile.Versions.Count && tile.Versions.Count > 1 ? tile.Versions[i] : null; // the border is enough for one
-            marks[i].Around.IsVisible = marks[i].Inside.IsVisible = version is not null;
-            marks[i].Around.DisplayedColor = new Vector4(0f, 0f, 0f, 0.9f);
-            marks[i].Inside.DisplayedColor = RaidColours.Of(version?.State?.Status);
-        }
-
-        Arrange();
-        Colour();
-    }
-
-    public void Tick(float seconds, float speed)
-    {
-        var before = lit;
-        lit = SideContents.Ease(lit, Under ? 1f : 0f, seconds, speed);
-        if (lit != before)
-        {
-            Colour();
-        }
-    }
-
-    protected override void OnSizeChanged()
-    {
-        base.OnSizeChanged();
-        Arrange();
-    }
-
-    private void Arrange()
-    {
-        border.Size = Size;
-        var (width, height) = (Width - (2f * Edge), Height - (2f * Edge));
-        CardBackdrop.Place(back, Edge, Edge, width, height);
-        CardBackdrop.Place(image, Edge, Edge, width, height);
-        var named = Height >= Named || floor?.Masked == true;
-        shade.IsVisible = name.IsVisible = named;
-        CardBackdrop.Place(shade, Edge, Height - Edge - NameHeight, width, NameHeight);
-        CardBackdrop.Place(name, Edge + 3f, Height - Edge - NameHeight, width - 6f, NameHeight);
-        for (var i = 0; i < marks.Length; i++)
-        {
-            var x = Width - 4f - ((marks.Length - i) * (Mark + 2f));
-            CardBackdrop.Place(marks[i].Around, x - 1f, 3f, Mark + 2f, Mark + 2f);
-            CardBackdrop.Place(marks[i].Inside, x, 4f, Mark, Mark);
-        }
-    }
-
-    private void Colour()
-    {
-        var locked = floor?.Locked == true;
-        var usual = locked ? Locked : Open0;
-        image.Alpha = usual + ((1f - usual) * lit * (locked ? 0.5f : 1f));
-        border.DisplayedColor = Vector4.Lerp(floor?.Done == true ? Labels.Green with { W = 0.75f } : new Vector4(0.45f, 0.45f, 0.50f, 0.8f), Labels.White, lit);
     }
 }

@@ -23,8 +23,6 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     internal const string AdviceId = "Advice"; // F39
     internal const string AdviceSettingsId = "SettingsAdvice"; // R-551: the game cuts window names, so the difference comes first
     private const string SettingsId = "Settings";
-    private const string RaidId = nameof(Core.Collectibles.CollectibleKind.Raid);
-    private const string RaidCardsId = "RaidCards"; // R-1727: not a section, only the other page of one
 
     /// <summary>R-910: the settings window of a section; a digit first, which no section starts with (see above).</summary>
     internal static string SettingsOf(string section, bool tracking) => $"0{section}{(tracking ? string.Empty : "-")}";
@@ -55,8 +53,8 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     private readonly Action closeOptions;
     private readonly Action moved;
     private readonly PreviewLinks preview;
-    private readonly RaidPage raids;
-    private bool listOnce; // R-1726: for a line that no card has
+    private readonly Dictionary<string, CardPage> cards = new(StringComparer.Ordinal); // R-1727, by section
+    private string? listOnce; // R-1726: the section, for a line that no card has
     private Vector2? shownAt;
 
     public CollectionAddon(NativeSources sources, Action<string, Func<SectionOptions>> openOptions, Action closeOptions, PreviewLinks preview, Action moved)
@@ -72,10 +70,15 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         pages[Sections.Outfit] = new OutfitPage(sources, openOptions, preview);
         foreach (var tab in sources.Tabs.Where(t => !Core.Collectibles.SideContents.Replaced(t.Section)))
         {
-            pages[tab.Section] = tab.Kind == Core.Collectibles.CollectibleKind.SideContent ? new SideContentPage(sources, preview) /* F174 */ : new SectionPage(tab, sources, openOptions, preview, Open, tab.Section == RaidId ? () => ShowRaids(false) : null);
+            pages[tab.Section] = tab.Kind == Core.Collectibles.CollectibleKind.SideContent ? new SideContentPage(sources, preview) /* F174 */ : new SectionPage(tab, sources, openOptions, preview, Open, tab.Kind is Core.Collectibles.CollectibleKind.Raid ? () => ShowCards(tab.Section, true) : null);
         }
 
-        pages[RaidCardsId] = raids = new RaidPage(sources, preview, () => ShowRaids(true)); // F182
+        cards[Sections.Of(Core.Collectibles.CollectibleKind.Raid)] = new RaidPage(sources, preview, () => ShowCards(Sections.Of(Core.Collectibles.CollectibleKind.Raid), false)); // F182
+        foreach (var (section, page) in cards)
+        {
+            pages[CardsOf(section)] = page;
+        }
+
 
         pages[SettingsId] = new SettingsPage(sources, StartPageChoices, TabEntries); // R-324, reached from the title bar (R-354)
         nativeSections = [Sections.Outfit, .. sources.Tabs.Select(t => t.Section)];
@@ -244,10 +247,10 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     /// <summary>R-274: a native page, or the ImGui window for outfit sets; unknown ids do nothing.</summary>
     private void Navigate(string? id)
     {
-        listOnce = false;
-        if (id == RaidId)
+        listOnce = null;
+        if (id is not null && cards.TryGetValue(id, out var all))
         {
-            raids.Home(); // R-1724
+            all.Home(); // R-1724
         }
 
         if (id is RecapId or EpicId or MainWindow.WishlistId or AdviceId or SettingsId)
@@ -275,11 +278,11 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             case OutfitPage outfits:
                 outfits.Select(link.SetId, !link.KeepsDetails);
                 break;
-            case SectionPage when link.Section == RaidId && CardsWanted && raids.Reveal(link.Item): // R-1726
-                listOnce = false;
+            case SectionPage when CardsWanted(link.Section) && cards[link.Section].Reveal(link.Item): // R-1726
+                listOnce = null;
                 break;
             case SectionPage section:
-                listOnce = link.Section == RaidId;
+                listOnce = link.Section;
                 section.Open(link);
                 break;
             case SideContentPage: // R-1646: the page of the zone says the rest
@@ -308,21 +311,24 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
     }
 
-    private bool CardsWanted => !sources.Ui.Config.ListTabs.Contains(RaidId);
+    /// <summary>Not a section, only the other page of one.</summary>
+    private static string CardsOf(string section) => $"{section}Cards";
+
+    private bool CardsWanted(string section) => cards.ContainsKey(section) && !sources.Ui.Config.ListTabs.Contains(section);
 
     /// <summary>R-1727: the cards or the list.</summary>
-    private string PageOf(string id) => id == RaidId && CardsWanted && !listOnce ? RaidCardsId : id;
+    private string PageOf(string id) => CardsWanted(id) && listOnce != id ? CardsOf(id) : id;
 
-    private void ShowRaids(bool asList)
+    private void ShowCards(string section, bool on)
     {
-        listOnce = false;
-        if (asList ? sources.Ui.Config.ListTabs.Add(RaidId) : sources.Ui.Config.ListTabs.Remove(RaidId))
+        listOnce = null;
+        if (on ? sources.Ui.Config.ListTabs.Remove(section) : sources.Ui.Config.ListTabs.Add(section))
         {
             sources.Ui.Save();
         }
 
         closeOptions();
-        Show(RaidId);
+        Show(section);
     }
 
     private void Show(string id)
