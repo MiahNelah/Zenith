@@ -3000,3 +3000,13 @@ Demande de l'utilisateur du 2026-12-24 : la mémoire utilisée est trop grande p
 - **R-1490** Un réglage général, désactivé par défaut, active les autres langues : boutons J, E, D et F des fiches et recherche par les noms des autres langues. Sous le réglage, un texte dit ce qu'il apporte et ce qu'il coûte (mémoire, préparation à chaque lancement).
 - **R-1491** Les libellés du plugin sont toujours dans la langue du client. Un texte qui est un libellé du plugin n'est pas remplacé, sauf si l'identifiant de sa ligne dit que c'est un nom du jeu.
 - **R-1492** Désactivé, rien n'est lu ni gardé pour les autres langues et les boutons sont cachés. Le réglage agit aussitôt : l'activer lance la préparation (R-1484), le désactiver rend la fiche à la langue du client, abandonne la lecture en cours et libère ce qui a été lu.
+
+## F160 — Zenith : reprendre les données de Collection Tracker
+
+Demande de l'utilisateur du 2026-12-27 : le plugin s'appelle désormais Zenith. Le nom interne décide de l'emplacement des réglages : ils sont repris sous le nouveau nom.
+
+- **R-1500** Au lancement, si Zenith n'a pas encore de réglages et que ceux de Collection Tracker existent, ils sont copiés sous le nouveau nom avec les fichiers de son dossier (possessions et déblocages de chaque personnage, position des fenêtres). Les anciens fichiers ne sont ni modifiés ni supprimés.
+- **R-1501** Dès que Zenith a ses propres réglages, plus rien n'est repris. Un fichier déjà présent dans le dossier de Zenith n'est jamais remplacé.
+- **R-1502** L'ancien nom n'est remplacé que là où il désigne le plugin : les types enregistrés dans les réglages (`$type`) et les noms des fenêtres. Toute autre valeur est reprise telle quelle, même si elle contient l'ancien nom.
+- **R-1503** Les réglages sont écrits en dernier : une reprise interrompue recommence au lancement suivant. Un fichier illisible est laissé de côté et signalé, sans empêcher la reprise des autres ni le lancement.
+- **I-1500** Reprendre des réglages change seulement les `$type` : mêmes champs, même ordre, mêmes valeurs. Convertir deux fois revient à convertir une fois.
