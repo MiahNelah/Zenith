@@ -160,7 +160,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     /// <summary>R-1622.</summary>
-    public IReadOnlyList<uint> LayersOf(InfoTarget page) => page is { Kind: InfoKind.Sources, Tab: CollectibleKind.PortraitFrame, Id: >= PortraitKits.FirstBackground } ? sheets.LayersOf(sheets.ItemOf(page)) : [];
+    public IReadOnlyList<uint> LayersOf(InfoTarget page) => sheets.LayersOf(page);
 
     /// <summary>R-1435.</summary>
     public uint RollOf(InfoTarget page)
@@ -215,7 +215,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>R-770: the icon and the name at the top of the page.</summary>
     public InfoTitle? Title(InfoTarget target)
     {
-        uint IconOf(CollectibleKind kind) => catalog.Collectibles[kind].FirstOrDefault(c => c.Id == target.Id || c.Variants.Contains(target.Id))?.Icon ?? 0;
+        uint IconOf(CollectibleKind kind) => catalog.Collectibles[kind].FirstOrDefault(c => c.Id == target.Id || c.Variants.Contains(target.Id))?.Icon ?? (kind == CollectibleKind.PortraitFrame ? sheets.PortraitImage(target.Id) : 0);
         var item = target.Kind switch
         {
             InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => 0u,
@@ -743,7 +743,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                 var grows = MiscItems.KindOf(type) == CollectibleKind.Gardening && InfoPages.Useful(UsePage(target.Id)); // R-1291
                 return
                 [
-                    .. InfoPages.Of(target.Kind, type, InfoPages.Useful(SpotsOf(target)), IsHunt(target.Id), coffer, grows, data.GetExcelSheet<Item>().GetRowOrDefault(target.Id)?.EquipSlotCategory.RowId is > 0)
+                    .. InfoPages.Of(target.Kind, type, InfoPages.Useful(SpotsOf(target)), IsHunt(target.Id), coffer, grows, data.GetExcelSheet<Item>().GetRowOrDefault(target.Id)?.EquipSlotCategory.RowId is > 0, sheets.IsPortraitKit(target.Id))
                         .Select(p => Button((int)p, coffer && p == InfoPage.Uses ? L.T(Text.PageContents) : PageLabel(p), InfoPages.Shown(target, p)) with
                         {
                             Searched = p == InfoPage.Rewards || (p == InfoPage.Uses && (coffer || MiscItems.KindOf(type) == CollectibleKind.Currency)), // R-1294

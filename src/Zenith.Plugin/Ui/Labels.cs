@@ -136,6 +136,7 @@ internal static class Labels
         CollectibleKind.Coffer => Text.TabCoffers,
         CollectibleKind.TreasureMap => Text.TabTreasureMaps,
         CollectibleKind.FadedRoll => Text.TabFadedRolls,
+        CollectibleKind.PortraitKit => Text.TabPortraitKits,
         CollectibleKind.Tackle => Text.TabBaits,
         CollectibleKind.Material => Text.TabMaterial,
         CollectibleKind.Consumable => Text.TabConsumable,

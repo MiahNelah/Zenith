@@ -3121,3 +3121,13 @@ Demande de l'utilisateur du 2026-12-27 : ces objets n'étaient pas liés à leur
 - **R-1623** L'onglet « Cadres de portrait » devient « Portraits ». Il gardait les seuls cadres ; il a maintenant aussi les portraits qu'un objet débloque et qui n'ont pas de cadre à eux : 28 ensembles (arrière-plan et décoration, dont ceux des tribus) et un décor de carte de personnage. Les lignes déjà là gardent leur numéro, donc leurs souhaits et leurs réglages. Les arrière-plans « standard » des classes, qu'aucun objet ne donne, n'y sont pas.
 - **R-1624** Un portrait sans cadre est obtenu quand son objet a été utilisé ; le jeu le dit sans ouvrir l'éditeur de portrait.
 - **I-1623** Chaque « Art du portrait » a au moins une ligne dans l'onglet, et deux objets n'ont jamais la même.
+
+## F173 — Tout ce que débloque un « Art du portrait », et son sous-onglet
+
+Demande de l'utilisateur du 2026-12-27 : la fiche ne montrait qu'une chose par objet, alors que 347 objets sur 348 en débloquent plusieurs ; ces objets doivent être rangés sous les portraits.
+
+- **R-1630** La fiche de l'objet liste tout ce qu'il débloque, avec le nom de chaque sorte : cadre, arrière-plan, décoration, puis les éléments de la carte de personnage (fond, décor, bords). Chaque ligne mène à la fiche de l'élément. À partir de 9 lignes, elles défilent. Remplace R-1621.
+- **R-1631** La fiche d'un élément a son image dans ses proportions, sa catégorie et l'objet qui le donne. Un élément qui n'est pas une ligne de l'onglet « Portraits » n'est pas compté : il se débloque avec le reste de l'objet.
+- **R-1632** Les objets « L'Art du portrait » quittent « Autres objets » pour le sous-onglet « Arts du portrait », sous « Portraits ».
+- **R-1633** La fiche de ces objets n'a ni « Recyclage » ni « Éthérolyse » (demande de l'utilisateur).
+- **I-1630** Chaque chose qu'un objet débloque a exactement une ligne sur sa fiche, et deux éléments n'ont jamais la même fiche.

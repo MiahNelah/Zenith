@@ -53,15 +53,27 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
     private BannerCondition? FrameOf(uint frame) => PortraitReader.RowOf(data, frame)?.Condition;
 
     /// <summary>R-1620.</summary>
-    private uint FrameItem(uint frame) => catalog.UnlockItems.GetValueOrDefault((CollectibleKind.PortraitFrame, frame)) is not 0 and var item && Single(item) is not null ? item : 0;
+    private uint FrameItem(uint frame) => catalog.UnlockItems.GetValueOrDefault((CollectibleKind.PortraitFrame, frame)) is not 0 and var item && Single(item) is not null ? item : Givers.Value.GetValueOrDefault(frame);
+
+    /// <summary>R-1631: the item of each part that is no line of the tab.</summary>
+    private Lazy<Dictionary<uint, uint>> Givers => field ??= new(() => portraits.Value.SelectMany(p => p.Select(g => (Part: PortraitKits.LineOf(g), Item: p.Key))).DistinctBy(p => p.Part).ToDictionary(p => p.Part, p => p.Item));
 
     private readonly Lazy<ILookup<uint, PortraitGift>> portraits = new(() => PortraitReader.Read(data));
 
-    /// <summary>R-1621: what a portrait item unlocks, none for another item.</summary>
+    /// <summary>R-1633.</summary>
+    public bool IsPortraitKit(uint item) => data.GetExcelSheet<Item>().GetRowOrDefault(item)?.ItemAction.ValueNullable?.Action.RowId == PortraitKits.Action;
+
+    /// <summary>R-1630: what a portrait item unlocks, none for another item.</summary>
     public IReadOnlyList<QuestInfoRow> PortraitOf(uint item) => PortraitKits.Rows(portraits.Value[item], L.Language);
 
-    /// <summary>R-1622.</summary>
-    public IReadOnlyList<uint> LayersOf(uint item) => PortraitKits.Layers(portraits.Value[item]);
+    /// <summary>R-1622, R-1631: the whole portrait for a line of the tab without frame, the image of the part for the others.</summary>
+    public IReadOnlyList<uint> LayersOf(InfoTarget page)
+        => page is not { Kind: InfoKind.Sources, Tab: CollectibleKind.PortraitFrame, Id: >= PortraitKits.FirstBackground } ? []
+            : Find(page) is not null ? PortraitKits.Layers(portraits.Value[ItemOf(page)])
+            : PortraitImage(page.Id) is not 0 and var image ? [image] : [];
+
+    /// <summary>The image of a part of a portrait, 0 for none.</summary>
+    public uint PortraitImage(uint part) => (uint)Math.Max(0, PortraitReader.RowOf(data, part)?.Image ?? 0);
 
     /// <summary>R-1323: what a portrait frame asks for.</summary>
     private void AddFrame(uint frame, Action<Text, string?, Func<QuestInfoRow, QuestInfoRow>?> add)
@@ -109,7 +121,7 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
     /// <param name="name">As its list writes it, null when it has not the line.</param>
     public IReadOnlyList<QuestInfoRow> Rows(InfoTarget line, string? name)
     {
-        var first = new QuestInfoRow(name ?? Find(line)?.Name ?? string.Empty) { IsHeader = true };
+        var first = new QuestInfoRow(name ?? Find(line)?.Name ?? (line.Tab == CollectibleKind.PortraitFrame ? PortraitReader.RowOf(data, line.Id)?.Name : null) ?? string.Empty) { IsHeader = true };
         return Told(line) is { } told && SheetSources.Worded(told) is { Length: > 0 } text ? [first, new QuestInfoRow(L.T(LabelOf(line.Tab)), text.Trim()) { Wraps = true }] : [first];
     }
 

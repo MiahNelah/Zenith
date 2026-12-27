@@ -14,8 +14,8 @@ internal sealed class PictureNode : ResNode
     /// <summary>R-1359: that of a hairstyle.</summary>
     public static readonly Vector2 SquareSize = new(192f, 192f);
 
-    /// <summary>R-1623: that of an adventurer plate.</summary>
-    private static readonly Vector2 WideSize = new(216f, 123f);
+    /// <summary>R-1631: an image of an adventurer plate, as large as the room of a frame allows.</summary>
+    private static Vector2 Within((float Width, float Height) size) => new Vector2(size.Width, size.Height) * Math.Min(ImageSize.X / size.Width, ImageSize.Y / size.Height);
 
     /// <summary>The size of what is shown, before any scale.</summary>
     public Vector2 Extent { get; private set; } = ImageSize;
@@ -87,7 +87,7 @@ internal sealed class PictureNode : ResNode
             }
         }
 
-        Extent = square ? SquareSize : PortraitKits.IsWide(icon) ? WideSize : ImageSize;
+        Extent = square ? SquareSize : PortraitKits.SizeOf(icon) is { } size ? Within(size) : ImageSize;
         image.IconId = icon;
         image.Position = card is null ? Vector2.Zero : CardOffset;
         image.Size = card is null ? Extent : CardSize * CardScale;

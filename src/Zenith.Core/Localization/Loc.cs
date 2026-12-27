@@ -865,7 +865,13 @@ public enum Text
     StandingCurrency,
     StandingDaily,
     TabInstances,
-    PortraitLabel,
+    TabPortraitKits,
+    PortraitFrame,
+    PortraitBackground,
+    PortraitAccent,
+    PortraitPlate,
+    PortraitPlateDecoration,
+    PortraitPlateHeader,
     RequestCraft,
     RequestPoints,
     JobOfCrystal,
@@ -1725,7 +1731,13 @@ public static class Loc
         [Text.RequestCraft] = ["Crafting", "Fabrication", "Herstellung", "製作"], // R-1582
         [Text.RequestPoints] = ["Satisfaction", "Satisfaction", "Zufriedenheit", "満足度"],
         [Text.JobOfCrystal] = ["Job", "Job", "Job", "ジョブ"], // R-1583
-        [Text.PortraitLabel] = ["Portrait", "Portrait", "Porträt", "ポートレート"], // R-1621
+        [Text.TabPortraitKits] = ["Framer's Kits", "Arts du portrait", "Portraitmaterial", "ポートレート教材"], // R-1632
+        [Text.PortraitFrame] = ["Frame", "Cadre", "Rahmen", "飾り枠"], // R-1630
+        [Text.PortraitBackground] = ["Background", "Arrière-plan", "Hintergrund", "背景"],
+        [Text.PortraitAccent] = ["Accent", "Décoration", "Verzierung", "装飾"],
+        [Text.PortraitPlate] = ["Plate: base", "Carte : fond", "Karte: Basis", "プレート：下地"],
+        [Text.PortraitPlateDecoration] = ["Plate: decor", "Carte : décor", "Karte: Dekor", "プレート：装飾"],
+        [Text.PortraitPlateHeader] = ["Plate: borders", "Carte : bords", "Karte: Ränder", "プレート：上下"],
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166
         [Text.JobTank] = ["Tank", "Tank", "Verteidiger", "タンク"],

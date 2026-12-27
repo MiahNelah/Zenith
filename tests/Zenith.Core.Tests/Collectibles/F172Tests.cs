@@ -60,8 +60,8 @@ public sealed class F172Tests
     {
         PortraitGift[] yokHuy = [new(PortraitPart.Plate, 140, "Quêtes"), new(PortraitPart.Accent, 293, "Quêtes"), new(PortraitPart.Background, 338, "Quêtes")];
         Assert.Equal([100338u], PortraitKits.Lines(yokHuy));
-        var row = Assert.Single(PortraitKits.Rows(yokHuy, Language.French));
-        Assert.Equal(("Portrait", "Quêtes", new InfoTarget(InfoKind.Sources, 100338, CollectibleKind.PortraitFrame)), (row.Label, row.Value, row.Inside));
+        var row = PortraitKits.Rows(yokHuy, Language.French)[0];
+        Assert.Equal(("Arrière-plan", "Quêtes", new InfoTarget(InfoKind.Sources, 100338, CollectibleKind.PortraitFrame)), (row.Label, row.Value, row.Inside));
         Assert.Equal([300097u], PortraitKits.Lines([new(PortraitPart.Plate, 97, "Tarufacture")]));
         Assert.Empty(PortraitKits.Rows([], Language.French)); // another item
     }

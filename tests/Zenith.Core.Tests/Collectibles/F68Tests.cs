@@ -25,7 +25,7 @@ public sealed class F68Tests
     [Trait("Spec", "R-721")]
     public void They_have_no_state()
     {
-        Assert.Equal(20, MiscItems.Kinds.Count);
+        Assert.Equal(21, MiscItems.Kinds.Count);
         Assert.All(MiscItems.Kinds, k => Assert.False(Fates.HasState(k)));
         Assert.False(Fates.HasState(CollectibleKind.Fate));
         Assert.True(Fates.HasState(CollectibleKind.Craft));

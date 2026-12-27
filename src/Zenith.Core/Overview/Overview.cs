@@ -37,6 +37,7 @@ public static class Sections
         nameof(CollectibleKind.FadedRoll), // R-1221
         nameof(CollectibleKind.TripleTriadCard),
         nameof(CollectibleKind.PortraitFrame),
+        nameof(CollectibleKind.PortraitKit), // R-1632
         nameof(CollectibleKind.Fish),
         nameof(CollectibleKind.Tackle), // R-1221
         nameof(CollectibleKind.Vista),
