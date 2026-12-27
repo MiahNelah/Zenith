@@ -10,6 +10,9 @@ public sealed record StandingRank(int Rank, string? Name, int Required)
     public IReadOnlyList<(uint Item, int Count, bool Quality)> Rewards { get; init; } = [];
 }
 
+/// <summary>R-1552. <see cref="Rank"/>: the one it asks for.</summary>
+public sealed record StandingQuest(NpcQuest Quest, int Rank, bool Daily);
+
 /// <summary>R-1540: someone, or a people, whose esteem is earned. <see cref="Index"/>: its place in what the game knows of the character.</summary>
 public sealed record StandingRow(uint Id, string? Name, uint Icon, int Index, IReadOnlyList<StandingRank> Ranks)
 {
@@ -28,6 +31,12 @@ public sealed record StandingRow(uint Id, string? Name, uint Icon, int Index, IR
     /// <summary>ENpcResident row, 0 for none.</summary>
     public uint Npc { get; init; }
 
+    /// <summary>R-1551.</summary>
+    public (uint Item, string Name, uint Icon)? Currency { get; init; }
+
+    /// <summary>R-1552.</summary>
+    public IReadOnlyList<StandingQuest> Quests { get; init; } = [];
+
     /// <summary>The deliveries of a week, 0 for none.</summary>
     public int Weekly { get; init; }
 
@@ -39,14 +48,17 @@ public sealed record Standing(int Rank, int Points, int Used = 0);
 
 public sealed record StandingCatalog(IReadOnlyList<RawCollectible> Rows, SourceMetadata Sources, IReadOnlyDictionary<uint, string> Patches, IReadOnlyList<Facet> Facets, IReadOnlyDictionary<uint, StandingRow> Details);
 
-/// <summary>Spec F164: ranks earned from someone.</summary>
+/// <summary>Specs F164, F165: ranks earned from someone.</summary>
 public static class Standings
 {
+    /// <summary>R-1552: the page of the quests.</summary>
+    public const int QuestPage = 1;
+
     /// <summary>What separates the rank from the points in the note of a line.</summary>
     public const string Joint = " · ";
 
     /// <summary>R-1541: locked, in progress, then at the last rank.</summary>
-    public static bool IsRanked(CollectibleKind kind) => kind is CollectibleKind.Delivery;
+    public static bool IsRanked(CollectibleKind kind) => kind is CollectibleKind.Delivery or CollectibleKind.Tribe;
 
     public static StandingCatalog Build(IEnumerable<StandingRow> rows)
     {
@@ -128,6 +140,11 @@ public static class Standings
             lines.Add(new QuestInfoRow(T(Text.AreaUnlock), quest.Name) { Quest = quest.Id, Icon = quest.Icon, State = questState(quest.Id) });
         }
 
+        if (row.Currency is { Item: not 0 } currency)
+        {
+            lines.Add(new QuestInfoRow(T(Text.StandingCurrency), currency.Name) { Icon = currency.Icon, ItemId = currency.Item, Inside = new InfoTarget(InfoKind.Item, currency.Item) }); // R-1551
+        }
+
         if (row.Place is { Zone: { Length: > 0 } zone })
         {
             lines.Add(new QuestInfoRow(T(Text.InfoPlace), zone) { Place = row.Place });
@@ -149,7 +166,7 @@ public static class Standings
             .. row.Ranks.Where(r => r.Rank > 0).OrderBy(r => r.Rank).Select(r =>
             {
                 var before = row.Ranks.FirstOrDefault(b => b.Rank == r.Rank - 1);
-                var name = string.IsNullOrWhiteSpace(r.Name) ? $"{r.Rank}" : $"{r.Rank} - {r.Name.Trim()}";
+                var name = NameOf(row, r.Rank);
                 var needs = before is not { Required: > 0 } ? string.Empty
                     : next is { } now && rank == before.Rank ? $"{QuestInfo.Number(now.Points, language)} / {QuestInfo.Number(now.Required, language)}" : QuestInfo.Number(before.Required, language);
                 IReadOnlyList<PriceTag> gifts = [.. (before?.Rewards ?? []).Where(g => g.Item != 0 && g.Count > 0).Select(g => (Gift: g, Known: item(g.Item))).Where(g => g.Known is not null)
@@ -163,6 +180,29 @@ public static class Standings
             (Loc.Get(language, Text.TabNpcs), row.Npc == 0 ? [] : [new QuestInfoRow(string.Empty, row.Name!.Trim()) { Inside = new InfoTarget(InfoKind.Merchant, row.Npc) }]),
         ]);
     }
+
+    /// <summary>R-1552: those of the story, then the daily ones.</summary>
+    public static IReadOnlyList<QuestInfoRow> Quests(StandingRow row, Func<uint, QuestState?> questState, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        ArgumentNullException.ThrowIfNull(questState);
+        IReadOnlyList<QuestInfoRow> Part(Text title, bool daily)
+        {
+            var quests = row.Quests.Where(q => q.Daily == daily).DistinctBy(q => q.Quest.Id).OrderBy(q => q.Rank).ToList(); // stable
+            return quests.Count == 0 ? [] : InfoTable.Section(
+                Loc.Get(language, title),
+                [new(Text.OriginQuest, 0f, true), new(Text.VoyageRank, 0.7f)],
+                [.. quests.Select(q => (new QuestInfoRow(string.Empty, q.Quest.Name) { Quest = q.Quest.Id, Icon = q.Quest.Icon, State = questState(q.Quest.Id) },
+                    (IReadOnlyList<InfoCell>)[new InfoCell(q.Quest.Name, q.Quest.Icon), new InfoCell(NameOf(row, q.Rank))]))],
+                language);
+        }
+
+        return [new QuestInfoRow(row.Name?.Trim() ?? string.Empty) { IsHeader = true }, .. Part(Text.TabQuests, false), .. Part(Text.StandingDaily, true)];
+    }
+
+    /// <summary>"2 - Recognized", empty before the first one.</summary>
+    private static string NameOf(StandingRow row, int rank)
+        => rank <= 0 ? string.Empty : row.Ranks.FirstOrDefault(r => r.Rank == rank)?.Name?.Trim() is { Length: > 0 } name ? $"{rank} - {name}" : $"{rank}";
 
     public static IReadOnlyList<QuestInfoRow> Spots(StandingRow row, Language language)
     {

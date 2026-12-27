@@ -160,6 +160,27 @@ internal static unsafe class GameStateReader
         return read;
     }
 
+    /// <summary>R-1553: the allied societies, by their place in the sheet from 0; null while the player state is not loaded.</summary>
+    public static Dictionary<int, Standing>? ReadTribes()
+    {
+        const int RankBits = 0x7F; // the last bit is a mark of the game
+        var state = PlayerState.Instance();
+        var manager = QuestManager.Instance();
+        if (state == null || !state->IsLoaded || manager == null)
+        {
+            return null;
+        }
+
+        var tribes = manager->BeastReputation;
+        var read = new Dictionary<int, Standing>();
+        for (var at = 0; at < tribes.Length; at++)
+        {
+            read[at] = new Standing(tribes[at].Rank & RankBits, tribes[at].Value);
+        }
+
+        return read;
+    }
+
     /// <summary>R-651: the recipes made at least once among <paramref name="recipes"/>; null while the player state is not loaded.</summary>
     public static HashSet<uint>? ReadCompletedRecipes(IReadOnlyCollection<uint> recipes)
     {

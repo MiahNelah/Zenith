@@ -18,7 +18,7 @@ internal sealed class NameReader(Func<Language, IDataManager> sheets, Language c
     [
         "ClassJob", "ClassJobCategory", "ItemUICategory", "JournalGenre", "JournalCategory", "JournalSection", "Race", "Tribe", "GrandCompany", "McGuffinUIData", "MonsterNote", "SubmarineExploration", "SubmarineMap",
         "AirshipExplorationPoint", "TripleTriadRule", "AchievementCategory", "AchievementKind", "LeveAssignmentType", "SpecialShop", "GilShop", "InclusionShop", "InclusionShopCategory",
-        "CollectablesShop", "ContentType", "DynamicEvent", "WKSMissionUnit", "BeastTribe", "EventItem", "Glasses",
+        "CollectablesShop", "ContentType", "DynamicEvent", "WKSMissionUnit", "BeastTribe", "BeastReputationRank", "EventItem", "Glasses",
     ];
 
     /// <summary>The sheets whose first text is the name of the line; the others are never shown as names.</summary>

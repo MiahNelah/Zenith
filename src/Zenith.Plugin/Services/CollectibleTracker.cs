@@ -418,7 +418,8 @@ internal sealed class CollectibleTracker : IDisposable
         var states = new Dictionary<CollectibleKind, (IReadOnlySet<uint>, IReadOnlySet<uint>)>();
         foreach (var (kind, tab) in catalog.Standings)
         {
-            if ((kind == CollectibleKind.Delivery ? GameStateReader.ReadDeliveries() : null) is not { } now || !Standings.IsRead(now))
+            var read = kind switch { CollectibleKind.Delivery => GameStateReader.ReadDeliveries(), CollectibleKind.Tribe => GameStateReader.ReadTribes(), _ => null };
+            if (read is not { } now || !Standings.IsRead(now))
             {
                 continue;
             }

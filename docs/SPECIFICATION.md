@@ -3047,3 +3047,12 @@ Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre les PNJ d
 - **R-1544** Un rang impossible (négatif) ne dit rien ; un rang au-delà du dernier vaut le dernier ; les points restent entre 0 et ce qui est demandé.
 - **R-1545** La lecture passe par `GameStateReader` : `SatisfactionSupplyManager` (instance, points, rangs, livraisons), lecture seule, ajoutée à la liste permise pour cette demande. Une lecture où tout vaut zéro est ignorée : le jeu n'a rien chargé, ou il n'y a rien à dire.
 - **I-1540** Une ligne est au plus dans un état, et « Au maximum » n'a jamais de rang suivant.
+
+## F165 — Tribus
+
+Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre les tribus alliées, avec leur icône et l'avancement de la réputation. Même fonctionnement que F164 (R-1540 à R-1544).
+
+- **R-1550** Onglet « Tribus », suivi : une ligne par tribu de `BeastTribe`, avec son emblème, par extension puis dans l'ordre du jeu. Le dernier rang est celui de la feuille : 4 pour les premières, 7 pour les Ixali, 8 pour les autres. Une tribu dont le jeu donne un rang plus haut que le dernier est « Au maximum ».
+- **R-1551** La fiche ajoute à celle de F164 le nom du rang (« Reconnu (2 / 8) ») et la devise de la tribu, cliquable.
+- **R-1552** Une page « Quêtes » liste les quêtes de la tribu, chacune avec le rang qu'elle demande : d'abord celles de son histoire, puis les quêtes quotidiennes ; dans chaque partie, par rang puis dans l'ordre du jeu. Aucun texte de journal.
+- **R-1553** La lecture passe par `GameStateReader` : `QuestManager` (instance, réputations : rang et points), lecture seule, ajoutée à la liste permise pour cette demande. Seuls les sept premiers bits du rang comptent, le dernier est un marqueur du jeu.

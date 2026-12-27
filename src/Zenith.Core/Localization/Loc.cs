@@ -860,6 +860,9 @@ public enum Text
     StatusMax,
     StandingNeeds,
     StandingWeekly,
+    TabTribes,
+    StandingCurrency,
+    StandingDaily,
     TabMementos,
     TabCurrents,
     CurrentsField,
@@ -1694,6 +1697,9 @@ public static class Loc
         [Text.StatusMax] = ["Maxed", "Au maximum", "Maximum", "最大"], // R-1541
         [Text.StandingNeeds] = ["To reach it", "Pour l'atteindre", "Zum Erreichen", "到達条件"], // R-1543
         [Text.StandingWeekly] = ["Deliveries this week", "Livraisons de la semaine", "Lieferungen diese Woche", "今週の取引回数"],
+        [Text.TabTribes] = ["Allied societies", "Tribus", "Freundesvölker", "友好部族"], // F165
+        [Text.StandingCurrency] = ["Currency", "Devise", "Währung", "通貨"],
+        [Text.StandingDaily] = ["Daily quests", "Quêtes quotidiennes", "Tägliche Aufträge", "デイリークエスト"], // R-1552
         [Text.TabMementos] = ["Collection", "Objets précieux", "Kuriositäten", "コレクション"], // F148
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gebiet", "フィールド"],

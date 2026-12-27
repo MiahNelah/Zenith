@@ -4,7 +4,7 @@ using Lumina.Excel.Sheets;
 
 namespace Zenith.Game;
 
-/// <summary>Spec F164: those whose esteem is earned, from the game's sheets.</summary>
+/// <summary>Specs F164, F165: those whose esteem is earned, from the game's sheets.</summary>
 internal static class StandingReader
 {
     /// <summary>R-1540: the custom deliveries. A line has the number of its person.</summary>
@@ -32,6 +32,36 @@ internal static class StandingReader
         }
 
         return Standings.Build(data.GetExcelSheet<SatisfactionNpc>().Where(c => c.Npc.RowId != 0).Select(Row));
+    }
+
+    /// <summary>R-1550.</summary>
+    public static StandingCatalog Tribes(IDataManager data)
+    {
+        var expansions = data.GetExcelSheet<ExVersion>();
+        var ranks = data.GetExcelSheet<BeastReputationRank>();
+        var quests = data.GetExcelSheet<Quest>().Where(q => q.BeastTribe.RowId != 0 && q.JournalGenre.RowId != 0 && !q.Name.IsEmpty).ToLookup(q => q.BeastTribe.RowId); // not the former versions, out of the journal
+        StandingRow Row(BeastTribe tribe)
+        {
+            var own = quests[tribe.RowId].OrderBy(q => q.SortKey).Select(q => new StandingQuest(NpcReader.QuestOf(q), (int)q.BeastReputationRank.RowId, q.IsRepeatable)).ToList();
+            var first = own.FirstOrDefault(q => q is { Rank: 0, Daily: false })?.Quest;
+            var level = tribe.Level.ValueNullable;
+            Item? currency = tribe.CurrencyItem.RowId == 0 ? null : tribe.CurrencyItem.ValueNullable;
+            return new StandingRow(
+                tribe.RowId, Names.Capitalize(Plain(tribe.Name.ExtractText())), tribe.IconReputation, (int)tribe.RowId - 1,
+                [.. ranks.Where(r => r.RowId >= 1 && r.RowId <= tribe.MaxRank).Select(r => new StandingRank((int)r.RowId, r.Name.ExtractText(), r.RequiredReputation))])
+            {
+                Level = Math.Max(tribe.MinLevel, first?.Level ?? 0),
+                Expansion = (int)tribe.Expansion.RowId,
+                ExpansionName = expansions.GetRowOrDefault(tribe.Expansion.RowId)?.Name.ExtractText(),
+                Region = RegionOf(level),
+                Place = MapPlaces.AtLevel(level),
+                Unlock = first,
+                Currency = currency is { } known ? (known.RowId, Names.Capitalize(known.Name.ExtractText()) ?? string.Empty, known.Icon) : null,
+                Quests = own,
+            };
+        }
+
+        return Standings.Build(data.GetExcelSheet<BeastTribe>().Where(t => t.RowId != 0 && t.MaxRank > 0).OrderBy(t => t.Expansion.RowId).ThenBy(t => t.DisplayOrder).Select(Row));
     }
 
     private static string? RegionOf(Level? level) => level?.Territory.ValueNullable?.PlaceNameRegion.ValueNullable?.Name.ExtractText();

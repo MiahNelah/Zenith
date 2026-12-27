@@ -42,6 +42,7 @@ public static class Sections
         nameof(CollectibleKind.AetherCurrent), // F147
         nameof(CollectibleKind.HuntingLog), // F149
         nameof(CollectibleKind.Delivery), // F164
+        nameof(CollectibleKind.Tribe), // F165
         nameof(CollectibleKind.BlueMagic),
         nameof(CollectibleKind.Beast),
         nameof(CollectibleKind.Memento), // F148

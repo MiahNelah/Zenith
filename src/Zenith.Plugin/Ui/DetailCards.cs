@@ -50,6 +50,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Rows(shown.Line, shown.Run, catalog.Events, Given(shown.Run), QuestStateOf, L.Language) : [], // R-1370
         InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Rows(zone, OwnedCurrents(), QuestStateOf, L.Language) : [], // R-1406
         InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Rows(log, LogOf(log), LogDone(log), L.Language) : [], // R-1417
+        InfoKind.Standing when target.Part == Standings.QuestPage => RankedOf(target) is { } ranked ? Standings.Quests(ranked, QuestStateOf, L.Language) : [], // R-1552
         InfoKind.Standing => RankedOf(target) is { } ranked ? Standings.Rows(ranked, StandingOf(target.Tab, ranked), i => Single(i) is { } gift ? (gift.Name, gift.Icon) : null, L.Language) : [], // R-1543
         InfoKind.Container => ItemOf(target.Id) is { } coffer ? Loot.Contents(coffer, L.Language) : [],
         InfoKind.Item when ProjectOf(target.Id) is { } project => WorkshopOf(project), // R-1295
@@ -699,8 +700,10 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
                 return [.. Enum.GetValues<LevePage>().Select(p => Button((int)p, L.T(p == LevePage.Delivery ? Text.LeveDelivery : Text.InfoRewards), target with { Part = (int)p }))]; // R-790
             case InfoKind.Area:
                 return [.. (AreaOf(target) is { } place ? areas.PagesOf(place) : []).Select(p => Button((int)p, L.T(Areas.LabelOf(p, AreaOf(target)?.Group)), p == AreaPage.Spots ? SpotsFrom(target) : target with { Part = (int)p }, p == AreaPage.Goods && AreaOf(target) is { } area ? areas.Sells(area) : null))]; // R-1183, R-1200
-            case InfoKind.Monster or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing:
+            case InfoKind.Monster or InfoKind.AetherCurrent or InfoKind.HuntingLog:
                 return InfoPages.Useful(For(SpotsFrom(target))) ? [Button(0, L.T(Text.PageDetails), target), Button(1, L.T(Text.PageSpots), SpotsFrom(target))] : []; // R-1230
+            case InfoKind.Standing:
+                return [Button(0, L.T(Text.PageDetails), target with { Part = 0 }), .. RankedOf(target) is { Quests.Count: > 0 } ? [Button(Standings.QuestPage, L.T(Text.TabQuests), target with { Part = Standings.QuestPage })] : Array.Empty<InfoButton>(), Button(2, L.T(Text.PageSpots), SpotsFrom(target))]; // R-1543, R-1552
             case InfoKind.Merchant:
                 return [.. Enum.GetValues<MerchantPage>().Select(p => Button((int)p, L.T(p switch { MerchantPage.Goods => Text.PageGoods, MerchantPage.Quests => Text.TabQuests, MerchantPage.Prizes => Text.PagePrizes, MerchantPage.Spots => Text.PageSpots, _ => Text.TabCards }), p == MerchantPage.Spots ? SpotsFrom(target) : target with { Part = (int)p }))]; // R-1030
             case InfoKind.Item or InfoKind.Fish:

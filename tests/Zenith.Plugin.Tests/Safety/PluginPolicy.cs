@@ -63,6 +63,12 @@ public static class PluginPolicy
         new($"{Game}.SatisfactionSupplyManager", "get_Satisfaction", "System.Span`1<uint16>()"),
         new($"{Game}.SatisfactionSupplyManager", "get_UsedAllowances", "System.Span`1<byte>()"),
 
+        // R-1553: the reputation with each allied society (pure reads, for the user's request to follow them, 2026-12-24).
+        new($"{Game}.QuestManager", "Instance", $"{Game}.QuestManager*()"),
+        new($"{Game}.QuestManager", "get_BeastReputation", $"System.Span`1<{Reputation}>()"),
+        new(Reputation, "Rank", "byte"),
+        new(Reputation, "Value", "uint16"),
+
         // R-408: the items of the saved gearsets (read only, to leave them out of the recommendations).
         new(Gearsets, "Instance", $"{Gearsets}*()"),
         new(Gearsets, "IsValidGearset", "boolean(int32)"),
@@ -78,6 +84,8 @@ public static class PluginPolicy
         new($"{Game}.UI.PlayerState", "IsFishCaught", "boolean(uint32)"),
         new($"{Game}.UI.PlayerState", "IsSpearfishCaught", "boolean(uint32)"),
     ]);
+
+    private const string Reputation = "FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions.BeastReputationWork";
 
     private const string Gearsets = "FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule";
 

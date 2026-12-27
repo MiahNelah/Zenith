@@ -82,6 +82,7 @@ public static class RowCells
             Fact(Localization.Text.InfoLevel, 84f, 0f, LevelAndStars) with { Order = Lowest(f => f.Level <= 0 ? null : f.Level + (Math.Min(f.Stars, 9) / 10d)) }),
         [CollectibleKind.HuntingLog] = Numbered(Text(Localization.Text.ColumnClass, 130f, 1f, Categories, FacetBuilder.JobFacet), Text(Localization.Text.InfoPlace, 170f, 3f, Labels)), // R-1415
         [CollectibleKind.Delivery] = Ranks,
+        [CollectibleKind.Tribe] = Ranks,
         [CollectibleKind.AetherCurrent] = Numbered(Text(Localization.Text.ColumnRegion, 130f, 2f, Categories, FacetBuilder.RegionFacet), Fact(Localization.Text.NativeExpansion, 120f, 1f, f => f.Expansion, Groupings.Expansion),
             Text(Localization.Text.CurrentsUnlocked, 90f, 0f, f => f.Extra ?? string.Empty) with { Order = f => Share(f.Extra) }), // R-1405
         [CollectibleKind.Voyage] = Numbered(Text(Localization.Text.FacetType, 100f, 1f, Categories, FacetBuilder.TypeFacet), Fact(Localization.Text.VoyageSea, 150f, 2f, f => f.Place, Voyages.SeaFacet), Number(Localization.Text.VoyageRank, 50f, f => f.Level)), // R-1330

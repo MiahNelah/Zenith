@@ -19,6 +19,7 @@ public static class NameKeys
     public const string Memento = "McGuffin";
     public const string Spell = "AozAction";
     public const string Hairstyle = "CharaMakeCustomize";
+    public const string Tribe = "BeastTribe";
 
     /// <summary>The recipes and the fish have the names of their items.</summary>
     public const string Recipe = "Recipe";
@@ -53,6 +54,7 @@ public static class NameKeys
         CollectibleKind.Monster => Monster,
         CollectibleKind.Npc or CollectibleKind.Delivery => Person,
         CollectibleKind.Memento => Memento,
+        CollectibleKind.Tribe => Tribe,
         CollectibleKind.Craft => Recipe,
         CollectibleKind.Fish => Fish,
         CollectibleKind.Event => Event,
