@@ -66,9 +66,9 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         pages[MainWindow.WishlistId] = new WishlistPage(sources, openOptions, Open, preview); // F107
         pages[AdviceId] = new AdvicePage(sources, openOptions, Open); // F39, R-442
         pages[Sections.Outfit] = new OutfitPage(sources, openOptions, preview);
-        foreach (var tab in sources.Tabs)
+        foreach (var tab in sources.Tabs.Where(t => !Core.Collectibles.SideContents.Replaced(t.Section)))
         {
-            pages[tab.Section] = new SectionPage(tab, sources, openOptions, preview, Open);
+            pages[tab.Section] = tab.Kind == Core.Collectibles.CollectibleKind.SideContent ? new SideContentPage(sources, preview) /* F174 */ : new SectionPage(tab, sources, openOptions, preview, Open);
         }
 
         pages[SettingsId] = new SettingsPage(sources, StartPageChoices, TabEntries); // R-324, reached from the title bar (R-354)
@@ -106,7 +106,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
-        current = OpenAt ?? Tracking.StartPage(sources.Ui.Config.StartPage, [.. StartPageChoices().Select(p => p.Id)], UsualPage); // R-420, R-923
+        current = OpenAt ?? Tracking.StartPage(sources.Ui.Config.StartPage is { } chosen ? SubTabs.PageOf(chosen) /* R-1646 */ : null, [.. StartPageChoices().Select(p => p.Id)], UsualPage); // R-420, R-923
         OpenAt = null;
         // R-380: two lists with the game line between them, so that the line is never an entry (never selectable).
         var pinnedHeight = 3 * NavRowNode.ItemHeight;
@@ -259,13 +259,15 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     /// <summary>R-307: a wishlist line opened where it lives.</summary>
     public void Open(WishLink link)
     {
-        switch (pages.GetValueOrDefault(link.Section))
+        switch (pages.GetValueOrDefault(SubTabs.PageOf(link.Section)))
         {
             case OutfitPage outfits:
                 outfits.Select(link.SetId, !link.KeepsDetails);
                 break;
             case SectionPage section:
                 section.Open(link);
+                break;
+            case SideContentPage: // R-1646: the page of the zone says the rest
                 break;
             default:
                 return;
@@ -293,6 +295,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
     private void Show(string id)
     {
+        id = SubTabs.PageOf(id); // R-1646
         if (!pages.TryGetValue(id, out var page))
         {
             return;
@@ -401,7 +404,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             ];
         }
 
-        var tabs = TreeEntries(folded).ToLookup(t => Sections.IsBelow(SubTabs.LeaderOf(t.Id)), t => Entry(t.Id, t.Title) with { Under = t.Under, Finished = finished.Contains(t.Id), Folded = SubTabs.GroupOf(t.Id)?.Leader == t.Id ? folded.Contains(t.Id) : null, Fold = Fold }); // R-520, R-724
+        var tabs = TreeEntries(folded).ToLookup(t => Sections.IsBelow(SubTabs.LeaderOf(t.Id)), t => Entry(t.Id, t.Title) with { Under = t.Under, Finished = finished.Contains(t.Id), Folded = SubTabs.Folds(t.Id) ? folded.Contains(t.Id) : null, Fold = Fold }); // R-520, R-724
         sidebar.Options = [.. tabs[false], new NavEntry(string.Empty, string.Empty, false) { IsSeparator = true }, .. tabs[true]];
         shownOrder = sources.Ui.TabOrderVersion;
         shownWishes = sources.Ui.WishlistVersion;

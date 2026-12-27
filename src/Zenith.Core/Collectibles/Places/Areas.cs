@@ -29,6 +29,9 @@ public sealed record AreaRow(uint Id, string? Name, string Group)
 {
     public uint Icon { get; init; }
 
+    /// <summary>R-1642: its picture, that of its duty or of the quest that opens it; 0 for none.</summary>
+    public uint Image { get; init; }
+
     public int Level { get; init; }
 
     public int? Expansion { get; init; }

@@ -361,6 +361,10 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     public (int Owned, int Total)? AreaCount(CollectibleKind tab, uint id)
         => Counted((tab, id), () => AreaOf(new InfoTarget(InfoKind.Area, id, tab)) is { } area ? areas.Count(area) : null);
 
+    /// <summary>R-1641: the rewards of a whole content.</summary>
+    public (int Owned, int Total)? SideCount(SideContent content, IReadOnlyList<AreaRow> zones)
+        => Counted((CollectibleKind.SideContent, uint.MaxValue - (uint)content), () => areas.Count(zones)); // no zone has these numbers
+
     private IReadOnlyList<QuestInfoRow> PackOf(uint id)
         => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards()) is { } count
             ? [new QuestInfoRow(L.T(Text.PackCards), $"{count.Owned} / {count.Total}") { Met = count.Owned == count.Total ? true : null }]
