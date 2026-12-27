@@ -117,7 +117,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
         var craftState = new CraftState(player, unlocks); // F67
-        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Core.Localization.Phrases? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
+        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Lazy<Core.Localization.Phrases>? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
         var parts = Parts(data, catalog, metadata);
         var (outfitView, spoilers) = (parts.Outfits, parts.Spoilers);
         notifier.Counts = outfitView.Counts; // R-1121
@@ -168,7 +168,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             return table;
         }
 
-        NativeSources InLanguage(Core.Localization.Language language, Core.Localization.NameTable table, CancellationToken token) // R-1447
+        NativeSources InLanguage(Core.Localization.Language language, Task<Core.Localization.NameTable> names, CancellationToken token) // R-1447
         {
             var since = System.Diagnostics.Stopwatch.StartNew();
             log.Information("Reading the sheets in {Language}.", language);
@@ -176,8 +176,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             {
                 token.ThrowIfCancellationRequested();
                 var sheets = new LanguageData(data, L.Of(language));
-                var told = Parts(sheets, catalog.In(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.SuffixOf(language)), parts, new Core.Localization.Phrases(table, language)); // R-1470, R-1481
+                var told = Parts(sheets, catalog.In(sheets), EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.SuffixOf(language)), parts, new(() => new Core.Localization.Phrases(names.GetAwaiter().GetResult(), language))); // R-1470, R-1481, R-1514
                 told.Prepare(); // R-1472
+                names.WaitAsync(token).GetAwaiter().GetResult(); // the game never waits for them
                 var made = told.Fill(native);
                 log.Information("The sheets are ready in {Language} after {Elapsed} ms.", language, since.ElapsedMilliseconds);
                 return made;

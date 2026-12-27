@@ -5,9 +5,9 @@ namespace Zenith.Services;
 
 /// <summary>Specs F159, F161: the names and the sheets of the other languages, once asked for, while the setting allows them. Used from the game's thread.</summary>
 /// <param name="read">The table of the names in some languages; not on the game's thread.</param>
-/// <param name="tell">The sheets in a language; nor is this.</param>
+/// <param name="tell">The sheets in a language, while its names are read; nor is this.</param>
 internal sealed class OtherLanguages(
-    Func<bool> wanted, SearchNames search, Func<IReadOnlyCollection<Language>, CancellationToken, NameTable> read, Func<Language, NameTable, CancellationToken, NativeSources> tell) : IDisposable
+    Func<bool> wanted, SearchNames search, Func<IReadOnlyCollection<Language>, CancellationToken, NameTable> read, Func<Language, Task<NameTable>, CancellationToken, NativeSources> tell) : IDisposable
 {
     private CancellationTokenSource? session;
     private NamesOnDemand<NameTable>? names;
@@ -24,7 +24,7 @@ internal sealed class OtherLanguages(
     private Task<NativeSources> Load(Language language)
     {
         var (table, token) = (names!.For(client, language), session!.Token);
-        return Task.Run(async () => tell(language, await table.ConfigureAwait(false), token), token);
+        return Task.Run(() => tell(language, table, token), token);
     }
 
     /// <summary>R-1492: follows the setting, also without any window.</summary>

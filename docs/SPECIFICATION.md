@@ -3021,3 +3021,4 @@ Demande de l'utilisateur du 2026-12-27 : un chargement plus rapide et moins de m
 - **R-1512** Les noms des autres langues sont lus pour la recherche à la première recherche non vide, si l'option est active.
 - **R-1513** La table garde chaque texte une seule fois, en UTF-8, et ne le relit qu'à la demande. La recherche se sert de la table : elle ne retient que la place de chaque ligne d'onglet.
 - **I-1510** La table compacte répond toujours comme un dictionnaire ordinaire : par numéro, par texte, par ligne d'onglet, et pour savoir si un texte est déjà traduit.
+- **R-1514** Les fiches d'une langue sont préparées pendant la lecture de ses noms. Elles ne sont montrées qu'une fois les deux prêts : le jeu n'attend jamais.
