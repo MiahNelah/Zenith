@@ -45,7 +45,6 @@ public static class Sections
         nameof(CollectibleKind.Tribe), // F165
         nameof(CollectibleKind.BlueMagic),
         nameof(CollectibleKind.Beast),
-        nameof(CollectibleKind.Memento), // F148
         nameof(CollectibleKind.Achievement),
         nameof(CollectibleKind.Title),
         nameof(CollectibleKind.SideContent), // R-1250
@@ -58,6 +57,7 @@ public static class Sections
         nameof(CollectibleKind.Fate), // R-696, R-724: from here on, information
         nameof(CollectibleKind.Monster), // R-760
         nameof(CollectibleKind.Npc), // R-1100
+        nameof(CollectibleKind.Memento), // R-1410
         nameof(CollectibleKind.Material), // R-720
         nameof(CollectibleKind.Consumable),
         nameof(CollectibleKind.Furnishing),

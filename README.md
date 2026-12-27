@@ -235,7 +235,7 @@ Ensembles de tenues :
 - **Quêtes qui donnent des tenues (F145)** : filtre, regroupement et colonne « Récompenses » des quêtes.
 - **Renforts et salle des novices (F146)** : filtre et colonne « Renforts » des donjons et défis ; les exercices de la salle des novices.
 - **Vents éthérés (F147)** : une ligne par zone ; la fiche montre les vents et les quêtes, et leur place sur la carte.
-- **Objets précieux (F148)** : les souvenirs du menu du jeu.
+- **Objets précieux (F148)** : les souvenirs du menu du jeu, avec les onglets d'information (non suivis).
 - **Bestiaire (F149)** : les pages des classes et des grandes compagnies, avec le nombre tué et la carte des monstres.
 - **Retouches des fiches et des cartes (F150)** : section « Récompenses » avant les listes d'objets des instances, « ALEAs » à la place de « Lots » à Eurêka et Bozja, icône 60403 pour les personnes, numéro seul en petit et en gris, infobulles et clics dans les sources des tenues, et plus de tenues de l'autre genre dans les récompenses quand le réglage les exclut.
 - **Événements obtenus (F151)** : nom vert quand toutes les récompenses de toutes les éditions sont obtenues, jaune quand certaines le sont ; pareil pour chaque année dans la fiche.

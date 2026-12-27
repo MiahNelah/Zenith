@@ -2902,8 +2902,8 @@ Demande de l'utilisateur notée le 2026-12-23 : un onglet, une ligne par carte, 
 
 Demande de l'utilisateur notée le 2026-12-23 : un onglet pour les objets précieux. Une première version listait à tort les objets-clefs des quêtes (`EventItem`) : dans le jeu, « Objets précieux » est le menu des souvenirs (« Collection » en anglais).
 
-- **R-1410** Onglet suivi « Objets précieux » : les lignes nommées de `McGuffin`, dans l'ordre du menu du jeu, avec leur icône. Il compte dans l'avancement global.
-- **R-1411** L'état vient de `IUnlockState.IsMcGuffinUnlocked`. Le jeu ne dit pas d'où vient un objet : aucune source n'est inventée.
+- **R-1410** Onglet « Objets précieux » : les lignes nommées de `McGuffin`, dans l'ordre du menu du jeu, avec leur icône. Depuis le 2026-12-27 (demande de l'utilisateur), il n'est plus suivi : il est dans la partie basse de la barre, avec les onglets d'information (R-724), et ne compte plus dans l'avancement global.
+- **R-1411** L'état n'est plus lu ni montré. Le jeu ne dit pas d'où vient un objet : aucune source n'est inventée.
 
 ## F149 — Bestiaire
 

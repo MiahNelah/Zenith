@@ -32,10 +32,11 @@ public sealed class F148Tests
     [Fact]
     [Trait("Spec", "R-1410")]
     [Trait("Category", "Adversarial")]
-    public void It_is_followed_with_the_collections()
+    public void It_informs_without_being_followed()
     {
-        Assert.True(Fates.HasState(CollectibleKind.Memento));
-        Assert.False(Sections.IsInformation(nameof(CollectibleKind.Memento)));
+        Assert.False(Fates.HasState(CollectibleKind.Memento));
+        Assert.True(Sections.IsBelow(nameof(CollectibleKind.Memento)));
+        Assert.False(Tracking.Follows(nameof(CollectibleKind.Memento), false, null));
         Assert.Equal("Objets précieux", Loc.Get(Language.French, Text.TabMementos));
     }
 
