@@ -7,13 +7,12 @@ using Lumina.Excel.Sheets;
 
 namespace Zenith.Game;
 
-/// <summary>Spec R-1480: the names of the game's lines, by their numbers, in the four languages.</summary>
+/// <summary>Spec R-1480: the names of the game's lines, by their numbers, in the languages asked for.</summary>
 /// <param name="sheets">The game's sheets in each language.</param>
 /// <param name="client">What has no name in this language is never shown: not read in the others.</param>
-internal sealed class NameReader(Func<Language, IDataManager> sheets, Language client, CancellationToken stop)
+/// <param name="languages">R-1511: the client's is one of them.</param>
+internal sealed class NameReader(Func<Language, IDataManager> sheets, Language client, IReadOnlyCollection<Language> languages, CancellationToken stop)
 {
-    private static readonly Language[] All = Enum.GetValues<Language>();
-
     /// <summary>Those whose numbers no line of a page has: all their texts. The first ones win when two have the same name.</summary>
     private static readonly string[] Others =
     [
@@ -31,7 +30,7 @@ internal sealed class NameReader(Func<Language, IDataManager> sheets, Language c
 
     private IEnumerable<NameLine> Lines(Func<Language, IDataManager, EventCatalog> events)
     {
-        var calendars = All.ToDictionary(l => l, l => events(l, sheets(l)).Lines);
+        var calendars = languages.ToDictionary(l => l, l => events(l, sheets(l)).Lines);
         return calendars[client].Keys.Order().Select(id => new NameLine(new NameKey(NameKeys.Event, id), Make(l => calendars[l].GetValueOrDefault(id)?.Name)))
             .Concat(Of<TerritoryType>(NameKeys.Zone, (t, _) => t.PlaceName.ValueNullable?.Name.ExtractText())) // the zones before the places of the same name
             .Concat(Texts("PlaceName", 1))
@@ -57,7 +56,11 @@ internal sealed class NameReader(Func<Language, IDataManager> sheets, Language c
             .Concat(Of<BNpcName>(NameKeys.Monster, (n, l) => Name(n.Singular.ExtractText(), n.Pronoun, l), true));
     }
 
-    private static LanguageNames Make(Func<Language, string?> name) => new(name(Language.English), name(Language.French), name(Language.German), name(Language.Japanese));
+    private LanguageNames Make(Func<Language, string?> name)
+    {
+        string? In(Language language) => languages.Contains(language) ? name(language) : null;
+        return new(In(Language.English), In(Language.French), In(Language.German), In(Language.Japanese));
+    }
 
     private static string Name(string text, int gender, Language language) => language == Language.German ? NameTable.German(text, gender) : text;
 
@@ -66,7 +69,7 @@ internal sealed class NameReader(Func<Language, IDataManager> sheets, Language c
     {
         var links = sheets(client).GetExcelSheet<CharaMakeCustomize>().Where(c => c.UnlockLink != 0).GroupBy(c => (uint)c.UnlockLink)
             .Select(g => (Link: g.Key, Item: g.Select(c => c.HintItem.RowId).FirstOrDefault(i => i != 0))).Where(h => h.Item != 0);
-        var items = All.ToDictionary(l => l, l => sheets(l).GetExcelSheet<Item>());
+        var items = languages.ToDictionary(l => l, l => sheets(l).GetExcelSheet<Item>());
         return links.Select(h => new NameLine(new NameKey(NameKeys.Hairstyle, h.Link), Make(l => items[l].GetRowOrDefault(h.Item)?.Name.ExtractText() is { } name ? ItemTitle.Extract(name) : null)));
     }
 
@@ -74,7 +77,7 @@ internal sealed class NameReader(Func<Language, IDataManager> sheets, Language c
         where T : struct, IExcelRow<T>
     {
         stop.ThrowIfCancellationRequested();
-        var read = All.ToDictionary(l => l, l => sheets(l).GetExcelSheet<T>());
+        var read = languages.ToDictionary(l => l, l => sheets(l).GetExcelSheet<T>());
         foreach (var row in read[client])
         {
             if (name(row, client) is { Length: > 0 } own)
@@ -93,7 +96,7 @@ internal sealed class NameReader(Func<Language, IDataManager> sheets, Language c
             yield break;
         }
 
-        var read = All.ToDictionary(l => l, l => sheets(l).GetExcelSheet<RawRow>(null, sheet));
+        var read = languages.ToDictionary(l => l, l => sheets(l).GetExcelSheet<RawRow>(null, sheet));
         int[] columns = [.. read[client].Columns.Select((c, i) => (c.Type, i)).Where(c => c.Type == ExcelColumnDataType.String).Select(c => c.i).Take(count)];
         foreach (var row in read[client])
         {

@@ -3,21 +3,27 @@ using Zenith.Ui.Native;
 
 namespace Zenith.Services;
 
-/// <summary>Spec F159: the names and the sheets of the other languages, only while the setting asks for them. Used from the game's thread.</summary>
-/// <param name="read">The table of the names; not on the game's thread.</param>
+/// <summary>Specs F159, F161: the names and the sheets of the other languages, once asked for, while the setting allows them. Used from the game's thread.</summary>
+/// <param name="read">The table of the names in some languages; not on the game's thread.</param>
 /// <param name="tell">The sheets in a language; nor is this.</param>
-internal sealed class OtherLanguages(Func<bool> wanted, SearchNames search, Func<CancellationToken, NameTable> read, Func<Language, NameTable, CancellationToken, NativeSources> tell) : IDisposable
+internal sealed class OtherLanguages(
+    Func<bool> wanted, SearchNames search, Func<IReadOnlyCollection<Language>, CancellationToken, NameTable> read, Func<Language, NameTable, CancellationToken, NativeSources> tell) : IDisposable
 {
     private CancellationTokenSource? session;
-    private Task<NameTable>? names;
+    private NamesOnDemand<NameTable>? names;
+    private Language client;
 
-    public SheetLanguage<NativeSources> In(Language client, NativeSources own) => Sheets = new SheetLanguage<NativeSources>(client, own, Load, false);
+    public SheetLanguage<NativeSources> In(Language client, NativeSources own)
+    {
+        this.client = client;
+        return Sheets = new SheetLanguage<NativeSources>(client, own, Load, false);
+    }
 
     private SheetLanguage<NativeSources>? Sheets { get; set; }
 
     private Task<NativeSources> Load(Language language)
     {
-        var (table, token) = (names!, session!.Token);
+        var (table, token) = (names!.For(client, language), session!.Token);
         return Task.Run(async () => tell(language, await table.ConfigureAwait(false), token), token);
     }
 
@@ -36,10 +42,14 @@ internal sealed class OtherLanguages(Func<bool> wanted, SearchNames search, Func
             {
                 session = new CancellationTokenSource();
                 var token = session.Token;
-                names = Task.Run(() => read(token), token);
-                search.Read(names, token);
-                Sheets.Prepare();
+                names = new NamesOnDemand<NameTable>(languages => Task.Run(() => read(languages, token), token));
+                Sheets.Enable();
             }
+        }
+
+        if (names is not null && search.TakeAsked()) // R-1512
+        {
+            search.Read(names.For(Enum.GetValues<Language>()), session!.Token);
         }
 
         Sheets.Update();

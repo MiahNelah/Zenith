@@ -28,14 +28,15 @@ public sealed class F159Tests
     }
 
     [Fact]
-    [Trait("Spec", "R-1492")]
-    public void Turning_it_on_reads_ahead()
+    [Trait("Spec", "R-1510")]
+    [Trait("Category", "Adversarial")]
+    public void Turning_it_on_reads_nothing()
     {
         var sheets = Make();
-        sheets.Prepare();
+        sheets.Enable();
         sheets.Update();
         Assert.True(sheets.Enabled);
-        Assert.Single(readings);
+        Assert.Empty(readings);
     }
 
     [Fact]
@@ -50,7 +51,7 @@ public sealed class F159Tests
         var version = sheets.Version;
         sheets.Disable();
         Assert.Equal((Language.French, "French", version + 1), (sheets.Chosen, sheets.Current, sheets.Version)); // the open page is made again
-        sheets.Prepare();
+        sheets.Enable();
         sheets.Choose(Language.English);
         Assert.Equal((2, "French"), (readings.Count, sheets.Current)); // read again
     }
@@ -65,7 +66,7 @@ public sealed class F159Tests
         sheets.Disable();
         readings[0].SetResult("too late");
         Assert.Null(sheets.Update());
-        sheets.Prepare();
+        sheets.Enable();
         sheets.Choose(Language.English);
         sheets.Update();
         Assert.Equal("French", sheets.Current);
@@ -77,18 +78,15 @@ public sealed class F159Tests
     [Fact]
     [Trait("Spec", "R-1492")]
     [Trait("Category", "Adversarial")]
-    public void Turning_it_on_twice_reads_each_language_once()
+    public void Turning_it_on_twice_loses_nothing()
     {
         var sheets = Make();
-        sheets.Prepare();
-        sheets.Prepare();
-        for (var i = 0; i < 8; i++)
-        {
-            sheets.Update();
-            readings[^1].TrySetResult("read");
-        }
-
-        Assert.Equal(3, readings.Count);
+        sheets.Enable();
+        sheets.Choose(Language.English);
+        sheets.Enable();
+        readings[0].SetResult("English");
+        sheets.Update();
+        Assert.Equal((1, "English"), (readings.Count, sheets.Current));
     }
 
     [Fact]
@@ -112,7 +110,7 @@ public sealed class F159Tests
         {
             switch (step % 8)
             {
-                case 4: sheets.Prepare(); break;
+                case 4: sheets.Enable(); break;
                 case 5: sheets.Disable(); break;
                 case 6: sheets.Update(); break;
                 case 7: readings.LastOrDefault()?.TrySetResult("read"); break;

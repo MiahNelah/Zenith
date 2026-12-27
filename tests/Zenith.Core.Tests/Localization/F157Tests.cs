@@ -27,70 +27,34 @@ public sealed class F157Tests
 
     [Fact]
     [Trait("Spec", "R-1471")]
-    public void Each_language_is_read_once()
+    public void Only_the_last_language_is_kept()
     {
         var sheets = Ready();
-        Go(sheets, Language.English, Language.French, Language.English, Language.German, Language.Japanese, Language.English, Language.German);
-        Assert.Equal([Language.English, Language.German, Language.Japanese], read);
-        Assert.Equal("German", sheets.Current);
+        Go(sheets, Language.English, Language.French, Language.English, Language.German, Language.French, Language.German);
+        Assert.Equal([Language.English, Language.German], read);
+        Go(sheets, Language.English);
+        Assert.Equal([Language.English, Language.German, Language.English], read);
+        Assert.Equal("English", sheets.Current);
     }
 
     [Fact]
-    [Trait("Spec", "R-1484")]
-    public void The_others_are_read_ahead_one_after_the_other()
-    {
-        var sheets = Ready();
-        sheets.Prepare();
-        Assert.Empty(read); // not before the first update
-        for (var i = 1; i <= 3; i++)
-        {
-            sheets.Update();
-            Assert.Equal(i, read.Count);
-        }
-
-        sheets.Update();
-        Assert.Equal([Language.English, Language.German, Language.Japanese], read);
-        Assert.Equal((Language.French, "French", 0), (sheets.Chosen, sheets.Current, sheets.Version)); // nothing changes on the screen
-        Go(sheets, Language.Japanese);
-        Assert.Equal(("Japanese", 3), (sheets.Current, read.Count)); // at once
-    }
-
-    [Fact]
-    [Trait("Spec", "R-1484")]
+    [Trait("Spec", "R-1471")]
     [Trait("Category", "Adversarial")]
-    public void What_is_chosen_goes_before_the_others()
+    public void The_one_shown_stays_until_the_next_is_ready()
     {
-        var sheets = Ready();
-        sheets.Prepare();
-        sheets.Choose(Language.Japanese);
-        sheets.Update();
-        Assert.Equal((Language.Japanese, "Japanese"), (read[0], sheets.Current));
-        Go(sheets, Language.French);
-        sheets.Update();
-        sheets.Update();
-        Assert.Equal([Language.Japanese, Language.English, Language.German], read); // never twice
-    }
-
-    [Fact]
-    [Trait("Spec", "R-1484")]
-    [Trait("Category", "Adversarial")]
-    public void One_that_cannot_be_read_ahead_does_not_stop_the_others()
-    {
+        var german = new TaskCompletionSource<string>();
         var sheets = new SheetLanguage<string>(Language.French, "French", l =>
         {
             read.Add(l);
-            return l == Language.English ? Task.FromException<string>(new InvalidDataException("x")) : Task.FromResult(l.ToString());
+            return l == Language.German ? german.Task : Task.FromResult(l.ToString());
         });
-        sheets.Prepare();
-        for (var i = 0; i < 5; i++)
-        {
-            Assert.Null(sheets.Update()); // nobody asked for it
-        }
-
-        Assert.Equal([Language.English, Language.German, Language.Japanese], read);
-        Assert.Equal(Language.French, sheets.Chosen);
-        sheets.Choose(Language.English); // tried again
-        Assert.IsType<InvalidDataException>(sheets.Update());
+        Go(sheets, Language.English, Language.German);
+        Assert.Equal((Language.German, "English"), (sheets.Chosen, sheets.Current));
+        Go(sheets, Language.English); // a change of mind
+        german.SetResult("German");
+        sheets.Update();
+        Assert.Equal(("English", 1), (sheets.Current, sheets.Version));
+        Assert.Equal([Language.English, Language.German], read); // still there, though another was read since
     }
 
     [Fact]
@@ -124,7 +88,7 @@ public sealed class F157Tests
             switch (step % 7)
             {
                 case 6:
-                    sheets.Prepare();
+                    sheets.Enable();
                     break;
                 case 4:
                     open.LastOrDefault()?.TrySetResult("read");

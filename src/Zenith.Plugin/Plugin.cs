@@ -154,17 +154,17 @@ public sealed class Plugin : IAsyncDalamudPlugin
         this.framework = framework;
         framework.Update += UpdateLanguage;
 
-        Core.Localization.NameTable ReadNames(CancellationToken token) // R-1480
+        Core.Localization.NameTable ReadNames(IReadOnlyCollection<Core.Localization.Language> asked, CancellationToken token) // R-1480, R-1511
         {
             var since = System.Diagnostics.Stopwatch.StartNew();
             // Sheets of its own: they are let go once read, the names alone stay.
-            var own = Enum.GetValues<Core.Localization.Language>().ToDictionary(l => l, l => (IDataManager)new LanguageData(data, L.Of(l)));
-            var table = new NameReader(l => own[l], L.Language, token).Load((language, sheets) =>
+            var own = asked.ToDictionary(l => l, l => (IDataManager)new LanguageData(data, L.Of(l)));
+            var table = new NameReader(l => own[l], L.Language, asked, token).Load((language, sheets) =>
             {
                 using var spoken = L.Enter(L.Make(language, EmbeddedSources.LoadCategoryNames));
                 return language == L.Of(client.ClientLanguage) ? catalog.Events : VoyageReader.Events(sheets);
             }, catalog.SameNames);
-            log.Information("{Count} names read in four languages after {Elapsed} ms.", table.Count, since.ElapsedMilliseconds);
+            log.Information("{Count} names read in {Languages} languages after {Elapsed} ms.", table.Count, asked.Count, since.ElapsedMilliseconds);
             return table;
         }
 

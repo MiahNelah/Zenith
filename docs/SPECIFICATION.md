@@ -2953,7 +2953,7 @@ Demande de l'utilisateur du 2026-12-24.
 
 - **R-1445** La fenêtre des fiches et celle des quêtes ont dans leur barre de titre quatre boutons, J, E, D et F (japonais, anglais, allemand, français). Celui de la langue du client est choisi à l'ouverture. Un clic affiche dans cette langue les textes de la fiche : titre, noms et descriptions du jeu, sources. L'interface du plugin (libellés, boutons, états, catégories) reste dans la langue du client (R-1491). Les infobulles d'objet dessinées par le jeu restent dans la langue du client.
 - **R-1446** Le choix est ponctuel et n'est pas enregistré. Il reste tant qu'on passe d'une fiche à une autre, et revient à la langue du client quand la fenêtre est fermée. La liste de la fenêtre principale ne change pas de langue.
-- **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte. Les langues lues sont gardées (R-1471). Si la lecture échoue, le choix revient à la langue du client.
+- **R-1447** Une autre langue est lue en arrière-plan : la fiche garde sa langue jusque-là. Seul le dernier choix compte. La dernière langue lue est gardée (R-1471). Si la lecture échoue, le choix revient à la langue du client.
 - **R-1448** Les réglages « Divulgâcher » valent dans toutes les langues : les noms des zones cachées sont aussi retirés des textes d'une autre langue.
 - **R-1449** Changer de langue ne change pas le contenu d'une fiche : ce qui s'obtient dans une zone est ce que trouve la langue du client, car le texte des sources n'est pas aussi précis dans toutes les langues.
 
@@ -2980,26 +2980,26 @@ Demande de l'utilisateur du 2026-12-24 : le jeu se figeait à chaque changement 
 
 - **R-1470** Une langue ne refait pas le catalogue : les fiches se servent de celui du client, par identifiant, et des feuilles de l'autre langue sans rouvrir les fichiers du jeu. Le graphe des quêtes retient les quêtes requises au lieu de les recalculer.
 - **R-1473** Les noms que le catalogue garde en texte (zones, personnages, quêtes, instances…) sont remplacés par ceux de l'autre langue. Quand la ligne porte un identifiant, son nom est celui de la même ligne de la feuille. Sinon, il est cherché par son texte : le texte entier d'abord, puis chaque partie d'un texte composé. Un texte déjà dans l'autre langue, inconnu, ou un nombre, reste tel quel. Les liens gardent leur nom : ils mènent à la fenêtre principale. Les noms cachés le sont après ce remplacement (R-1448).
-- **R-1471** Une langue lue est gardée jusqu'à la fermeture du plugin : y revenir est immédiat, même après avoir fermé la fiche. Une lecture commencée se termine et sert plus tard, même si un autre choix a été fait. Une seule lecture à la fois : la suivante commence quand la précédente est finie, pour le dernier choix d'abord.
+- **R-1471** Seule la dernière langue lue est gardée : y revenir est immédiat. Elle reste affichée et gardée tant que la suivante n'est pas prête. Une lecture commencée se termine ; elle ne sert que si aucune autre langue n'a été choisie entre-temps. Une seule lecture à la fois : la suivante commence quand la précédente est finie, pour le dernier choix d'abord.
 - **R-1472** La fiche ne change de langue qu'une fois tout ce dont une page a besoin préparé en arrière-plan : le premier affichage n'attend aucune lecture en cours.
 
 ## F158 — Une table des noms, par identifiant
 
 Demande de l'utilisateur du 2026-12-24 : « identifiant → nom FR, nom JP, nom EN, nom DE », préparée au lancement, pour que le changement de langue soit immédiat.
 
-- **R-1480** Une seule table donne, pour une feuille et un numéro de ligne, le nom dans les quatre langues. Elle est construite une fois, en arrière-plan, au lancement du plugin. Le même numéro dans deux feuilles désigne deux choses. Les événements y sont aussi, par leur numéro du calendrier.
+- **R-1480** Une table donne, pour une feuille et un numéro de ligne, le nom dans la langue du client et dans les langues demandées (R-1511). Elle est construite en arrière-plan. Le même numéro dans deux feuilles désigne deux choses. Les événements y sont aussi, par leur numéro du calendrier.
 - **R-1481** Un nom d'une fiche est pris par l'identifiant que porte sa ligne : quête, page liée, objet, zone du lieu, monnaie, puis la page qui contient la ligne. Le métier d'un personnage est pris de même. Le numéro ne sert que si le texte est bien le nom de cette ligne dans la langue du client. Sans identifiant, le nom est cherché par son texte dans la même table (R-1473).
-- **R-1482** Les lignes des onglets se cherchent dans les autres langues par la même table (R-1441), dès qu'elle est prête. Tant qu'elle ne l'est pas, la recherche se fait dans la langue du client.
+- **R-1482** Les lignes des onglets se cherchent dans les autres langues par la même table (R-1441), dès qu'elle est prête (R-1512). Tant qu'elle ne l'est pas, la recherche se fait dans la langue du client.
 - **R-1483** Ce qui ne dépend pas de la langue (origines, marchands, usages, liens des sources) n'existe qu'une fois ; ses textes sont lus par numéro dans la langue de la fiche.
-- **R-1484** Les fiches des trois autres langues sont préparées au lancement, l'une après l'autre, en arrière-plan. Une langue choisie entre-temps passe devant. Une langue qui ne peut pas être lue n'arrête pas les autres et n'est signalée que si elle est choisie.
+- **R-1484** Abandonnée le 2026-12-27 (F161) : les autres langues ne sont plus préparées au lancement.
 
 ## F159 — Les autres langues en option
 
 Demande de l'utilisateur du 2026-12-24 : la mémoire utilisée est trop grande pour une fonction toujours active ; l'interface ne doit pas changer de langue, seulement les textes.
 
-- **R-1490** Un réglage général, désactivé par défaut, active les autres langues : boutons J, E, D et F des fiches et recherche par les noms des autres langues. Sous le réglage, un texte dit ce qu'il apporte et ce qu'il coûte (mémoire, préparation à chaque lancement).
+- **R-1490** Un réglage général, désactivé par défaut, active les autres langues : boutons J, E, D et F des fiches et recherche par les noms des autres langues. Sous le réglage, un texte dit ce qu'il apporte et ce qu'il coûte (mémoire, attente au premier usage).
 - **R-1491** Les libellés du plugin sont toujours dans la langue du client. Un texte qui est un libellé du plugin n'est pas remplacé, sauf si l'identifiant de sa ligne dit que c'est un nom du jeu.
-- **R-1492** Désactivé, rien n'est lu ni gardé pour les autres langues et les boutons sont cachés. Le réglage agit aussitôt : l'activer lance la préparation (R-1484), le désactiver rend la fiche à la langue du client, abandonne la lecture en cours et libère ce qui a été lu.
+- **R-1492** Désactivé, rien n'est lu ni gardé pour les autres langues et les boutons sont cachés. Le réglage agit aussitôt : l'activer montre les boutons sans rien lire (R-1510), le désactiver rend la fiche à la langue du client, abandonne la lecture en cours et libère ce qui a été lu.
 
 ## F160 — Zenith : reprendre les données de Collection Tracker
 
@@ -3011,3 +3011,11 @@ Demande de l'utilisateur du 2026-12-27 : le plugin s'appelle désormais Zenith. 
 - **R-1503** Les réglages sont écrits en dernier : une reprise interrompue recommence au lancement suivant. Un fichier illisible est laissé de côté et signalé, sans empêcher la reprise des autres ni le lancement.
 - **I-1500** Reprendre des réglages change seulement les `$type` : mêmes champs, même ordre, mêmes valeurs. Convertir deux fois revient à convertir une fois.
 - **R-1504** Le nom affiché est « Zenith », sans accent, dans toutes les langues. La commande est `/zenith` ; `/ctracker` et `/collectiontracker` restent acceptées et font de même.
+
+## F161 — Des langues plus légères
+
+Demande de l'utilisateur du 2026-12-27 : un chargement plus rapide et moins de mémoire. Il accepte une attente d'environ 0,7 s au premier clic sur une langue.
+
+- **R-1510** Rien n'est lu au lancement ni quand l'option est activée. Une langue est lue au premier clic sur son bouton.
+- **R-1511** La table des noms ne contient que ce qui est demandé : la langue du client et celle de la fiche, ou toutes pour la recherche. Une table qui contient déjà les langues demandées sert de nouveau. Deux tables ne sont jamais lues en même temps. Une lecture qui a échoué est recommencée à la demande suivante.
+- **R-1512** Les noms des autres langues sont lus pour la recherche à la première recherche non vide, si l'option est active.

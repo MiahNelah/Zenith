@@ -79,9 +79,10 @@ public sealed class F154Tests
         sheets.Choose(Language.German);
         readings[Language.German].SetResult("allemand");
         sheets.Update();
-        sheets.Choose(Language.English); // R-1471: kept
+        sheets.Choose(Language.French);
+        sheets.Choose(Language.German); // R-1471: the last one is kept
         Assert.Equal([Language.English, Language.German], read);
-        Assert.Equal("anglais", sheets.Current);
+        Assert.Equal("allemand", sheets.Current);
     }
 
     [Fact]

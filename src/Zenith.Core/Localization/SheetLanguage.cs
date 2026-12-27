@@ -21,9 +21,8 @@ public sealed class SheetLanguage<T>
     private readonly Language client;
     private readonly T own;
     private readonly Func<Language, Task<T>> load;
-    private readonly Dictionary<Language, T> known = []; // R-1471
+    private (Language Language, T Sheets)? kept; // R-1471
     private (Language Language, Task<T> Task)? reading; // one at a time
-    private readonly Queue<Language> ahead = []; // R-1484
 
     /// <param name="own">In the client's language.</param>
     /// <param name="enabled">R-1490.</param>
@@ -52,21 +51,11 @@ public sealed class SheetLanguage<T>
     {
         Reset();
         Enabled = false;
-        reading = null;
-        known.Clear();
-        ahead.Clear();
+        (reading, kept) = (null, null);
     }
 
-    /// <summary>R-1484: reads the other languages before they are asked for, one after the other.</summary>
-    public void Prepare()
-    {
-        Enabled = true;
-        ahead.Clear();
-        foreach (var language in Enum.GetValues<Language>().Where(l => l != client))
-        {
-            ahead.Enqueue(language);
-        }
-    }
+    /// <summary>R-1510: nothing is read before a language is chosen.</summary>
+    public void Enable() => Enabled = true;
 
     public void Choose(Language language)
     {
@@ -80,9 +69,9 @@ public sealed class SheetLanguage<T>
         {
             Show(own);
         }
-        else if (known.TryGetValue(language, out var sheets))
+        else if (kept is { } last && last.Language == language)
         {
-            Show(sheets);
+            Show(last.Sheets);
         }
         else
         {
@@ -99,7 +88,7 @@ public sealed class SheetLanguage<T>
         }
     }
 
-    /// <summary>At every update of the game: shows what has been read since, reads what was chosen meanwhile, then the others ahead.</summary>
+    /// <summary>At every update of the game: shows what has been read since, reads what was chosen meanwhile.</summary>
     /// <returns>The error of a reading that failed, once.</returns>
     public Exception? Update()
     {
@@ -108,33 +97,29 @@ public sealed class SheetLanguage<T>
             reading = null;
             if (done.Task.IsCompletedSuccessfully)
             {
-                known[done.Language] = done.Task.Result;
+                if (Chosen == done.Language || Chosen == client) // else it would take the place of the one that is shown
+                {
+                    kept = (done.Language, done.Task.Result);
+                }
             }
             else if (done.Language == Chosen)
             {
                 Chosen = client;
-                    Show(own);
+                Show(own);
                 return done.Task.Exception?.GetBaseException() ?? new OperationCanceledException();
             }
         }
 
-        if (Chosen == client)
+        if (Chosen != client)
         {
-            while (reading is null && ahead.TryDequeue(out var next))
+            if (kept is { } last && last.Language == Chosen)
             {
-                if (!known.ContainsKey(next))
-                {
-                    reading = (next, load(next));
-                }
+                Show(last.Sheets);
             }
-        }
-        else if (known.TryGetValue(Chosen, out var sheets))
-        {
-            Show(sheets);
-        }
-        else
-        {
-            reading ??= (Chosen, load(Chosen));
+            else
+            {
+                reading ??= (Chosen, load(Chosen));
+            }
         }
 
         return null;
