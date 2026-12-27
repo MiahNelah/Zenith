@@ -16,6 +16,9 @@ public sealed record StandingQuest(NpcQuest Quest, int Rank, bool Daily)
     /// <summary>R-1581.</summary>
     public int Reputation { get; init; }
 
+    /// <summary>R-1730: 0 for none.</summary>
+    public uint Picture { get; init; }
+
     public IReadOnlyList<QuestGain> Gains { get; init; } = [];
 }
 

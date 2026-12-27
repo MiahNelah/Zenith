@@ -27,7 +27,7 @@ internal sealed class RaidOverview(IDataManager data, GameDataCatalog catalog, S
 
     /// <summary>R-1725: without what is hidden.</summary>
     public IReadOnlyList<LootItem> LootOf(RaidVersion version)
-        => version.Masked ? [] : [.. RaidCards.Sorted(details.DutyLoot(ItemsOf(version.Duty))).Where(i => !spoilers.HidesItem(i.Id))];
+        => version.Masked ? [] : [.. RaidCards.Sorted(details.Rewards(ItemsOf(version.Duty))).Where(i => !spoilers.HidesItem(i.Id))];
 
     private IReadOnlyList<LootItem> Collected(DutyRow duty)
     {
@@ -37,7 +37,7 @@ internal sealed class RaidOverview(IDataManager data, GameDataCatalog catalog, S
             collectables[duty.Id] = items = [.. ItemsOf(duty).Where(i => sheet.GetRowOrDefault(i) is { EquipSlotCategory.RowId: 0 })];
         }
 
-        return details.DutyLoot(items);
+        return details.Rewards(items);
     }
 
     private IEnumerable<uint> ItemsOf(DutyRow duty) => Loot.Of(catalog.Origins.Loot, duty).SelectMany(g => g.Items).Distinct();

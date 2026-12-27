@@ -70,10 +70,15 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         pages[Sections.Outfit] = new OutfitPage(sources, openOptions, preview);
         foreach (var tab in sources.Tabs.Where(t => !Core.Collectibles.SideContents.Replaced(t.Section)))
         {
-            pages[tab.Section] = tab.Kind == Core.Collectibles.CollectibleKind.SideContent ? new SideContentPage(sources, preview) /* F174 */ : new SectionPage(tab, sources, openOptions, preview, Open, tab.Kind is Core.Collectibles.CollectibleKind.Raid ? () => ShowCards(tab.Section, true) : null);
+            pages[tab.Section] = tab.Kind == Core.Collectibles.CollectibleKind.SideContent ? new SideContentPage(sources, preview) /* F174 */ : new SectionPage(tab, sources, openOptions, preview, Open, tab.Kind is Core.Collectibles.CollectibleKind.Raid or Core.Collectibles.CollectibleKind.Tribe or Core.Collectibles.CollectibleKind.Delivery ? () => ShowCards(tab.Section, true) : null);
         }
 
         cards[Sections.Of(Core.Collectibles.CollectibleKind.Raid)] = new RaidPage(sources, preview, () => ShowCards(Sections.Of(Core.Collectibles.CollectibleKind.Raid), false)); // F182
+        foreach (var kind in (Core.Collectibles.CollectibleKind[])[Core.Collectibles.CollectibleKind.Tribe, Core.Collectibles.CollectibleKind.Delivery]) // F183
+        {
+            cards[Sections.Of(kind)] = new StandingPage(kind, sources, preview, () => ShowCards(Sections.Of(kind), false));
+        }
+
         foreach (var (section, page) in cards)
         {
             pages[CardsOf(section)] = page;

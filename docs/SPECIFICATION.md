@@ -3231,3 +3231,15 @@ Demande de l'utilisateur du 2026-12-27 : une interface sur mesure pour les raids
 - **R-1727** Un bouton passe des cartes à la liste et inversement ; le choix est retenu. Les cartes sont l'affichage d'origine.
 - **I-1720** Un raid est dans une seule série, une seule fois ; toute version sadique est avec sa version normale.
 - **I-1721** Un combat caché (F92) est « ??? », sans image, sans lien ni butin.
+
+## F183 — Les tribus et les commandes spéciales en cartes
+
+Suite de F182, sur le même modèle (accord de l'utilisateur du 2026-12-27). R-1723 mis à part, les règles communes des cartes valent ici : page dans la fenêtre principale, retour (R-1724), cadres des objets (R-1725), liens (R-1726), bouton vers la liste (R-1727).
+
+- **R-1730** Trois cartes tiennent dans la fenêtre. Celle d'une tribu montre son rang, son histoire, les articles qui se collectionnent, la monnaie possédée, et l'illustration de chaque quête de son histoire ; le fond est celle de la dernière quête terminée, sinon de la première, ou celle que la souris survole. Un clic sur une illustration ouvre l'enchaînement de la quête. Une couleur par extension, dorée quand le dernier rang est atteint et que tout ce qui est compté l'est aussi.
+- **R-1731** La première barre porte le nom du rang et compte les points vers le suivant ; au dernier rang, ou avant le premier, elle compte les rangs.
+- **R-1732** Un clic sur la carte ouvre la page : la carte en haut, puis une ligne par rang (atteint en vert, en cours en jaune) avec les points à gagner et ce qu'il apporte : les articles vendus pour une tribu, les objets demandés puis les récompenses du rang pour un client. Ce qui demande autre chose qu'un rang est dans une dernière ligne.
+- **R-1733** La carte d'un client a son portrait, ses livraisons de la semaine, et ce qu'il demande au rang actuel (au premier avant de le connaître), par type.
+- **R-1734** Au-dessus des clients, le total des livraisons de la semaine, sur douze.
+- **I-1730** Une tribu cachée (F92) est « ??? » : ni image, ni monnaie, ni page. Une quête cachée est « ??? », sans image ni lien.
+- **I-1731** Un article n'est que dans une ligne, sauf s'il est vendu à plusieurs rangs.

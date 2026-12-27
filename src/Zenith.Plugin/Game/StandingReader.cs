@@ -73,7 +73,7 @@ internal static class StandingReader
 
         StandingRow Row(BeastTribe tribe)
         {
-            var own = quests[tribe.RowId].OrderBy(q => q.SortKey).Select(q => new StandingQuest(NpcReader.QuestOf(q), (int)q.BeastReputationRank.RowId, q.IsRepeatable) { Reputation = q.ReputationReward, Gains = QuestFactsReader.GainsOf(data, q) }).ToList();
+            var own = quests[tribe.RowId].OrderBy(q => q.SortKey).Select(q => new StandingQuest(NpcReader.QuestOf(q), (int)q.BeastReputationRank.RowId, q.IsRepeatable) { Picture = q.Icon, Reputation = q.ReputationReward, Gains = QuestFactsReader.GainsOf(data, q) }).ToList();
             var first = own.FirstOrDefault(q => q is { Rank: 0, Daily: false })?.Quest;
             var level = tribe.Level.ValueNullable;
             Item? currency = tribe.CurrencyItem.RowId == 0 ? null : tribe.CurrencyItem.ValueNullable;

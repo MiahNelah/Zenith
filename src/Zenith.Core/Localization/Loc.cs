@@ -834,6 +834,9 @@ public enum Text
     RaidBack,
     RaidMore,
     RaidNoMode,
+    StandingBack,
+    StandingOthers,
+    StandingAsked,
     OutfitGender,
     OutfitUnisex,
     OutfitMale,
@@ -1742,6 +1745,9 @@ public static class Loc
         [Text.RaidBack] = ["Back to the series", "Retour aux séries", "Zurück zu den Serien", "シリーズ一覧へ戻る"],
         [Text.RaidMore] = ["{0} more on the sheet", "{0} de plus sur la fiche", "{0} weitere auf dem Blatt", "詳細にあと{0}件"],
         [Text.RaidNoMode] = ["No raid here in this mode: {0}", "Aucun raid ici dans ce mode : {0}", "Kein Raid in diesem Modus: {0}", "このモードのレイドなし：{0}"],
+        [Text.StandingBack] = ["Back to all of them", "Retour à la liste complète", "Zurück zur Übersicht", "一覧へ戻る"], // F183
+        [Text.StandingOthers] = ["Another condition", "Autre condition", "Andere Bedingung", "その他の条件"],
+        [Text.StandingAsked] = ["Requests at rank {0}", "Demandes au rang {0}", "Wünsche auf Rang {0}", "ランク{0}の取引品"],
         [Text.OutfitGender] = ["Gender", "Sexe", "Geschlecht", "性別"], // F176
         [Text.OutfitUnisex] = ["Everyone", "Tous", "Alle", "男女共用"],
         [Text.OutfitMale] = ["Male", "Homme", "Männlich", "男性用"],

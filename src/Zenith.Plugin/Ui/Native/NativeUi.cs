@@ -28,6 +28,9 @@ internal sealed record NativeSources(
     /// <summary>F182.</summary>
     public required RaidOverview Raids { get; init; }
 
+    /// <summary>F183.</summary>
+    public required StandingOverview Standings { get; init; }
+
     /// <summary>F39: the recommendations tab.</summary>
     public AdviceView? Advice { get; init; }
 

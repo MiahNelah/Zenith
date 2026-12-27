@@ -425,7 +425,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     /// <summary>R-1133: a quest of the game in the tab, null when the quests are not followed.</summary>
-    private QuestState? QuestStateOf(uint quest) => catalog.Quests.LineOf(quest) is { } line && states.State((CollectibleKind.Quest, line.Id)) is { Status: not RowStatus.Unknown } state ? state : null;
+    public QuestState? QuestStateOf(uint quest) => catalog.Quests.LineOf(quest) is { } line && states.State((CollectibleKind.Quest, line.Id)) is { Status: not RowStatus.Unknown } state ? state : null;
 
     private (uint Npc, Language Language, IReadOnlyList<(string Shop, IReadOnlyList<(uint Item, Origin Price)> Goods)> Shelves)? lastMerchant; // asked several times for each page
 
@@ -1005,8 +1005,8 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             ? item with { Contents = [.. contents.Select(Won).OfType<LootItem>()] }
             : Single(id);
 
-    /// <summary>R-1722: these items of a duty, without what the settings leave out.</summary>
-    public IReadOnlyList<LootItem> DutyLoot(IEnumerable<uint> items) => [.. items.Select(Won).OfType<LootItem>()];
+    /// <summary>R-1722: these items, without what the settings leave out.</summary>
+    public IReadOnlyList<LootItem> Rewards(IEnumerable<uint> items) => [.. items.Select(Won).OfType<LootItem>()];
 
     /// <summary>R-1425: a reward, null when the settings leave it out.</summary>
     private LootItem? Won(uint id) => states.LeavesOut(id) ? null : Single(id);
