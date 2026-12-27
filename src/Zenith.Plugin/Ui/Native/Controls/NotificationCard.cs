@@ -1,80 +1,181 @@
 using System.Diagnostics;
 using System.Numerics;
 using Dalamud.Interface.Utility;
+using Zenith.Core.Notifications;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Primitives;
+using KamiToolKit.UI;
 using KamiToolKit.UI.Nodes;
-using KamiToolKit.UI.Nodes.Components;
+using KamiToolKit.UI.Nodes.Simplified;
 using KamiToolKit.UI.Overlays.UiOverlay;
 
 namespace Zenith.Ui.Native;
 
 /// <summary>
-/// Spec R-429: a small titleless window over the interface, like the game's atma notices: the game's item slot with
-/// the icon, the plugin name and the message. Fades in, stays, fades out.
+/// Spec F178: the game's notice of an atma ("_TextRelicAtma"), made again from its own file: same pictures, places, fonts and animation.
+/// The game has no known function to show its own one.
 /// </summary>
 internal sealed class NotificationCard : OverlayNode
 {
-    public const float CardWidth = 340f;
-    public const float CardHeight = 76f;
+    private const string Board = "ui/uld/TextRelicAtma.tex";
+    private const string Lights = "ui/uld/ScreenInfo.tex";
+    private const float CardWidth = 360f;
+    private const float CardHeight = 88f;
+    private const float NameLeft = 82f;
+    private const float NameRoom = 254f;
+    private const float IconLeft = 28f;
 
-    private const double FadeIn = 0.25;
-    private const double Stay = 5.0;
-    private const double FadeOut = 0.6;
+    private readonly WaitingCards queue = new();
+    private readonly Stopwatch clock = new();
+    private readonly ResNode panel;
+    private readonly ResNode halo;
+    private readonly ResNode flash;
+    private readonly SimpleNineGridNode glow;
+    private readonly ResNode content;
+    private readonly ResNode slot;
+    private readonly IconImageNode icon;
+    private readonly TextNode title;
+    private readonly TextNode name;
 
-    private readonly Stopwatch clock = Stopwatch.StartNew();
-
-    public NotificationCard(string message, uint icon)
+    public NotificationCard()
     {
         Size = new Vector2(CardWidth, CardHeight);
-        var background = new WindowBackgroundTextureNode(false) { Size = Size };
-        background.AttachNode(this);
-        var textX = 16f;
-        if (icon != 0)
+        panel = Shape();
+        halo = Shape();
+        flash = Shape();
+        glow = new SimpleNineGridNode
         {
-            var slot = new IconNode { Position = new Vector2(14f, 14f), Size = new Vector2(48f, 48f), IconId = icon };
-            slot.AttachNode(this);
-            textX = 72f;
-        }
-
-        var title = new TextNode
-        {
-            Position = new Vector2(textX, 12f),
-            Size = new Vector2(CardWidth - textX - 12f, 18f),
-            String = "Zenith",
-            FontSize = 12,
-            TextColor = Labels.Grey,
+            TexturePath = Lights,
+            TextureCoordinates = new Vector2(108f, 128f),
+            TextureSize = new Vector2(108f, 36f),
+            Size = new Vector2(CardWidth, 20f),
+            Origin = new Vector2(CardWidth / 2f, 10f),
         };
-        title.AttachNode(this);
-        var text = new TextNode
+        glow.AttachNode(this);
+        content = new ResNode { Size = Size };
+        content.AttachNode(this);
+        name = new TextNode
         {
-            Position = new Vector2(textX, 30f),
-            Size = new Vector2(CardWidth - textX - 12f, 36f),
-            String = message,
+            Position = new Vector2(NameLeft, 36f),
+            Size = new Vector2(NameRoom, 24f),
+            FontType = FontType.Axis,
+            FontSize = 18,
+            AlignmentType = AlignmentType.Left,
+            TextFlags = TextFlags.Edge | TextFlags.Ellipsis,
+        };
+        name.AttachNode(content);
+        slot = new ResNode { Position = new Vector2(IconLeft, 24f), Size = new Vector2(48f, 48f) };
+        slot.AttachNode(content);
+        icon = new IconImageNode { FitTexture = true, Position = new Vector2(4f, 3f), Size = new Vector2(40f, 40f) };
+        icon.AttachNode(slot);
+        new SimpleImageNode { TexturePath = "ui/uld/IconA_Frame.tex", TextureCoordinates = Vector2.Zero, TextureSize = new Vector2(48f, 48f), Size = new Vector2(48f, 48f) }.AttachNode(slot);
+        title = new TextNode
+        {
+            Position = new Vector2(0f, 8f),
+            Size = new Vector2(CardWidth, 20f),
             FontSize = 14,
-            TextFlags = TextFlags.WordWrap | TextFlags.MultiLine,
-            TextColor = Labels.White,
+            AlignmentType = AlignmentType.Center,
+            TextFlags = TextFlags.Glare,
         };
-        text.AttachNode(this);
-        Alpha = 0f;
+        title.AttachNode(content);
+        IsVisible = false;
     }
 
     public override OverlayLayer OverlayLayer => OverlayLayer.AboveUserInterface;
 
-    /// <summary>Faded out: can be removed.</summary>
-    public bool Done => clock.Elapsed.TotalSeconds >= FadeIn + Stay + FadeOut;
-
-    /// <summary>Its place in the stack (0 at the top).</summary>
-    public int Slot { get; set; }
+    /// <summary>R-1683: shown at once, or after those that wait.</summary>
+    public void Add(Announcement notice)
+    {
+        queue.Add(notice);
+        if (!clock.IsRunning)
+        {
+            Next();
+        }
+    }
 
     protected override void OnUpdate()
     {
-        var t = clock.Elapsed.TotalSeconds;
-        Alpha = (float)(t < FadeIn ? t / FadeIn
-            : t < FadeIn + Stay ? 1.0
-            : Math.Max(0.0, 1.0 - ((t - FadeIn - Stay) / FadeOut)));
+        if (clock.IsRunning && clock.Elapsed.TotalSeconds >= CardMotion.Seconds)
+        {
+            Next();
+        }
+
+        if (clock.IsRunning)
+        {
+            Move();
+        }
+    }
+
+    private void Next()
+    {
+        if (queue.Next(L.Language) is not { } notice)
+        {
+            clock.Reset();
+            IsVisible = false;
+            return;
+        }
+
+        const uint Ink = 1, TitleEdge = 28, NameEdge = 7; // UIColor rows, in the theme of the game
+        var heading = notice.Title.ToUpperInvariant();
+        title.FontType = heading.All(c => c < '\u0180') ? FontType.MiedingerMed : FontType.Axis; // the first one has no Japanese
+        title.String = heading;
+        name.String = notice.Name;
+        (title.TextColor, title.TextOutlineColor) = (ColorHelper.GetColor(Ink), ColorHelper.GetColor(TitleEdge));
+        (name.TextColor, name.TextOutlineColor) = (ColorHelper.GetColor(Ink), ColorHelper.GetColor(NameEdge));
+        slot.IsVisible = notice.Icon != 0;
+        if (notice.Icon != 0)
+        {
+            icon.IconId = notice.Icon;
+        }
+
+        name.X = notice.Icon != 0 ? NameLeft : IconLeft;
+        name.Width = NameRoom + NameLeft - name.X;
+        clock.Restart();
+        Move();
+        IsVisible = true;
+    }
+
+    /// <summary>R-1682.</summary>
+    private void Move()
+    {
         var screen = ImGuiHelpers.MainViewport.Size;
-        Position = new Vector2((screen.X - CardWidth) / 2f, (screen.Y * 0.16f) + (Slot * (CardHeight + 6f)));
-        IsVisible = !Done;
+        Position = new Vector2((screen.X - CardWidth) / 2f, (screen.Y * 0.7f) - (CardHeight / 2f));
+        var frame = CardMotion.FrameAt(clock.Elapsed.TotalSeconds);
+        Set(panel, CardMotion.Panel.At(frame));
+        Set(halo, CardMotion.Halo.At(frame));
+        Set(flash, CardMotion.Flash.At(frame));
+        Set(glow, CardMotion.Glow.At(frame));
+        Set(content, CardMotion.Content.At(frame));
+    }
+
+    private static void Set(NodeBase node, CardFrame at)
+        => (node.Position, node.Scale, node.Alpha, node.MultiplyColor, node.AddColor) = (at.Position, at.Scale, at.Alpha, at.Multiply, at.Add);
+
+    /// <summary>The rounded panel of the game: a corner and a piece of edge, turned over and repeated.</summary>
+    private ResNode Shape()
+    {
+        const float Side = 32f;
+        const int Across = 8;
+        var shape = new ResNode { Size = new Vector2(Across * Side, 2f * Side), Origin = new Vector2(Across * Side / 2f, Side) };
+        shape.AttachNode(this);
+        for (var i = 0; i < Across * 2; i++)
+        {
+            var (x, low) = (i % Across, i >= Across);
+            var corner = x is 0 or Across - 1;
+            var flags = x == Across - 1 ? ImageNodeFlags.FlipH : 0;
+            flags |= corner == low ? ImageNodeFlags.FlipV : 0; // the corner is an upper one, the edge a lower one
+            new SimpleImageNode
+            {
+                TexturePath = Board,
+                TextureCoordinates = new Vector2(0f, corner ? Side : 0f),
+                TextureSize = new Vector2(Side, Side),
+                Size = new Vector2(Side, Side),
+                Position = new Vector2(x * Side, low ? Side : 0f),
+                ImageNodeFlags = flags,
+            }.AttachNode(shape);
+        }
+
+        return shape;
     }
 }

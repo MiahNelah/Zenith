@@ -186,39 +186,33 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     private StagesAddon? stages; // R-670
     private DetailsAddon? details; // R-693
     private KamiToolKit.UI.Overlays.UiOverlay.OverlayController? overlay;
-    private readonly List<NotificationCard> cards = [];
+    private NotificationCard? card; // R-1683: a single one, whose content changes
     private bool ready;
 
     public async Task InitializeAsync(IDalamudPluginInterface pluginInterface)
     {
         await KamiToolKitLibrary.InitializeAsync(pluginInterface, "Zenith");
         ItemMenu.Initialize(sources.ItemFacts); // R-326
-        if (Core.Notifications.NotifyChoices.CardEnabled) // R-430: the item card is off for now
-        {
-            overlay = new KamiToolKit.UI.Overlays.UiOverlay.OverlayController(); // R-429
-            await overlay.EnableAsync();
-        }
+        overlay = new KamiToolKit.UI.Overlays.UiOverlay.OverlayController(); // R-1680
+        await overlay.EnableAsync();
         ready = true;
     }
 
-    /// <summary>R-429: shows an item card over the interface; faded cards are removed first. Main thread only.</summary>
-    public void ShowCard(string message, uint icon)
+    /// <summary>R-1680, R-1683: a card over the interface, after those that wait. Main thread only.</summary>
+    public void ShowCard(Core.Notifications.Announcement notice)
     {
         if (!ready || overlay is null)
         {
             return;
         }
 
-        foreach (var done in cards.Where(c => c.Done).ToList())
+        if (card is null)
         {
-            cards.Remove(done);
-            overlay.RemoveNode(done);
+            card = new NotificationCard();
+            overlay.AddNode(card);
         }
 
-        var slot = Enumerable.Range(0, cards.Count + 1).First(i => cards.All(c => c.Slot != i)); // the first free place
-        var card = new NotificationCard(message, icon) { Slot = slot };
-        cards.Add(card);
-        overlay.AddNode(card);
+        card.Add(notice);
     }
 
     /// <summary>R-451: "/zenith" opens or closes the window. Ignored until the toolkit is initialized.</summary>
@@ -655,10 +649,10 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         }
 
         options.Clear();
-        cards.Clear();
+        card = null;
         if (overlay is not null)
         {
-            await overlay.DisposeAsync(); // also disposes the cards
+            await overlay.DisposeAsync(); // also disposes the card
             overlay = null;
         }
 

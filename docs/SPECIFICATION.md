@@ -1041,7 +1041,7 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
   compagnie libre, réseau des novices, linkshells 1 à 8, linkshells
   inter-mondes 1 à 8) ; Notification à l'écran (bandeau du jeu avec l'icône,
   comme pour les atmas) ; Notification Dalamud. Par défaut : Aucune.
-- R-429 (désactivée pour l'instant, R-430) Mode supplémentaire « Vignette d'objet à l'écran (comme les atmas) »
+- R-429 (remplacée par F178) Mode supplémentaire « Vignette d'objet à l'écran (comme les atmas) »
   : petite fenêtre sans titre en surcouche de l'interface (KamiToolKit),
   avec la case d'objet du jeu et son icône, le nom du plugin et le message ;
   elle apparaît en fondu, reste 5 s puis disparaît ; plusieurs vignettes
@@ -1058,7 +1058,7 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
   reconstruites quand la case change. Le récapitulatif n'est pas concerné.
 - R-433 Liste de souhaits : pas de colonne d'état (un souhait est toujours
   manquant, R-243).
-- R-430 La vignette (R-429) est désactivée : absente de la liste des modes,
+- R-430 (remplacée par F178) La vignette (R-429) est désactivée : absente de la liste des modes,
   la surcouche n'est pas créée ; une vignette déjà enregistrée vaut
   « Aucune ». Le code est conservé pour plus tard (`NotifyChoices.CardEnabled`).
   À reprendre plus tard : la vignette des atmas du jeu est un cartouche beige
@@ -3176,3 +3176,16 @@ Demande de l'utilisateur du 2026-12-27, sur une branche à part, pour juger du r
 
 - **R-1670** La fiche d'un objet, d'un poisson, d'une recette, d'un projet d'atelier ou d'une ALEA montre la description du jeu, sous les champs d'en-tête, avec son titre (R-1339). Une fiche de collection sans texte à elle montre celle de l'objet qui la débloque. Rien n'est montré quand le jeu n'a pas de texte : c'est le cas des tenues. Les quêtes et les objets de quête n'en ont jamais, pour ne rien révéler.
 - **R-1671** Une description a au plus trois lignes en vue pour un poisson, quatre pour un objet, une recette ou un projet, six ailleurs ; le reste défile. Le réglage qui masque les descriptions (R-1344) vaut pour toutes.
+
+## F178 — Vignette des atmas
+
+Demande de l'utilisateur du 2026-12-27. Remplace R-429 et R-430 : la vignette est de nouveau proposée, refaite d'après celle du jeu.
+
+L'élément du jeu est `_TextRelicAtma` (`ui/uld/TextRelicAtma.uld`). Aucune fonction connue ne permet de l'afficher : le plugin le reproduit, sans rien appeler dans le jeu.
+
+- **R-1680** Le mode « Vignette d'objet à l'écran (comme les atmas) » se choisit pour chaque type de notification, entre le bandeau et Dalamud. Une vignette enregistrée autrefois est de nouveau utilisée.
+- **R-1681** Elle a les images, les places, les tailles et les polices du fichier du jeu : cartouche beige arrondi, titre en majuscules, case de l'objet, nom. Le titre est « Nouveau : <onglet> » ou « Ensemble complété ». Sans icône, le nom prend la place de la case. Un titre en japonais prend la police ordinaire, l'autre n'ayant pas ces caractères.
+- **R-1682** Son animation est celle du fichier, à 30 images par seconde : deux cartouches arrivent d'en haut et d'en bas, un éclat, puis le texte ; 3,7 secondes en tout. Elle est centrée, aux sept dixièmes de la hauteur de l'écran (la place exacte dans le jeu n'est pas établie).
+- **R-1683** Les vignettes se suivent, une à la fois. Au-delà de cinq en attente, la dernière dit combien il y en a de plus.
+- **I-1680** À chaque instant, l'opacité et les teintes restent entre 0 et 1, et rien n'est visible au début ni à la fin.
+- **I-1681** Aucune notification n'est oubliée : elle a sa vignette ou elle est comptée dans la dernière.

@@ -262,6 +262,7 @@ Ensembles de tenues :
 - **Niveaux des contenus annexes (F175)** : niveau élémentaire, rangs et jobs de soutien, lus sur place puis gardés.
 - **Colonnes des tenues (F176)** : source, métier, niveau, niveau d'objet et d'autres au choix, avec tri, filtres et regroupements ; niveaux et teintures de chaque pièce dans la fiche.
 - **Descriptions partout (F177)** : le texte du jeu sur les fiches des objets, des poissons, des recettes et des ALEA, sur quelques lignes qui défilent.
+- **Vignette des atmas (F178)** : une notification à choisir dans les paramètres, copie de celle du jeu avec ses images et son animation.
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

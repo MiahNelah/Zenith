@@ -161,8 +161,7 @@ internal sealed class SettingsPage(
                 String = L.F(Text.NativeTest, title),
                 OnClick = () =>
                 {
-                    var (text, icon) = sample();
-                    sources.Notifier?.Send(type, text, icon);
+                    sources.Notifier?.Send(type, sample());
                 },
             };
             button.AttachNode(root);
@@ -394,19 +393,23 @@ internal sealed class SettingsPage(
         }
     }
 
-    /// <summary>R-421, R-425: every notification type, its title and a sample message with its icon.</summary>
-    private List<(string Type, string Title, Func<(string Text, uint Icon)> Sample)> NotifyTypes()
+    /// <summary>R-421, R-425: every notification type, its title and a sample.</summary>
+    private List<(string Type, string Title, Func<Announcement> Sample)> NotifyTypes()
     {
-        var types = new List<(string, string, Func<(string, uint)>)>
+        var types = new List<(string, string, Func<Announcement>)>
         {
-            (Sections.Outfit, OutfitView.Title, () => (L.F(Text.SetCompletedMessage, L.T(Text.NotifyTestItem)), 0u)),
+            (Sections.Outfit, OutfitView.Title, () =>
+            {
+                var set = sources.Outfits.View.Entries.FirstOrDefault()?.Set;
+                return Announcement.Completed(set?.Name ?? L.T(Text.NotifyTestItem), set is null ? 0 : sources.Outfits.IconOf(set.SetId), L.Language);
+            }),
         };
         foreach (var tab in sources.Tabs.Where(t => !Sections.IsInformation(t.Section) && !Core.Collectibles.Duties.Repeats(t.Kind))) // R-421, R-1571
         {
             types.Add((tab.Section, tab.Title, () =>
             {
                 var entry = tab.View.Entries.FirstOrDefault(e => e.Item.Icon != 0);
-                return (NotifyChoices.Unlocked(tab.Title, entry is null ? L.T(Text.NotifyTestItem) : tab.NameOf(entry.Item), L.Language), entry?.Item.Icon ?? 0u);
+                return Announcement.Unlocked(tab.Title, entry is null ? L.T(Text.NotifyTestItem) : tab.NameOf(entry.Item), entry?.Item.Icon ?? 0u, L.Language);
             }));
         }
 
