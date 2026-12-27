@@ -1,4 +1,4 @@
-# CollectionTracker — Spécification formelle : ensembles de tenues
+# Zenith — Spécification formelle : ensembles de tenues
 
 Ce document est la référence normative du module « ensembles de tenues ».
 Chaque règle porte un identifiant (`R-xx`) ou un invariant (`I-xx`) repris
@@ -1085,7 +1085,7 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
 - R-427 Exception à la lecture seule, à la demande du joueur : messages
   locaux dans le chat (tous canaux, rien n'est envoyé au serveur), bandeau à
   l'écran, notifications Dalamud et sons de chat, seulement depuis
-  `CollectionTracker.Services.Notifier`.
+  `Zenith.Services.Notifier`.
 
 ## F41. Vider la liste de souhaits, filtres des recommandations, libellés
 
@@ -1564,7 +1564,7 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
   cristaux de job exclus).
 - R-626 Exception demandée par l'utilisateur le 2026-12-22 :
   `IGameGui.OpenMapWithMapLink`, dans la seule classe
-  `CollectionTracker.Services.QuestMap`, sur un clic. Aucun autre membre
+  `Zenith.Services.QuestMap`, sur un clic. Aucun autre membre
   d'`IGameGui` n'est utilisé.
 
 ## F59. Armures
@@ -2039,7 +2039,7 @@ ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, i
 - R-93 La liste blanche se compare sur le nom complet du type, le nom du
   membre et sa signature : une surcharge d'un membre autorisé n'est pas
   autorisée implicitement.
-- R-94 Confinement : seul le type `CollectionTracker.Game.GameStateReader`
+- R-94 Confinement : seul le type `Zenith.Game.GameStateReader`
   peut référencer un membre de `FFXIVClientStructs`.
 - R-95 Absence d'écriture : l'IL de `GameStateReader` ne contient aucune
   écriture indirecte (`stind.*`, `stobj`, `initobj`, `cpobj`, `cpblk`,
@@ -2053,19 +2053,19 @@ ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, i
 
 - R-96 Seule exception, à la demande de l'utilisateur (F27) : l'affichage
   local d'un message par `IChatGui.Print(XivChatEntry)`, référencé
-  uniquement par `CollectionTracker.Services.CompletionNotifier`. Toute
+  uniquement par `Zenith.Services.CompletionNotifier`. Toute
   autre référence à `IChatGui` est une violation.
 
 - R-97 Deuxième exception, à la demande de l'utilisateur (F28) : le mod n'est
   plus strictement en lecture seule, pour afficher une interface native. Seuls
-  les types de l'espace de noms `CollectionTracker.Ui.Native` (types imbriqués
+  les types de l'espace de noms `Zenith.Ui.Native` (types imbriqués
   compris) référencent l'assembly `KamiToolKit`. R-94 s'applique toujours : ce
   code ne référence aucun membre de `FFXIVClientStructs` lui-même. Limite
   assumée : KamiToolKit crée des fenêtres dans la mémoire de l'interface du jeu
   et utilise `IGameInteropProvider` dans son propre assembly, hors de portée de
   cette analyse, qui ne porte que sur l'assembly du plugin.
 - R-98 Troisième exception, à la demande de l'utilisateur (F32, menu des
-  objets) : la seule classe `CollectionTracker.Ui.Native.ItemMenu` (types
+  objets) : la seule classe `Zenith.Ui.Native.ItemMenu` (types
   imbriqués compris) peut référencer, en plus de KamiToolKit, ces membres de
   `FFXIVClientStructs` et aucun autre : le délégué d'événement
   `AtkEventListener.Delegates.ReceiveEvent` (pour reconnaître le clic droit),

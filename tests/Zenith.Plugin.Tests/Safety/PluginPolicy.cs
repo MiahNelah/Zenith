@@ -1,0 +1,166 @@
+namespace Zenith.Plugin.Tests.Safety;
+
+/// <summary>
+/// The reviewed allowlist of the real plugin (spec R-90). Every entry is a pure read: a singleton accessor,
+/// a field read, a getter or a query function. Adding an entry is a deliberate, reviewable act.
+/// </summary>
+public static class PluginPolicy
+{
+    public const string Gateway = "Zenith.Game.GameStateReader";
+
+    private const string Game = "FFXIVClientStructs.FFXIV.Client.Game";
+
+    public static ReadOnlyPolicy Instance { get; } = new(Gateway,
+    [
+        // Inventory, armoury, equipped items, saddlebags, retainers: container lookup and slot reads.
+        new($"{Game}.InventoryManager", "Instance", $"{Game}.InventoryManager*()"),
+        new($"{Game}.InventoryManager", "GetInventoryContainer", $"{Game}.InventoryContainer*({Game}.InventoryType)"),
+        new($"{Game}.InventoryContainer", "IsLoaded", "boolean"),
+        new($"{Game}.InventoryContainer", "Size", "int32"),
+        new($"{Game}.InventoryContainer", "GetInventorySlot", $"{Game}.InventoryItem*(int32)"),
+        new($"{Game}.InventoryItem", "ItemId", "uint32"),
+        new($"{Game}.InventoryItem", "Quantity", "int32"), // R-713: pure read, for the user's request of 2026-12-22
+        new($"{Game}.RetainerManager", "Instance", $"{Game}.RetainerManager*()"),
+        new($"{Game}.RetainerManager", "LastSelectedRetainerId", "uint64"),
+        new($"{Game}.RetainerManager", "GetActiveRetainer", $"{Game}.RetainerManager+Retainer*()"), // R-414: the open retainer's name
+        new($"{Game}.RetainerManager+Retainer", "get_NameString", "string()"),
+
+        // Glamour dresser: loaded flag, stored item ids, and the query telling which slots of a stored outfit are filled.
+        new($"{Game}.MirageManager", "Instance", $"{Game}.MirageManager*()"),
+        new($"{Game}.MirageManager", "PrismBoxLoaded", "boolean"),
+        new($"{Game}.MirageManager", "get_PrismBoxItemIds", "System.Span`1<uint32>()"),
+        new($"{Game}.MirageManager", "IsSetSlotUnlocked", "boolean(uint32,int32)"),
+
+        // Armoire: address of the embedded Cabinet struct (needed to call its instance methods) and two queries.
+        new($"{Game}.UI.UIState", "Instance", $"{Game}.UI.UIState*()"),
+        new($"{Game}.UI.UIState", "Cabinet", $"{Game}.UI.Cabinet", AddressAllowed: true),
+        new($"{Game}.UI.Cabinet", "IsCabinetLoaded", "boolean()"),
+        new($"{Game}.UI.Cabinet", "IsItemInCabinet", "boolean(uint32)"),
+
+        // R-482: whether an instance was completed (approved by the user on 2026-12-22).
+        new($"{Game}.UI.UIState", "IsInstanceContentCompleted", "boolean(uint32)"),
+
+        // R-930: whether an aetheryte is attuned (pure read, for the user's request of 2026-12-22).
+        new($"{Game}.UI.UIState", "IsAetheryteUnlocked", "boolean(uint32)"),
+
+        // R-651: whether a recipe was made (pure read, approved by the user on 2026-12-22).
+        new($"{Game}.QuestManager", "IsRecipeComplete", "boolean(uint32)"),
+
+        // R-576: whether a field raid was completed, and the routes found in the variant dungeons (pure reads, for the user's request of 2026-12-22).
+        new($"{Game}.UI.UIState", "IsPublicContentCompleted", "boolean(uint32)"),
+        new($"{Game}.UI.PlayerState", "get_CompletedVVDNotebookContents", "System.Span`1<byte>()"),
+
+        // R-1418: the hunting logs: the rank of each one and what was slain at this rank (pure reads, for the user's request to follow them, 2026-12-23).
+        new($"{Game}.MonsterNoteManager", "Instance", $"{Game}.MonsterNoteManager*()"),
+        new($"{Game}.MonsterNoteManager", "get_RankData", $"System.Span`1<{Game}.MonsterNoteRankInfo>()"),
+        new($"{Game}.MonsterNoteRankInfo", "get_RankData", $"System.Span`1<{Game}.RankData>()"),
+        new($"{Game}.MonsterNoteRankInfo", "Rank", "int32"),
+        new($"{Game}.RankData", "get_Counts", "System.Span`1<byte>()"),
+
+        // R-408: the items of the saved gearsets (read only, to leave them out of the recommendations).
+        new(Gearsets, "Instance", $"{Gearsets}*()"),
+        new(Gearsets, "IsValidGearset", "boolean(int32)"),
+        new(Gearsets, "GetGearset", $"{Gearsets}+GearsetEntry*(int32)"),
+        new($"{Gearsets}+GearsetEntry", "get_Items", $"System.Span`1<{Gearsets}+GearsetItem>()"),
+        new($"{Gearsets}+GearsetItem", "ItemId", "uint32"),
+
+        // R-464, R-468: caught fish (fishing log and spearfishing log), with the sizes of their bit arrays.
+        new($"{Game}.UI.PlayerState", "Instance", $"{Game}.UI.PlayerState*()"),
+        new($"{Game}.UI.PlayerState", "IsLoaded", "boolean"),
+        new($"{Game}.UI.PlayerState", "get_CaughtFish", "System.Span`1<byte>()"),
+        new($"{Game}.UI.PlayerState", "get_CaughtSpearfish", "System.Span`1<byte>()"),
+        new($"{Game}.UI.PlayerState", "IsFishCaught", "boolean(uint32)"),
+        new($"{Game}.UI.PlayerState", "IsSpearfishCaught", "boolean(uint32)"),
+    ]);
+
+    private const string Gearsets = "FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule";
+
+    /// <summary>R-98: the item menu, the only other class that may use game members, and only these.</summary>
+    public const string MenuGateway = "Zenith.Ui.Native.ItemMenu";
+
+    private const string Agent = "FFXIVClientStructs.FFXIV.Client.UI.Agent";
+
+    public static ReadOnlyPolicy Menu { get; } = new(MenuGateway,
+    [
+        new(ReadOnlyPolicy.EventDelegate, ".ctor", "void(object,intptr)"),
+        new($"{Agent}.AgentTryon", "TryOn", "boolean(uint32,uint32,byte,byte,uint32,boolean)"),
+        new($"{Agent}.AgentRecipeNote", "Instance", $"{Agent}.AgentRecipeNote*()"),
+        new($"{Agent}.AgentRecipeNote", "SearchRecipeByItemId", "void(uint32,uint32)"),
+
+        // R-630: compare a piece of gear (window only; asked for by the user on 2026-12-22).
+        new($"{Agent}.AgentItemComp", "Instance", $"{Agent}.AgentItemComp*()"),
+        new($"{Agent}.AgentItemComp", "CompareItem", "void(uint16,uint32,byte,byte)"),
+
+        // R-1070: the entries of the game's own item menu (windows, and a link in the player's input line; asked for by the user on 2026-12-23).
+        new($"{Agent}.AgentRecipeProductList", "Instance", $"{Agent}.AgentRecipeProductList*()"),
+        new($"{Agent}.AgentRecipeProductList", "SearchForRecipesUsingItem", "void(uint32)"),
+        new($"{Agent}.AgentRecipeMaterialList", "Instance", $"{Agent}.AgentRecipeMaterialList*()"),
+        new($"{Agent}.AgentRecipeMaterialList", "OpenByRecipeId", "void(uint16,uint32)"),
+        new($"{Agent}.AgentGatheringNote", "Instance", $"{Agent}.AgentGatheringNote*()"),
+        new($"{Agent}.AgentGatheringNote", "OpenGatherableByItemId", "void(uint16)"),
+        new($"{Agent}.AgentFishGuide", "Instance", $"{Agent}.AgentFishGuide*()"),
+        new($"{Agent}.AgentFishGuide", "OpenForItemId", "void(uint32,boolean)"),
+        new($"{Agent}.AgentChatLog", "Instance", $"{Agent}.AgentChatLog*()"),
+        new($"{Agent}.AgentChatLog", "LinkItem", "void(uint32)"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.Misc.ItemFinderModule", "Instance", "FFXIVClientStructs.FFXIV.Client.UI.Misc.ItemFinderModule*()"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.Misc.ItemFinderModule", "SearchForItem", "void(uint32,boolean)"),
+
+        // R-337: equip an owned fashion accessory, as the game does when the player uses it.
+        new($"{GameNs}.ActionManager", "Instance", $"{GameNs}.ActionManager*()"),
+        new($"{GameNs}.ActionManager", "UseAction",
+            $"boolean({GameNs}.ActionType,uint32,uint64,uint32,{GameNs}.ActionManager+UseActionMode,uint32,boolean*)"),
+
+        // R-361: summon a minion or a mount with the same UseAction; open the game's achievements window.
+        new($"{Agent}.AgentAchievement", "Instance", $"{Agent}.AgentAchievement*()"),
+        new($"{Agent}.AgentAchievement", "Show", "void()"),
+
+        // R-552: open the duty finder on a duty (window only; asked for by the user on 2026-12-22).
+        new($"{Agent}.AgentContentsFinder", "Instance", $"{Agent}.AgentContentsFinder*()"),
+        new($"{Agent}.AgentContentsFinder", "OpenRegularDuty", "void(uint32,boolean)"),
+
+        // R-393: the game windows that load a tab's data, opened by the button under its warning.
+        new($"{Agent}.AgentModule", "Instance", $"{Agent}.AgentModule*()"),
+        new($"{Agent}.AgentModule", "GetAgentByInternalId", $"{Agent}.AgentInterface*({Agent}.AgentId)"),
+        new($"{Agent}.AgentInterface", "Show", "void()"),
+        new($"{Agent}.AgentBannerEditor", "Instance", $"{Agent}.AgentBannerEditor*()"),
+        new($"{Agent}.AgentBannerEditor", "OpenForGearset", "void(int32)"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule", "Instance", "FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule*()"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule", "CurrentGearsetIndex", "int32"),
+    ], allowEventDelegate: true);
+
+    private const string GameNs = "FFXIVClientStructs.FFXIV.Client.Game";
+
+    public const string NotifyGateway = "Zenith.Services.Notifier";
+
+    /// <summary>R-427: the notifications may play the game's chat sounds, nothing else.</summary>
+    public static ReadOnlyPolicy Notify { get; } = new(NotifyGateway,
+    [
+        new("FFXIVClientStructs.FFXIV.Client.UI.UIGlobals", "PlayChatSoundEffect", "void(uint32)"),
+    ]);
+
+    public const string SampleGateway = "Zenith.Ui.Native.RollPlayer";
+
+    /// <summary>
+    /// R-1437: the sample of an orchestrion roll, on the player's own machine, after a click (asked for by the user on 2026-12-24).
+    /// Never PlayTrack, which may write to the server.
+    /// </summary>
+    public static ReadOnlyPolicy Sample { get; } = new(SampleGateway,
+    [
+        new($"{GameNs}.OrchestrionManager", "PlaySample", "void(uint16)"),
+        new($"{GameNs}.OrchestrionManager", "StopSample", "void()"),
+    ]);
+
+    /// <summary>The read-only policy everywhere but in the item menu and the notifier, their own policy there (R-94, R-98, R-427).</summary>
+    public static IReadOnlyList<string> Violations(IEnumerable<IlInstruction> instructions)
+    {
+        var all = instructions.ToList();
+        static bool In(IlInstruction i, string gateway) => i.CallerType == gateway || i.CallerType.StartsWith(gateway + "+", StringComparison.Ordinal);
+        return
+        [
+            .. Instance.Violations(all.Where(i => !In(i, MenuGateway) && !In(i, NotifyGateway) && !In(i, SampleGateway))),
+            .. Menu.Violations(all.Where(i => In(i, MenuGateway))),
+            .. Notify.Violations(all.Where(i => In(i, NotifyGateway))),
+            .. Sample.Violations(all.Where(i => In(i, SampleGateway))),
+        ];
+    }
+}
