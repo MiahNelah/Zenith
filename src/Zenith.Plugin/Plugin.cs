@@ -18,10 +18,10 @@ namespace Zenith;
 /// </summary>
 public sealed class Plugin : IAsyncDalamudPlugin
 {
-    /// <summary>"/collection" is a native game command, hence a plugin-specific name.</summary>
-    public const string CommandName = "/ctracker";
+    public const string CommandName = "/zenith";
 
-    public const string CommandAlias = "/collectiontracker";
+    /// <summary>R-1504: the commands of the former name still work.</summary>
+    internal static readonly string[] CommandAliases = ["/ctracker", "/collectiontracker"];
 
     private readonly IDalamudPluginInterface pluginInterface;
     private readonly ICommandManager commands;
@@ -204,7 +204,10 @@ public sealed class Plugin : IAsyncDalamudPlugin
         {
             HelpMessage = L.T(Core.Localization.Text.CommandHelp),
         });
-        commands.AddHandler(CommandAlias, new CommandInfo(OnCommand) { ShowInHelp = false });
+        foreach (var alias in CommandAliases)
+        {
+            commands.AddHandler(alias, new CommandInfo(OnCommand) { ShowInHelp = false });
+        }
     }
 
     /// <summary>R-1500: the settings saved when the plugin was called Collection Tracker. Never stops the launch (R-1503).</summary>
@@ -239,7 +242,11 @@ public sealed class Plugin : IAsyncDalamudPlugin
     {
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read
-        commands.RemoveHandler(CommandAlias);
+        foreach (var alias in CommandAliases)
+        {
+            commands.RemoveHandler(alias);
+        }
+
         commands.RemoveHandler(CommandName);
         try
         {

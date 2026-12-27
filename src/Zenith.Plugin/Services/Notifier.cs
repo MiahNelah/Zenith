@@ -14,7 +14,7 @@ namespace Zenith.Services;
 /// </summary>
 internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui toasts, INotificationManager notifications)
 {
-    private const string Prefix = "[Collection Tracker] ";
+    private const string Prefix = "[Zenith] ";
 
     /// <summary>R-429: shows an item card (message, icon); set once the native window is ready.</summary>
     public Action<string, uint>? Card { get; set; }
@@ -38,7 +38,7 @@ internal sealed class Notifier(Configuration config, IChatGui chat, IToastGui to
                 Card?.Invoke(message, icon);
                 break;
             case NotifyMode.Dalamud:
-                notifications.AddNotification(new Notification { Title = "Collection Tracker", Content = message, Type = NotificationType.Success });
+                notifications.AddNotification(new Notification { Title = "Zenith", Content = message, Type = NotificationType.Success });
                 break;
             default:
                 return; // R-423: no sound without a notification

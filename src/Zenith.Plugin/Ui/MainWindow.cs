@@ -20,7 +20,7 @@ internal sealed class MainWindow : Window
     private readonly WishlistView wishlist;
 
     public MainWindow(UiContext ui, OutfitView outfits, IReadOnlyList<CollectibleTab> tabs)
-        : base("Collection Tracker###ZenithMain")
+        : base("Zenith###ZenithMain")
     {
         this.ui = ui;
         this.outfits = outfits;

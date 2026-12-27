@@ -12,7 +12,7 @@ internal sealed class ConfigWindow : Window
     private readonly Action saveConfig;
 
     public ConfigWindow(Configuration config, Action saveConfig)
-        : base($"Collection Tracker — {L.T(Text.ConfigTitle)}###ZenithConfig", ImGuiWindowFlags.AlwaysAutoResize)
+        : base($"Zenith — {L.T(Text.ConfigTitle)}###ZenithConfig", ImGuiWindowFlags.AlwaysAutoResize)
     {
         this.config = config;
         this.saveConfig = saveConfig;
@@ -27,6 +27,6 @@ internal sealed class ConfigWindow : Window
         }
 
         ImGui.Spacing();
-        ImGui.TextColored(Labels.Grey, L.F(Text.OpenCommandHint, Plugin.CommandName, Plugin.CommandAlias));
+        ImGui.TextColored(Labels.Grey, L.F(Text.OpenCommandHint, Plugin.CommandName, Plugin.CommandAliases[0]));
     }
 }

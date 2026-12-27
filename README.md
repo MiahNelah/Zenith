@@ -1,4 +1,6 @@
-# Collection Tracker (plugin Dalamud pour FFXIV)
+# Zenith (plugin Dalamud pour FFXIV)
+
+*Chaque pas vers le sommet.* Anciennement « Collection Tracker ».
 
 Suivi des collectables du jeu, en onglets : **tenues** (ensembles de la coiffeuse mirage), **armures**,
 **mascottes**, **montures**, **cartes Triple Triad**, **emotes**, **coiffures**, **orchestrion**,
@@ -67,7 +69,7 @@ Ensembles de tenues :
 - **Lecture seule, avec deux exceptions** : le plugin ne modifie pas l'état du jeu, n'envoie aucune
   commande et ne fait aucun accès réseau. Exceptions demandées : le message de chat local (F27) et la
   fenêtre native (F28). Ces règles sont vérifiées automatiquement (voir plus bas).
-- **Fenêtre native (pilote, F28)** : `/ctracker native` ouvre une fenêtre du jeu construite avec
+- **Fenêtre native (pilote, F28)** : `/zenith native` ouvre une fenêtre du jeu construite avec
   [KamiToolKit](https://github.com/MidoriKami/KamiToolKit), en parallèle de la fenêtre habituelle, qui
   reste l'interface par défaut. Barre latérale : Récapitulatif, Liste de souhaits, Tenues
   et toutes les sections de collectables. Ensembles : liste à gauche (recherche, sexe, extension,
@@ -245,6 +247,7 @@ Ensembles de tenues :
 - **Changement de langue plus léger (F157)** : les noms sont lus par identifiant dans l'autre langue, sans refaire le catalogue ; une langue déjà lue revient aussitôt.
 - **Table des noms (F158)** : identifiant → nom en quatre langues, construite en arrière-plan au lancement ; elle sert aux fiches et à la recherche dans les autres langues.
 - **Autres langues en option (F159)** : réglage général, inactif par défaut (jusqu'à environ 260 Mo) ; seuls les textes du jeu changent de langue, pas l'interface.
+- **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
 - **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.
@@ -312,7 +315,7 @@ Ensembles de tenues :
   manquantes. Les noms tirés du jeu commencent par une majuscule. KamiToolKit crée ses propres éléments dans l'interface du jeu et installe ses
   propres hooks : c'est pourquoi le plugin n'est plus strictement en lecture seule.
 
-Commandes en jeu : `/ctracker` (alias `/collectiontracker`) ouvre ou ferme la fenêtre native, `/ctracker config` l'ouvre sur les paramètres (aussi accessible via le bouton ⚙ de `/xlplugins`). Depuis F42, la fenêtre native est la seule fenêtre : les fenêtres ImGui sont désactivées (code conservé, `ImGuiWindows.Enabled`).
+Commandes en jeu : `/zenith` (alias `/ctracker` et `/collectiontracker`) ouvre ou ferme la fenêtre native, `/zenith config` l'ouvre sur les paramètres (aussi accessible via le bouton ⚙ de `/xlplugins`). Depuis F42, la fenêtre native est la seule fenêtre : les fenêtres ImGui sont désactivées (code conservé, `ImGuiWindows.Enabled`).
 
 ## Structure
 
@@ -362,7 +365,7 @@ dotnet test --solution Zenith.slnx -- --filter-trait "Category=Adversarial"
 1. `dotnet build src/Zenith.Plugin -c Release`
 2. En jeu : `/xlsettings` → *Experimental* → *Dev Plugin Locations*, puis ajouter le chemin complet
    de `src\Zenith.Plugin\bin\Release\Zenith.dll`.
-3. `/xlplugins` → *Dev Tools* → activer « Collection Tracker », puis `/ctracker`.
+3. `/xlplugins` → *Dev Tools* → activer « Zenith », puis `/zenith`.
 
 La coiffeuse, le bahut, la sacoche et chaque servant ne sont lisibles qu'une fois ouverts en jeu.
 Le plugin garde leur dernier état connu dans un cache par personnage

@@ -183,7 +183,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
 
     public async Task InitializeAsync(IDalamudPluginInterface pluginInterface)
     {
-        await KamiToolKitLibrary.InitializeAsync(pluginInterface, "Collection Tracker");
+        await KamiToolKitLibrary.InitializeAsync(pluginInterface, "Zenith");
         ItemMenu.Initialize(sources.ItemFacts); // R-326
         if (Core.Notifications.NotifyChoices.CardEnabled) // R-430: the item card is off for now
         {
@@ -213,7 +213,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         overlay.AddNode(card);
     }
 
-    /// <summary>R-451: "/ctracker" opens or closes the window. Ignored until the toolkit is initialized.</summary>
+    /// <summary>R-451: "/zenith" opens or closes the window. Ignored until the toolkit is initialized.</summary>
     public void Toggle()
     {
         if (Window() is { } window)
@@ -222,7 +222,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         }
     }
 
-    /// <summary>R-451, R-452: "/ctracker config" and Dalamud's settings button open the settings.</summary>
+    /// <summary>R-451, R-452: "/zenith config" and Dalamud's settings button open the settings.</summary>
     public void OpenSettings() => Window()?.ShowSettings();
 
     private CollectionAddon? Window()
@@ -235,7 +235,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         return addon ??= new CollectionAddon(sources, ToggleOptions, CloseOptions, new PreviewLinks(ShowPreview, HoverPreview, quest => Open(new QuestSide(quest)), (tab, line) => Open(new StagesSide(tab, line)), page => Open(new DetailsSide(sources.PageOf(page)))), FollowMain)
         {
             InternalName = "ZenithNative",
-            Title = "Collection Tracker",
+            Title = "Zenith",
             Subtitle = string.Empty, // R-383: not the plugin name a second time
             Size = CollectionAddon.WindowSize,
         };

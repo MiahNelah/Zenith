@@ -1,7 +1,7 @@
 {
   "Author": "Zenith contributors",
-  "Name": "Collection Tracker",
-  "Punchline": "Track outfits, minions, mounts, cards, emotes, hairstyles, orchestrion rolls, portrait frames, accessories, facewear, blue magic and beasts.",
+  "Name": "Zenith",
+  "Punchline": "Every step to the top: track your collections and your progress, and find where to get everything you are missing.",
   "Description": "Liste tous les ensembles de tenues de la coiffeuse mirage, l'état de chaque pièce (enregistrée, au bahut, dans l'inventaire, chez un servant...) et la progression globale ; mascottes, montures, cartes Triple Triad, emotes, coiffures, rouleaux d'orchestrion (avec les partitions abîmées détenues) cadres de portrait, accessoires de mode, lunettes, magies bleues et bêtes obtenus ou manquants, avec leurs sources. Interface en japonais, anglais, allemand et français, selon la langue du client. Lecture seule : le plugin ne modifie jamais l'état du jeu.\n\nSources : FFXIV Collect (ffxivcollect.com) et FFXIV Teamcraft.",
   "Tags": [ "collection", "glamour", "outfit", "mirage" ],
   "CategoryTags": [ "utility" ]

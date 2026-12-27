@@ -41,7 +41,7 @@ internal sealed class NotificationCard : OverlayNode
         {
             Position = new Vector2(textX, 12f),
             Size = new Vector2(CardWidth - textX - 12f, 18f),
-            String = "Collection Tracker",
+            String = "Zenith",
             FontSize = 12,
             TextColor = Labels.Grey,
         };

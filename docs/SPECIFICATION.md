@@ -1136,10 +1136,10 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
   (fenêtre principale et configuration) sont désactivées : elles ne sont plus
   enregistrées ni dessinées. Leur code est conservé, derrière
   `ImGuiWindows.Enabled` (faux).
-- R-451 `/ctracker` (et `/collectiontracker`) ouvre ou ferme la fenêtre
-  native ; `/ctracker config` l'ouvre sur les paramètres. L'ancien argument
-  `native` reste accepté et fait comme `/ctracker`. Un argument inconnu fait
-  comme `/ctracker`.
+- R-451 `/zenith` (alias `/ctracker` et `/collectiontracker`) ouvre ou ferme la fenêtre
+  native ; `/zenith config` l'ouvre sur les paramètres. L'ancien argument
+  `native` reste accepté et fait comme `/zenith`. Un argument inconnu fait
+  comme `/zenith`.
 - R-452 Dans la liste des plugins de Dalamud, le bouton principal ouvre ou
   ferme la fenêtre native, le bouton des réglages l'ouvre sur les paramètres.
 - R-453 Une section non native (R-270) ne s'ouvre plus dans la fenêtre ImGui
@@ -1895,7 +1895,7 @@ Observation ::= ⟨personnage: ℕ, options: ProgressOptions, lisible: Bool, com
   référence, par identifiant croissant ; l'observation devient la référence.
   Les observations sont faites même quand l'option est désactivée, pour ne
   pas notifier en rafale à son activation.
-- R-264 Message : `[Collection Tracker] <texte localisé> : <nom>`, ajouté
+- R-264 Message : `[Zenith] <texte localisé> : <nom>`, ajouté
   localement au journal (type message système) par `IChatGui.Print`. Rien
   n'est envoyé au serveur.
 - I-260 Aucune notification à la première observation ; un ensemble n'est
@@ -1908,7 +1908,7 @@ ProgressRow ::= ⟨libellé, ratio: [0,1], pourcentage, compte, section?⟩
 ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, info-bulle⟩
 ```
 - R-270 Une fenêtre native du jeu (addon KamiToolKit), ouverte et fermée par
-  `/ctracker native`, existe en parallèle de la fenêtre ImGui, qui reste
+  `/zenith native`, existe en parallèle de la fenêtre ImGui, qui reste
   l'interface par défaut et n'est pas modifiée. Pages, choisies dans une barre
   latérale comme en F20 : Récapitulatif, Liste de souhaits, Ensembles de tenues
   (R-283 à R-287), puis chaque section de collectables (F12–F18, F26). Une page est construite à sa première
@@ -3010,3 +3010,4 @@ Demande de l'utilisateur du 2026-12-27 : le plugin s'appelle désormais Zenith. 
 - **R-1502** L'ancien nom n'est remplacé que là où il désigne le plugin : les types enregistrés dans les réglages (`$type`) et les noms des fenêtres. Toute autre valeur est reprise telle quelle, même si elle contient l'ancien nom.
 - **R-1503** Les réglages sont écrits en dernier : une reprise interrompue recommence au lancement suivant. Un fichier illisible est laissé de côté et signalé, sans empêcher la reprise des autres ni le lancement.
 - **I-1500** Reprendre des réglages change seulement les `$type` : mêmes champs, même ordre, mêmes valeurs. Convertir deux fois revient à convertir une fois.
+- **R-1504** Le nom affiché est « Zenith », sans accent, dans toutes les langues. La commande est `/zenith` ; `/ctracker` et `/collectiontracker` restent acceptées et font de même.
