@@ -864,6 +864,9 @@ public enum Text
     StandingCurrency,
     StandingDaily,
     TabInstances,
+    RequestCraft,
+    RequestPoints,
+    JobOfCrystal,
     TabJobs,
     JobTank,
     JobHealer,
@@ -1716,6 +1719,9 @@ public static class Loc
         [Text.TabTribes] = ["Allied societies", "Tribus", "Freundesvölker", "友好部族"], // F165
         [Text.StandingCurrency] = ["Currency", "Devise", "Währung", "通貨"],
         [Text.StandingDaily] = ["Daily quests", "Quêtes quotidiennes", "Tägliche Aufträge", "デイリークエスト"], // R-1552
+        [Text.RequestCraft] = ["Crafting", "Fabrication", "Herstellung", "製作"], // R-1582
+        [Text.RequestPoints] = ["Satisfaction", "Satisfaction", "Zufriedenheit", "満足度"],
+        [Text.JobOfCrystal] = ["Job", "Job", "Job", "ジョブ"], // R-1583
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166
         [Text.JobTank] = ["Tank", "Tank", "Verteidiger", "タンク"],

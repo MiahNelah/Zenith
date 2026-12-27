@@ -11,7 +11,30 @@ public sealed record StandingRank(int Rank, string? Name, int Required)
 }
 
 /// <summary>R-1552. <see cref="Rank"/>: the one it asks for.</summary>
-public sealed record StandingQuest(NpcQuest Quest, int Rank, bool Daily);
+public sealed record StandingQuest(NpcQuest Quest, int Rank, bool Daily)
+{
+    /// <summary>R-1581.</summary>
+    public int Reputation { get; init; }
+
+    public IReadOnlyList<QuestGain> Gains { get; init; } = [];
+}
+
+/// <summary>R-1580: something sold by a people. <see cref="Rank"/>: the one it asks for, 0 when the game tells none; <see cref="Quest"/>: another quest it asks for.</summary>
+public sealed record StandingGood(uint Shop, uint Item, int Rank, NpcQuest? Quest);
+
+/// <summary>R-1582: who can get what is asked for.</summary>
+public enum RequestKind
+{
+    Craft = 1,
+    Gathering,
+    Fishing,
+}
+
+/// <summary>From the lowest collectability to the highest.</summary>
+public readonly record struct RequestSpan(int Low, int High);
+
+/// <summary>R-1582: something asked for at a rank, and what it gives.</summary>
+public sealed record StandingRequest(int Rank, uint Item, RequestKind Kind, RequestSpan Points, RequestSpan Gil, IReadOnlyList<(uint Item, RequestSpan Count)> Rewards);
 
 /// <summary>R-1540: someone, or a people, whose esteem is earned. <see cref="Index"/>: its place in what the game knows of the character.</summary>
 public sealed record StandingRow(uint Id, string? Name, uint Icon, int Index, IReadOnlyList<StandingRank> Ranks)
@@ -37,6 +60,12 @@ public sealed record StandingRow(uint Id, string? Name, uint Icon, int Index, IR
     /// <summary>R-1552.</summary>
     public IReadOnlyList<StandingQuest> Quests { get; init; } = [];
 
+    /// <summary>R-1580.</summary>
+    public IReadOnlyList<StandingGood> Goods { get; init; } = [];
+
+    /// <summary>R-1582.</summary>
+    public IReadOnlyList<StandingRequest> Requests { get; init; } = [];
+
     /// <summary>The deliveries of a week, 0 for none.</summary>
     public int Weekly { get; init; }
 
@@ -53,6 +82,9 @@ public static class Standings
 {
     /// <summary>R-1552: the page of the quests.</summary>
     public const int QuestPage = 1;
+
+    /// <summary>R-1580, R-1582: the page of what is sold, or asked for.</summary>
+    public const int GoodsPage = 3;
 
     /// <summary>What separates the rank from the points in the note of a line.</summary>
     public const string Joint = " · ";
@@ -191,13 +223,69 @@ public static class Standings
             var quests = row.Quests.Where(q => q.Daily == daily).DistinctBy(q => q.Quest.Id).OrderBy(q => q.Rank).ToList(); // stable
             return quests.Count == 0 ? [] : InfoTable.Section(
                 Loc.Get(language, title),
-                [new(Text.OriginQuest, 0f, true), new(Text.VoyageRank, 0.7f)],
+                [new(Text.OriginQuest, 0f, true), new(Text.VoyageRank, 0.5f), new(Text.InfoReputation, 0.7f), new(Text.InfoRewards, 0.8f)],
                 [.. quests.Select(q => (new QuestInfoRow(string.Empty, q.Quest.Name) { Quest = q.Quest.Id, Icon = q.Quest.Icon, State = questState(q.Quest.Id) },
-                    (IReadOnlyList<InfoCell>)[new InfoCell(q.Quest.Name, q.Quest.Icon), new InfoCell(NameOf(row, q.Rank))]))],
+                    (IReadOnlyList<InfoCell>)[new InfoCell(q.Quest.Name, q.Quest.Icon), new InfoCell(NameOf(row, q.Rank)), new InfoCell(q.Reputation > 0 ? $"+{QuestInfo.Number(q.Reputation, language)}" : string.Empty), new InfoCell(string.Empty) { Tags = TagsOf(q.Gains) }]))],
                 language);
         }
 
         return [new QuestInfoRow(row.Name?.Trim() ?? string.Empty) { IsHeader = true }, .. Part(Text.TabQuests, false), .. Part(Text.StandingDaily, true)];
+    }
+
+    /// <summary>R-1581.</summary>
+    private static IReadOnlyList<PriceTag> TagsOf(IReadOnlyList<QuestGain> gains)
+        => [.. gains.DistinctBy(g => (g.Kind, g.Id)).Select(g => new PriceTag(g.Kind == QuestGainKind.Item ? g.Id : 0, g.Name.Trim(), g.Icon, g.Count > 0 && g.Kind == QuestGainKind.Item ? $"x{g.Count}" : string.Empty))];
+
+    /// <summary>R-1580: shop by shop, with what each thing asks for.</summary>
+    /// <param name="shelfOf">The name of a shop, and its goods with their prices.</param>
+    /// <param name="hidesQuest">A quest whose name is not to be told.</param>
+    public static IReadOnlyList<QuestInfoRow> Goods(StandingRow row, Func<uint, Shelf> shelfOf, Func<uint, bool> hidesQuest, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        ArgumentNullException.ThrowIfNull(shelfOf);
+        ArgumentNullException.ThrowIfNull(hidesQuest);
+        string Needs(uint shop, uint item)
+            => row.Goods.FirstOrDefault(g => g.Shop == shop && g.Item == item) is not { } good ? string.Empty
+                : good.Rank > 0 ? NameOf(row, Math.Min(good.Rank, row.Last)) : good.Quest is { } quest && !hidesQuest(quest.Id) ? quest.Name : string.Empty;
+        return
+        [
+            new QuestInfoRow(row.Name?.Trim() ?? string.Empty) { IsHeader = true },
+            .. row.Goods.Select(g => g.Shop).Distinct().Select(s => (Id: s, Shelf: shelfOf(s))).Where(s => s.Shelf.Goods.Count > 0).SelectMany(s => InfoTable.Section(
+                string.IsNullOrWhiteSpace(s.Shelf.Name) ? Loc.Get(language, Text.PageGoods) : s.Shelf.Name.Trim(),
+                [new(Text.InfoItem, 0f, true), new(Text.ColumnCondition, 0.45f), new(Text.ColumnPrice, 0.75f) { End = true }],
+                [.. s.Shelf.Goods.DistinctBy(g => (g.Item.Id, g.Price.Text)).Select(g => (Merchants.Line(g.Item), (IReadOnlyList<InfoCell>)
+                    [new InfoCell(g.Item.Name, g.Item.Icon), new InfoCell(Needs(s.Id, g.Item.Id)), g.Price.Paid.Count > 0 ? new InfoCell(string.Empty) { Tags = g.Price.Paid } : new InfoCell(g.Price.Text, g.Price.Icon)]))],
+                language)),
+        ];
+    }
+
+    /// <summary>R-1582: rank by rank.</summary>
+    /// <param name="item">Null for an unknown one.</param>
+    public static IReadOnlyList<QuestInfoRow> Requests(StandingRow row, Func<uint, LootItem?> item, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        ArgumentNullException.ThrowIfNull(item);
+        string Told(RequestSpan span) => span.High <= 0 ? string.Empty : span.Low <= 0 || span.Low >= span.High ? QuestInfo.Number(span.High, language) : $"{QuestInfo.Number(span.Low, language)}-{QuestInfo.Number(span.High, language)}";
+        IReadOnlyList<PriceTag> Rewards(StandingRequest asked) =>
+        [
+            .. asked.Rewards.Where(r => r.Count.High > 0).Select(r => (r.Count, Known: item(r.Item))).Where(r => r.Known is not null).Select(r => new PriceTag(r.Known!.Id, r.Known.Name, r.Known.Icon, Told(r.Count))),
+            .. asked.Gil.High > 0 ? [new PriceTag(0, string.Empty, QuestInfo.GilIcon, Told(asked.Gil))] : Array.Empty<PriceTag>(),
+        ];
+        return
+        [
+            new QuestInfoRow(row.Name?.Trim() ?? string.Empty) { IsHeader = true },
+            .. row.Requests.Where(r => r.Rank > 0).GroupBy(r => r.Rank).OrderBy(g => g.Key).SelectMany(rank => InfoTable.Section(
+                $"{Loc.Get(language, Text.VoyageRank)} {rank.Key}",
+                [new(Text.InfoItem, 0f, true), new(Text.FacetType, 0.4f), new(Text.RequestPoints, 0.55f), new(Text.InfoRewards, 0.68f)],
+                [.. rank.DistinctBy(r => r.Item).Select(r => (Asked: r, Known: item(r.Item))).Where(r => r.Known is not null).Select(r => (Merchants.Line(r.Known!), (IReadOnlyList<InfoCell>)
+                    [
+                        new InfoCell(r.Known!.Name, r.Known.Icon),
+                        new InfoCell(Loc.Get(language, r.Asked.Kind switch { RequestKind.Craft => Text.RequestCraft, RequestKind.Gathering => Text.OriginGathering, _ => Text.OriginFishing })),
+                        new InfoCell(Told(r.Asked.Points)),
+                        new InfoCell(string.Empty) { Tags = Rewards(r.Asked) },
+                    ]))],
+                language)),
+        ];
     }
 
     /// <summary>"2 - Recognized", empty before the first one.</summary>

@@ -93,9 +93,10 @@ internal sealed class ItemOrigins
     public (string Name, string? Zone, QuestPlace? Place)? Merchant(uint npc) => merchants.Value.Describe(npc);
 
     /// <summary>R-1030: what a merchant sells, shop by shop.</summary>
-    public IReadOnlyList<(string Shop, IReadOnlyList<(uint Item, Origin Price)> Goods)> SoldBy(uint npc) => [.. merchants.Value.ShopsOf(npc).Select(Shelf)];
+    public IReadOnlyList<(string Shop, IReadOnlyList<(uint Item, Origin Price)> Goods)> SoldBy(uint npc) => [.. merchants.Value.ShopsOf(npc).Select(ShelfOf)];
 
-    private (string Shop, IReadOnlyList<(uint Item, Origin Price)> Goods) Shelf(uint shop)
+    /// <summary>What a shop sells, whoever keeps it.</summary>
+    public (string Shop, IReadOnlyList<(uint Item, Origin Price)> Goods) ShelfOf(uint shop)
     {
         const uint SpecialShops = 0x1B;
         const uint GilShops = 0x04;

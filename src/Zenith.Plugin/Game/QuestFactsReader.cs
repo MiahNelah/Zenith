@@ -89,7 +89,7 @@ internal static class QuestFactsReader
             catalog.Origins.Supplement.Containers.ToDictionary(c => c.Key, c => (IReadOnlyList<uint>)[.. c.Value]),
             Ui.L.Language);
 
-    private static List<QuestGain> GainsOf(IDataManager data, Quest quest)
+    internal static List<QuestGain> GainsOf(IDataManager data, Quest quest)
     {
         var gains = new List<QuestGain>();
         var items = data.GetExcelSheet<Item>();

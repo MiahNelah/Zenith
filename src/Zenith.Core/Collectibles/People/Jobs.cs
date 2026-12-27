@@ -228,6 +228,14 @@ public static class Jobs
         return [Header(row), .. Part(Text.JobActions, JobActionKind.Own), .. Part(Text.JobRoleActions, JobActionKind.Role), .. Part(Text.JobTraits, JobActionKind.Trait)];
     }
 
+    /// <summary>R-1583: the job of a soul crystal, none for another item.</summary>
+    public static IReadOnlyList<QuestInfoRow> OfCrystal(JobCatalog catalog, uint item, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        return item == 0 ? [] : [.. catalog.Rows.Select(r => catalog.Details[r.Id]).Where(j => j.Crystal?.Item == item)
+            .Select(j => new QuestInfoRow(Loc.Get(language, Text.JobOfCrystal), Title(j)) { Icon = j.Icon, Inside = new InfoTarget(InfoKind.Job, j.Id, CollectibleKind.Job) })];
+    }
+
     private static string Title(JobRow row) => row.Name?.Trim() ?? string.Empty;
 
     private static QuestInfoRow Header(JobRow row) => new(Title(row)) { IsHeader = true };

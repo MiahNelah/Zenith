@@ -417,7 +417,7 @@ internal sealed class GameDataCatalog
         catalogs[CollectibleKind.Quest] = Build(CollectibleKind.Quest, quests.Rows);
         var logs = MonsterReader.Logs(data);
         catalogs[CollectibleKind.HuntingLog] = Build(CollectibleKind.HuntingLog, logs.Rows); // F149
-        var standings = new Dictionary<CollectibleKind, StandingCatalog> { [CollectibleKind.Delivery] = StandingReader.Deliveries(data), [CollectibleKind.Tribe] = StandingReader.Tribes(data) }; // F164, F165
+        var standings = new Dictionary<CollectibleKind, StandingCatalog> { [CollectibleKind.Delivery] = StandingReader.Deliveries(data, c => origins.Currency(c, 16 /* the scrips */)), [CollectibleKind.Tribe] = StandingReader.Tribes(data) }; // F164, F165
         foreach (var (kind, tab) in standings)
         {
             catalogs[kind] = Build(kind, tab.Rows);

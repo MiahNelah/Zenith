@@ -3078,3 +3078,12 @@ Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : un onglet qui li
 - **R-1570** Onglet « Instances » : toutes les lignes de « Donjons », « Défis » et « Raids », par extension puis dans l'ordre du jeu, avec leur type, leur détail et leur niveau. Les trois onglets passent dessous et se replient comme les autres (R-1261) ; l'emporte sur R-1250, où l'onglet du dessus ne montre pas ce que montrent les siens.
 - **R-1571** L'onglet a l'état de ses trois onglets, mais ses lignes ne sont comptées qu'une fois : rien de plus dans l'avancement global, une seule notification, un souhait rangé dans l'onglet d'origine, une fiche qui est celle de l'onglet d'origine. Il a son propre réglage de suivi.
 - **I-1570** Une instance est dans « Instances » si et seulement si elle est dans un des trois onglets, et dans un seul.
+
+## F168 — Articles et récompenses des tribus et des commandes spéciales
+
+Demande de l'utilisateur du 2026-12-27, après l'essai de F164 à F166.
+
+- **R-1580** La fiche d'une tribu a une page « Articles », avec une recherche : boutique par boutique, ce que la tribu échange contre sa devise ou vend contre des gils, avec l'état de l'objet s'il est suivi, la condition et le prix. La condition est le rang qu'ouvre la quête demandée par la boutique (la quête d'un rang ouvre le suivant), ou le nom de la quête si elle n'est pas de la tribu. Sans condition connue, la case est vide.
+- **R-1581** La page « Quêtes » d'une tribu dit pour chaque quête la réputation gagnée et les récompenses autres que les gils et l'expérience.
+- **R-1582** La fiche d'une commande spéciale a une page « Articles », avec une recherche : rang par rang, les objets que le PNJ peut demander, s'ils se fabriquent, se récoltent ou se pêchent, la satisfaction gagnée, et les assignats et gils reçus, de la plus basse à la plus haute collectionnabilité. Les bonus de la semaine ne sont pas comptés.
+- **R-1583** La fiche d'un cristal d'âme donne son job, cliquable (réciproque de R-1564).
