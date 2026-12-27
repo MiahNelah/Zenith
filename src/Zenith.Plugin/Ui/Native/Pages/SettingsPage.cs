@@ -29,6 +29,7 @@ internal sealed class SettingsPage(
     private const float ScrollRoom = 24f;
 
     private readonly List<(CheckboxNode Box, Func<bool> Read)> boxes = [];
+    private readonly List<TallArea> areas = []; // R-1522
     private StyledBar? preview; // R-493
     private TextNode? languageUse; // R-1520
     private readonly List<TextNode> tabLabels = []; // R-522
@@ -76,7 +77,7 @@ internal sealed class SettingsPage(
         tabs.AddTab(L.T(Text.NativeDebug), () => Select(debug));
         Select(general);
 
-        var scroll = new ScrollingNode<ResNode>(); // R-1490: more lines than the window has room for
+        var scroll = new TallArea(); // R-1490, R-1522: more lines than the window has room for
         scroll.AttachNode(general);
         root = scroll.ContentNode;
         var y = 0f;
@@ -107,8 +108,9 @@ internal sealed class SettingsPage(
         languageUse.AlignmentType = AlignmentType.TopLeft;
         languageUse.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
         y += 2 * Line;
-        scroll.ContentNode.Height = y; // before the size, which sets the scroll bar
+        scroll.Tall = y;
         scroll.Size = general.Size;
+        areas.Add(scroll);
         AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
         var start = new DropDownNode<int>
         {
@@ -424,9 +426,10 @@ internal sealed class SettingsPage(
         var sounds = NotifyChoices.Sounds(L.Language);
         const float Pitch = RowHeight + 4f;
         var top = y;
-        var scroll = new ScrollingNode<ResNode> { Position = new Vector2(0f, top) }; // an open list is drawn over the window, not cut by the area
-        scroll.ContentNode.Height = types.Count * Pitch; // before the size, which sets the scroll bar
+        var scroll = new TallArea { Position = new Vector2(0f, top) }; // an open list is drawn over the window, not cut by the area
+        scroll.Tall = types.Count * Pitch;
         scroll.Size = new Vector2(size.X, size.Y - 28f - (2 * Gap) - top);
+        areas.Add(scroll);
         scroll.AttachNode(root);
         root = scroll.ContentNode;
         for (var i = types.Count - 1; i >= 0; i--)
@@ -478,6 +481,7 @@ internal sealed class SettingsPage(
     protected override void ReleaseNodes()
     {
         boxes.Clear();
+        areas.Clear();
         preview = null;
         languageUse = null;
         tabLabels.Clear();
@@ -490,6 +494,7 @@ internal sealed class SettingsPage(
     {
         SyncTabOrder();
         preview?.Sync(); // R-492, R-493
+        areas.ForEach(a => a.Tick());
         if (languageUse is not null && (sources.LanguageUse()?.Tell(L.Language) ?? string.Empty) is var told && told != shownUse)
         {
             languageUse.String = shownUse = told;

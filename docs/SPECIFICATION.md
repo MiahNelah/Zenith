@@ -3031,3 +3031,4 @@ Demande de l'utilisateur du 2026-12-27.
 
 - **R-1520** Sous le réglage des autres langues, une ligne dit ce qui est en mémoire : chaque langue gardée pour les fiches, les noms de la recherche, la langue en cours de lecture, et le total. Elle suit l'état en direct. Sans rien en mémoire, elle le dit ; option désactivée, elle est cachée.
 - **R-1521** La taille des tables de noms est calculée. Celle des fiches d'une langue est une valeur mesurée hors du jeu (37 Mo), car .NET ne donne pas la taille d'un objet : le texte dit « environ ». Une table partagée n'est comptée qu'une fois, avec la recherche. Le total est la somme des nombres affichés.
+- **R-1522** Dans les paramètres, *Général* et *Notifications* défilent dès que leur contenu dépasse la fenêtre, jusqu'à la dernière ligne (même cause que R-865).
