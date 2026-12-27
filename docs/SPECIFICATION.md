@@ -3158,3 +3158,14 @@ Suite de F174, acceptée par l'utilisateur le 2026-12-27.
 - **R-1650** Le niveau élémentaire (Eurêka), le rang de résistant (Bozja), le rang de félicité (île), le niveau de savoir et les jobs de soutien (île de Lunule) sont lus quand le personnage est dans une zone de ce contenu, le jeu ne les donnant que là. Le dernier vu est gardé pour chaque personnage dans un fichier. Zéro n'est pas une valeur : c'est ce que dit le jeu avant de savoir. Un niveau peut baisser. Simple lecture.
 - **R-1651** La carte montre ces valeurs avec leur maximum (60, 25, 20), en vert quand il est atteint. Le maximum du niveau de savoir n'est pas établi : il n'est pas montré. Pour les jobs, le nombre obtenu, et leur niveau dans l'infobulle ; ceux que le personnage n'a pas n'y sont pas nommés. Une valeur jamais vue n'a pas de ligne (demande de l'utilisateur du 2026-12-27). Ces valeurs ne comptent pas pour la carte dorée (R-1645).
 - **I-1650** Une lecture sans valeur n'efface jamais ce qui a été vu.
+
+## F176 — Colonnes des tenues
+
+Demande de l'utilisateur du 2026-12-27 : plus de colonnes sur les tenues, dans la fiche et la liste, avec tri, filtre et regroupement.
+
+- **R-1660** La liste des tenues a les colonnes tenue, pièces, source, métier, niveau, niveau d'objet et état. S'y ajoutent, masquées au départ : le détail de la source, l'extension, la version, la rareté, le sexe et les propriétés oui/non. Toutes sauf le nom se choisissent dans les réglages de l'onglet, comme ailleurs (F90).
+- **R-1661** Le niveau et le niveau d'objet d'une tenue sont les plus hauts de ses pièces ; son métier est celui de la plupart. Elle est rangeable au bahut, échangeable, vendable au marché ou de haute qualité si toutes ses pièces le sont ; elle est teintable dès qu'une pièce l'est, car les accessoires ne le sont presque jamais.
+- **R-1662** Le métier, le niveau, le niveau d'objet, la rareté et le sexe filtrent et regroupent les tenues ; les propriétés oui/non filtrent ; la source regroupe (elle a déjà son filtre). Un filtre sans choix qui distingue les tenues n'est pas proposé.
+- **R-1663** Chaque colonne trie, par son titre ou par la fenêtre des filtres, affichée ou non ; ce qui n'a pas de valeur reste en dernier. Le tri enregistré auparavant est conservé. La colonne que le regroupement répète n'est pas montrée.
+- **R-1664** Dans la fiche, le tableau des pièces donne aussi leur niveau, leur niveau d'objet et leur nombre de teintures. Une colonne sans aucune valeur n'est pas montrée.
+- **I-1660** Trier n'ajoute ni ne retire aucune tenue.

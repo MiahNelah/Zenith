@@ -95,13 +95,11 @@ internal sealed record SectionOptions(
             () => tab.FilterVersion) { CategoryRoom = tab.CategoryRoom, SourcePlaces = tab.SourcePlaces };
 
     /// <summary>R-311: the outfit section.</summary>
-    public static SectionOptions Of(OutfitView outfits, IReadOnlyList<Choice> filters)
-    {
-        var sorts = Enum.GetValues<SetSortOrder>().Where(s => HeadingSorts.Effective(s, outfits.Follows) == s).ToArray(); // R-1014
-        return new SectionOptions(
+    public static SectionOptions Of(OutfitView outfits, IReadOnlyList<Choice> filters, Choice sort)
+        => new(
             OutfitView.Title,
             filters,
-            new Choice(L.T(Text.SortBy), () => [.. sorts.Select(Labels.Of)], () => Math.Max(0, Array.IndexOf(sorts, outfits.Sort)), i => outfits.Sort = sorts[i]),
+            sort,
             () => outfits.Descending,
             v => outfits.Descending = v,
             [], // R-324: the outfit settings moved to the settings page
@@ -112,5 +110,4 @@ internal sealed record SectionOptions(
             () => outfits.ExcludedCategories,
             outfits.SetCategory,
             () => outfits.FilterVersion);
-    }
 }

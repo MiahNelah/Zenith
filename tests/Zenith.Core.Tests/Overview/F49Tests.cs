@@ -79,7 +79,7 @@ public sealed class F49Tests
         var facets = OutfitFacets.Build([(1, ["Toutes les classes"], 1), (2, ["Moine"], 60), (3, ["Paladin", "Moine"], 90)], ["Paladin", "Moine", "Sage"]);
         Assert.Equal(["Paladin", "Moine", "Toutes les classes"], facets[0].Options.Select(o => o.Label));
         Assert.Equal(["1–9", "60–69", "90"], facets[1].Options.Select(o => o.Label));
-        Assert.All(facets, f => Assert.True(f.GroupOnly));
+        Assert.All(facets, f => Assert.False(f.GroupOnly || f.FilterOnly)); // R-1662
     }
 
     [Fact]

@@ -162,7 +162,75 @@ internal sealed class OutfitView
 
     /// <summary>Icon of an item or of a set (sets are items too).</summary>
     /// <summary>R-531, R-535.</summary>
-    public IReadOnlyList<Facet> FacetList => catalog.OutfitFacets;
+    public IReadOnlyList<Facet> FacetList => field ??=
+    [
+        .. catalog.OutfitFacets,
+        .. OutfitFacets.More(
+            [.. catalog.Sets.Select(s => (s.SetId, (IReadOnlyList<string>)[.. metadata.For(s.SetId).Select(m => m.Category).Distinct(StringComparer.Ordinal)], GenderRules.Classify(s)))], Whole, L.Category, L.Language),
+    ];
+
+    /// <summary>R-1661.</summary>
+    private Dictionary<uint, ItemProperties> Whole => field ??= catalog.Sets
+        .Select(s => (s.SetId, Item: OutfitFacets.Whole(s.Pieces.Where(p => catalog.Properties.ContainsKey(p.ItemId)).Select(p => catalog.Properties[p.ItemId]))))
+        .Where(s => s.Item is not null).ToDictionary(s => s.SetId, s => s.Item!.Value);
+
+    /// <summary>R-1664.</summary>
+    public ItemProperties? PropertiesOf(uint item) => catalog.Properties.TryGetValue(item, out var known) ? known : null;
+
+    /// <summary>R-1660: every column but the name, the pieces and the state.</summary>
+    public IReadOnlyList<ListCell> Cells
+    {
+        get
+        {
+            if (field is null)
+            {
+                ItemProperties? WholeOf(uint id) => Whole.TryGetValue(id, out var known) ? known : null;
+                var own = OutfitCells.Own(catalog.OutfitClasses.GetValueOrDefault, WholeOf);
+                var facts = new OptionalFacts(FacetList, id => ExpansionOf(id) is { } known ? ui.ExpansionName(known) : null, PatchOf, WholeOf, System.Globalization.CultureInfo.CurrentCulture);
+                field = [.. own, .. ColumnChoices.Optional(true, false, own, facts, [.. catalog.Sets.Select(s => s.SetId)])];
+            }
+
+            return field;
+        }
+    }
+
+    /// <summary>What the cells of an outfit are made from.</summary>
+    public RowFacts FactsOf(uint setId) => new(metadata.For(setId), null, L.Category, Labels.OfSource) { Id = setId };
+
+    /// <summary>R-1663: null when the name, the pieces or the state sort.</summary>
+    public string? SortColumn
+    {
+        get => config.OutfitSortColumn;
+        set
+        {
+            if (config.OutfitSortColumn != value)
+            {
+                config.OutfitSortColumn = value;
+                Changed();
+            }
+        }
+    }
+
+    private readonly Dictionary<string, string> chosenFacets = new(StringComparer.Ordinal); // R-1662, not saved
+
+    public IReadOnlyDictionary<string, string> ChosenFacets => chosenFacets;
+
+    public bool FacetsActive => Facets.Active(FacetList, chosenFacets);
+
+    /// <summary>R-1662: null for "all".</summary>
+    public void ChooseFacet(string facet, string? key)
+    {
+        if (key is null)
+        {
+            chosenFacets.Remove(facet);
+        }
+        else
+        {
+            chosenFacets[facet] = key;
+        }
+
+        FilterVersion++;
+    }
 
     public uint IconOf(uint itemId) => catalog.Icons.GetValueOrDefault(itemId);
 
@@ -308,6 +376,7 @@ internal sealed class OutfitView
         config.GenderFilter = GenderFilter.Any;
         config.IncludeCategories.Clear();
         config.ExcludeCategories.Clear();
+        chosenFacets.Clear();
         Changed();
     }
 

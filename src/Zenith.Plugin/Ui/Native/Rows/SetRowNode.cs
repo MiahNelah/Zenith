@@ -18,6 +18,14 @@ namespace Zenith.Ui.Native;
 /// Spec R-285, R-359: one outfit set on two lines: wish box and icon, the name on the whole width, then the pieces
 /// (yellow: some are to store, R-36) and the state, smaller.
 /// </summary>
+internal sealed class OutfitLayout(Action<SetRow, bool> toggle)
+{
+    public Action<SetRow, bool> Toggle => toggle;
+
+    /// <summary>R-1660: another list when they change.</summary>
+    public IReadOnlyList<ListColumn> Columns { get; set; } = OutfitColumns.Sets;
+}
+
 internal sealed class SetRowNode : ListItemNode<SetRow>, IListItemNode
 {
     private readonly WishStarNode wish;
@@ -25,6 +33,7 @@ internal sealed class SetRowNode : ListItemNode<SetRow>, IListItemNode
     private readonly TextNode name;
     private readonly TextNode pieces;
     private readonly TextNode status;
+    private readonly List<TextNode> cells = []; // R-1660
     private readonly CategoryTextNode category;
     private readonly HorizontalLineNode categoryLine;
 
@@ -51,19 +60,21 @@ internal sealed class SetRowNode : ListItemNode<SetRow>, IListItemNode
         var header = itemData.IsHeader; // R-531
         category.IsVisible = header;
         categoryLine.IsVisible = header;
-        foreach (var node in new NodeBase[] { icon, name, pieces, status })
-        {
-            node.IsVisible = !header;
-        }
+        name.IsVisible = !header;
 
         EnableHighlight = !header && !itemData.Masked; // R-933
         if (header)
         {
-            wish.IsVisible = false;
+            foreach (var node in (NodeBase[])[wish, icon, pieces, status, .. cells])
+            {
+                node.IsVisible = false;
+            }
+
             category.String = itemData.Name;
             ItemTooltip = 0;
             TextTooltip = string.Empty;
             IsSelected = false;
+            arranged = null;
             return;
         }
 
@@ -74,7 +85,6 @@ internal sealed class SetRowNode : ListItemNode<SetRow>, IListItemNode
         icon.IconId = itemData.Icon;
         ItemTooltip = itemData.Masked ? 0 : itemData.SetId; // R-302, R-345: the set is an item
         name.String = itemData.Name;
-        Follow(itemData.Followed, itemData.Coloured);
         nameColor ??= name.TextColor;
         name.TextColor = itemData is { Coloured: true, Followed: true, Masked: false } ? Labels.ColorOf(itemData.Completion) : nameColor.Value; // R-1210
         TextTooltip = itemData is { Coloured: true, Followed: true, Masked: false } ? Labels.Of(itemData.Completion) : string.Empty;
@@ -83,34 +93,86 @@ internal sealed class SetRowNode : ListItemNode<SetRow>, IListItemNode
         status.String = itemData.Followed && !itemData.Coloured ? Labels.Of(itemData.Completion) : string.Empty; // R-921
         status.TextColor = Labels.ColorOf(itemData.Completion);
         IsSelected = itemData.Selected; // R-330
+        Arrange();
+        ShowCells(itemData);
     }
 
     protected override void OnSizeChanged()
     {
         base.OnSizeChanged();
         TwoLines.Arrange(this, wish, icon);
-        Follow(followed, coloured);
+        arranged = null;
+        Arrange();
         category.Position = new Vector2(4f, Math.Max(0f, Height - 28f));
         categoryLine.Size = new Vector2(Math.Max(40f, Width - 8f), 4f);
         categoryLine.Position = new Vector2(2f, Height - 5f);
     }
 
-    private bool followed = true;
-    private bool coloured;
     private Vector4? nameColor;
+    private IReadOnlyList<ListColumn>? arranged;
 
-    /// <summary>R-904, R-921.</summary>
-    private void Follow(bool on, bool byColour)
+    private IReadOnlyList<ListColumn> Columns => (ReferenceData as OutfitLayout)?.Columns ?? OutfitColumns.Sets;
+
+    /// <summary>R-904, R-1660: a text for each column shown.</summary>
+    private void Arrange()
     {
-        followed = on;
-        coloured = byColour;
-        var state = on && !byColour;
-        TwoLines.Place(OutfitColumns.For(OutfitColumns.Sets, state), Width, Height, state ? [name, pieces, status] : [name, pieces]);
+        var columns = Columns;
+        if (ReferenceEquals(columns, arranged))
+        {
+            return;
+        }
+
+        arranged = columns;
+        pieces.IsVisible = status.IsVisible = false;
+        var used = 0;
+        TextNode NodeOf(ListColumn column)
+        {
+            if (column.Kind == ListColumnKind.Name)
+            {
+                return name;
+            }
+
+            if (column.Kind == ListColumnKind.Status || column.Heading == Text.ColumnPieces)
+            {
+                var own = column.Kind == ListColumnKind.Status ? status : pieces;
+                own.IsVisible = true;
+                return own;
+            }
+
+            if (used == cells.Count)
+            {
+                cells.Add(TwoLines.Detail(this));
+            }
+
+            var cell = cells[used++];
+            cell.IsVisible = true;
+            cell.AlignmentType = column.Answer ? AlignmentType.Center : column.Right ? AlignmentType.Right : AlignmentType.Left;
+            return cell;
+        }
+
+        TwoLines.Place(columns, Width, Height, [.. columns.Select(NodeOf)]);
+        for (var i = used; i < cells.Count; i++)
+        {
+            cells[i].String = string.Empty; // the game may ignore that it is hidden (R-870)
+            cells[i].IsVisible = false;
+        }
+    }
+
+    private void ShowCells(SetRow row)
+    {
+        var used = 0;
+        foreach (var column in Columns.Where(c => c.Kind == ListColumnKind.Cell && c.Heading != Text.ColumnPieces))
+        {
+            var text = row.Cells.ElementAtOrDefault(column.Cell) ?? string.Empty;
+            var node = cells[used++];
+            node.String = !column.Answer || text.Length == 0 ? text : L.T(text == ItemFilters.Yes ? Text.AnswerYes : Text.AnswerNo);
+            node.TextColor = column.Answer && text == ItemFilters.Yes ? Labels.Green : Labels.Grey;
+        }
     }
 
     private void OnWish(bool on)
     {
-        if (ItemData is { } row && ReferenceData is Action<SetRow, bool> toggle)
+        if (ItemData is { } row && ReferenceData is OutfitLayout { Toggle: var toggle })
         {
             toggle(row, on);
         }

@@ -68,6 +68,9 @@ internal sealed class GameDataCatalog
     /// <summary>R-531, R-535: groupings of the outfits.</summary>
     public IReadOnlyList<Core.Overview.Facet> OutfitFacets { get; private init; } = [];
 
+    /// <summary>R-1660: who wears an outfit, as the game says it.</summary>
+    public IReadOnlyDictionary<uint, string> OutfitClasses { get; private init; } = new Dictionary<uint, string>();
+
     /// <summary>R-884.</summary>
     public IReadOnlyDictionary<uint, Core.Overview.ItemProperties> Properties { get; private init; } = new Dictionary<uint, Core.Overview.ItemProperties>();
 
@@ -243,6 +246,7 @@ internal sealed class GameDataCatalog
         const uint FirstCrafter = 8;
         var (_, _, jobs) = LoadJobs(data);
         var loaded = LoadCollectibles(data, sets);
+        var (outfitFacets, outfitClasses) = LoadOutfitFacets(data, sets);
         return new GameDataCatalog(sets, cabinet, icons, loaded)
         {
             Reserved = ItemPropertyReader.Reserved(data),
@@ -250,7 +254,9 @@ internal sealed class GameDataCatalog
             JobsOfCategory = jobs,
             LeveJobs = data.GetExcelSheet<Leve>().ToDictionary(l => l.RowId, l => jobs.GetValueOrDefault(l.ClassJobCategory.RowId) ?? []),
             Crafters = data.GetExcelSheet<Recipe>().ToDictionary(r => r.RowId, r => r.CraftType.RowId + FirstCrafter),
-            OutfitFacets = LoadOutfitFacets(data, sets), Properties = ItemPropertyReader.Load(data, loaded.Extra.Origins.Salvage), Stats = ItemStatReader.Load(data), Waters = ItemPropertyReader.Waters(data),
+            OutfitFacets = outfitFacets,
+            OutfitClasses = outfitClasses,
+            Properties = ItemPropertyReader.Load(data, loaded.Extra.Origins.Salvage), Stats = ItemStatReader.Load(data), Waters = ItemPropertyReader.Waters(data),
         };
     }
 
@@ -820,19 +826,22 @@ internal sealed class GameDataCatalog
     }
 
     /// <summary>R-535: job category of most pieces, highest level.</summary>
-    private static IReadOnlyList<Core.Overview.Facet> LoadOutfitFacets(IDataManager data, IReadOnlyList<OutfitSet> sets)
+    private static (IReadOnlyList<Core.Overview.Facet> Facets, IReadOnlyDictionary<uint, string> Classes) LoadOutfitFacets(IDataManager data, IReadOnlyList<OutfitSet> sets)
     {
         var (jobsOf, order, _) = LoadJobs(data);
         var items = data.GetExcelSheet<Item>();
+        var categories = data.GetExcelSheet<ClassJobCategory>();
+        var classes = new Dictionary<uint, string>();
         var rows = new List<(uint, IReadOnlyList<string>, int)>();
         foreach (var set in sets)
         {
             var pieces = set.Pieces.Where(p => items.HasRow(p.ItemId)).Select(p => items.GetRow(p.ItemId)).ToList();
             var category = pieces.GroupBy(p => p.ClassJobCategory.RowId).OrderByDescending(g => g.Count()).FirstOrDefault()?.Key ?? 0;
+            classes[set.SetId] = categories.GetRowOrDefault(category)?.Name.ExtractText() ?? string.Empty;
             rows.Add((set.SetId, jobsOf.GetValueOrDefault(category) ?? [], pieces.Select(p => (int)p.LevelEquip).DefaultIfEmpty().Max()));
         }
 
-        return Core.Overview.OutfitFacets.Build(rows, order);
+        return (Core.Overview.OutfitFacets.Build(rows, order), classes);
     }
 
     /// <summary>R-510: main hand and off hand items; jobs from the English abbreviations of ClassJobCategory.</summary>

@@ -117,7 +117,7 @@ public static class Groupings
         foreach (var row in rows)
         {
             var found = false;
-            foreach (var key in (facet.Values.GetValueOrDefault(id(row)) ?? []).Distinct(StringComparer.Ordinal))
+            foreach (var key in facet.Of(id(row)).Distinct(StringComparer.Ordinal))
             {
                 if (byKey.TryGetValue(key, out var items))
                 {

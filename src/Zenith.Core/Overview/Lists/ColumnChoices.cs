@@ -60,6 +60,10 @@ public static class ColumnChoices
     /// <summary>R-911: not offered when <paramref name="own"/> already has it, or when no line of <paramref name="ids"/> has a value.</summary>
     /// <param name="type">The grouping the type column repeats, null without that column.</param>
     public static IReadOnlyList<ListCell> Optional(CollectibleKind kind, IReadOnlyList<ListCell> own, OptionalFacts facts, IReadOnlyCollection<uint> ids, string? type = null)
+        => Optional(Dated.Contains(kind), Gear(kind), own, facts, ids, type);
+
+    /// <summary>R-1660: the same for the outfits, which are no kind.</summary>
+    public static IReadOnlyList<ListCell> Optional(bool dated, bool gear, IReadOnlyList<ListCell> own, OptionalFacts facts, IReadOnlyCollection<uint> ids, string? type = null)
     {
         ArgumentNullException.ThrowIfNull(own);
         ArgumentNullException.ThrowIfNull(facts);
@@ -70,7 +74,7 @@ public static class ColumnChoices
         IEnumerable<ListCell> all =
         [
             Cell(Text.NativeExpansion, 100f, 1f, facts.Expansion, group: Groupings.Expansion),
-            .. Dated.Contains(kind) ? (ListCell[])[Cell(Text.ColumnPatch, 50f, 0f, facts.Patch, order: id => Version(facts.Patch(id)))] : [],
+            .. dated ? (ListCell[])[Cell(Text.ColumnPatch, 50f, 0f, facts.Patch, order: id => Version(facts.Patch(id)))] : [],
             Cell(Text.ColumnItemLevel, 72f, 0f, id => Number(facts.Item(id)?.Level), true, order: id => RowSorts.Positive(facts.Item(id)?.Level)),
             Cell(Text.ColumnSellPrice, 84f, 0f, id => Number(facts.Item(id)?.Price), true, order: id => RowSorts.Positive(facts.Item(id)?.Price)),
             .. facts.Facets.Where(f => !NoColumn.Contains(f.Id) && f.Id != type).Select(f =>
@@ -85,7 +89,7 @@ public static class ColumnChoices
                 {
                     var answer = Cell(f.Label, 84f, 0f, id => f.Of(id) is [var key, ..] ? key is ItemFilters.Yes or Armours.InOutfit ? ItemFilters.Yes : ItemFilters.No : null, group: f.Id, facet: f.Id,
                         order: id => f.Of(id) is [var key, ..] ? key is ItemFilters.Yes or Armours.InOutfit ? 0 : 1 : null);
-                    return answer with { Column = Gear(kind) && StoredIn(f.Id) is { } place ? answer.Column with { Answer = true, Optional = false, Heading = place } : answer.Column with { Answer = true } }; // R-1051
+                    return answer with { Column = gear && StoredIn(f.Id) is { } place ? answer.Column with { Answer = true, Optional = false, Heading = place } : answer.Column with { Answer = true } }; // R-1051
                 }
 
                 var labels = f.Options.Where(o => o.Key != f.NotGroup).DistinctBy(o => o.Key).ToDictionary(o => o.Key, o => o.Label, StringComparer.Ordinal);
