@@ -12,6 +12,8 @@ internal sealed class OtherLanguages(
     private CancellationTokenSource? session;
     private NamesOnDemand<NameTable>? names;
     private Language client;
+    private readonly Dictionary<Language, Task<NameTable>> tables = []; // those that the sheets use, F162
+    private Task<NameTable>? searched;
     private Task? searching;
     private bool held;
     private bool busy;
@@ -26,8 +28,24 @@ internal sealed class OtherLanguages(
 
     private Task<NativeSources> Load(Language language)
     {
-        var (table, token) = (names!.For(client, language), session!.Token);
+        var (table, token) = (tables[language] = names!.For(client, language), session!.Token);
         return Task.Run(() => tell(language, table, token), token);
+    }
+
+    /// <summary>R-1520: null while the setting is off.</summary>
+    public LanguageUse? Use
+    {
+        get
+        {
+            if (Sheets is not { Enabled: true } sheets)
+            {
+                return null;
+            }
+
+            static NameTable? Read(Task<NameTable>? table) => table is { IsCompletedSuccessfully: true } ? table.Result : null;
+            var all = Read(searched);
+            return new LanguageUse([.. sheets.Kept.Order().Select(l => (l, LanguageUse.Of(Read(tables.GetValueOrDefault(l)), all)))], sheets.Reading, all?.Size ?? 0);
+        }
     }
 
     /// <summary>R-1492: follows the setting, also without any window.</summary>
@@ -58,7 +76,8 @@ internal sealed class OtherLanguages(
 
         if (names is not null && search.TakeAsked()) // R-1512
         {
-            searching = search.Read(names.For(Enum.GetValues<Language>()), session!.Token);
+            searched = names.For(Enum.GetValues<Language>());
+            searching = search.Read(searched, session!.Token);
         }
 
         Sheets.Update();
@@ -69,9 +88,10 @@ internal sealed class OtherLanguages(
     private void LetGo(SheetLanguage<NativeSources> sheets)
     {
         var (hadSome, wasBusy) = (held, busy);
-        (held, busy) = (sheets.Holds, sheets.IsReading || searching is { IsCompleted: false });
+        (held, busy) = (sheets.Holds, sheets.Reading is not null || searching is { IsCompleted: false });
         if (hadSome && !held)
         {
+            tables.Clear();
             if (searching is null) // else the search has them
             {
                 names?.Release();
@@ -89,7 +109,8 @@ internal sealed class OtherLanguages(
     {
         session?.Cancel();
         session?.Dispose();
-        (session, names, searching, held, busy) = (null, null, null, false, false);
+        (session, names, searched, searching, held, busy) = (null, null, null, null, false, false);
+        tables.Clear();
         search.Clear();
         Sheets?.Disable();
     }

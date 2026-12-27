@@ -30,10 +30,12 @@ internal sealed class SettingsPage(
 
     private readonly List<(CheckboxNode Box, Func<bool> Read)> boxes = [];
     private StyledBar? preview; // R-493
+    private TextNode? languageUse; // R-1520
     private readonly List<TextNode> tabLabels = []; // R-522
     private DropDownNode<int>? startPage;
     private IReadOnlyList<(string Id, string Title)> startPages = [];
     private int shownOrder = -1;
+    private string shownUse = string.Empty;
 
     protected override void Build(ResNode root, Vector2 size)
     {
@@ -101,6 +103,10 @@ internal sealed class SettingsPage(
         about.AlignmentType = AlignmentType.TopLeft;
         about.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
         y += 3 * Line;
+        languageUse = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 2 * Line), string.Empty);
+        languageUse.AlignmentType = AlignmentType.TopLeft;
+        languageUse.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
+        y += 2 * Line;
         scroll.ContentNode.Height = y; // before the size, which sets the scroll bar
         scroll.Size = general.Size;
         AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
@@ -473,15 +479,21 @@ internal sealed class SettingsPage(
     {
         boxes.Clear();
         preview = null;
+        languageUse = null;
         tabLabels.Clear();
         startPage = null;
         shownOrder = -1;
+        shownUse = string.Empty;
     }
 
     public override void Refresh()
     {
         SyncTabOrder();
         preview?.Sync(); // R-492, R-493
+        if (languageUse is not null && (sources.LanguageUse()?.Tell(L.Language) ?? string.Empty) is var told && told != shownUse)
+        {
+            languageUse.String = shownUse = told;
+        }
 
         foreach (var (box, read) in boxes)
         {

@@ -13,6 +13,9 @@ internal sealed class PackedTexts
 
     public string this[int text] => Encoding.UTF8.GetString(Bytes(text));
 
+    /// <summary>In bytes.</summary>
+    public long Size => bytes.Length + ((long)sizeof(int) * starts.Length);
+
     private ReadOnlySpan<byte> Bytes(int text) => bytes.AsSpan(starts[text]..starts[text + 1]);
 
     /// <summary>Whether it is this one, whatever the case.</summary>
@@ -77,6 +80,9 @@ internal sealed class TextIndex
             slots[at] = number + 1;
         }
     }
+
+    /// <summary>In bytes.</summary>
+    public long Size => (long)sizeof(int) * slots.Length;
 
     private int Slot(ReadOnlySpan<char> text) => string.GetHashCode(text, StringComparison.OrdinalIgnoreCase) & (slots.Length - 1);
 

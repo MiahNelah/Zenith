@@ -40,7 +40,10 @@ public sealed class SheetLanguage<T>
     /// <summary>R-1515: whether another language takes some memory.</summary>
     public bool Holds => kept.Count > 0 || reading is not null;
 
-    public bool IsReading => reading is not null;
+    /// <summary>R-1520: the languages read.</summary>
+    public IReadOnlyCollection<Language> Kept => kept.Keys;
+
+    public Language? Reading => reading?.Language;
 
     /// <summary>What the buttons tell; the sheets follow once it is read.</summary>
     public Language Chosen { get; private set; }

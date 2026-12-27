@@ -3024,3 +3024,10 @@ Demande de l'utilisateur du 2026-12-27 : un chargement plus rapide et moins de m
 - **R-1514** Les fiches d'une langue sont préparées pendant la lecture de ses noms. Elles ne sont montrées qu'une fois les deux prêts : le jeu n'attend jamais.
 - **R-1515** Quand la dernière fiche se ferme, les langues gardées et leurs tables sont libérées. Une lecture en cours se termine, et n'est gardée que si une langue est de nouveau choisie. Les noms lus pour la recherche restent jusqu'à la désactivation de l'option.
 - **R-1516** Après une libération (fiches fermées ou option désactivée) et après une lecture, le nettoyage de .NET est demandé en arrière-plan, sans bloquer le jeu. Le journal donne la mémoire .NET avant et après ; elle est commune à tous les plugins. Rien n'est demandé au lancement ni à la fermeture du plugin.
+
+## F162 — Voir la mémoire utilisée par les langues
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1520** Sous le réglage des autres langues, une ligne dit ce qui est en mémoire : chaque langue gardée pour les fiches, les noms de la recherche, la langue en cours de lecture, et le total. Elle suit l'état en direct. Sans rien en mémoire, elle le dit ; option désactivée, elle est cachée.
+- **R-1521** La taille des tables de noms est calculée. Celle des fiches d'une langue est une valeur mesurée hors du jeu (37 Mo), car .NET ne donne pas la taille d'un objet : le texte dit « environ ». Une table partagée n'est comptée qu'une fois, avec la recherche. Le total est la somme des nombres affichés.

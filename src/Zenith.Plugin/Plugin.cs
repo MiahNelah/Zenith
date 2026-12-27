@@ -142,6 +142,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             PropertiesOf = id => catalog.Properties.TryGetValue(id, out var known) ? known : null, // R-1090
             Notifier = alerts,
             Epic = epic, // F93
+            LanguageUse = () => languages?.Use, // R-1520: made below
             ShowsIds = () => keys[VirtualKey.CONTROL] || keys[VirtualKey.MENU] || keys[VirtualKey.SHIFT], // R-1381
             HidesDescriptions = () => config.HideDescriptions, // R-1344
             StockVersion = () => craftState.Version, // R-711
