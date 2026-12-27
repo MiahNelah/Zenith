@@ -3149,4 +3149,12 @@ Demande de l'utilisateur du 2026-12-27 : de grandes cartes, une par contenu, tro
 - **I-1647** Une image visible n'est jamais remplacée d'un coup par une autre.
 - **I-1640** Une quête n'est comptée que dans une ligne d'une seule carte, et chaque zone est dans une seule carte.
 
-Pas encore : niveau élémentaire, rang de l'île, jobs fantômes. Leur lecture est à confirmer en jeu.
+Niveaux et rangs : voir F175.
+
+## F175 — Niveaux et rangs des contenus annexes
+
+Suite de F174, acceptée par l'utilisateur le 2026-12-27.
+
+- **R-1650** Le niveau élémentaire (Eurêka), le rang de résistant (Bozja), le rang de félicité (île), le niveau de savoir et les jobs de soutien (île de Lunule) sont lus quand le personnage est dans une zone de ce contenu, le jeu ne les donnant que là. Le dernier vu est gardé pour chaque personnage dans un fichier. Zéro n'est pas une valeur : c'est ce que dit le jeu avant de savoir. Un niveau peut baisser. Simple lecture.
+- **R-1651** La carte montre ces valeurs avec leur maximum (60, 25, 20), en vert quand il est atteint. Le maximum du niveau de savoir n'est pas établi : il n'est pas montré. Pour les jobs, le nombre obtenu, et leur niveau dans l'infobulle ; ceux que le personnage n'a pas n'y sont pas nommés. Une valeur jamais vue n'a pas de ligne (demande de l'utilisateur du 2026-12-27). Ces valeurs ne comptent pas pour la carte dorée (R-1645).
+- **I-1650** Une lecture sans valeur n'efface jamais ce qui a été vu.

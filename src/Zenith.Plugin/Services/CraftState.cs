@@ -36,6 +36,9 @@ internal sealed class CraftState(IPlayerState player, IUnlockState unlocks, IDat
         private set;
     }
 
+    /// <summary>F175.</summary>
+    public required SideLevelTracker SideLevels { get; init; }
+
     public bool HasLoaded => player.IsLoaded;
 
     /// <summary>R-834: GrandCompany row, 0 for none.</summary>

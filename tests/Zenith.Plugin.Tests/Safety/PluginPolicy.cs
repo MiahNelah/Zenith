@@ -71,6 +71,15 @@ public static class PluginPolicy
         new(Reputation, "Rank", "byte"),
         new(Reputation, "Value", "uint16"),
 
+        // R-1650: the levels of the side contents: a value of the current content, the rank of the island, the support jobs (pure reads, agreed with the user on 2026-12-27).
+        new($"{Game}.UI.PlayerState", "GetContentValue", "uint32(uint32)"),
+        new($"{Game}.MJI.MJIManager", "Instance", $"{Game}.MJI.MJIManager*()"),
+        new($"{Game}.MJI.MJIManager", "IsPlayerInSanctuary", "boolean"),
+        new($"{Game}.MJI.MJIManager", "IslandState", $"{Game}.MJI.IslandState", AddressAllowed: true),
+        new($"{Game}.MJI.IslandState", "CurrentRank", "byte"),
+        new($"{Game}.InstanceContent.PublicContentOccultCrescent", "GetState", $"{Game}.InstanceContent.OccultCrescentState*()"),
+        new($"{Game}.InstanceContent.OccultCrescentState", "get_SupportJobLevels", "System.Span`1<byte>()"),
+
         // R-408: the items of the saved gearsets (read only, to leave them out of the recommendations).
         new(Gearsets, "Instance", $"{Gearsets}*()"),
         new(Gearsets, "IsValidGearset", "boolean(int32)"),

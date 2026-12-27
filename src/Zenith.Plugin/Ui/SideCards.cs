@@ -14,6 +14,7 @@ internal sealed class SideCards(IDataManager data, GameDataCatalog catalog, Craf
     private const long Pause = 1000; // ms
 
     private readonly Lazy<IReadOnlyDictionary<SideChain, IReadOnlyList<SideQuest>>> quests = new(() => SideReader.Quests(data));
+    private readonly Lazy<IReadOnlyList<SupportJob>> jobs = new(() => [.. data.GetExcelSheet<MKDSupportJob>().Where(j => !j.Name.IsEmpty).Select(j => new SupportJob(j.RowId, j.Name.ExtractText(), j.LevelMax))]);
     private long next;
     private int version;
 
@@ -31,6 +32,7 @@ internal sealed class SideCards(IDataManager data, GameDataCatalog catalog, Craf
                     hash.Add(Done(quest));
                 }
 
+                hash.Add(character.SideLevels.Version); // R-1650
                 version = hash.ToHashCode();
             }
 
@@ -53,7 +55,8 @@ internal sealed class SideCards(IDataManager data, GameDataCatalog catalog, Craf
                 spoilers.HidesQuest,
                 known ? details.SideCount(source.Id, [.. zones.Select(z => z.Area)]) : null,
                 source.Id == SideContent.Bozja ? Raids() : [],
-                L.Language);
+                L.Language) is { } card
+                ? card with { Ranks = known && !zones.All(z => z.Masked) ? SideLevels.Of(source.Id, character.SideLevels.Seen, jobs.Value, L.Language) : [] } : null;
         }).OfType<SideCard>()];
     }
 

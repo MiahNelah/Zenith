@@ -817,6 +817,11 @@ public enum Text
     SideQuests,
     SideNext,
     SideDone,
+    SideElemental,
+    SideResistance,
+    SideSanctuary,
+    SideKnowledge,
+    SideJobs,
     SideLocked,
     SideOpen,
     AreaUnlock,
@@ -1698,6 +1703,11 @@ public static class Loc
         [Text.SideQuests] = ["Side quests", "Quêtes annexes", "Nebenaufträge", "サブクエスト"],
         [Text.SideNext] = ["Next quest: {0}", "Prochaine quête : {0}", "Nächster Auftrag: {0}", "次のクエスト：{0}"],
         [Text.SideDone] = ["Everything is complete", "Tout est terminé", "Alles abgeschlossen", "すべて完了"],
+        [Text.SideElemental] = ["Elemental level", "Niveau élémentaire", "Elementarstufe", "エレメンタルレベル"], // F175
+        [Text.SideResistance] = ["Resistance rank", "Rang de résistant", "Widerstandsrang", "レジスタンスランク"],
+        [Text.SideSanctuary] = ["Sanctuary rank", "Rang de félicité", "Inselstufe", "開拓ランク"],
+        [Text.SideKnowledge] = ["Knowledge level", "Niveau de savoir", "Wissensstufe", "ナレッジレベル"],
+        [Text.SideJobs] = ["Phantom jobs", "Jobs de soutien", "Phantomjobs", "サポートジョブ"],
         [Text.SideLocked] = ["Locked. Quest: {0}", "Verrouillée. Quête : {0}", "Gesperrt. Auftrag: {0}", "未開放（クエスト：{0}）"],
         [Text.SideOpen] = ["Unlocked", "Débloquée", "Freigeschaltet", "開放済み"],
         [Text.AreaUnlock] = ["Unlocked by", "Débloqué par", "Freigeschaltet durch", "解放クエスト"], // R-1181

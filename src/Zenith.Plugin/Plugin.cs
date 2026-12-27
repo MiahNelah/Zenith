@@ -29,6 +29,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly OwnershipTracker tracker;
     private readonly CollectibleTracker collectibles;
     private readonly CompletionNotifier notifier;
+    private readonly SideLevelTracker sideLevels; // F175
     private readonly Notifier alerts;
     private readonly UnlockNotifier unlockNotifier;
     private readonly MainWindow mainWindow;
@@ -74,6 +75,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         alerts = new Notifier(config, chat, toasts, notifications); // F40
         notifier = new CompletionNotifier(framework, tracker, catalog, config, alerts, player); // F27
         collectibles = new CollectibleTracker(framework, player, unlocks, data, catalog, log, pluginInterface.ConfigDirectory, tracker);
+        sideLevels = new SideLevelTracker(framework, player, client, log, pluginInterface.ConfigDirectory);
 
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
@@ -116,7 +118,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var searched = new SearchNames(catalog, log); // F153
         var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
-        var craftState = new CraftState(player, unlocks, data); // F67
+        var craftState = new CraftState(player, unlocks, data) { SideLevels = sideLevels }; // F67
         LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Lazy<Core.Localization.Phrases>? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
         var parts = Parts(data, catalog, metadata);
         var (outfitView, spoilers) = (parts.Outfits, parts.Spoilers);
@@ -268,6 +270,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         notifier.Dispose();
         unlockNotifier.Dispose();
         collectibles.Dispose();
+        sideLevels.Dispose();
         tracker.Dispose();
     }
 

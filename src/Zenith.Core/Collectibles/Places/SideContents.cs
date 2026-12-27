@@ -52,6 +52,9 @@ public sealed record SideNext(uint Quest, string Name);
 /// <param name="Shown">The zone that gives its picture and its page.</param>
 public sealed record SideCard(SideContent Id, string Title, bool Known, SideCount Main, SideCount? Rewards, IReadOnlyList<SideCount> Others, SideNext? Next, IReadOnlyList<SideZone> Zones, SideZone Shown)
 {
+    /// <summary>R-1651: not counted in <see cref="Done"/>, they may never have been seen.</summary>
+    public IReadOnlyList<SideRank> Ranks { get; init; } = [];
+
     public int Level { get; init; }
 
     public int? Expansion { get; init; }
