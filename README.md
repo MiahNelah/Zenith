@@ -1,4 +1,6 @@
-# Collection Tracker (plugin Dalamud pour FFXIV)
+# Zenith (plugin Dalamud pour FFXIV)
+
+*Chaque pas vers le sommet.* Anciennement « Collection Tracker ».
 
 Suivi des collectables du jeu, en onglets : **tenues** (ensembles de la coiffeuse mirage), **armures**,
 **mascottes**, **montures**, **cartes Triple Triad**, **emotes**, **coiffures**, **orchestrion**,
@@ -67,7 +69,7 @@ Ensembles de tenues :
 - **Lecture seule, avec deux exceptions** : le plugin ne modifie pas l'état du jeu, n'envoie aucune
   commande et ne fait aucun accès réseau. Exceptions demandées : le message de chat local (F27) et la
   fenêtre native (F28). Ces règles sont vérifiées automatiquement (voir plus bas).
-- **Fenêtre native (pilote, F28)** : `/ctracker native` ouvre une fenêtre du jeu construite avec
+- **Fenêtre native (pilote, F28)** : `/zenith native` ouvre une fenêtre du jeu construite avec
   [KamiToolKit](https://github.com/MidoriKami/KamiToolKit), en parallèle de la fenêtre habituelle, qui
   reste l'interface par défaut. Barre latérale : Récapitulatif, Liste de souhaits, Tenues
   et toutes les sections de collectables. Ensembles : liste à gauche (recherche, sexe, extension,
@@ -110,7 +112,7 @@ Ensembles de tenues :
 - **Butin des instances (F63)** : un clic sur un donjon, un défi ou un raid ouvre la fenêtre « Détails », par boss
   puis par coffres, avec l'état des objets suivis. Un coffre à ouvrir montre combien de ses objets sont obtenus et
   mène à son contenu. Données : `loot.json` et `supplement.json` (LuminaSupplemental), à régénérer après une
-  mise à jour du jeu avec `dotnet run --project tools/CollectionTracker.DataGen -- --loot`.
+  mise à jour du jeu avec `dotnet run --project tools/Zenith.DataGen -- --loot`.
 - **Provenance (F64)** : un clic sur une arme, un outil ou une armure montre toutes les façons de l'obtenir (instance,
   coffre, artisanat, échange, marchand, quête, monstre…) ; filtre « Provenance ». Un clic sur une recette montre ses
   ingrédients, avec leur quantité ; la flèche de chacun l'ouvre dans son onglet et montre sa provenance.
@@ -156,7 +158,7 @@ Ensembles de tenues :
   terminé). Une étape est acquise si l'objet, ou celui
   d'une étape suivante, a été possédé depuis l'installation, ou si un haut fait la prouve. Filtres par
   métier et niveau. Données : `relics.json`, régénéré avec
-  `dotnet run --project tools/CollectionTracker.DataGen -- --new`.
+  `dotnet run --project tools/Zenith.DataGen -- --new`.
 - **Poissons et carnet d'exploration (F43)** : onglet « Pêche » (1 518 poissons du carnet de pêche
   et 289 de la chasse sous-marine ; source : pêche à la ligne ou chasse sous-marine, lieu, niveau ;
   extension de la zone) et onglet « Carnet d'exploration » (340 panoramas, numérotés par extension
@@ -167,7 +169,7 @@ Ensembles de tenues :
   folklore, heures, météo), appât, chaîne de pêche au vif, touche, ferrage, poissons à prendre avant. « Sources » : ses
   lieux. « Utilisations » : poissons qu'il sert à prendre, recettes, livraisons, raffinage, aquarium… Données :
   `fishing.json` (GatherBuddy), à régénérer après une mise à jour du jeu avec
-  `dotnet run --project tools/CollectionTracker.DataGen -- --fish`.
+  `dotnet run --project tools/Zenith.DataGen -- --fish`.
 - **Listes et catégories des détails (F73)** : un clic n'importe où sur une ligne mène à sa page, la loupe est réservée à la
   carte ; le butin d'une instance a une catégorie par boss, une seule liste s'il n'y en a qu'un ; « Utilisations » n'apparaît
   que si l'objet en a ; les produits de la pêche hors du carnet sont dans l'onglet « Pêche », non suivis ; une loupe montre
@@ -245,6 +247,7 @@ Ensembles de tenues :
 - **Changement de langue plus léger (F157)** : les noms sont lus par identifiant dans l'autre langue, sans refaire le catalogue ; une langue déjà lue revient aussitôt.
 - **Table des noms (F158)** : identifiant → nom en quatre langues, construite en arrière-plan au lancement ; elle sert aux fiches et à la recherche dans les autres langues.
 - **Autres langues en option (F159)** : réglage général, inactif par défaut (jusqu'à environ 260 Mo) ; seuls les textes du jeu changent de langue, pas l'interface.
+- **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.
 - **Expéditions (F130)** : secteurs des sous-marins et des aéronefs, leur butin et ce qu'ils débloquent.
@@ -312,17 +315,17 @@ Ensembles de tenues :
   manquantes. Les noms tirés du jeu commencent par une majuscule. KamiToolKit crée ses propres éléments dans l'interface du jeu et installe ses
   propres hooks : c'est pourquoi le plugin n'est plus strictement en lecture seule.
 
-Commandes en jeu : `/ctracker` (alias `/collectiontracker`) ouvre ou ferme la fenêtre native, `/ctracker config` l'ouvre sur les paramètres (aussi accessible via le bouton ⚙ de `/xlplugins`). Depuis F42, la fenêtre native est la seule fenêtre : les fenêtres ImGui sont désactivées (code conservé, `ImGuiWindows.Enabled`).
+Commandes en jeu : `/zenith` (alias `/ctracker` et `/collectiontracker`) ouvre ou ferme la fenêtre native, `/zenith config` l'ouvre sur les paramètres (aussi accessible via le bouton ⚙ de `/xlplugins`). Depuis F42, la fenêtre native est la seule fenêtre : les fenêtres ImGui sont désactivées (code conservé, `ImGuiWindows.Enabled`).
 
 ## Structure
 
 | Projet | Rôle |
 |---|---|
-| `src/CollectionTracker.Core` | Domaine pur, sans Dalamud : catalogue, résolution, progression, filtres, cache, formats JSON. |
-| `src/CollectionTracker.Plugin` | Adaptateurs Dalamud : `Game/GameStateReader` (seul accès à la mémoire du jeu), `Game/GameDataCatalog` (feuilles Excel), `Services/OwnershipTracker` (cache par personnage), `Ui/MainWindow`. |
-| `tools/CollectionTracker.DataGen` | Génère hors jeu `Resources/*-sources[.fr|.de|.ja].json` et `categories.*.json` (tous les types, quatre langues) depuis FFXIV Collect et LuminaSupplemental ; `loot.json` et `supplement.json`. |
-| `tests/CollectionTracker.Core.Tests` | Tests unitaires, de propriétés (FsCheck) et adverses du domaine. |
-| `tests/CollectionTracker.Plugin.Tests` | Preuve statique de lecture seule : analyse de l'IL de la DLL du plugin et tests de mutation. |
+| `src/Zenith.Core` | Domaine pur, sans Dalamud : catalogue, résolution, progression, filtres, cache, formats JSON. |
+| `src/Zenith.Plugin` | Adaptateurs Dalamud : `Game/GameStateReader` (seul accès à la mémoire du jeu), `Game/GameDataCatalog` (feuilles Excel), `Services/OwnershipTracker` (cache par personnage), `Ui/MainWindow`. |
+| `tools/Zenith.DataGen` | Génère hors jeu `Resources/*-sources[.fr|.de|.ja].json` et `categories.*.json` (tous les types, quatre langues) depuis FFXIV Collect et LuminaSupplemental ; `loot.json` et `supplement.json`. |
+| `tests/Zenith.Core.Tests` | Tests unitaires, de propriétés (FsCheck) et adverses du domaine. |
+| `tests/Zenith.Plugin.Tests` | Preuve statique de lecture seule : analyse de l'IL de la DLL du plugin et tests de mutation. |
 
 La spécification formelle est dans [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md). Chaque test
 référence la règle (`R-xx`) ou l'invariant (`I-xx`) qu'il vérifie via `[Trait("Spec", …)]`.
@@ -339,9 +342,9 @@ référence la règle (`R-xx`) ou l'invariant (`I-xx`) qu'il vérifie via `[Trai
   revue (`tests/.../Safety/PluginPolicy.cs`). Son IL ne doit contenir aucune écriture indirecte. Un
   faux lecteur délibérément fautif (`Fixtures/FaultyGateway.cs`) prouve que l'analyse détecte bien
   les violations.
-- Menu d'objet (R-98) : seule la classe `CollectionTracker.Ui.Native.ItemMenu` peut utiliser, en plus de
+- Menu d'objet (R-98) : seule la classe `Zenith.Ui.Native.ItemMenu` peut utiliser, en plus de
   la lecture, le délégué d'événement de l'interface (clic droit), « essayer », « comparer », « chercher la recette » et « équiper » un accessoire de mode (`UseAction`, type Ornament).
-- Interface native (R-97) : seul l'espace de noms `CollectionTracker.Ui.Native` peut référencer
+- Interface native (R-97) : seul l'espace de noms `Zenith.Ui.Native` peut référencer
   KamiToolKit, et ce code ne touche pas FFXIVClientStructs lui-même. Ce que KamiToolKit fait dans son
   propre assembly échappe à l'analyse.
 
@@ -351,29 +354,29 @@ Prérequis : SDK .NET 10 et XIVLauncher/Dalamud installé (le SDK Dalamud trouve
 `%APPDATA%\XIVLauncher\addon\Hooks\dev\`).
 
 ```powershell
-dotnet build CollectionTracker.slnx
-dotnet test --solution CollectionTracker.slnx
+dotnet build Zenith.slnx
+dotnet test --solution Zenith.slnx
 # uniquement les tests adverses :
-dotnet test --solution CollectionTracker.slnx -- --filter-trait "Category=Adversarial"
+dotnet test --solution Zenith.slnx -- --filter-trait "Category=Adversarial"
 ```
 
 ## Installer en plugin de développement
 
-1. `dotnet build src/CollectionTracker.Plugin -c Release`
+1. `dotnet build src/Zenith.Plugin -c Release`
 2. En jeu : `/xlsettings` → *Experimental* → *Dev Plugin Locations*, puis ajouter le chemin complet
-   de `src\CollectionTracker.Plugin\bin\Release\CollectionTracker.dll`.
-3. `/xlplugins` → *Dev Tools* → activer « Collection Tracker », puis `/ctracker`.
+   de `src\Zenith.Plugin\bin\Release\Zenith.dll`.
+3. `/xlplugins` → *Dev Tools* → activer « Zenith », puis `/zenith`.
 
 La coiffeuse, le bahut, la sacoche et chaque servant ne sont lisibles qu'une fois ouverts en jeu.
 Le plugin garde leur dernier état connu dans un cache par personnage
-(`pluginConfigs/CollectionTracker/ownership-<contentId>.json`) et signale les sources jamais lues.
+(`pluginConfigs/Zenith/ownership-<contentId>.json`) et signale les sources jamais lues.
 
 ## Données des sources
 
 `Resources/outfit-sources.json` est généré par :
 
 ```powershell
-dotnet run --project tools/CollectionTracker.DataGen
+dotnet run --project tools/Zenith.DataGen
 ```
 
 - [KamiToolKit](https://github.com/MidoriKami/KamiToolKit) (AGPL-3.0) : bibliothèque de la fenêtre

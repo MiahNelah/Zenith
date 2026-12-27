@@ -1,4 +1,4 @@
-# CollectionTracker — Spécification formelle : ensembles de tenues
+# Zenith — Spécification formelle : ensembles de tenues
 
 Ce document est la référence normative du module « ensembles de tenues ».
 Chaque règle porte un identifiant (`R-xx`) ou un invariant (`I-xx`) repris
@@ -1085,7 +1085,7 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
 - R-427 Exception à la lecture seule, à la demande du joueur : messages
   locaux dans le chat (tous canaux, rien n'est envoyé au serveur), bandeau à
   l'écran, notifications Dalamud et sons de chat, seulement depuis
-  `CollectionTracker.Services.Notifier`.
+  `Zenith.Services.Notifier`.
 
 ## F41. Vider la liste de souhaits, filtres des recommandations, libellés
 
@@ -1136,10 +1136,10 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
   (fenêtre principale et configuration) sont désactivées : elles ne sont plus
   enregistrées ni dessinées. Leur code est conservé, derrière
   `ImGuiWindows.Enabled` (faux).
-- R-451 `/ctracker` (et `/collectiontracker`) ouvre ou ferme la fenêtre
-  native ; `/ctracker config` l'ouvre sur les paramètres. L'ancien argument
-  `native` reste accepté et fait comme `/ctracker`. Un argument inconnu fait
-  comme `/ctracker`.
+- R-451 `/zenith` (alias `/ctracker` et `/collectiontracker`) ouvre ou ferme la fenêtre
+  native ; `/zenith config` l'ouvre sur les paramètres. L'ancien argument
+  `native` reste accepté et fait comme `/zenith`. Un argument inconnu fait
+  comme `/zenith`.
 - R-452 Dans la liste des plugins de Dalamud, le bouton principal ouvre ou
   ferme la fenêtre native, le bouton des réglages l'ouvre sur les paramètres.
 - R-453 Une section non native (R-270) ne s'ouvre plus dans la fenêtre ImGui
@@ -1564,7 +1564,7 @@ type   ::= Learn | CompleteOutfit | StoreArmoire | StoreDresser | Dispose
   cristaux de job exclus).
 - R-626 Exception demandée par l'utilisateur le 2026-12-22 :
   `IGameGui.OpenMapWithMapLink`, dans la seule classe
-  `CollectionTracker.Services.QuestMap`, sur un clic. Aucun autre membre
+  `Zenith.Services.QuestMap`, sur un clic. Aucun autre membre
   d'`IGameGui` n'est utilisé.
 
 ## F59. Armures
@@ -1895,7 +1895,7 @@ Observation ::= ⟨personnage: ℕ, options: ProgressOptions, lisible: Bool, com
   référence, par identifiant croissant ; l'observation devient la référence.
   Les observations sont faites même quand l'option est désactivée, pour ne
   pas notifier en rafale à son activation.
-- R-264 Message : `[Collection Tracker] <texte localisé> : <nom>`, ajouté
+- R-264 Message : `[Zenith] <texte localisé> : <nom>`, ajouté
   localement au journal (type message système) par `IChatGui.Print`. Rien
   n'est envoyé au serveur.
 - I-260 Aucune notification à la première observation ; un ensemble n'est
@@ -1908,7 +1908,7 @@ ProgressRow ::= ⟨libellé, ratio: [0,1], pourcentage, compte, section?⟩
 ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, info-bulle⟩
 ```
 - R-270 Une fenêtre native du jeu (addon KamiToolKit), ouverte et fermée par
-  `/ctracker native`, existe en parallèle de la fenêtre ImGui, qui reste
+  `/zenith native`, existe en parallèle de la fenêtre ImGui, qui reste
   l'interface par défaut et n'est pas modifiée. Pages, choisies dans une barre
   latérale comme en F20 : Récapitulatif, Liste de souhaits, Ensembles de tenues
   (R-283 à R-287), puis chaque section de collectables (F12–F18, F26). Une page est construite à sa première
@@ -2039,7 +2039,7 @@ ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, i
 - R-93 La liste blanche se compare sur le nom complet du type, le nom du
   membre et sa signature : une surcharge d'un membre autorisé n'est pas
   autorisée implicitement.
-- R-94 Confinement : seul le type `CollectionTracker.Game.GameStateReader`
+- R-94 Confinement : seul le type `Zenith.Game.GameStateReader`
   peut référencer un membre de `FFXIVClientStructs`.
 - R-95 Absence d'écriture : l'IL de `GameStateReader` ne contient aucune
   écriture indirecte (`stind.*`, `stobj`, `initobj`, `cpobj`, `cpblk`,
@@ -2053,19 +2053,19 @@ ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, i
 
 - R-96 Seule exception, à la demande de l'utilisateur (F27) : l'affichage
   local d'un message par `IChatGui.Print(XivChatEntry)`, référencé
-  uniquement par `CollectionTracker.Services.CompletionNotifier`. Toute
+  uniquement par `Zenith.Services.CompletionNotifier`. Toute
   autre référence à `IChatGui` est une violation.
 
 - R-97 Deuxième exception, à la demande de l'utilisateur (F28) : le mod n'est
   plus strictement en lecture seule, pour afficher une interface native. Seuls
-  les types de l'espace de noms `CollectionTracker.Ui.Native` (types imbriqués
+  les types de l'espace de noms `Zenith.Ui.Native` (types imbriqués
   compris) référencent l'assembly `KamiToolKit`. R-94 s'applique toujours : ce
   code ne référence aucun membre de `FFXIVClientStructs` lui-même. Limite
   assumée : KamiToolKit crée des fenêtres dans la mémoire de l'interface du jeu
   et utilise `IGameInteropProvider` dans son propre assembly, hors de portée de
   cette analyse, qui ne porte que sur l'assembly du plugin.
 - R-98 Troisième exception, à la demande de l'utilisateur (F32, menu des
-  objets) : la seule classe `CollectionTracker.Ui.Native.ItemMenu` (types
+  objets) : la seule classe `Zenith.Ui.Native.ItemMenu` (types
   imbriqués compris) peut référencer, en plus de KamiToolKit, ces membres de
   `FFXIVClientStructs` et aucun autre : le délégué d'événement
   `AtkEventListener.Delegates.ReceiveEvent` (pour reconnaître le clic droit),
@@ -3000,3 +3000,14 @@ Demande de l'utilisateur du 2026-12-24 : la mémoire utilisée est trop grande p
 - **R-1490** Un réglage général, désactivé par défaut, active les autres langues : boutons J, E, D et F des fiches et recherche par les noms des autres langues. Sous le réglage, un texte dit ce qu'il apporte et ce qu'il coûte (mémoire, préparation à chaque lancement).
 - **R-1491** Les libellés du plugin sont toujours dans la langue du client. Un texte qui est un libellé du plugin n'est pas remplacé, sauf si l'identifiant de sa ligne dit que c'est un nom du jeu.
 - **R-1492** Désactivé, rien n'est lu ni gardé pour les autres langues et les boutons sont cachés. Le réglage agit aussitôt : l'activer lance la préparation (R-1484), le désactiver rend la fiche à la langue du client, abandonne la lecture en cours et libère ce qui a été lu.
+
+## F160 — Zenith : reprendre les données de Collection Tracker
+
+Demande de l'utilisateur du 2026-12-27 : le plugin s'appelle désormais Zenith. Le nom interne décide de l'emplacement des réglages : ils sont repris sous le nouveau nom.
+
+- **R-1500** Au lancement, si Zenith n'a pas encore de réglages et que ceux de Collection Tracker existent, ils sont copiés sous le nouveau nom avec les fichiers de son dossier (possessions et déblocages de chaque personnage, position des fenêtres). Les anciens fichiers ne sont ni modifiés ni supprimés.
+- **R-1501** Dès que Zenith a ses propres réglages, plus rien n'est repris. Un fichier déjà présent dans le dossier de Zenith n'est jamais remplacé.
+- **R-1502** L'ancien nom n'est remplacé que là où il désigne le plugin : les types enregistrés dans les réglages (`$type`) et les noms des fenêtres. Toute autre valeur est reprise telle quelle, même si elle contient l'ancien nom.
+- **R-1503** Les réglages sont écrits en dernier : une reprise interrompue recommence au lancement suivant. Un fichier illisible est laissé de côté et signalé, sans empêcher la reprise des autres ni le lancement.
+- **I-1500** Reprendre des réglages change seulement les `$type` : mêmes champs, même ordre, mêmes valeurs. Convertir deux fois revient à convertir une fois.
+- **R-1504** Le nom affiché est « Zenith », sans accent, dans toutes les langues. La commande est `/zenith` ; `/ctracker` et `/collectiontracker` restent acceptées et font de même.
