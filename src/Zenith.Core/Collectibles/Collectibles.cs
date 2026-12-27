@@ -106,6 +106,9 @@ public enum CollectibleKind : byte
 
     /// <summary>F149.</summary>
     HuntingLog,
+
+    /// <summary>F164.</summary>
+    Delivery,
 }
 
 /// <summary>A raw sheet row (Companion, Mount, TripleTriadCard + Resident).</summary>
@@ -307,7 +310,7 @@ public static class CollectibleViewBuilder
 public static class StateFilters
 {
     public static IReadOnlyList<OwnershipFilter> For(CollectibleKind kind, bool restorable, bool relics)
-        => Duties.IsDuty(kind) || kind == CollectibleKind.Quest ? [OwnershipFilter.All, OwnershipFilter.Locked, OwnershipFilter.Available, OwnershipFilter.Owned]
+        => Duties.IsDuty(kind) || kind == CollectibleKind.Quest || Standings.IsRanked(kind) /* R-1541 */ ? [OwnershipFilter.All, OwnershipFilter.Locked, OwnershipFilter.Available, OwnershipFilter.Owned]
             : !Fates.HasState(kind) ? [OwnershipFilter.All] // R-697
             : relics ? [OwnershipFilter.All, OwnershipFilter.Missing, OwnershipFilter.Available, OwnershipFilter.Owned]
             : kind is CollectibleKind.Craft or CollectibleKind.Fish ? [OwnershipFilter.All, OwnershipFilter.Owned, OwnershipFilter.Missing, OwnershipFilter.Untracked] // R-652
@@ -330,6 +333,11 @@ public static class StateFilters
         if (kind == CollectibleKind.Craft && filter is OwnershipFilter.Owned or OwnershipFilter.Missing) // R-652
         {
             return filter == OwnershipFilter.Owned ? Localization.Text.CraftDone : Localization.Text.CraftToDo;
+        }
+
+        if (Standings.IsRanked(kind) && filter is OwnershipFilter.Available or OwnershipFilter.Owned) // R-1541
+        {
+            return filter == OwnershipFilter.Owned ? Localization.Text.StatusMax : Localization.Text.CompletionInProgress;
         }
 
         var duty = Duties.IsDuty(kind);

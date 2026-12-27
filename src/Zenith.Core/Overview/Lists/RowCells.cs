@@ -51,6 +51,11 @@ public static class RowCells
         Fact(Localization.Text.AreaUnlock, 170f, 2f, f => f.Type), Level,
         Text(Localization.Text.InfoRewards, 90f, 0f, f => f.Extra ?? string.Empty) with { Order = f => Share(f.Extra) }); // R-1367
 
+    private static readonly IReadOnlyList<ListCell> Ranks = Numbered( // R-1540
+        Text(Localization.Text.ColumnRegion, 120f, 2f, Categories, FacetBuilder.RegionFacet), Fact(Localization.Text.NativeExpansion, 110f, 1f, f => f.Expansion, Groupings.Expansion),
+        Text(Localization.Text.VoyageRank, 60f, 0f, f => NotePart(f.Extra, 0)) with { Order = f => Rank(f.Extra) },
+        Text(Localization.Text.ColumnProgress, 100f, 0f, f => NotePart(f.Extra, 1)) with { Order = f => Share(NotePart(f.Extra, 1)) });
+
     private static readonly Dictionary<CollectibleKind, IReadOnlyList<ListCell>> Tabs = new()
     {
         [CollectibleKind.Weapon] = Gear,
@@ -76,6 +81,7 @@ public static class RowCells
             Fact(Localization.Text.ColumnBook, 100f, 1f, f => f.Book),
             Fact(Localization.Text.InfoLevel, 84f, 0f, LevelAndStars) with { Order = Lowest(f => f.Level <= 0 ? null : f.Level + (Math.Min(f.Stars, 9) / 10d)) }),
         [CollectibleKind.HuntingLog] = Numbered(Text(Localization.Text.ColumnClass, 130f, 1f, Categories, FacetBuilder.JobFacet), Text(Localization.Text.InfoPlace, 170f, 3f, Labels)), // R-1415
+        [CollectibleKind.Delivery] = Ranks,
         [CollectibleKind.AetherCurrent] = Numbered(Text(Localization.Text.ColumnRegion, 130f, 2f, Categories, FacetBuilder.RegionFacet), Fact(Localization.Text.NativeExpansion, 120f, 1f, f => f.Expansion, Groupings.Expansion),
             Text(Localization.Text.CurrentsUnlocked, 90f, 0f, f => f.Extra ?? string.Empty) with { Order = f => Share(f.Extra) }), // R-1405
         [CollectibleKind.Voyage] = Numbered(Text(Localization.Text.FacetType, 100f, 1f, Categories, FacetBuilder.TypeFacet), Fact(Localization.Text.VoyageSea, 150f, 2f, f => f.Place, Voyages.SeaFacet), Number(Localization.Text.VoyageRank, 50f, f => f.Level)), // R-1330
@@ -156,6 +162,13 @@ public static class RowCells
     private static double? Share(string? count)
         => (count ?? string.Empty).Split('/') is [var owned, var total] && int.TryParse(owned, NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out var some)
             && int.TryParse(total, NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out var all) && all > 0 ? (double)some / all : null;
+
+    /// <summary>R-1540: the rank, then the points.</summary>
+    private static string NotePart(string? note, int part) => (note ?? string.Empty).Split(Standings.Joint).ElementAtOrDefault(part) ?? string.Empty;
+
+    /// <summary>R-1540: the ranks, then what is earned of the next one.</summary>
+    private static double? Rank(string? note)
+        => int.TryParse(NotePart(note, 0).Split('/')[0], NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out var rank) ? rank + (0.99 * Math.Min(1d, Share(NotePart(note, 1)) ?? 0d)) : null;
 
     /// <summary>R-577: the source of a duty is its type.</summary>
     private static ListCell DutyType() => Text(Localization.Text.FacetType, 110f, 1f, Categories, FacetBuilder.TypeFacet);

@@ -44,7 +44,7 @@ public sealed class UnlockCache
 
     private static Dictionary<CollectibleKind, IEnumerable<uint>> Union(
         IReadOnlyDictionary<CollectibleKind, IReadOnlySet<uint>> a, IReadOnlyDictionary<CollectibleKind, IReadOnlySet<uint>> b)
-        => a.Keys.Union(b.Keys).ToDictionary(k => k, k => (a.GetValueOrDefault(k) ?? None).Concat(b.GetValueOrDefault(k) ?? None));
+        => a.Keys.Union(b.Keys).ToDictionary(k => k, k => (Standings.IsRanked(k) && b.ContainsKey(k) ? None /* R-1542 */ : a.GetValueOrDefault(k) ?? None).Concat(b.GetValueOrDefault(k) ?? None));
 
     public bool SameContent(UnlockCache other)
     {

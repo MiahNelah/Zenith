@@ -57,6 +57,12 @@ public static class PluginPolicy
         new($"{Game}.MonsterNoteRankInfo", "Rank", "int32"),
         new($"{Game}.RankData", "get_Counts", "System.Span`1<byte>()"),
 
+        // R-1545: the custom deliveries: rank, points and deliveries of the week (pure reads, for the user's request to follow them, 2026-12-24).
+        new($"{Game}.SatisfactionSupplyManager", "Instance", $"{Game}.SatisfactionSupplyManager*()"),
+        new($"{Game}.SatisfactionSupplyManager", "get_SatisfactionRanks", "System.Span`1<byte>()"),
+        new($"{Game}.SatisfactionSupplyManager", "get_Satisfaction", "System.Span`1<uint16>()"),
+        new($"{Game}.SatisfactionSupplyManager", "get_UsedAllowances", "System.Span`1<byte>()"),
+
         // R-408: the items of the saved gearsets (read only, to leave them out of the recommendations).
         new(Gearsets, "Instance", $"{Gearsets}*()"),
         new(Gearsets, "IsValidGearset", "boolean(int32)"),

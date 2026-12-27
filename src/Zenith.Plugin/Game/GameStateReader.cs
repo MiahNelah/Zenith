@@ -138,6 +138,28 @@ internal static unsafe class GameStateReader
         return logs;
     }
 
+    /// <summary>R-1545: the custom deliveries, by their place in the sheet from 0; null while nothing is loaded.</summary>
+    public static Dictionary<int, Standing>? ReadDeliveries()
+    {
+        var state = PlayerState.Instance();
+        var manager = SatisfactionSupplyManager.Instance();
+        if (state == null || !state->IsLoaded || manager == null)
+        {
+            return null;
+        }
+
+        var ranks = manager->SatisfactionRanks;
+        var points = manager->Satisfaction;
+        var used = manager->UsedAllowances;
+        var read = new Dictionary<int, Standing>();
+        for (var at = 0; at < ranks.Length && at < points.Length && at < used.Length; at++)
+        {
+            read[at] = new Standing(ranks[at], points[at], used[at]);
+        }
+
+        return read;
+    }
+
     /// <summary>R-651: the recipes made at least once among <paramref name="recipes"/>; null while the player state is not loaded.</summary>
     public static HashSet<uint>? ReadCompletedRecipes(IReadOnlyCollection<uint> recipes)
     {

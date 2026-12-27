@@ -248,6 +248,7 @@ Ensembles de tenues :
 - **Table des noms (F158)** : identifiant → nom en quatre langues, construite en arrière-plan au lancement ; elle sert aux fiches et à la recherche dans les autres langues.
 - **Autres langues en option (F159)** : réglage général, inactif par défaut (jusqu'à environ 260 Mo) ; seuls les textes du jeu changent de langue, pas l'interface.
 - **Langues plus légères (F161)** : une autre langue est lue au premier clic ou à la première recherche, plus au lancement ; chaque langue lue est gardée tant qu'une fiche est ouverte. La table des noms est rangée de façon compacte (17 Mo au lieu de 50 pour les quatre langues) et la recherche s'en sert sans copie. La mémoire est rendue quand la dernière fiche se ferme ou quand l'option est désactivée.
+- **Commandes spéciales (F164)** : un onglet suivi, avec le rang de satisfaction de chaque PNJ, les points vers le rang suivant et les livraisons de la semaine ; la fiche montre ce que donne chaque rang.
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

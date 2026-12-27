@@ -40,6 +40,7 @@ internal sealed class GameDataCatalog
         Voyages = collectibles.Extra.Voyages;
         Currents = collectibles.Extra.Currents;
         HuntingLogs = collectibles.Extra.HuntingLogs;
+        Standings = collectibles.Extra.Standings;
         Events = collectibles.Extra.Events;
         Places = collectibles.Extra.Places;
         RelicSeries = collectibles.Extra.Series;
@@ -148,6 +149,9 @@ internal sealed class GameDataCatalog
 
     public LogCatalog HuntingLogs { get; } // F149
 
+    /// <summary>F164.</summary>
+    public IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings { get; }
+
     public EventCatalog Events { get; } // F131
 
     /// <summary>R-1183: the quests that start in each zone.</summary>
@@ -255,7 +259,7 @@ internal sealed class GameDataCatalog
     private sealed record ExtraData(
         LeveCatalog Leves, DutyCatalog Dungeons, DutyCatalog Trials, DutyCatalog Raids, RelicCatalog Weapons, RelicCatalog Tools, IReadOnlyList<RelicSeries> Series, Dictionary<string, string> Names, QuestCatalog Quests, ArmourCatalog Armours, CraftCatalog Crafts, FateCatalog Fates, ItemOrigins Origins,
         IReadOnlyDictionary<(CollectibleKind Kind, uint Id), QuestPlace> Places,
-        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, LogCatalog HuntingLogs);
+        IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, LogCatalog HuntingLogs, IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings);
 
     private static CollectibleData LoadCollectibles(IDataManager data, IReadOnlyList<OutfitSet> sets)
     {
@@ -404,6 +408,12 @@ internal sealed class GameDataCatalog
         catalogs[CollectibleKind.Quest] = Build(CollectibleKind.Quest, quests.Rows);
         var logs = MonsterReader.Logs(data);
         catalogs[CollectibleKind.HuntingLog] = Build(CollectibleKind.HuntingLog, logs.Rows); // F149
+        var standings = new Dictionary<CollectibleKind, StandingCatalog> { [CollectibleKind.Delivery] = StandingReader.Deliveries(data) }; // F164
+        foreach (var (kind, tab) in standings)
+        {
+            catalogs[kind] = Build(kind, tab.Rows);
+        }
+
         catalogs[CollectibleKind.Memento] = Build(CollectibleKind.Memento, Core.Collectibles.Mementos.Rows(data.GetExcelSheet<McGuffin>().Select(m => (m.RowId, Shown: m.UIData.RowId == 0 ? null : m.UIData.ValueNullable))
             .Select(m => (m.RowId, m.Shown?.Name.ExtractText(), m.Shown?.Icon ?? 0, (int)(m.Shown?.Order ?? 0))))); // F148
 
@@ -458,7 +468,7 @@ internal sealed class GameDataCatalog
             catalogs[kind] = Build(kind, area.Rows);
         }
 
-        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs);
+        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs, standings);
 
         return new CollectibleData(catalogs, hairRows, new SourceMetadata(frameSources), styleOfItem, achievementSources, achievementNames, titles, unlockItems, fish, vistas, extra);
     }

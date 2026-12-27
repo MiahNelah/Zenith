@@ -560,6 +560,9 @@ public static class DisplayRows
     public static Text? StatusLabel(CollectibleKind kind, RowStatus status, bool gone = false) => (kind, status) switch
     {
         (CollectibleKind.Quest, RowStatus.Missing) when gone => Text.QuestGone,
+        (_, RowStatus.Owned) when Standings.IsRanked(kind) => Text.StatusMax, // R-1541
+        (_, RowStatus.Available) when Standings.IsRanked(kind) => Text.CompletionInProgress,
+        (_, RowStatus.Missing) when Standings.IsRanked(kind) => Text.StatusLocked,
         (CollectibleKind.Leve or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid, RowStatus.Owned) => Text.StatusDone,
         (CollectibleKind.Craft, RowStatus.Owned) => Text.CraftDone, // R-652
         (CollectibleKind.Craft, RowStatus.Missing) => Text.CraftToDo,

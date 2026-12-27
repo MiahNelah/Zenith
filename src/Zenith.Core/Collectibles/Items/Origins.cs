@@ -73,6 +73,9 @@ public enum InfoKind
     /// <summary>F149.</summary>
     HuntingLog,
 
+    /// <summary>F164: ranks to earn.</summary>
+    Standing,
+
     /// <summary>F156.</summary>
     Outfit,
 }

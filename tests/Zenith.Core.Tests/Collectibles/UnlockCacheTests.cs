@@ -45,13 +45,14 @@ public sealed class UnlockCacheTests
     [Trait("Spec", "I-160")]
     public bool Merge_is_increasing_idempotent_and_commutative(byte[] a, byte[] b)
     {
-        var c = UnlockCache.Empty.Merge(UnlockData.Random(a));
-        var live = UnlockData.Random(b);
+        static Dictionary<CollectibleKind, IReadOnlySet<uint>> Kept(byte[] seeds) => UnlockData.Random(seeds).Where(l => !Standings.IsRanked(l.Key)).ToDictionary(); // R-1542
+        var c = UnlockCache.Empty.Merge(Kept(a));
+        var live = Kept(b);
         var merged = c.Merge(live);
         return Enum.GetValues<CollectibleKind>().All(k =>
                    c.For(k).IsSubsetOf(merged.For(k)) && (!live.TryGetValue(k, out var l) || l.IsSubsetOf(merged.For(k))))
                && merged.Merge(live).SameContent(merged)
-               && UnlockCache.Empty.Merge(live).Merge(UnlockData.Random(a)).SameContent(merged);
+               && UnlockCache.Empty.Merge(live).Merge(Kept(a)).SameContent(merged);
     }
 
     [Property]

@@ -48,7 +48,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
             : tab.PlaceOf(row.Id) is { } place ? () => sources.ShowOnMap(place) : null, // R-699
         QuestLabel = tab.Kind == CollectibleKind.Barding ? row => RecipeOf(row) is null ? null : Text.RecipeShow // R-792
             : tab.Kind == CollectibleKind.Armour ? row => !row.Expandable && tab.Sets.ContainsKey(row.Id) ? Text.MenuShowSet : null // R-644, R-664
-            : Duties.IsDuty(tab.Kind) || tab.Kind is CollectibleKind.Fate or CollectibleKind.Fish or CollectibleKind.Vista or CollectibleKind.Leve or CollectibleKind.BlueMagic or CollectibleKind.Beast or CollectibleKind.TripleTriadCard or CollectibleKind.Monster or CollectibleKind.Npc || Areas.Kinds.Contains(tab.Kind) ? row => tab.QuestLabelOf(row.Id) : null, // R-612, R-613, R-699
+            : Duties.IsDuty(tab.Kind) || tab.Kind is CollectibleKind.Fate or CollectibleKind.Fish or CollectibleKind.Vista or CollectibleKind.Leve or CollectibleKind.BlueMagic or CollectibleKind.Beast or CollectibleKind.TripleTriadCard or CollectibleKind.Monster or CollectibleKind.Npc || Standings.IsRanked(tab.Kind) || Areas.Kinds.Contains(tab.Kind) ? row => tab.QuestLabelOf(row.Id) : null, // R-612, R-613, R-699
         Ornament = tab.Kind == CollectibleKind.FashionAccessory ? row => ItemMenus.CanEquip(row.Status, sources.OrnamentOwned(row.Id)) ? row.Id : 0 : null, // R-337, R-353
         Action = tab.Kind == CollectibleKind.BlueMagic ? row => sources.SpellAction(row.Id) : null, // R-355
         NumberWidth = DisplayRows.EstimateWidth(DisplayRows.WidestNumber(tab.Kind)), // R-371
@@ -88,6 +88,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         CollectibleKind.Voyage => InfoKind.Voyage, // R-1331
         CollectibleKind.AetherCurrent => InfoKind.AetherCurrent, // R-1406
         CollectibleKind.HuntingLog => InfoKind.HuntingLog, // R-1417
+        _ when Standings.IsRanked(kind) => InfoKind.Standing, // R-1543
         CollectibleKind.Event => InfoKind.Event, // R-1333
         CollectibleKind.Fate => InfoKind.Fate,
         CollectibleKind.Craft => InfoKind.Recipe,

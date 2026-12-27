@@ -425,7 +425,7 @@ UnlockCache ::= Kind ⇀ Set ℕ⁺          (un fichier par personnage)
 - R-163 Le cache n'est réécrit que si son contenu change, par écriture
   atomique (fichier temporaire puis remplacement).
 - I-160 `merge` est croissant (`c ⊆ merge(c, l)`, `l ⊆ merge(c, l)`),
-  idempotent et commutatif ; `parse(serialize(c)) = c`.
+  idempotent et commutatif, sauf pour les onglets à rangs (R-1542) ; `parse(serialize(c)) = c`.
 
 ## F18. Accessoires, lunettes, magies bleues, bêtes
 
@@ -3035,3 +3035,15 @@ Demande de l'utilisateur du 2026-12-27 : un chargement plus rapide et moins de m
 - **R-1530** *(abandonnée le 2026-12-27 : le réglage de R-1490 reste, désactivé par défaut.)*
 - **R-1531** Pendant la lecture d'une langue, « Chargement… » est écrit à côté des boutons J, E, D et F, et les quatre sont inactifs. Ils reviennent dès la fin de la lecture, réussie ou non. Une langue déjà lue ne les bloque pas.
 - **R-1532, I-1530** *(abandonnées, comme R-1520.)*
+
+## F164 — Commandes spéciales
+
+Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre les PNJ des commandes spéciales, avec l'avancement de leur rang de satisfaction.
+
+- **R-1540** Onglet « Commandes spéciales », suivi : une ligne par PNJ de `SatisfactionNpc`, dans l'ordre du jeu, avec son icône. Colonnes : région, extension, rang (« 3 / 5 ») et points vers le rang suivant (« 120 / 780 », vide au dernier rang).
+- **R-1541** Trois états : « Verrouillé » (rang 0), « En cours », « Au maximum » (dernier rang). Seul « Au maximum » compte comme obtenu. Le filtre d'état propose ces trois états.
+- **R-1542** Pour un onglet à rangs, la dernière lecture remplace la précédente au lieu de s'y ajouter : si un patch ajoute un rang, une ligne « Au maximum » redevient « En cours ». Sans lecture, le cache garde ce qu'il sait.
+- **R-1543** La fiche donne le rang, les points, les livraisons de la semaine, le niveau, la quête qui débloque, cliquable, et le lieu ; puis un tableau des rangs : ce qu'il faut pour atteindre chacun et ce qu'il donne. Les rangs atteints sont colorés. Une ligne mène à la fiche du PNJ, une page « Lieux » à la carte.
+- **R-1544** Un rang impossible (négatif) ne dit rien ; un rang au-delà du dernier vaut le dernier ; les points restent entre 0 et ce qui est demandé.
+- **R-1545** La lecture passe par `GameStateReader` : `SatisfactionSupplyManager` (instance, points, rangs, livraisons), lecture seule, ajoutée à la liste permise pour cette demande. Une lecture où tout vaut zéro est ignorée : le jeu n'a rien chargé, ou il n'y a rien à dire.
+- **I-1540** Une ligne est au plus dans un état, et « Au maximum » n'a jamais de rang suivant.

@@ -133,6 +133,7 @@ internal sealed class CollectibleTracker : IDisposable
             questsAvailable = [];
             questProgress = null;
             UnlockedJobs = null;
+            standings.Clear();
             Version++;
         }
 
@@ -175,6 +176,11 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Trial] = ReadUnlocked(catalog.Trials),
             [CollectibleKind.Raid] = ReadUnlocked(catalog.Raids),
         };
+
+        foreach (var (kind, states) in ReadStandings()) // R-1542
+        {
+            (live[kind], available[kind]) = states;
+        }
 
         var merged = cache.Merge(live, available); // R-160, R-483
         if (!merged.SameContent(cache))
@@ -399,6 +405,34 @@ internal sealed class CollectibleTracker : IDisposable
         }
 
         return Core.Collectibles.HuntingLogs.Done(catalog.HuntingLogs, now);
+    }
+
+    private readonly Dictionary<CollectibleKind, IReadOnlyDictionary<int, Standing>> standings = [];
+
+    /// <summary>R-1540: what was last read of a line, null when nothing is known.</summary>
+    public Standing? StandingOf(CollectibleKind kind, StandingRow row) => cache is null ? null : standings.GetValueOrDefault(kind)?.GetValueOrDefault(row.Index);
+
+    /// <summary>R-1545: nothing for a tab whose reading only has zeros.</summary>
+    private Dictionary<CollectibleKind, (IReadOnlySet<uint> Done, IReadOnlySet<uint> Begun)> ReadStandings()
+    {
+        var states = new Dictionary<CollectibleKind, (IReadOnlySet<uint>, IReadOnlySet<uint>)>();
+        foreach (var (kind, tab) in catalog.Standings)
+        {
+            if ((kind == CollectibleKind.Delivery ? GameStateReader.ReadDeliveries() : null) is not { } now || !Standings.IsRead(now))
+            {
+                continue;
+            }
+
+            if (standings.GetValueOrDefault(kind) is not { } old || old.Count != now.Count || now.Any(s => old.GetValueOrDefault(s.Key) != s.Value))
+            {
+                standings[kind] = now;
+                Version++;
+            }
+
+            states[kind] = Standings.States(tab, now);
+        }
+
+        return states;
     }
 
     /// <summary>R-1407: once unlocked it stays so.</summary>

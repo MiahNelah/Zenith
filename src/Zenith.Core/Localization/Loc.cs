@@ -857,6 +857,9 @@ public enum Text
     QuestGone,
     TabHuntingLog,
     HuntSlain,
+    StatusMax,
+    StandingNeeds,
+    StandingWeekly,
     TabMementos,
     TabCurrents,
     CurrentsField,
@@ -1688,6 +1691,9 @@ public static class Loc
         [Text.RollStop] = ["Stop the music", "Arrêter la musique", "Musik anhalten", "試聴をやめる"],
         [Text.TabHuntingLog] = ["Hunting log", "Bestiaire", "Bestiarium", "討伐手帳"], // F149
         [Text.HuntSlain] = ["Slain", "Tués", "Erlegt", "討伐数"],
+        [Text.StatusMax] = ["Maxed", "Au maximum", "Maximum", "最大"], // R-1541
+        [Text.StandingNeeds] = ["To reach it", "Pour l'atteindre", "Zum Erreichen", "到達条件"], // R-1543
+        [Text.StandingWeekly] = ["Deliveries this week", "Livraisons de la semaine", "Lieferungen diese Woche", "今週の取引回数"],
         [Text.TabMementos] = ["Collection", "Objets précieux", "Kuriositäten", "コレクション"], // F148
         [Text.TabCurrents] = ["Aether currents", "Vents éthérés", "Windätherquellen", "風脈の泉"], // F147
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gebiet", "フィールド"],

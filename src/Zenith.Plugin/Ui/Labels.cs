@@ -121,6 +121,7 @@ internal static class Labels
         CollectibleKind.Voyage => Text.TabVoyages,
         CollectibleKind.Memento => Text.TabMementos,
         CollectibleKind.HuntingLog => Text.TabHuntingLog,
+        CollectibleKind.Delivery => Text.NpcDeliveries, // F164
         CollectibleKind.AetherCurrent => Text.TabCurrents,
         CollectibleKind.Event => Text.TabEvents,
         CollectibleKind.Fate => Text.TabFates, // R-696

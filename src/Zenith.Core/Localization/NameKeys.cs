@@ -51,7 +51,7 @@ public static class NameKeys
         CollectibleKind.Quest => Quest,
         CollectibleKind.Fate => Fate,
         CollectibleKind.Monster => Monster,
-        CollectibleKind.Npc => Person,
+        CollectibleKind.Npc or CollectibleKind.Delivery => Person,
         CollectibleKind.Memento => Memento,
         CollectibleKind.Craft => Recipe,
         CollectibleKind.Fish => Fish,
@@ -72,7 +72,7 @@ public static class NameKeys
         InfoKind.Duty => new NameKey(Duty, at.Id),
         InfoKind.Area => new NameKey(Zone, at.Id),
         InfoKind.Event => new NameKey(Event, at.Id),
-        InfoKind.Sources => Of(at.Tab, at.Id),
+        InfoKind.Sources or InfoKind.Standing => Of(at.Tab, at.Id),
         InfoKind.Item or InfoKind.Use or InfoKind.Container or InfoKind.Desynthesis or InfoKind.Reduction or InfoKind.Outfit => new NameKey(Item, at.Id),
         _ => null,
     };
