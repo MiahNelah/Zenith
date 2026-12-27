@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Numerics;
 using Zenith.Core.Collectibles;
+using Zenith.Core.Diagnostics;
 using Zenith.Core.Localization;
 using Zenith.Core.Outfits;
 using Zenith.Core.Notifications;
@@ -32,11 +33,14 @@ internal sealed class SettingsPage(
     private readonly List<TallArea> areas = []; // R-1522
     private StyledBar? preview; // R-493
     private TextNode? languageUse; // R-1520
+    private TextNode? measured; // R-1532
+    private Task<ObjectMemory>? measure;
     private readonly List<TextNode> tabLabels = []; // R-522
     private DropDownNode<int>? startPage;
     private IReadOnlyList<(string Id, string Title)> startPages = [];
     private int shownOrder = -1;
     private string shownUse = string.Empty;
+    private string shownMeasure = string.Empty;
 
     protected override void Build(ResNode root, Vector2 size)
     {
@@ -77,7 +81,7 @@ internal sealed class SettingsPage(
         tabs.AddTab(L.T(Text.NativeDebug), () => Select(debug));
         Select(general);
 
-        var scroll = new TallArea(); // R-1490, R-1522: more lines than the window has room for
+        var scroll = new TallArea(); // R-1522: more lines than the window has room for
         scroll.AttachNode(general);
         root = scroll.ContentNode;
         var y = 0f;
@@ -97,17 +101,6 @@ internal sealed class SettingsPage(
         Setting(root, L.T(Text.ExcludeGameMaster), () => config.ExcludeGameMaster, on => config.ExcludeGameMaster = on, size.X, ref y);
         y += Gap;
         BuildSpoilers(root, size.X, ref y);
-        y += Gap;
-        Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
-        Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);
-        var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Labels.Grey);
-        about.AlignmentType = AlignmentType.TopLeft;
-        about.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
-        y += 3 * Line;
-        languageUse = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 2 * Line), string.Empty);
-        languageUse.AlignmentType = AlignmentType.TopLeft;
-        languageUse.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
-        y += 2 * Line;
         scroll.Tall = y;
         scroll.Size = general.Size;
         areas.Add(scroll);
@@ -146,7 +139,9 @@ internal sealed class SettingsPage(
         BuildBar(root, y, size.X);
         BuildNotice(root, noticeY);
 
-        root = debug;
+        var debugScroll = new TallArea(); // R-1522
+        debugScroll.AttachNode(debug);
+        root = debugScroll.ContentNode;
         y = 0f;
         Heading(root, L.T(Text.NativeDebug), size.X, ref y);
         Setting(root, L.T(Text.NativeSimulateUnread), () => sources.Ui.SimulateUnread, on => sources.Ui.SimulateUnread = on, size.X, ref y); // R-375
@@ -173,7 +168,66 @@ internal sealed class SettingsPage(
             button.AttachNode(root);
         }
 
+        y += ((types.Count + Columns - 1) / Columns * (RowHeight + 4f)) + Gap;
+        BuildMemory(root, size.X - ScrollRoom, ref y);
         BuildSimulation(root, storyY, size.X);
+        debugScroll.Tall = y;
+        debugScroll.Size = debug.Size;
+        areas.Add(debugScroll);
+    }
+
+    /// <summary>R-1520, R-1532.</summary>
+    private void BuildMemory(ResNode root, float width, ref float y)
+    {
+        Heading(root, L.T(Text.MemoryTitle), width, ref y);
+        languageUse = AddText(root, new Vector2(0f, y), new Vector2(width, 3 * Line));
+        languageUse.AlignmentType = AlignmentType.TopLeft;
+        languageUse.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
+        y += (3 * Line) + Gap;
+        var button = new TextButtonNode
+        {
+            Position = new Vector2(0f, y),
+            Size = new Vector2(LabelWidth, RowHeight),
+            String = L.T(Text.MemoryMeasure),
+            OnClick = () =>
+            {
+                if (measure is null or { IsCompleted: true })
+                {
+                    measure = sources.MeasureMemory?.Invoke();
+                }
+            },
+        };
+        button.AttachNode(root);
+        measured = AddText(root, new Vector2(LabelWidth + Gap, y), new Vector2(width - LabelWidth - Gap, RowHeight));
+        y += RowHeight + Gap;
+        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.MemoryHelp), Labels.Grey);
+        y += Line;
+    }
+
+    private void SyncMemory()
+    {
+        if (languageUse is null || measured is null)
+        {
+            return;
+        }
+
+        var told = sources.LanguageUse() is { } use ? $"{use.Now.Tell(L.Language)}\n{use.Most.TellMost(L.Language)}" : string.Empty;
+        if (told != shownUse)
+        {
+            languageUse.String = shownUse = told;
+        }
+
+        var result = measure switch
+        {
+            null => string.Empty,
+            { IsCompletedSuccessfully: true } => L.F(Text.MemoryMeasured, measure.Result.Bytes >> 20),
+            { IsCompleted: true } => L.T(Text.MemoryFailed),
+            _ => L.T(Text.MemoryMeasuring),
+        };
+        if (result != shownMeasure)
+        {
+            measured.String = shownMeasure = result;
+        }
     }
 
     /// <summary>R-930, R-933, R-938.</summary>
@@ -484,10 +538,12 @@ internal sealed class SettingsPage(
         areas.Clear();
         preview = null;
         languageUse = null;
+        measured = null;
         tabLabels.Clear();
         startPage = null;
         shownOrder = -1;
         shownUse = string.Empty;
+        shownMeasure = string.Empty;
     }
 
     public override void Refresh()
@@ -495,10 +551,7 @@ internal sealed class SettingsPage(
         SyncTabOrder();
         preview?.Sync(); // R-492, R-493
         areas.ForEach(a => a.Tick());
-        if (languageUse is not null && (sources.LanguageUse()?.Tell(L.Language) ?? string.Empty) is var told && told != shownUse)
-        {
-            languageUse.String = shownUse = told;
-        }
+        SyncMemory();
 
         foreach (var (box, read) in boxes)
         {

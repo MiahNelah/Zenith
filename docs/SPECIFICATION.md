@@ -2945,7 +2945,7 @@ Demande de l'utilisateur du 2026-12-24.
 Demande de l'utilisateur du 2026-12-24 : jouer en français et trouver un objet par son nom anglais.
 
 - **R-1440** La recherche des onglets, des tenues (et de leurs pièces), de la liste de souhaits, des recommandations et des fiches trouve aussi une ligne par son nom dans les trois autres langues du jeu. La ligne garde son nom dans la langue du client. Mêmes règles que la recherche ordinaire (casse, accents, texte vide).
-- **R-1441** Les noms des autres langues viennent de la table des noms (R-1482), quand l'option est active (R-1490) ; sinon la recherche se fait dans la langue du client. La recherche n'en garde pas de copie (R-1513).
+- **R-1441** Les noms des autres langues viennent de la table des noms (R-1482), dès qu'elle est lue ; d'ici là, la recherche se fait dans la langue du client. La recherche n'en garde pas de copie (R-1513).
 
 ## F154 — Fiches dans une autre langue
 
@@ -2997,9 +2997,9 @@ Demande de l'utilisateur du 2026-12-24 : « identifiant → nom FR, nom JP, nom 
 
 Demande de l'utilisateur du 2026-12-24 : la mémoire utilisée est trop grande pour une fonction toujours active ; l'interface ne doit pas changer de langue, seulement les textes.
 
-- **R-1490** Un réglage général, désactivé par défaut, active les autres langues : boutons J, E, D et F des fiches et recherche par les noms des autres langues. Sous le réglage, un texte dit ce qu'il apporte et ce qu'il coûte (mémoire, attente au premier usage).
+- **R-1490** *(abandonnée par F163 : il n'y a plus de réglage, les autres langues sont toujours disponibles.)*
 - **R-1491** Les libellés du plugin sont toujours dans la langue du client. Un texte qui est un libellé du plugin n'est pas remplacé, sauf si l'identifiant de sa ligne dit que c'est un nom du jeu.
-- **R-1492** Désactivé, rien n'est lu ni gardé pour les autres langues et les boutons sont cachés. Le réglage agit aussitôt : l'activer montre les boutons sans rien lire (R-1510), le désactiver rend la fiche à la langue du client, abandonne la lecture en cours et libère ce qui a été lu.
+- **R-1492** *(abandonnée par F163, avec le réglage de R-1490.)*
 
 ## F160 — Zenith : reprendre les données de Collection Tracker
 
@@ -3016,19 +3016,28 @@ Demande de l'utilisateur du 2026-12-27 : le plugin s'appelle désormais Zenith. 
 
 Demande de l'utilisateur du 2026-12-27 : un chargement plus rapide et moins de mémoire. Il accepte une attente d'environ 0,7 s au premier clic sur une langue.
 
-- **R-1510** Rien n'est lu au lancement ni quand l'option est activée. Une langue est lue au premier clic sur son bouton.
+- **R-1510** Rien n'est lu au lancement. Une langue est lue au premier clic sur son bouton.
 - **R-1511** La table des noms ne contient que ce qui est demandé : la langue du client et celle de la fiche, ou toutes pour la recherche. Une table qui contient déjà les langues demandées sert de nouveau. Deux tables ne sont jamais lues en même temps. Une lecture qui a échoué est recommencée à la demande suivante.
-- **R-1512** Les noms des autres langues sont lus pour la recherche à la première recherche non vide, si l'option est active.
+- **R-1512** Les noms des autres langues sont lus pour la recherche à la première recherche non vide.
 - **R-1513** La table garde chaque texte une seule fois, en UTF-8, et ne le relit qu'à la demande. La recherche se sert de la table : elle ne retient que la place de chaque ligne d'onglet.
 - **I-1510** La table compacte répond toujours comme un dictionnaire ordinaire : par numéro, par texte, par ligne d'onglet, et pour savoir si un texte est déjà traduit.
 - **R-1514** Les fiches d'une langue sont préparées pendant la lecture de ses noms. Elles ne sont montrées qu'une fois les deux prêts : le jeu n'attend jamais.
-- **R-1515** Quand la dernière fiche se ferme, les langues gardées et leurs tables sont libérées. Une lecture en cours se termine, et n'est gardée que si une langue est de nouveau choisie. Les noms lus pour la recherche restent jusqu'à la désactivation de l'option.
-- **R-1516** Après une libération (fiches fermées ou option désactivée) et après une lecture, le nettoyage de .NET est demandé en arrière-plan, sans bloquer le jeu. Le journal donne la mémoire .NET avant et après ; elle est commune à tous les plugins. Rien n'est demandé au lancement ni à la fermeture du plugin.
+- **R-1515** Quand la dernière fiche se ferme, les langues gardées et leurs tables sont libérées. Une lecture en cours se termine, et n'est gardée que si une langue est de nouveau choisie. Les noms lus pour la recherche restent jusqu'à la fermeture du jeu.
+- **R-1516** Après la fermeture des fiches et après une lecture, le nettoyage de .NET est demandé en arrière-plan, sans bloquer le jeu. Le journal donne la mémoire .NET avant et après ; elle est commune à tous les plugins. Rien n'est demandé au lancement ni à la fermeture du plugin.
 
 ## F162 — Voir la mémoire utilisée par les langues
 
 Demande de l'utilisateur du 2026-12-27.
 
-- **R-1520** Sous le réglage des autres langues, une ligne dit ce qui est en mémoire : chaque langue gardée pour les fiches, les noms de la recherche, la langue en cours de lecture, et le total. Elle suit l'état en direct. Sans rien en mémoire, elle le dit ; option désactivée, elle est cachée.
+- **R-1520** Dans les paramètres, *Débogage*, une ligne dit ce que les langues prennent en mémoire : chaque langue gardée pour les fiches, les noms de la recherche, la langue en cours de lecture, et le total. Sans rien en mémoire, elle le dit. Ouvrir les paramètres ferme les fiches (R-335) et libère donc leurs langues (R-1515) : une seconde ligne garde l'état où elles ont pris le plus de place depuis le lancement.
 - **R-1521** La taille des tables de noms est calculée. Celle des fiches d'une langue est une valeur mesurée hors du jeu (37 Mo), car .NET ne donne pas la taille d'un objet : le texte dit « environ ». Une table partagée n'est comptée qu'une fois, avec la recherche. Le total est la somme des nombres affichés.
-- **R-1522** Dans les paramètres, *Général* et *Notifications* défilent dès que leur contenu dépasse la fenêtre, jusqu'à la dernière ligne (même cause que R-865).
+- **R-1522** Dans les paramètres, *Général*, *Notifications* et *Débogage* défilent dès que leur contenu dépasse la fenêtre, jusqu'à la dernière ligne (même cause que R-865).
+
+## F163 — Langues sans réglage, chargement visible, mémoire de Zenith
+
+Demandes de l'utilisateur du 2026-12-27.
+
+- **R-1530** Les boutons J, E, D et F et la recherche dans les autres langues sont toujours disponibles : le réglage est supprimé. Rien n'est lu avant d'être demandé (R-1510, R-1512).
+- **R-1531** Pendant la lecture d'une langue, « Chargement… » est écrit à côté des boutons et les quatre boutons sont inactifs. Ils reviennent dès la fin de la lecture, réussie ou non. Une langue déjà lue ne les bloque pas.
+- **R-1532** Dans *Débogage*, un bouton mesure la mémoire des objets de Zenith, en arrière-plan. Le résultat est approximatif : il compte les objets du plugin et ceux de .NET qu'ils tiennent, chacun une fois. Il ne compte pas les fichiers du jeu gardés par Lumina, les fenêtres du jeu, les images ni le code.
+- **I-1530** La mesure se termine même si des objets se tiennent en boucle, ne modifie rien, et ne sort pas de ce que Zenith tient.

@@ -153,9 +153,6 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1344.</summary>
     public bool HideDescriptions { get; set; }
 
-    /// <summary>R-1490: takes much memory.</summary>
-    public bool OtherLanguages { get; set; }
-
     public static readonly System.Numerics.Vector4 DefaultBarColor = new(0.36f, 0.62f, 0.95f, 1f);
 
     public static readonly System.Numerics.Vector4 DefaultBarBackColor = new(0.10f, 0.10f, 0.13f, 0.85f);

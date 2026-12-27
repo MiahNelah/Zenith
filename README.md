@@ -246,9 +246,10 @@ Ensembles de tenues :
 - **Fiche d'une tenue (F156)** : ses pièces et ses sources s'ouvrent dans la même fenêtre que les autres fiches.
 - **Changement de langue plus léger (F157)** : les noms sont lus par identifiant dans l'autre langue, sans refaire le catalogue ; une langue déjà lue revient aussitôt.
 - **Table des noms (F158)** : identifiant → nom en quatre langues, construite en arrière-plan au lancement ; elle sert aux fiches et à la recherche dans les autres langues.
-- **Autres langues en option (F159)** : réglage général, inactif par défaut (jusqu'à environ 260 Mo) ; seuls les textes du jeu changent de langue, pas l'interface.
-- **Langues plus légères (F161)** : une autre langue est lue au premier clic ou à la première recherche, plus au lancement ; chaque langue lue est gardée tant qu'une fiche est ouverte. La table des noms est rangée de façon compacte (17 Mo au lieu de 50 pour les quatre langues) et la recherche s'en sert sans copie. La mémoire est rendue quand la dernière fiche se ferme ou quand l'option est désactivée ; le journal donne la mesure.
-- **Mémoire des langues (F162)** : sous l'option, une ligne dit en direct quelles langues sont en mémoire et combien elles prennent.
+- **Textes du jeu seulement (F159)** : dans une fiche en autre langue, seuls les textes du jeu changent, pas l'interface.
+- **Langues plus légères (F161)** : une autre langue est lue au premier clic ou à la première recherche, plus au lancement ; chaque langue lue est gardée tant qu'une fiche est ouverte. La table des noms est rangée de façon compacte (17 Mo au lieu de 50 pour les quatre langues) et la recherche s'en sert sans copie. La mémoire est rendue quand la dernière fiche se ferme ; le journal donne la mesure.
+- **Mémoire (F162, F163)** : dans *Paramètres > Débogage*, ce que les langues prennent, leur plus haut depuis le lancement, et une mesure approximative de Zenith.
+- **Langues sans réglage (F163)** : boutons et recherche toujours disponibles ; « Chargement… » et boutons inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.
 - **Fiches des collections (F127 à F129)** : montures, cartes, cadres, hauts faits, titres, mascottes, emotes, coiffures… ; échanges par PNJ, recherche dans les coffres et les devises.

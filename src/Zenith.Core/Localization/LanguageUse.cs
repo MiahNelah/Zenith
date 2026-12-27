@@ -15,7 +15,17 @@ public sealed record LanguageUse(IReadOnlyList<(Language Language, long Bytes)> 
     /// <param name="search">That of the search, counted with it.</param>
     public static long Of(NameTable? names, NameTable? search) => SheetBytes + (names is null || ReferenceEquals(names, search) ? 0 : names.Size);
 
-    public string Tell(Language language)
+    /// <summary>R-1520: the one that takes more.</summary>
+    public static LanguageUse Most(LanguageUse one, LanguageUse other) => other.Total > one.Total ? other : one;
+
+    private long Total => Search + Sheets.Sum(s => s.Bytes);
+
+    public string Tell(Language language) => Told(language) is { } told ? Loc.Format(language, Text.LanguageMemory, told) : Loc.Get(language, Text.LanguageMemoryNone);
+
+    /// <summary>Empty when nothing was read.</summary>
+    public string TellMost(Language language) => Total > 0 ? Loc.Format(language, Text.LanguageMemoryMost, Told(language)!) : string.Empty;
+
+    private string? Told(Language language)
     {
         static string NameOf(Language told) => SheetLanguages.Buttons.First(b => b.Language == told).Name;
         List<(string Name, long Megas)> kept = [.. Sheets.Select(s => (NameOf(s.Language), Rounded(s.Bytes)))];
@@ -30,13 +40,8 @@ public sealed record LanguageUse(IReadOnlyList<(Language Language, long Bytes)> 
             parts.Add(Loc.Format(language, Text.LanguageMemoryReading, NameOf(reading)));
         }
 
-        if (parts.Count == 0)
-        {
-            return Loc.Get(language, Text.LanguageMemoryNone);
-        }
-
-        var told = Loc.Format(language, Text.LanguageMemory, string.Join(", ", parts));
-        return kept.Count == 0 ? told : Loc.Format(language, Text.LanguageMemoryTotal, told, kept.Sum(k => k.Megas));
+        var told = string.Join(", ", parts);
+        return parts.Count == 0 ? null : kept.Count == 0 ? told : Loc.Format(language, Text.LanguageMemoryTotal, told, kept.Sum(k => k.Megas));
     }
 
     private static long Rounded(long bytes) => Math.Max(1, (bytes + (Mega / 2)) / Mega);

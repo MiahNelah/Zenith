@@ -19,7 +19,7 @@ public sealed partial class F162Tests
     [Fact]
     [Trait("Spec", "R-1520")]
     public void Each_language_the_search_and_the_total_are_told()
-        => Assert.Equal("En mémoire : Deutsch 48 Mo, 日本語 49 Mo, recherche 17 Mo (environ 114 Mo au total)",
+        => Assert.Equal("Langues en mémoire : Deutsch 48 Mo, 日本語 49 Mo, recherche 17 Mo (environ 114 Mo au total)",
             new LanguageUse([(Language.German, 48 * Mega), (Language.Japanese, 49 * Mega)], null, 17 * Mega).Tell(Language.French));
 
     [Fact]
@@ -27,7 +27,7 @@ public sealed partial class F162Tests
     [Trait("Category", "Adversarial")]
     public void Nothing_in_memory_is_said_so()
     {
-        Assert.Equal("En mémoire : rien pour le moment", new LanguageUse([], null, 0).Tell(Language.French));
+        Assert.Equal("Langues en mémoire : rien pour le moment", new LanguageUse([], null, 0).Tell(Language.French));
         Assert.All(Enum.GetValues<Language>(), l => Assert.DoesNotMatch(Number(), new LanguageUse([], null, 0).Tell(l)));
     }
 
@@ -36,15 +36,15 @@ public sealed partial class F162Tests
     [Trait("Category", "Adversarial")]
     public void What_is_being_read_has_no_size_yet()
     {
-        Assert.Equal("En mémoire : English (lecture…)", new LanguageUse([], Language.English, 0).Tell(Language.French));
-        Assert.Equal("En mémoire : Deutsch 48 Mo, English (lecture…) (environ 48 Mo au total)", new LanguageUse([(Language.German, 48 * Mega)], Language.English, 0).Tell(Language.French));
+        Assert.Equal("Langues en mémoire : English (lecture…)", new LanguageUse([], Language.English, 0).Tell(Language.French));
+        Assert.Equal("Langues en mémoire : Deutsch 48 Mo, English (lecture…) (environ 48 Mo au total)", new LanguageUse([(Language.German, 48 * Mega)], Language.English, 0).Tell(Language.French));
     }
 
     [Fact]
     [Trait("Spec", "R-1521")]
     [Trait("Category", "Adversarial")]
     public void A_small_table_is_never_told_as_nothing()
-        => Assert.Equal("En mémoire : recherche 1 Mo (environ 1 Mo au total)", new LanguageUse([], null, 1).Tell(Language.French));
+        => Assert.Equal("Langues en mémoire : recherche 1 Mo (environ 1 Mo au total)", new LanguageUse([], null, 1).Tell(Language.French));
 
     [Fact]
     [Trait("Spec", "R-1521")]
@@ -66,6 +66,16 @@ public sealed partial class F162Tests
         Assert.InRange(Table(0, true).Size, 1, 1000);
         Assert.InRange(Table(10_000, false).Size, 10_000 * 24, 10_000 * 120); // two texts of some ten letters, and their numbers
         Assert.True(Table(10_000, true).Size > Table(10_000, false).Size);
+    }
+
+    [Fact]
+    [Trait("Spec", "R-1520")]
+    public void The_most_that_was_taken_is_remembered()
+    {
+        var (small, big) = (new LanguageUse([(Language.German, 48 * Mega)], null, 0), new LanguageUse([(Language.German, 48 * Mega)], null, 17 * Mega));
+        Assert.Same(big, LanguageUse.Most(LanguageUse.Most(small, big), small));
+        Assert.Equal("Au plus haut depuis le lancement : Deutsch 48 Mo, recherche 17 Mo (environ 65 Mo au total)", big.TellMost(Language.French));
+        Assert.Equal(string.Empty, new LanguageUse([], Language.English, 0).TellMost(Language.French)); // nothing yet
     }
 
     [Property]

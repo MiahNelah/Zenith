@@ -35,6 +35,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly ConfigWindow configWindow;
     private readonly IFramework framework;
     private readonly OtherLanguages languages; // F159
+    private readonly CancellationTokenSource closing = new(); // R-1532
     private readonly NativeUi nativeUi;
 
     public Plugin(
@@ -125,6 +126,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         configWindow = new ConfigWindow(config, Save);
         unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player); // R-424
         var questMap = new QuestMap(gameGui); // R-626
+        var cleanup = new MemoryCleanup(data, log);
         var native = parts.Fill(new NativeSources(
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,
             mainWindow.PruneWishlist, ItemFacts, OrnamentOwned, SpellAction)
@@ -142,7 +144,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
             PropertiesOf = id => catalog.Properties.TryGetValue(id, out var known) ? known : null, // R-1090
             Notifier = alerts,
             Epic = epic, // F93
-            LanguageUse = () => languages?.Use, // R-1520: made below
+            LanguageUse = () => languages is null ? null : (languages.Use, languages.Most), // R-1520: made below
+            MeasureMemory = () => Task.Run(MeasureMemory, closing.Token),
             ShowsIds = () => keys[VirtualKey.CONTROL] || keys[VirtualKey.MENU] || keys[VirtualKey.SHIFT], // R-1381
             HidesDescriptions = () => config.HideDescriptions, // R-1344
             StockVersion = () => craftState.Version, // R-711
@@ -150,10 +153,20 @@ public sealed class Plugin : IAsyncDalamudPlugin
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
         });
-        languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
-        nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
+        languages = new OtherLanguages(L.Language, native, searched, ReadNames, InLanguage, cleanup);
+        nativeUi = new NativeUi(native, languages.Sheets); // F28
         this.framework = framework;
         framework.Update += UpdateLanguage;
+
+        Core.Diagnostics.ObjectMemory MeasureMemory() // R-1532
+        {
+            var since = System.Diagnostics.Stopwatch.StartNew();
+            var (core, own) = (typeof(Core.Diagnostics.ObjectMemory).Assembly, typeof(Plugin).Assembly);
+            var measured = Core.Diagnostics.ObjectMemory.Measure([this, .. Core.Diagnostics.ObjectMemory.Shared(core)], type => type.Assembly == core || type.Assembly == own, closing.Token);
+            log.Information("Zenith holds about {Size} MB in {Count} objects, measured in {Elapsed} ms.", measured.Bytes >> 20, measured.Objects, since.ElapsedMilliseconds);
+            cleanup.Ask("the memory was measured"); // the measure itself takes some
+            return measured;
+        }
 
         Core.Localization.NameTable ReadNames(IReadOnlyCollection<Core.Localization.Language> asked, CancellationToken token) // R-1480, R-1511
         {
@@ -234,7 +247,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         }
     }
 
-    /// <summary>R-1492: also without any window, to follow the setting.</summary>
+    /// <summary>R-1512: also without any window.</summary>
     private void UpdateLanguage(IFramework _) => languages.Update();
 
     /// <summary>F28: KamiToolKit is initialized here, as its documentation requires.</summary>
@@ -243,6 +256,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     public async ValueTask DisposeAsync()
     {
         framework.Update -= UpdateLanguage;
+        await closing.CancelAsync();
         languages.Dispose(); // the names and the sheets that are being read
         foreach (var alias in CommandAliases)
         {

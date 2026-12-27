@@ -26,16 +26,11 @@ public sealed class SheetLanguage<T>
     private (Language Language, Task<T> Task)? reading; // one at a time
 
     /// <param name="own">In the client's language.</param>
-    /// <param name="enabled">R-1490.</param>
-    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load, bool enabled = true)
+    public SheetLanguage(Language client, T own, Func<Language, Task<T>> load)
     {
-        Enabled = enabled;
         (this.client, this.own, this.load) = (client, own, load);
         (Chosen, Current) = (client, own);
     }
-
-    /// <summary>R-1492: false: no other language may be chosen.</summary>
-    public bool Enabled { get; private set; }
 
     /// <summary>R-1515: whether another language takes some memory.</summary>
     public bool Holds => kept.Count > 0 || reading is not null;
@@ -44,6 +39,9 @@ public sealed class SheetLanguage<T>
     public IReadOnlyCollection<Language> Kept => kept.Keys;
 
     public Language? Reading => reading?.Language;
+
+    /// <summary>R-1531.</summary>
+    public bool CanChoose => reading is null;
 
     /// <summary>What the buttons tell; the sheets follow once it is read.</summary>
     public Language Chosen { get; private set; }
@@ -55,21 +53,10 @@ public sealed class SheetLanguage<T>
 
     public bool IsClient => ReferenceEquals(Current, own);
 
-    /// <summary>R-1492: lets go of everything; what is being read is not waited for.</summary>
-    public void Disable()
-    {
-        Reset();
-        Enabled = false;
-        reading = null;
-        kept.Clear();
-    }
-
-    /// <summary>R-1510: nothing is read before a language is chosen.</summary>
-    public void Enable() => Enabled = true;
-
+    /// <summary>R-1510: nothing is read before.</summary>
     public void Choose(Language language)
     {
-        if (language == Chosen || !Enabled)
+        if (language == Chosen)
         {
             return;
         }
