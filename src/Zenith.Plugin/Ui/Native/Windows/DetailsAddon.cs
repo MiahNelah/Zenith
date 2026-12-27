@@ -496,7 +496,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
 
         var searched = page is { Kind: InfoKind.Merchant, Part: (int)MerchantPage.Goods or (int)MerchantPage.Quests or (int)MerchantPage.Prizes } or { Kind: InfoKind.Area } && on is not null || on?.Searched == true; // R-1171, R-1294
         var now = (asked, page, sources.UnlockVersion(), page.Kind == InfoKind.Recipe ? sources.StockVersion()
-            : asked.Kind == InfoKind.Outfit ? HashCode.Combine(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(sources.Outfits.View), sources.Ui.WishlistVersion) : HashCode.Combine(sources.HoursOf(page), sources.HoursOf(asked), sources.Ui.NamesFor(search).Version), search); // R-711, R-1137
+            : asked.Kind == InfoKind.Outfit ? HashCode.Combine(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(sources.Outfits.View), sources.Ui.WishlistVersion) : HashCode.Combine(sources.HoursOf(page), sources.HoursOf(asked), sources.Ui.NamesFor(search).Version, asked.Kind is InfoKind.Standing or InfoKind.Merchant || page.Kind is InfoKind.Standing or InfoKind.Merchant ? sources.StockVersion() : 0 /* R-1600, R-1601 */), search); // R-711, R-1137
         if (shown == now)
         {
             if (numbered != sources.ShowsIds())

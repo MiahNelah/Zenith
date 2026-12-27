@@ -139,7 +139,8 @@ public static class Standings
 
     /// <summary>R-1543: what stays at the top.</summary>
     /// <param name="questState">The state of a quest, null when unknown or not followed.</param>
-    public static IReadOnlyList<QuestInfoRow> Fixed(StandingRow row, Standing? standing, Func<uint, QuestState?> questState, Language language)
+    /// <param name="held">How much of its currency the character has, null when unknown.</param>
+    public static IReadOnlyList<QuestInfoRow> Fixed(StandingRow row, Standing? standing, Func<uint, QuestState?> questState, Language language, int? held = null)
     {
         ArgumentNullException.ThrowIfNull(row);
         ArgumentNullException.ThrowIfNull(questState);
@@ -174,7 +175,7 @@ public static class Standings
 
         if (row.Currency is { Item: not 0 } currency)
         {
-            lines.Add(new QuestInfoRow(T(Text.StandingCurrency), currency.Name) { Icon = currency.Icon, ItemId = currency.Item, Inside = new InfoTarget(InfoKind.Item, currency.Item) }); // R-1551
+            lines.Add(new QuestInfoRow(T(Text.StandingCurrency), currency.Name) { Icon = currency.Icon, ItemId = currency.Item, Inside = new InfoTarget(InfoKind.Item, currency.Item), Quantity = held is { } count ? $"{QuestInfo.Number(Math.Max(0, count), language)}x" : null }); // R-1551, R-1600
         }
 
         if (row.Place is { Zone: { Length: > 0 } zone })

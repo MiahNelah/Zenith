@@ -6,12 +6,13 @@ using Lumina.Excel.Sheets;
 namespace Zenith.Services;
 
 /// <summary>Spec F67: the character in front of a recipe or a fish; null answers without character. Framework thread only.</summary>
-internal sealed class CraftState(IPlayerState player, IUnlockState unlocks)
+internal sealed class CraftState(IPlayerState player, IUnlockState unlocks, IDataManager data)
 {
     private const long Interval = 1000;
 
     private long next;
     private Stock? stock;
+    private readonly Dictionary<(uint Item, bool Used), int?> watched = []; // R-1600, R-1601: what was asked for
 
     /// <summary>R-711: read again after a second, only while something asks for it.</summary>
     public Stock? Stock
@@ -45,6 +46,23 @@ internal sealed class CraftState(IPlayerState player, IUnlockState unlocks)
     /// <summary>R-731: a folklore book that was read.</summary>
     public bool? HasRead(Item book) => player.IsLoaded ? unlocks.IsItemUnlocked(book) : null;
 
+    /// <summary>R-1600: how many of an item, a currency included.</summary>
+    public int? Held(uint item) => Watch((item, false));
+
+    /// <summary>R-1601: whether an item that is used once was.</summary>
+    public bool? HasUsed(uint item) => Watch((item, true)) is { } used ? used != 0 : null;
+
+    private int? Watch((uint Item, bool Used) key)
+    {
+        Refresh();
+        return watched.TryGetValue(key, out var known) ? known : watched[key] = Read(key);
+    }
+
+    private int? Read((uint Item, bool Used) key)
+        => !player.IsLoaded ? null
+            : !key.Used ? GameStateReader.CountOf(key.Item) is >= 0 and var count ? count : null
+            : data.GetExcelSheet<Item>().GetRowOrDefault(key.Item) is { } item ? unlocks.IsItemUnlocked(item) ? 1 : 0 : null;
+
     public bool? Done(Quest quest) => player.IsLoaded ? unlocks.IsQuestCompleted(quest) : null;
 
     private void Refresh()
@@ -59,6 +77,17 @@ internal sealed class CraftState(IPlayerState player, IUnlockState unlocks)
         if (!Same(now?.Bags, stock?.Bags) || !Same(now?.Gear, stock?.Gear))
         {
             stock = now;
+            Version++;
+        }
+
+        var changed = watched.Select(w => (w.Key, Old: w.Value, Now: Read(w.Key))).Where(w => w.Old != w.Now).ToList();
+        foreach (var (key, _, value) in changed)
+        {
+            watched[key] = value;
+        }
+
+        if (changed.Count > 0)
+        {
             Version++;
         }
     }

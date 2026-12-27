@@ -81,7 +81,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     {
         QuestGainKind.Outfit => Outfits is { } outfits ? AreaCards.OutfitState(outfits, gain.Id) : null, // R-1371
         QuestGainKind.Emote => State((CollectibleKind.Emote, gain.Id)),
-        QuestGainKind.Item => OwnState(gain.Id) ?? CofferState(gain.Id), // R-1201
+        QuestGainKind.Item => OwnState(gain.Id) ?? PortraitState(gain.Id) ?? CofferState(gain.Id), // R-1201, R-1601
         _ => null,
     };
 
@@ -95,6 +95,19 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     /// <summary>R-1201: null for what is not a coffer, or holds nothing that is followed.</summary>
     public (int Owned, int Total)? OpenedOf(uint item)
         => catalog.Origins.Supplement.Containers.TryGetValue(item, out var contents) ? CraftRecipes.Opened(contents.Distinct().Where(i => !LeavesOut(i)).Select(OwnState)) : null;
+
+    /// <summary>R-1601: whether an item was used, null when unknown.</summary>
+    public Func<uint, bool?> Used { get; init; } = _ => null;
+
+    /// <summary>R-1601: most of these items give no frame, so that no tab has what they give.</summary>
+    private QuestState? PortraitState(uint item)
+    {
+        const uint FramersKit = 29459; // ItemAction.Action
+        return data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item)?.ItemAction.ValueNullable?.Action.RowId == FramersKit
+               && tabs.FirstOrDefault(t => t.Kind == CollectibleKind.PortraitFrame)?.Follows == true
+               && Used(item) is { } used && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
+            ? new QuestState(used ? RowStatus.Owned : RowStatus.Missing, L.T(used ? Text.Owned : Text.Missing), link) : null;
+    }
 
     private QuestState? CofferState(uint item)
         => OpenedOf(item) is { } opened && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link

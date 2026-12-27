@@ -202,6 +202,13 @@ internal static unsafe class GameStateReader
         return completed;
     }
 
+    /// <summary>R-1600: how many of an item the character has, a currency included; -1 while the inventory is not loaded.</summary>
+    public static int CountOf(uint item)
+    {
+        var inventory = InventoryManager.Instance();
+        return inventory == null || Count(inventory, BagContainers) is null ? -1 : inventory->GetInventoryItemCount(item);
+    }
+
     /// <summary>R-711: how many of each item the character carries; null while the inventory is not loaded.</summary>
     public static Stock? ReadStock()
     {

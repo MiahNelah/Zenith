@@ -116,7 +116,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var searched = new SearchNames(catalog, log); // F153
         var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
-        var craftState = new CraftState(player, unlocks); // F67
+        var craftState = new CraftState(player, unlocks, data); // F67
         LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Lazy<Core.Localization.Phrases>? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
         var parts = Parts(data, catalog, metadata);
         var (outfitView, spoilers) = (parts.Outfits, parts.Spoilers);

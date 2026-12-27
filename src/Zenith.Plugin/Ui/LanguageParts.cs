@@ -228,7 +228,7 @@ internal sealed class LanguageParts
             catalog.Collectibles[CollectibleKind.Gardening].Select(c => c.Id), catalog.Origins.Supplement.Garden, i => items.TryGetRow(i, out var item) ? (item.Name.ExtractText(), item.Icon) : null);
         var defaultOrder = Core.Overview.Sections.DefaultOrder.ToList(); // R-530
         ordered = [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))];
-        questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut }; // F58
+        questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut, Used = craftState.HasUsed }; // F58
         var details = new DetailCards(data, catalog, questCards, craftState, client?.details) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, StandingOf = (kind, row) => ui.Follows(Core.Overview.Sections.Of(kind)) ? collectibles.StandingOf(kind, row) : null, JobLevels = () => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.Job)) ? collectibles.JobLevels : null, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
         sheets = details;
         ChainView? Chained(ChainView? view) => phrases is null ? view : phrases.Value.Chain(view);

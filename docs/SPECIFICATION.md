@@ -3094,3 +3094,10 @@ Demande de l'utilisateur du 2026-12-27.
 
 - **R-1590** Dans la barre latérale, le nom d'un onglet est en vert quand tout ce qu'il compte est obtenu (le 100 % du récapitulatif : ce qui est exclu ou non suivi ne compte pas). Un onglet replié ne l'est que si ceux qu'il cache le sont aussi. Un onglet vide, non suivi ou dont l'état n'est pas connu garde sa couleur. La couleur suit les changements en une seconde environ.
 - **I-1590** Un onglet en vert n'a aucun objet compté qui manque.
+
+## F170 — Monnaie possédée et portraits des tribus
+
+Demande de l'utilisateur du 2026-12-27.
+
+- **R-1600** La fiche d'une tribu dit combien le personnage a de sa devise, devant le nom (« 42x »), zéro compris ; rien sans personnage. Le nombre suit les changements en une seconde environ. C'est une simple lecture (`GetInventoryItemCount`).
+- **R-1601** Un objet « L'Art du portrait » dit s'il a déjà été utilisé, partout où l'état d'un objet est montré. L'état vient du jeu et non de l'onglet « Cadres de portrait » : plus de la moitié de ces objets, dont ceux de toutes les tribus, ne donnent qu'un fond et une décoration, sans cadre. Rien quand l'onglet des cadres n'est pas suivi.

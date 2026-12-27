@@ -253,7 +253,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Area => AreaOf(target) is { } area ? areas.Fixed(area) : [], // R-1182
         InfoKind.Prizes => GameOf(target.Id) is { } game ? KeeperOf(game) : [], // R-1151
         InfoKind.HuntingLog => PageOf(target.Id) is { } log ? HuntingLogs.Fixed(log, L.Language) : [],
-        InfoKind.Standing => RankedOf(target) is { } ranked ? Standings.Fixed(ranked, StandingOf(target.Tab, ranked), QuestStateOf, L.Language) : [], // R-1543
+        InfoKind.Standing => RankedOf(target) is { } ranked ? Standings.Fixed(ranked, StandingOf(target.Tab, ranked), QuestStateOf, L.Language, ranked.Currency is { Item: not 0 } money ? character.Held(money.Item) : null) : [], // R-1543, R-1600
         InfoKind.Job => JobOf(target.Id) is { } job ? Jobs.Fixed(job, LevelOf(job.Id), catalog.Jobs.Experience, QuestStateOf, L.Language) : [], // R-1564
         InfoKind.AetherCurrent => ZoneOf(target.Id) is { } zone ? AetherCurrents.Fixed(zone, OwnedCurrents(), L.Language) : [],
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Fixed(sector, catalog.Voyages, L.Language) : [],

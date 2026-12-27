@@ -20,6 +20,8 @@ public static class PluginPolicy
         new($"{Game}.InventoryContainer", "GetInventorySlot", $"{Game}.InventoryItem*(int32)"),
         new($"{Game}.InventoryItem", "ItemId", "uint32"),
         new($"{Game}.InventoryItem", "Quantity", "int32"), // R-713: pure read, for the user's request of 2026-12-22
+        // R-1600: how many of an item, a currency included (pure count, for the user's request to see the currency of a tribe, 2026-12-27).
+        new($"{Game}.InventoryManager", "GetInventoryItemCount", "int32(uint32,boolean,boolean,boolean,int16)"),
         new($"{Game}.RetainerManager", "Instance", $"{Game}.RetainerManager*()"),
         new($"{Game}.RetainerManager", "LastSelectedRetainerId", "uint64"),
         new($"{Game}.RetainerManager", "GetActiveRetainer", $"{Game}.RetainerManager+Retainer*()"), // R-414: the open retainer's name
