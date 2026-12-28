@@ -21,7 +21,7 @@ public sealed class F147Tests
     public void A_line_for_each_zone_by_expansion()
     {
         var catalog = Of(Lake, Clouds, Mor);
-        Assert.Equal([19u, 5u, 13u], catalog.Rows.Select(r => r.Id));
+        Assert.Equal([5u, 13u], catalog.Rows.Select(r => r.Id));
         Assert.All(catalog.Rows, r => Assert.Equal(SpotMap.Current, r.Icon));
         Assert.Equal(("Abalathia", "ext1"), (catalog.Sources.For(5)[0].Category, catalog.Sources.For(5)[0].Facts!.Expansion));
         Assert.Equal("3.0", catalog.Patches[5]);

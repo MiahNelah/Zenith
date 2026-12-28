@@ -12,7 +12,7 @@ internal sealed class LootListNode : ScrollingNode<ResNode>
     private const float BarRoom = 12f;
     private const int Notch = 90; // about a small card
 
-    private readonly Action<InfoTarget> links;
+    private readonly Action<LootItem> open; // R-1870: a click on an icon
     private readonly float gap;
     private readonly List<LootCardNode> nodes = [];
     private readonly ListNode<QuestInfoRow, QuestInfoRowNode> clickable; // never shown: its rows, even none, make the window look again for what can be clicked
@@ -20,9 +20,9 @@ internal sealed class LootListNode : ScrollingNode<ResNode>
     private InfoPlan plan = EventCards.Plan([], 0f);
     private float position;
 
-    public LootListNode(Action<InfoTarget> links, float gap)
+    public LootListNode(Action<LootItem> open, float gap)
     {
-        (this.links, this.gap) = (links, gap);
+        (this.open, this.gap) = (open, gap);
         AutoHideScrollBar = true;
         ScrollSpeed = Notch;
         clickable = new ListNode<QuestInfoRow, QuestInfoRowNode> { Size = new Vector2(BarRoom, InfoHeights.Row), ShowPlaceholderString = false, IsVisible = false };
@@ -32,11 +32,15 @@ internal sealed class LootListNode : ScrollingNode<ResNode>
     /// <summary>The height of the highest card.</summary>
     public float Highest { get; init; } = 190f;
 
+    /// <summary>R-1872: the same height for all, without a hole at the bottom.</summary>
+    public bool Even { get; init; }
+
     /// <summary>Back to the top when <paramref name="filtered"/>.</summary>
     public void Show(IReadOnlyList<LootCard> shown, bool filtered)
     {
         cards = shown;
-        plan = EventCards.Plan([.. cards.Select(c => EventCards.HeightOf(c.Counts.Count, c.Loot.Count, c.More > 0, Highest))], gap);
+        IReadOnlyList<float> heights = [.. cards.Select(c => EventCards.HeightOf(c.Counts.Count, c.Loot.Count, c.More > 0, Highest))];
+        plan = EventCards.Plan(Even ? EventCards.Even(heights, Height, gap) : heights, gap);
         UpdateLayout();
         if (filtered)
         {
@@ -87,7 +91,7 @@ internal sealed class LootListNode : ScrollingNode<ResNode>
         {
             if (i == nodes.Count)
             {
-                var made = new LootCardNode { ReferenceData = links };
+                var made = new LootCardNode { ReferenceData = open };
                 made.AttachNode(ClippingContentNode); // not in the node that moves: the nodes stay, their cards change
                 nodes.Add(made);
             }

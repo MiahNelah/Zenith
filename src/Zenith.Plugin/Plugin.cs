@@ -175,6 +175,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Missing = parts.Missing, // F189
             Events = parts.Events, // F192
             Jobs = parts.Jobs, // F193
+            Logs = parts.Logs, // F196
+            Currents = parts.Currents, // F197
+            Vistas = parts.Vistas, // F198
         });
         languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28

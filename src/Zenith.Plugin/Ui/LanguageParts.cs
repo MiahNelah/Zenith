@@ -245,6 +245,9 @@ internal sealed class LanguageParts
         Peoples = new StandingOverview(catalog, spoilers, details, craftState, () => ordered); // F183
         Events = new EventOverview(catalog, spoilers, details, () => ordered); // F192
         Jobs = new JobOverview(catalog, spoilers, details, collectibles, () => ordered); // F193
+        Logs = new LogOverview(data, catalog, details, craftState, Jobs); // F196
+        Currents = new CurrentOverview(catalog, spoilers, details, () => ordered); // F197
+        Vistas = new VistaOverview(catalog, spoilers, collectibles, () => ordered); // F198
         Missing = new MissingFinder(data, catalog, spoilers, details, LeavesOut, outfitView, () => ordered); // F189
         this.details = details;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
@@ -258,6 +261,9 @@ internal sealed class LanguageParts
             Missing = Missing, // F189
             Events = Events, // F192
             Jobs = Jobs, // F193
+            Logs = Logs, // F196
+            Currents = Currents, // F197
+            Vistas = Vistas, // F198
             Chain = id => spoilers.Chain(Chained(Core.Collectibles.Quests.Chain(
                 catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone))), // R-565
             QuestCard = id => spoilers.Card(id, phrases is null ? questCards.For(id) : phrases.Value.Card(questCards.For(id))) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
@@ -287,6 +293,15 @@ internal sealed class LanguageParts
 
     /// <summary>F193.</summary>
     public JobOverview Jobs { get; }
+
+    /// <summary>F196.</summary>
+    public LogOverview Logs { get; }
+
+    /// <summary>F198.</summary>
+    public VistaOverview Vistas { get; }
+
+    /// <summary>F197.</summary>
+    public CurrentOverview Currents { get; }
 
     public OutfitView Outfits { get; }
 

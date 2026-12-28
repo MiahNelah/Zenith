@@ -60,6 +60,21 @@ public static class EventCards
     /// <summary>The lines of icons.</summary>
     public static int LinesOf(int loot) => (Math.Min(loot, MostLoot) + Columns - 1) / Columns;
 
+    /// <summary>R-1872: cards of one height, that of the highest or a little more, so that whole ones fill the room.</summary>
+    public static IReadOnlyList<float> Even(IReadOnlyList<float> heights, float room, float gap)
+    {
+        ArgumentNullException.ThrowIfNull(heights);
+        if (heights.Count == 0)
+        {
+            return heights;
+        }
+
+        var highest = heights.Max();
+        var shown = Math.Max(1f, MathF.Floor((room + gap) / (highest + gap)));
+        var height = Math.Max(highest, MathF.Floor((room + gap) / shown) - gap);
+        return [.. heights.Select(_ => height)];
+    }
+
     public static InfoPlan Plan(IReadOnlyList<float> heights, float gap)
     {
         ArgumentNullException.ThrowIfNull(heights);

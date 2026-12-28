@@ -37,7 +37,7 @@ internal sealed class JobPage(NativeSources sources, PreviewLinks preview, Actio
     }
 
     /// <summary>A colour for each role; neither the green nor the yellow of the states.</summary>
-    private static Vector4 Accent(JobRole role) => role switch
+    internal static Vector4 Accent(JobRole role) => role switch
     {
         JobRole.Tank => new Vector4(0.40f, 0.60f, 0.98f, 1f),
         JobRole.Healer => new Vector4(0.44f, 0.86f, 0.90f, 1f),
@@ -66,7 +66,7 @@ internal sealed class JobPage(NativeSources sources, PreviewLinks preview, Actio
         note = AddText(root, new Vector2(x, 0f), new Vector2(size.X - x, Bar));
         var top = Bar + Gap;
         var room = size.Y - top;
-        cards = new LootListNode(preview.Details, Gap)
+        cards = new LootListNode(one => preview.Details(one.Page), Gap)
         {
             Highest = MathF.Floor((room - (Shown * Gap)) / Shown) - 1f,
             Position = new Vector2(0f, top),

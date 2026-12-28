@@ -48,7 +48,7 @@ public static class JobCards
     }
 
     /// <summary>The picture of the last quest done, else of the first one.</summary>
-    private static uint ImageOf(IReadOnlyList<(uint Picture, RowStatus? State)> quests)
+    public static uint ImageOf(IReadOnlyList<(uint Picture, RowStatus? State)> quests)
         => quests.LastOrDefault(q => q is { Picture: not 0, State: RowStatus.Owned }).Picture is > 0 and var last ? last : quests.FirstOrDefault(q => q.Picture != 0).Picture;
 
     /// <summary>R-1831: all of them when nothing is known.</summary>

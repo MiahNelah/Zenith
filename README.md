@@ -278,6 +278,9 @@ Ensembles de tenues :
 - **Classes et métiers en cartes (F193)** : une carte par job avec son niveau, son expérience, ses quêtes et ses tenues
 - **Donjons à embranchements et sans fond en cartes compactes (F194)** : chaque carte n'a que la hauteur de ce qu'elle montre
 - **Monnaies des donjons à embranchements et sans fond (F195)** : la carte et la fiche montrent aussi le contenu des sacs et ce que ces monnaies achètent, tenues comprises
+- **Bestiaire en cartes (F196)** : une carte par classe ou compagnie, avec le rang en cours, les monstres qui restent à chasser et leurs zones
+- **Vents éthérés en cartes (F197)** : une carte par zone ; un clic sur un vent qui manque ouvre la carte du jeu ou la quête
+- **Carnet d'exploration en cartes (F198)** : une carte par zone, avec les points de vue qui manquent et ceux dont c'est l'heure
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

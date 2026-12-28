@@ -8,7 +8,11 @@ namespace Zenith.Core.Collectibles;
 public sealed record AetherCurrentSpot(uint Id, QuestPlace? Place, uint Quest = 0, string? QuestName = null);
 
 /// <summary>R-1405: a zone, by its AetherCurrentCompFlgSet row.</summary>
-public sealed record CurrentZone(uint Id, string? Name, string? Region, int? Expansion, IReadOnlyList<AetherCurrentSpot> Spots);
+public sealed record CurrentZone(uint Id, string? Name, string? Region, int? Expansion, IReadOnlyList<AetherCurrentSpot> Spots)
+{
+    /// <summary>R-1873: its loading screen, 0 for none.</summary>
+    public uint Picture { get; init; }
+}
 
 public sealed record CurrentCatalog(
     IReadOnlyList<RawCollectible> Rows, SourceMetadata Sources, IReadOnlyDictionary<uint, string> Patches, IReadOnlyList<Facet> Facets, IReadOnlyDictionary<uint, CurrentZone> Details);
@@ -19,7 +23,7 @@ public static class AetherCurrents
     public static CurrentCatalog Build(IEnumerable<CurrentZone> zones, Func<int, string>? expansionName = null)
     {
         ArgumentNullException.ThrowIfNull(zones);
-        var all = zones.Where(z => z.Id != 0 && z.Spots.Count > 0 && !string.IsNullOrWhiteSpace(z.Name)).DistinctBy(z => z.Id).OrderBy(z => z.Expansion ?? int.MaxValue).ThenBy(z => z.Id).ToList();
+        var all = zones.Where(z => z.Id != 0 && z.Expansion != 0 /* R-1872 */ && z.Spots.Count > 0 && !string.IsNullOrWhiteSpace(z.Name)).DistinctBy(z => z.Id).OrderBy(z => z.Expansion ?? int.MaxValue).ThenBy(z => z.Id).ToList();
         return new CurrentCatalog(
             [.. all.Select((z, i) => new RawCollectible(z.Id, z.Name!.Trim(), SpotMap.Current, i + 1))],
             new SourceMetadata(all.ToDictionary(z => z.Id, z => (IReadOnlyList<SetSource>)
@@ -72,6 +76,6 @@ public static class AetherCurrents
             language);
     }
 
-    private static IEnumerable<(string Name, AetherCurrentSpot Spot)> Field(CurrentZone zone, Language language)
+    internal static IEnumerable<(string Name, AetherCurrentSpot Spot)> Field(CurrentZone zone, Language language)
         => zone.Spots.Where(s => s.Quest == 0).Select((s, i) => (Loc.Format(language, Text.CurrentName, i + 1), s));
 }

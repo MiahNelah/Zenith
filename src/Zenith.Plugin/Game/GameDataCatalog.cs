@@ -1037,6 +1037,7 @@ internal sealed class GameDataCatalog
     private static VistaCatalog LoadVistas(IDataManager data)
     {
         var levels = data.GetExcelSheet<Level>();
+        var growth = data.GetExcelSheet<ParamGrow>();
         var rows = data.GetExcelSheet<Adventure>().Select(a =>
         {
             var territory = levels.TryGetRow(a.Level.RowId, out var level) ? level.Territory.ValueNullable : null;
@@ -1049,7 +1050,11 @@ internal sealed class GameDataCatalog
                 a.Emote.ValueNullable?.Name.ExtractText(),
                 a.MinTime,
                 a.MaxTime,
-                territory is { } t ? (int)t.ExVersion.RowId : null);
+                territory is { } t ? (int)t.ExVersion.RowId : null)
+            {
+                Picture = ZonePicture.Of(territory?.LoadingImage.ValueNullable?.FileName.ExtractText()), // R-1880
+                Experience = a.MinLevel > 0 && growth.GetRowOrDefault((uint)a.MinLevel) is { } at ? Core.Collectibles.Vistas.Experience(a.MinLevel, at.ScaledQuestXP, at.QuestExpModifier) : 0,
+            };
         });
         return Core.Collectibles.Vistas.Build(rows.ToList(), Ui.L.Language);
     }

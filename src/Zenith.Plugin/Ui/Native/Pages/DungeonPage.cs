@@ -55,7 +55,7 @@ internal sealed class DungeonPage(CollectibleKind kind, NativeSources sources, P
         note = AddText(root, new Vector2(x, 0f), new Vector2(size.X - x, Bar));
         var top = Bar + Gap;
         var room = size.Y - top;
-        cards = new LootListNode(preview.Details, Gap)
+        cards = new LootListNode(one => preview.Details(one.Page), Gap)
         {
             Highest = MathF.Floor((room - (Shown * Gap)) / Shown) - 1f,
             Position = new Vector2(0f, top),

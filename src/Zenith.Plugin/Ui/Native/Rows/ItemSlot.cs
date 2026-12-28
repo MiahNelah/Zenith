@@ -34,8 +34,11 @@ internal sealed class ItemSlot
     }
 
     /// <param name="item">Null for nothing: the slot goes away.</param>
-    /// <param name="open">Opens a page.</param>
-    public void Show(LootItem? item, Vector2 at, Action<InfoTarget>? open)
+    /// <param name="open">Opens its page.</param>
+    public void Show(LootItem? item, Vector2 at, Action<InfoTarget>? open) => Show(item, at, open is null ? null : one => open(one.Page));
+
+    /// <param name="open">What a click does.</param>
+    public void Show(LootItem? item, Vector2 at, Action<LootItem>? open)
     {
         var status = item?.State?.Status;
         around.DisplayedColor = status switch
@@ -52,9 +55,10 @@ internal sealed class ItemSlot
             image.Alpha = status == RowStatus.Owned ? Obtained : 1f;
         }
 
-        zone.SetTooltip(item?.Id ?? 0, string.Empty);
-        zone.Target = item is null ? null : () => new MenuTarget(item.Id, item.Name);
-        zone.Click = item is null ? null : () => open?.Invoke(new InfoTarget(InfoKind.Item, item.Id));
+        var thing = item is { Kind: InfoKind.Item or InfoKind.Outfit };
+        zone.SetTooltip(thing ? item!.Id : 0, item?.Hint ?? string.Empty);
+        zone.Target = !thing ? null : () => new MenuTarget(item!.Id, item.Name);
+        zone.Click = item is null ? null : () => open?.Invoke(item);
         var place = item is null ? QuestInfoRowNode.Away : at;
         around.Position = item is null ? place : place - new Vector2(Border, Border);
         image.Position = place;

@@ -66,4 +66,14 @@ public sealed class F195Tests
         var card = RaidCards.Card(RaidCards.BuildAlone(CollectibleKind.DeepDungeon, [F53Data.Deep])[0], "Donjon", true, RaidMode.All, _ => null, _ => false, _ => loot, Language.French)!;
         Assert.Equal([4u, 1u, 2u, 3u], card.Loot.Select(l => l.Id));
     }
+
+    [Fact]
+    [Trait("Spec", "R-1853")]
+    public void An_outfit_opens_its_own_sheet()
+    {
+        var item = F63Data.Item(7, RowStatus.Missing);
+        Assert.Equal(new InfoTarget(InfoKind.Item, 7), item.Page);
+        Assert.Equal(new InfoTarget(InfoKind.Outfit, 7), (item with { Kind = InfoKind.Outfit }).Page);
+        Assert.Equal(new InfoTarget(InfoKind.Outfit, 7), Loot.Line(item with { Kind = InfoKind.Outfit }).Inside);
+    }
 }

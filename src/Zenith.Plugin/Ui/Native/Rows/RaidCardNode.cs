@@ -35,7 +35,9 @@ internal static class CardColours
 /// <summary>What the cards and the pages of the raids have in common.</summary>
 internal static class RaidLooks
 {
-    public static Vector4 Accent(RaidSeries? series) => (series?.Expansion ?? 0, series is { Kind: CollectibleKind.AllianceRaid or CollectibleKind.Trial }) switch
+    public static Vector4 Accent(RaidSeries? series) => Accent(series?.Expansion ?? 0, series is { Kind: CollectibleKind.AllianceRaid or CollectibleKind.Trial });
+
+    public static Vector4 Accent(int expansion, bool other) => (expansion, other) switch
     {
         (0, false) => new Vector4(0.95f, 0.36f, 0.22f, 1f),
         (0, true) => new Vector4(0.40f, 0.80f, 0.98f, 1f),

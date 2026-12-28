@@ -31,7 +31,10 @@ internal static class CurrentReader
                     s.Zone!.Value.PlaceName.ValueNullable?.Name.ExtractText(),
                     s.Zone!.Value.PlaceNameRegion.ValueNullable?.Name.ExtractText(),
                     (int)s.Zone!.Value.ExVersion.RowId,
-                    [.. s.Set.AetherCurrents.Where(c => c.RowId != 0).Select(c => c.ValueNullable).OfType<AetherCurrent>().Select(SpotOf)])),
+                    [.. s.Set.AetherCurrents.Where(c => c.RowId != 0).Select(c => c.ValueNullable).OfType<AetherCurrent>().Select(SpotOf)])
+                {
+                    Picture = ZonePicture.Of(s.Zone!.Value.LoadingImage.ValueNullable?.FileName.ExtractText()),
+                }),
             e => expansions.GetRowOrDefault((uint)e)?.Name.ExtractText() ?? "?");
     }
 }

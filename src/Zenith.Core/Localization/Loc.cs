@@ -311,6 +311,12 @@ public enum Text
     SalvageLevel,
     LootCoffersShort,
     LootBought,
+    CurrentsField,
+    VistaPoints,
+    VistaNow,
+    VistaExperience,
+    VistaExperienceLeft,
+    LogPages,
     LootOtherShort,
     CatchOther,
     TabMonsters,
@@ -1206,6 +1212,12 @@ public static class Loc
         [Text.OriginReduction] = ["Aetherial reduction", "Éthérolyse", "Raffinieren", "精選"],
         [Text.OriginDesynthesis] = ["Desynthesis", "Recyclage", "Materialverwertung", "分解"],
         [Text.SalvageFrom] = ["Obtained from", "Obtenu depuis", "Erhältlich aus", "入手元"],
+        [Text.LogPages] = ["Pages", "Pages", "Seiten", "ページ"], // R-1860
+        [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gelände", "フィールド"], // R-1870
+        [Text.VistaPoints] = ["Vistas", "Points de vue", "Aussichtspunkte", "探検地点"], // R-1880
+        [Text.VistaNow] = ["Right hours now: {0}", "À la bonne heure : {0}", "Gerade zur richtigen Zeit: {0}", "現在の時間帯で可能：{0}"], // R-1881
+        [Text.VistaExperience] = ["EXP: {0}", "Expérience : {0}", "Routine: {0}", "経験値：{0}"], // R-1883
+        [Text.VistaExperienceLeft] = ["{0} left", "reste {0}", "noch {0}", "残り {0}"],
         [Text.LootBought] = ["For the currencies of the dungeon", "Contre les monnaies du donjon", "Gegen die Währungen des Dungeons", "ダンジョンの通貨と交換"], // R-1851
         [Text.LootCoffersShort] = ["Coffers", "Coffres", "Truhen", "宝箱"],
         [Text.LootOtherShort] = ["Elsewhere", "Ailleurs", "Anderswo", "その他"],

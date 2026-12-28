@@ -15,6 +15,9 @@ internal sealed class JobOverview(GameDataCatalog catalog, SpoilerGuard spoilers
             job, details.JobLevels()?.GetValueOrDefault(job.Id), catalog.Jobs.Experience, tab is not null && spoilers.Hides(tab, job.Id), QuestsOf(job), details.OutfitsWorn(job.Outfits.Where(o => !spoilers.HidesItem(o))), L.Language))];
     }
 
+    /// <summary>R-1860: the picture of a class.</summary>
+    public uint PictureOf(JobRow job) => JobCards.ImageOf(QuestsOf(job));
+
     /// <summary>Each line once, without what a choice made impossible.</summary>
     private List<(uint Picture, Core.Overview.RowStatus? State)> QuestsOf(JobRow job)
         => [.. job.Quests.Select((q, i) => (Line: catalog.Quests.LineOf(q.Id)?.Id ?? 0, Picture: job.Pictures.ElementAtOrDefault(i))).Where(q => q.Line != 0 && tracker.QuestCounted(q.Line)).DistinctBy(q => q.Line)

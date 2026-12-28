@@ -31,6 +31,15 @@ internal sealed record NativeSources(
     /// <summary>F183.</summary>
     public required StandingOverview Standings { get; init; }
 
+    /// <summary>F198.</summary>
+    public required VistaOverview Vistas { get; init; }
+
+    /// <summary>F197.</summary>
+    public required CurrentOverview Currents { get; init; }
+
+    /// <summary>F196.</summary>
+    public required LogOverview Logs { get; init; }
+
     /// <summary>F193.</summary>
     public required JobOverview Jobs { get; init; }
 

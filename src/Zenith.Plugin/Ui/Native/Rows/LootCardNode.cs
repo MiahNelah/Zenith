@@ -204,7 +204,7 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         var top = Height - Pad - (lines * ItemSlot.Pitch);
         for (var i = 0; i < slots.Count; i++)
         {
-            slots[i].Show(loot.ElementAtOrDefault(i), new Vector2(left + (i % Columns * ItemSlot.Pitch), top + (i / Columns * ItemSlot.Pitch)), ReferenceData as Action<InfoTarget>);
+            slots[i].Show(loot.ElementAtOrDefault(i), new Vector2(left + (i % Columns * ItemSlot.Pitch), top + (i / Columns * ItemSlot.Pitch)), ReferenceData as Action<LootItem>);
         }
 
         CardBackdrop.Place(more, Width - Pad - MoreWidth, top - EventCards.MoreLine, MoreWidth, 18f);

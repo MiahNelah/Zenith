@@ -17,6 +17,20 @@ public sealed record LootItem(uint Id, string Name, uint Icon, bool Equipment, Q
     /// <summary>R-1822: missing, and the events that gave it are over.</summary>
     public bool Missed { get; init; }
 
+    /// <summary>What <see cref="Id"/> is: an item, a whole outfit (R-1853) a monster (R-1860) or an aether current (R-1870).</summary>
+    public InfoKind Kind { get; init; } = InfoKind.Item;
+
+    /// <summary>What the mouse shows of what is not an item.</summary>
+    public string Hint { get; init; } = string.Empty;
+
+    public InfoTarget Page => new(Kind, Id);
+
+    /// <summary>R-1870: where it is on the map, null when unknown.</summary>
+    public QuestPlace? Place { get; init; }
+
+    /// <summary>R-1870: the quest that gives it, 0 for none.</summary>
+    public uint Quest { get; init; }
+
     /// <summary>R-698: what this coffer contains, empty for any other item.</summary>
     public IReadOnlyList<LootItem> Contents { get; init; } = [];
 }
@@ -233,7 +247,7 @@ public static class Loot
     {
         ArgumentNullException.ThrowIfNull(item);
         var row = new QuestInfoRow(string.Empty, item.Name) { Icon = item.Icon, Name = item.Name, ItemId = item.Id, State = item.State };
-        return item.State is not null || item.Contents.Count == 0 ? row with { Inside = new InfoTarget(InfoKind.Item, item.Id) } // R-1327
+        return item.State is not null || item.Contents.Count == 0 ? row with { Inside = item.Page } // R-1327
             : row with { Inside = new InfoTarget(InfoKind.Container, item.Id), Status = Progress(item.Contents)?.Status, StatusText = Progress(item.Contents)?.Text };
     }
 

@@ -1,4 +1,6 @@
 using System.Numerics;
+using KamiToolKit.Core.Enums;
+using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Primitives;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
@@ -23,6 +25,8 @@ internal sealed class CardBackdrop
     private readonly ColorImageNode panel = new() { DisplayedColor = Panel };
     private readonly IconImageNode art = new() { FitTexture = true };
     private readonly IconImageNode artOver = new() { FitTexture = true };
+    private readonly SimpleImageNode scene = Scene(); // R-1873: the same two layers, for the loading screens
+    private readonly SimpleImageNode sceneOver = Scene();
     private readonly Crossfade pictures = new();
     private readonly List<ColorImageNode> fade = [];
     private readonly List<ColorImageNode> glow = [];
@@ -35,6 +39,8 @@ internal sealed class CardBackdrop
         panel.AttachNode(card);
         art.AttachNode(card);
         artOver.AttachNode(card);
+        scene.AttachNode(card);
+        sceneOver.AttachNode(card);
         for (var x = 0f; x < fadeWidth; x += FadeStep)
         {
             var left = 1f - (x / fadeWidth);
@@ -83,8 +89,8 @@ internal sealed class CardBackdrop
         var pictured = (height - (2f * Edge)) * SideContents.PictureRatio;
         var start = MathF.Floor(Math.Max(Edge, width - Edge - pictured)); // whole: no line between the strips
         var seen = entered * (Dim + ((1f - Dim) * lit));
-        Paint(art, pictures.Under, pictures.UnderAlpha * seen, start);
-        Paint(artOver, pictures.Over, pictures.OverAlpha * seen, start);
+        Paint(art, scene, pictures.Under, pictures.UnderAlpha * seen, start);
+        Paint(artOver, sceneOver, pictures.Over, pictures.OverAlpha * seen, start);
         for (var i = 0; i < fade.Count; i++)
         {
             Place(fade[i], start + (i * FadeStep), Edge, FadeStep, height - (2f * Edge));
@@ -108,8 +114,27 @@ internal sealed class CardBackdrop
         node.Size = new Vector2(Math.Max(1f, width), Math.Max(1f, height));
     }
 
-    private void Paint(IconImageNode node, uint image, float alpha, float start)
+    private static SimpleImageNode Scene() => new() { WrapMode = WrapMode.Stretch, IsVisible = false };
+
+    private void Paint(IconImageNode node, SimpleImageNode zone, uint image, float alpha, float start)
     {
+        var path = ZonePicture.PathOf(image);
+        zone.IsVisible = path is not null && alpha > 0f;
+        if (path is not null)
+        {
+            if (zone.TexturePath != path)
+            {
+                zone.LoadTexture(path, false); // not one of the themes of the interface
+                zone.TextureCoordinates = new Vector2(ZonePicture.Left, ZonePicture.Top);
+                zone.TextureSize = new Vector2(ZonePicture.Width, MathF.Floor(ZonePicture.Height));
+            }
+
+            zone.Alpha = alpha;
+            Place(zone, start, Edge, card.Width - Edge - start, card.Height - (2f * Edge));
+            node.IsVisible = false;
+            return;
+        }
+
         node.IsVisible = image != 0 && alpha > 0f;
         if (image != 0 && node.IconId != image)
         {

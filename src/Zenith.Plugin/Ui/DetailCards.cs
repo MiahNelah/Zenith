@@ -313,9 +313,9 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     private LogPage? PageOf(uint id) => catalog.HuntingLogs.Details.GetValueOrDefault(id);
 
-    private LogProgress? LogOf(LogPage page) => LogProgress().GetValueOrDefault(page.Log);
+    public LogProgress? LogOf(LogPage page) => LogProgress().GetValueOrDefault(page.Log);
 
-    private bool? LogDone(LogPage page) => DoneLogs()?.Invoke(page.Id);
+    public bool? LogDone(LogPage page) => DoneLogs()?.Invoke(page.Id);
 
     private CurrentZone? ZoneOf(uint id) => catalog.Currents.Details.GetValueOrDefault(id);
 
@@ -365,7 +365,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     /// <summary>R-1830: these outfits with their states, without what the settings leave out.</summary>
     public IReadOnlyList<LootItem> OutfitsWorn(IEnumerable<uint> sets)
-        => [.. sets.Where(s => !states.LeavesOut(s) && EntryOf(s) is { Excluded: false }).Select(s => Single(s) is { } item ? item with { State = AreaCards.OutfitState(states.Outfits!, s) } : null).OfType<LootItem>()];
+        => [.. sets.Where(s => !states.LeavesOut(s) && EntryOf(s) is { Excluded: false }).Select(s => Single(s) is { } item ? item with { Kind = InfoKind.Outfit, State = AreaCards.OutfitState(states.Outfits!, s) } : null).OfType<LootItem>()];
 
     /// <summary>R-1820: those that are items; an outfit is one.</summary>
     public IReadOnlyList<LootItem> RewardsOf(IReadOnlyList<EventRow> runs, DateOnly today)
@@ -374,7 +374,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         {
             var state = reward.Outfit != 0 ? AreaCards.OutfitState(states.Outfits!, reward.Outfit) : states.State(reward.Line);
             return Single(reward.Item) is { } item
-                ? item with { State = state, Missed = state?.Status == RowStatus.Missing && EventCards.Missed(reward.Outfit != 0 ? EntryOf(reward.Outfit)?.Sources ?? [] : eventSources.Value.GetValueOrDefault(reward.Line) ?? [], today) }
+                ? item with { Kind = reward.Outfit != 0 ? InfoKind.Outfit : InfoKind.Item, State = state, Missed = state?.Status == RowStatus.Missing && EventCards.Missed(reward.Outfit != 0 ? EntryOf(reward.Outfit)?.Sources ?? [] : eventSources.Value.GetValueOrDefault(reward.Line) ?? [], today) }
                 : null;
         }
 
