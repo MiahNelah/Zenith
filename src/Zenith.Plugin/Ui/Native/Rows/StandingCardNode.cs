@@ -35,11 +35,11 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
     private const int MostAsked = 5; // of a kind
     private const float KindWidth = 74f;
     private const float PortraitRatio = 200f / 240f;
-    private const float Top = 58f; // of the bars
-    private const float BarStep = 34f;
+    private const float Inset = 10f; // above and below the pictures
+    private const float AskedFrom = 21f;
     private const float Slide = 9f;
     private const float Speed = 5f;
-    private const float Coin = 20f;
+    private const float Coin = CardSizes.FootHeight;
 
     private readonly CardBackdrop back;
     private readonly IconImageNode portrait = new() { FitTexture = true };
@@ -64,14 +64,14 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         back = new CardBackdrop(this, FadeWidth);
         portrait.AttachNode(this);
         emblem.AttachNode(this);
-        title = Write(34, Labels.White);
+        title = Write(CardSizes.TitleFont, Labels.White);
         subtitle = Write(12, CardColours.Soft);
-        rank = Write(34, Labels.White);
+        rank = Write(CardSizes.TitleFont, Labels.White);
         rank.AlignmentType = AlignmentType.Right;
         rank.FontType = FontType.TrumpGothic;
         for (var i = 0; i < StandingCards.MostCounts; i++)
         {
-            bars.Add(new SideBar(this));
+            bars.Add(new SideBar(this, true));
         }
 
         coin.AttachNode(this);
@@ -100,7 +100,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
     }
 
     /// <summary>The height of a card, chosen by the page.</summary>
-    public static float Room { get; set; } = 190f;
+    public static float Room { get; set; } = CardSizes.Least;
 
     public static float ItemHeight => Room;
 
@@ -177,7 +177,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         var culture = CultureInfo.CurrentCulture;
         var latin = L.Language != Language.Japanese; // the narrow font has no Japanese
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
-        title.FontSize = latin ? 34u : 20u;
+        title.FontSize = latin ? CardSizes.TitleFont : CardSizes.TitleFontJapanese;
         title.String = itemData.Title;
         title.TextColor = itemData.Done ? Labels.Green : Labels.White;
         subtitle.String = string.Join("  ·  ", new[]
@@ -271,7 +271,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         }
     }
 
-    private float AskedTop(int kind) => 44f + (kind * ((Height - 54f) / Kinds));
+    private float AskedTop(int kind) => AskedFrom + (kind * MathF.Floor((Height - AskedFrom - 2f) / Kinds));
 
     private void Arrange()
     {
@@ -280,7 +280,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         var width = MathF.Floor(side * PortraitRatio);
         CardBackdrop.Place(portrait, Width - CardBackdrop.Edge - width, CardBackdrop.Edge, width, side);
         var left = Width - Pad - RightWidth;
-        CardBackdrop.Place(askedAt, left, 14f, RightWidth - width, 18f);
+        CardBackdrop.Place(askedAt, left, 3f, RightWidth - width, 16f);
         for (var i = 0; i < asked.Length; i++)
         {
             CardBackdrop.Place(asked[i].Kind, left, AskedTop(i) + 7f, KindWidth - 4f, 18f);
@@ -289,14 +289,15 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
 
         var count = Math.Min(MostSteps, shown?.Steps.Count ?? 0);
         var rows = (count + Columns - 1) / Columns;
-        var (tileWidth, tileHeight) = RaidCards.Tile(rows, Columns, RightWidth, Height - (2f * Pad), TileGap, 0f);
+        var (tileWidth, tileHeight) = RaidCards.Tile(rows, Columns, RightWidth, Height - (2f * Inset), TileGap, 0f);
+        var over = MathF.Floor((Height - (rows * tileHeight) - (Math.Max(0, rows - 1) * TileGap)) / 2f);
         for (var i = 0; i < count; i++)
         {
             var inRow = Math.Min(Columns, count - (i / Columns * Columns));
             CardBackdrop.Place(
                 tiles[i],
                 Width - Pad - (inRow * tileWidth) - ((inRow - 1) * TileGap) + (i % Columns * (tileWidth + TileGap)),
-                Height - Pad - ((rows - (i / Columns)) * tileHeight) - ((rows - 1 - (i / Columns)) * TileGap),
+                over + (i / Columns * (tileHeight + TileGap)),
                 tileWidth,
                 tileHeight);
         }
@@ -307,21 +308,21 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
     /// <summary>The places and the colours of what moves.</summary>
     private void Move()
     {
-        const float Emblem = 40f;
+        const float Emblem = CardSizes.Emblem;
         back.Paint(shown?.Done == true ? Labels.Green : Accent(shown?.Row), entered, lit);
         var x = Pad - ((1f - entered) * Slide);
         var beside = emblem.IsVisible ? Emblem + 10f : 0f;
-        CardBackdrop.Place(emblem, x, 8f, Emblem, Emblem);
-        CardBackdrop.Place(title, x + beside, 4f, TextWidth - beside - RankWidth, 34f);
-        CardBackdrop.Place(subtitle, x + beside + 1f, 37f, TextWidth - beside, 16f);
-        CardBackdrop.Place(rank, x + TextWidth - RankWidth, 6f, RankWidth, 34f);
+        CardBackdrop.Place(emblem, x, CardSizes.EmblemTop, Emblem, Emblem);
+        CardBackdrop.Place(title, x + beside, CardSizes.TitleTop, TextWidth - beside - RankWidth, CardSizes.TitleHeight);
+        CardBackdrop.Place(subtitle, x + beside + 1f, CardSizes.SubtitleTop, TextWidth - beside, CardSizes.SubtitleHeight);
+        CardBackdrop.Place(rank, x + TextWidth - RankWidth, CardSizes.TitleTop, RankWidth, CardSizes.TitleHeight);
         for (var i = 0; i < bars.Count; i++)
         {
-            bars[i].Place(x, Top + (i * BarStep), TextWidth);
+            bars[i].Place(x, CardSizes.BarsTop + (i * CardSizes.BarStep), TextWidth);
             bars[i].Alpha = entered;
         }
 
-        var foot = Height - 27f;
+        var foot = Height - CardSizes.Foot;
         CardBackdrop.Place(coin, x, foot, Coin, Coin);
         CardBackdrop.Place(held, x + Coin + 6f, foot, TextWidth - Coin - 136f, Coin);
         purse.Position = coin.IsVisible ? new Vector2(Pad, foot) : QuestInfoRowNode.Away;
@@ -366,7 +367,12 @@ internal sealed class StandingRankNode : ListItemNode<StandingLine>, IListItemNo
         }
     }
 
-    public static float ItemHeight => 82f;
+    public const float Least = 82f;
+
+    /// <summary>R-1944: chosen by the page, so that whole lines fill it.</summary>
+    public static float Room { get; set; } = Least;
+
+    public static float ItemHeight => Room;
 
     protected override void SetNodeData(StandingLine itemData)
     {

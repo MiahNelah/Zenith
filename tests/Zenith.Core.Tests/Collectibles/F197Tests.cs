@@ -62,21 +62,4 @@ public sealed class F197Tests
         Assert.All(new[] { null, "", "base03", "-nowloading_base3", "-nowloading_base03/../x" }, n => Assert.Equal(0u, ZonePicture.Of(n)));
         Assert.True(ZonePicture.Top + ZonePicture.Height < 1000f); // above the black edge
     }
-
-    [Theory]
-    [Trait("Spec", "R-1872")]
-    [InlineData(560f, 3)]
-    [InlineData(471f, 3)]
-    [InlineData(100f, 1)]
-    public void Whole_cards_fill_the_window(float room, int shown)
-    {
-        const float Gap = 6f;
-        var plan = EventCards.Plan(EventCards.Even([.. Enumerable.Repeat(153f, 9), 120f], room, Gap), Gap);
-        Assert.Single(plan.Heights.Distinct());
-        Assert.True(plan.Heights[0] >= 153f);
-        Assert.Equal(shown, InfoHeights.Window(plan, 0f, room).Count);
-        Assert.True(shown == 1 || room - (plan.Tops[shown - 1] + plan.Heights[shown - 1]) < shown + 1);
-        Assert.Equal((10 - shown, shown), InfoHeights.Window(plan, plan.Total - Math.Max(room, plan.Heights[0]), room));
-        Assert.Empty(EventCards.Even([], room, Gap));
-    }
 }

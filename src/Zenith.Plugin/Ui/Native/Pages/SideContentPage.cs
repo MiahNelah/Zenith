@@ -6,13 +6,13 @@ using KamiToolKit.UI.Nodes.Layout;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using Zenith.Core.Collectibles;
+using Zenith.Core.Overview;
 
 namespace Zenith.Ui.Native;
 
 /// <summary>Spec F174: a large card for each side content.</summary>
 internal sealed class SideContentPage(NativeSources sources, PreviewLinks preview) : NativePage
 {
-    private const int Shown = 3; // R-1640: cards in the window
     private const float Longest = 0.1f; // s: after a pause of the game, the movement goes on from where it was
 
     private ListNode<SideCard, SideCardNode>? list;
@@ -21,7 +21,7 @@ internal sealed class SideContentPage(NativeSources sources, PreviewLinks previe
 
     protected override void Build(ResNode root, Vector2 size)
     {
-        SideCardNode.Room = MathF.Floor((size.Y - (Shown * Gap)) / Shown) - 1f; // before the list, which asks for it
+        SideCardNode.Room = CardSizes.Fit(size.Y, Gap); // before the list, which asks for it
         list = new ListNode<SideCard, SideCardNode>
         {
             Size = size,

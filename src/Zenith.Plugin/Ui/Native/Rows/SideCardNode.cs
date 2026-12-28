@@ -10,6 +10,7 @@ using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Simplified;
 using Zenith.Core.Collectibles;
+using Zenith.Core.Overview;
 using Zenith.Core.Localization;
 
 namespace Zenith.Ui.Native;
@@ -33,7 +34,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private const float Speed = 5f; // of the movements, per second
     private const int MostOthers = 3;
     private const int MostRanks = 2;
-    private const float RankLine = 16f;
+    private const float SmallLine = 13f;
+    private const float TilesWidth = 570f;
 
     private static readonly Vector4 Soft = new(0.78f, 0.80f, 0.86f, 1f);
 
@@ -59,13 +61,13 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     {
         back = new CardBackdrop(this, FadeWidth);
         emblem.AttachNode(this);
-        title = Write(34, Labels.White);
+        title = Write(CardSizes.TitleFont, Labels.White);
         subtitle = Write(12, Soft);
-        percent = Write(34, Labels.White);
+        percent = Write(CardSizes.TitleFont, Labels.White);
         percent.AlignmentType = AlignmentType.Right;
         percent.FontType = FontType.TrumpGothic;
-        main = new SideBar(this);
-        rewards = new SideBar(this);
+        main = new SideBar(this, true);
+        rewards = new SideBar(this, true);
         for (var i = 0; i < MostOthers; i++)
         {
             others.Add(Write(12, Soft));
@@ -108,7 +110,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     }
 
     /// <summary>The height of a card, chosen by the page.</summary>
-    public static float Room { get; set; } = 190f;
+    public static float Room { get; set; } = CardSizes.Least;
 
     public static float ItemHeight => Room;
 
@@ -192,7 +194,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
 
         var latin = L.Language != Language.Japanese; // the narrow font has no Japanese
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
-        title.FontSize = latin ? 34u : 20u;
+        title.FontSize = latin ? CardSizes.TitleFont : CardSizes.TitleFontJapanese;
         title.String = itemData.Title;
         title.TextColor = itemData.Done ? Labels.Green : Labels.White;
         subtitle.String = string.Join("  ·  ", new[] { itemData.Expansion is { } expansion ? Links?.Expansion(expansion) : null, itemData.Level > 0 ? $"{L.T(Text.InfoLevel)} {itemData.Level.ToString(CultureInfo.CurrentCulture)}" : null }.Where(t => !string.IsNullOrEmpty(t)));
@@ -272,10 +274,10 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         back.Arrange();
         if (ItemData is { } card)
         {
-            var (width, height) = SideContents.Tile(card.Zones.Count, Height - (2f * TilePad), TileGap);
+            var (columns, width, height) = SideContents.Tile(card.Zones.Count, TilesWidth, Height - (2f * TilePad), TileGap);
             for (var i = 0; i < card.Zones.Count && i < tiles.Count; i++)
             {
-                Place(tiles[i], Width - TilePad - width, TilePad + (i * (height + TileGap)), width, height);
+                Place(tiles[i], Width - TilePad - ((columns - (i % columns)) * (width + TileGap)) + TileGap, TilePad + (i / columns * (height + TileGap)), width, height);
             }
         }
 
@@ -285,34 +287,34 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     /// <summary>R-1643: the places and the colours of what moves.</summary>
     private void Move()
     {
-        const float Emblem = 40f;
+        const float Emblem = CardSizes.Emblem;
         var accent = ItemData?.Done == true ? Labels.Green : Accent(content);
         var away = (1f - entered) * Slide;
         back.Paint(accent, entered, lit);
         var x = Pad - away;
-        Place(emblem, x, 10f, Emblem, Emblem);
-        Place(title, x + Emblem + 10f, 6f, TextWidth - Emblem - 10f - PercentWidth, 34f);
-        Place(subtitle, x + Emblem + 11f, 38f, TextWidth - Emblem - 11f - PercentWidth, 16f);
-        Place(percent, x + TextWidth - PercentWidth, 14f, PercentWidth, 36f);
-        var more = ItemData is { Ranks.Count: > 0, Others.Count: > 0 } ? RankLine : 0f; // R-1651: a line of their own above the counts
-        var step = Math.Max(30f, (Height - 60f - 48f - more) / 2f); // two bars between the title and the last two lines
-        main.Place(x, 60f, TextWidth);
-        rewards.Place(x, 60f + step, TextWidth);
+        Place(emblem, x, CardSizes.EmblemTop, Emblem, Emblem);
+        Place(title, x + Emblem + 10f, CardSizes.TitleTop, TextWidth - Emblem - 10f - PercentWidth, CardSizes.TitleHeight);
+        Place(subtitle, x + Emblem + 11f, CardSizes.SubtitleTop, TextWidth - Emblem - 11f - PercentWidth, CardSizes.SubtitleHeight);
+        Place(percent, x + TextWidth - PercentWidth, 8f, PercentWidth, CardSizes.TitleHeight);
+        var line = CardSizes.BarsTop + CardSizes.BarStep + CardSizes.BarHeight; // under the two bars
+        var more = ItemData is { Ranks.Count: > 0, Others.Count: > 0 } ? SmallLine : 0f; // R-1651: a line of their own above the counts
+        main.Place(x, CardSizes.BarsTop, TextWidth);
+        rewards.Place(x, CardSizes.BarsTop + CardSizes.BarStep, TextWidth);
         main.Alpha = entered;
         rewards.Alpha = entered;
         var part0 = TextWidth / Math.Clamp(ItemData?.Others.Count ?? 1, 1, others.Count); // the whole width for those there are
         for (var i = 0; i < others.Count; i++)
         {
-            Place(others[i], x + (i * part0), Height - 46f, part0, 18f);
+            Place(others[i], x + (i * part0), line + more, part0, 14f);
         }
 
         var rankWidth = TextWidth / Math.Clamp(ItemData?.Ranks.Count ?? 1, 1, ranks.Count);
         for (var i = 0; i < ranks.Count; i++)
         {
-            Place(ranks[i], x + (i * rankWidth), Height - 46f - more, rankWidth, 18f);
+            Place(ranks[i], x + (i * rankWidth), line, rankWidth, 14f);
         }
 
-        Place(next, x, Height - 27f, TextWidth, 20f);
+        Place(next, x, Height - 17f, TextWidth, 15f);
         next.TextColor = ColorOfNext();
         foreach (var part in (NodeBase[])[emblem, title, subtitle, percent, next, .. others, .. ranks])
         {
@@ -341,11 +343,23 @@ internal sealed class SideBar
     private float target;
     private float shown;
 
-    public SideBar(NodeBase parent)
+    private readonly bool within;
+
+    /// <param name="within">R-1941: the words are written in the bar.</param>
+    public SideBar(NodeBase parent, bool within = false)
     {
+        this.within = within;
+        if (within)
+        {
+            bar.AttachNode(parent); // under the words
+        }
+
         label = Text(parent, AlignmentType.Left);
         count = Text(parent, AlignmentType.Right);
-        bar.AttachNode(parent);
+        if (!within)
+        {
+            bar.AttachNode(parent);
+        }
     }
 
     private static TextNode Text(NodeBase parent, AlignmentType side)
@@ -363,7 +377,7 @@ internal sealed class SideBar
         label.String = value?.Label ?? string.Empty; // the game may ignore that it is hidden (R-870)
         count.String = value is null ? string.Empty : $"{(known ? value.Owned.ToString("N0", culture) : "?")} / {value.Total.ToString("N0", culture)}";
         countWidth = value is { Total: >= 100_000 } ? LongCount : CountWidth;
-        count.TextColor = known && value?.Done == true ? Labels.Green : Labels.White;
+        count.TextColor = !within && known && value?.Done == true ? Labels.Green : Labels.White;
         target = known ? value?.Ratio ?? 0f : 0f;
         bar.Sync();
     }
@@ -390,6 +404,20 @@ internal sealed class SideBar
 
     public void Place(float x, float y, float width)
     {
+        if (within)
+        {
+            const float Inset = 7f;
+            CardBackdrop.Place(label, x + Inset, y, width - countWidth - (2f * Inset), CardSizes.BarHeight);
+            CardBackdrop.Place(count, x + width - countWidth - Inset, y, countWidth, CardSizes.BarHeight);
+            bar.Position = new Vector2(x, y);
+            if (bar.Width != width)
+            {
+                bar.Size = new Vector2(width, CardSizes.BarHeight);
+            }
+
+            return;
+        }
+
         label.Position = new Vector2(x, y);
         label.Size = new Vector2(width - countWidth, LabelHeight);
         count.Position = new Vector2(x + width - countWidth, y);

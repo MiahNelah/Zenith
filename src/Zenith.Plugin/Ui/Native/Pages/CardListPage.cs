@@ -15,8 +15,6 @@ namespace Zenith.Ui.Native;
 internal abstract class CardListPage<TCard, TFilter>(NativeSources sources, PreviewLinks preview, Action toList) : CardPage
     where TFilter : struct, Enum
 {
-    private const int Shown = 3; // of the highest cards, in the window
-
     private TabBarNode? filters;
     private TextNode? note;
     private LootListNode? cards;
@@ -34,9 +32,6 @@ internal abstract class CardListPage<TCard, TFilter>(NativeSources sources, Prev
     protected abstract TFilter Kept { get; set; }
 
     protected virtual float FiltersWidth => 360f;
-
-    /// <summary>R-1872: cards of one height.</summary>
-    protected virtual bool Even => false;
 
     /// <summary>What the cards depend on besides the character: they are read again when it changes.</summary>
     protected virtual int Moment => 0;
@@ -83,8 +78,6 @@ internal abstract class CardListPage<TCard, TFilter>(NativeSources sources, Prev
         var room = size.Y - top;
         cards = new LootListNode(Click, Gap)
         {
-            Even = Even,
-            Highest = MathF.Floor((room - (Shown * Gap)) / Shown) - 1f,
             Position = new Vector2(0f, top),
             Size = new Vector2(size.X, room),
         };

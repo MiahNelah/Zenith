@@ -60,7 +60,12 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
         }
     }
 
-    public static float ItemHeight => 124f;
+    public const float Least = 112f;
+
+    /// <summary>R-1944: chosen by the page, so that the four fights of a tier are whole.</summary>
+    public static float Room { get; set; } = Least;
+
+    public static float ItemHeight => Room;
 
     private void Go(uint duty)
     {

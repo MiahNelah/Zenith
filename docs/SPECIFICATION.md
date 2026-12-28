@@ -3375,3 +3375,13 @@ L'emporte sur R-724, R-1250, R-1261, R-1365 et R-1366 pour la fenêtre native.
 - **R-1932** Ce qui est possédé a un cadre vert et une image atténuée, ce qui manque un cadre doré, ce qui n'est pas suivi un cadre gris ; dans chaque section, ce qui manque vient d'abord et le titre dit « obtenus / suivis ». Un équipement est possédé où qu'il soit : sacs, arsenal, sacoche, servants, commode, armoire. La case « Masquer ce que je possède » le retire, sans changer les nombres ; elle est gardée d'une session à l'autre.
 - **R-1933** Réglage *Général* : ouvrir s'il manque un objet à collectionner (par défaut), toujours, ou jamais. Un état illisible compte comme manquant. Un butin inconnu n'ouvre rien.
 - **R-1934** La fenêtre est toujours contre le bord gauche ou droit de l'écran, à gauche au départ. Lâchée ailleurs, elle rejoint le bord le plus proche à la même hauteur ; le bord et la hauteur sont gardés.
+
+## F204 — Des cartes condensées, d'une seule hauteur
+
+Demande de l'utilisateur du 2026-12-28. L'emporte sur R-1640, R-1730, R-1823, R-1840, R-1872 et R-1880 pour la hauteur des cartes.
+
+- **R-1940** Dans les onglets Contenus annexes, Tribus, Livraisons, Événements, Classes et métiers, Bestiaire, Vents éthérés, Carnet d'exploration, Donjons à embranchements et Donjons sans fond, toutes les cartes d'une page ont la même hauteur, quel que soit leur contenu. Elle est choisie pour que des cartes entières remplissent la fenêtre : quatre, trois si les onglets prennent deux lignes. La fenêtre ne change pas de taille.
+- **R-1941** Le libellé et le nombre d'une barre sont écrits dans la barre. Trois barres et la dernière ligne ne se recouvrent jamais.
+- **R-1942** Trois lignes d'icônes au plus, centrées en hauteur. Ce qui n'a pas de place est compté (« +5 ») dans la place qui suit la dernière icône.
+- **R-1943** Les images des zones d'un contenu annexe sont sur deux lignes, celles des quêtes d'une tribu sur trois au plus.
+- **R-1944** Les quatre combats d'un palier de raid tiennent sans défiler ; les rangs d'une tribu remplissent aussi la place par lignes entières. Les cartes des raids, donjons et défis, dont les images demandent de la place, restent à deux par fenêtre.

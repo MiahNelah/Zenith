@@ -42,14 +42,13 @@ internal sealed record LootCard(uint Key, string Title, string Subtitle, IReadOn
 /// <summary>Spec R-1820, R-1830: a card on a picture: its progress at the left, icons of items at the right.</summary>
 internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
 {
-    private const float Pad = EventCards.Pad;
+    private const float Pad = 14f;
     private const float TextWidth = 390f;
     private const float CornerWidth = 100f;
     private const float FadeWidth = 455f;
-    private const float MoreWidth = 60f;
     private const float Slide = 9f;
     private const float Speed = 5f;
-    private const float Emblem = 40f;
+    private const float Emblem = CardSizes.Emblem;
 
     private readonly CardBackdrop back;
     private readonly IconImageNode emblem = new() { FitTexture = true };
@@ -69,17 +68,17 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
     {
         back = new CardBackdrop(this, FadeWidth);
         emblem.AttachNode(this);
-        title = Write(34, Labels.White);
+        title = Write(CardSizes.TitleFont, Labels.White);
         subtitle = Write(12, CardColours.Soft);
-        corner = Write(34, Labels.White);
+        corner = Write(CardSizes.TitleFont, Labels.White);
         corner.AlignmentType = AlignmentType.Right;
         corner.FontType = FontType.TrumpGothic;
         foot = Write(13, CardColours.Soft);
         more = Write(14, Labels.White);
-        more.AlignmentType = AlignmentType.Right;
+        more.AlignmentType = AlignmentType.Center;
         for (var i = 0; i < 3; i++)
         {
-            bars.Add(new SideBar(this));
+            bars.Add(new SideBar(this, true));
         }
 
         AddEvent(AtkEventType.MouseClick, () =>
@@ -94,8 +93,8 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         }
     }
 
-    /// <summary>For a list of cards of one height only, which these do not have (R-1823).</summary>
-    public static float ItemHeight => EventCards.BarsTop + EventCards.Foot;
+    /// <summary>The page chooses it (R-1940).</summary>
+    public static float ItemHeight => CardSizes.Least;
 
     /// <summary>R-1643: the movement from its beginning.</summary>
     public void Restart()
@@ -148,7 +147,7 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
 
         var latin = L.Language != Language.Japanese; // the narrow font has no Japanese
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
-        title.FontSize = latin ? 34u : 20u;
+        title.FontSize = latin ? CardSizes.TitleFont : CardSizes.TitleFontJapanese;
         title.String = itemData.Title;
         title.TextColor = itemData.Done ? Labels.Green : Labels.White;
         subtitle.String = itemData.Subtitle;
@@ -156,7 +155,8 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         corner.TextColor = itemData.CornerDone ? Labels.Green : itemData.Accent;
         foot.String = itemData.Foot;
         foot.TextColor = itemData.FootColour;
-        more.String = itemData.More > 0 ? $"+{itemData.More.ToString(CultureInfo.CurrentCulture)}" : string.Empty;
+        var left = CardSizes.Icons(itemData.Loot.Count, itemData.More, EventCards.MostLoot).Left;
+        more.String = left > 0 ? $"+{left.ToString(CultureInfo.CurrentCulture)}" : string.Empty;
         for (var i = 0; i < bars.Count; i++)
         {
             bars[i].Show(itemData.Counts.ElementAtOrDefault(i), true);
@@ -189,21 +189,23 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         return node;
     }
 
-    /// <summary>The rewards at the bottom right, how many more above them.</summary>
+    /// <summary>The rewards at the right, how many more in the place after them.</summary>
     private void Arrange()
     {
         back.Arrange();
         const int Columns = EventCards.Columns;
         var loot = shown?.Loot ?? [];
-        var lines = shown is null ? 0 : EventCards.LinesOf(loot.Count);
+        var (icons, beyond) = CardSizes.Icons(loot.Count, shown?.More ?? 0, EventCards.MostLoot);
+        var lines = EventCards.LinesOf(icons + (beyond > 0 ? 1 : 0));
         var left = Width - Pad - (Columns * ItemSlot.Pitch);
-        var top = Height - Pad - (lines * ItemSlot.Pitch);
+        var top = MathF.Floor((Height - (lines * ItemSlot.Pitch) + ItemSlot.Pitch - ItemSlot.Side) / 2f);
+        Vector2 At(int index) => new(left + (index % Columns * ItemSlot.Pitch), top + (index / Columns * ItemSlot.Pitch));
         for (var i = 0; i < slots.Count; i++)
         {
-            slots[i].Show(loot.ElementAtOrDefault(i), new Vector2(left + (i % Columns * ItemSlot.Pitch), top + (i / Columns * ItemSlot.Pitch)), ReferenceData as Action<LootItem>);
+            slots[i].Show(i < icons ? loot[i] : null, At(i), ReferenceData as Action<LootItem>);
         }
 
-        CardBackdrop.Place(more, Width - Pad - MoreWidth, top - EventCards.MoreLine, MoreWidth, 18f);
+        CardBackdrop.Place(more, At(icons).X, At(icons).Y, ItemSlot.Side, ItemSlot.Side);
         Move();
     }
 
@@ -214,17 +216,17 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         var x = Pad - ((1f - entered) * Slide);
         var beside = emblem.IsVisible ? Emblem + 10f : 0f;
         var shape = GameEvents.Shape(shown?.Icon ?? 0);
-        CardBackdrop.Place(emblem, x + ((Emblem - (Emblem * shape)) / 2f), 8f, Emblem * shape, Emblem);
-        CardBackdrop.Place(title, x + beside, 4f, TextWidth - beside - CornerWidth, 34f);
-        CardBackdrop.Place(subtitle, x + beside + 1f, 37f, TextWidth - beside, 16f);
-        CardBackdrop.Place(corner, x + TextWidth - CornerWidth, 6f, CornerWidth, 34f);
+        CardBackdrop.Place(emblem, x + ((Emblem - (Emblem * shape)) / 2f), CardSizes.EmblemTop, Emblem * shape, Emblem);
+        CardBackdrop.Place(title, x + beside, CardSizes.TitleTop, TextWidth - beside - CornerWidth, CardSizes.TitleHeight);
+        CardBackdrop.Place(subtitle, x + beside + 1f, CardSizes.SubtitleTop, TextWidth - beside, CardSizes.SubtitleHeight);
+        CardBackdrop.Place(corner, x + TextWidth - CornerWidth, CardSizes.TitleTop, CornerWidth, CardSizes.TitleHeight);
         for (var i = 0; i < bars.Count; i++)
         {
-            bars[i].Place(x, EventCards.BarsTop + (i * EventCards.BarStep), TextWidth);
+            bars[i].Place(x, CardSizes.BarsTop + (i * CardSizes.BarStep), TextWidth);
             bars[i].Alpha = entered;
         }
 
-        CardBackdrop.Place(foot, x, Height - EventCards.Foot, TextWidth, 20f);
+        CardBackdrop.Place(foot, x, Height - CardSizes.Foot, TextWidth, CardSizes.FootHeight);
         foreach (var part in (NodeBase[])[emblem, title, subtitle, corner, foot, more])
         {
             part.Alpha = entered;

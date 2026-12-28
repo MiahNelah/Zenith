@@ -8,8 +8,6 @@ namespace Zenith.Ui.Native;
 /// <param name="toList">Shows the usual list instead.</param>
 internal sealed class VistaPage(NativeSources sources, PreviewLinks preview, Action toList) : StandingListPage<VistaCard>(CollectibleKind.Vista, sources, preview, toList)
 {
-    protected override bool Even => true;
-
     /// <summary>R-1881: the hours of the vistas are whole ones.</summary>
     protected override int Moment => EorzeaClock.Minute(DateTimeOffset.UtcNow) / 60;
 

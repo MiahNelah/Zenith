@@ -94,23 +94,6 @@ public sealed class F192Tests
 
     [Fact]
     [Trait("Spec", "R-1823")]
-    public void A_card_is_as_high_as_what_it_shows()
-    {
-        const float Highest = 180f;
-        static float HeightOf(EventCard c) => EventCards.HeightOf(c.Counts.Count, c.Loot.Count, c.More > 0, Highest);
-        var empty = Card(new DateOnly(2026, 12, 20), null);
-        var full = Card(new DateOnly(2025, 12, 20), (2, 60), false, [.. Enumerable.Range(1, 60).Select(i => Loot((uint)i, RowStatus.Missing))]);
-        Assert.Empty(empty.Counts);
-        Assert.Equal(EventCards.BarsTop + EventCards.Foot, HeightOf(empty));
-        Assert.Equal(Highest, HeightOf(full));
-        var plan = EventCards.Plan([HeightOf(empty), HeightOf(full), HeightOf(empty)], 6f);
-        Assert.Equal([0f, 91f, 277f], plan.Tops);
-        Assert.Equal(362f, plan.Total);
-        Assert.Equal((0, 0), InfoHeights.Window(EventCards.Plan([], 6f), 0f, 600f));
-    }
-
-    [Fact]
-    [Trait("Spec", "R-1823")]
     public void A_run_without_an_end_has_no_dates_unless_it_is_to_come()
     {
         var endless = new EventRow(1, "x", GameEvents.Collaboration, 1, new EventPeriod(0, "GARO (2022)", new DateOnly(2022, 4, 11), null));

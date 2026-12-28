@@ -40,40 +40,11 @@ public static class EventCards
 {
     public const int MostLoot = 36;
 
-    /// <summary>The measures of a card.</summary>
-    public const float Pad = 14f;
-    public const float BarsTop = 58f;
-    public const float BarStep = 34f;
-    public const float Foot = 27f;
-    public const float Slot = 37f;
-    public const float MoreLine = 24f;
+    /// <summary>The icons of a line.</summary>
     public const int Columns = 12;
-
-    /// <summary>R-1823: the room for what a card shows, on its left and on its right.</summary>
-    public static float HeightOf(int counts, int loot, bool more, float highest)
-    {
-        var lines = LinesOf(loot);
-        var right = lines == 0 && !more ? 0f : (2f * Pad) + (lines * Slot) + (more ? MoreLine : 0f);
-        return Math.Min(highest, Math.Max(BarsTop + (counts * BarStep) + Foot, right));
-    }
 
     /// <summary>The lines of icons.</summary>
     public static int LinesOf(int loot) => (Math.Min(loot, MostLoot) + Columns - 1) / Columns;
-
-    /// <summary>R-1872: cards of one height, that of the highest or a little more, so that whole ones fill the room.</summary>
-    public static IReadOnlyList<float> Even(IReadOnlyList<float> heights, float room, float gap)
-    {
-        ArgumentNullException.ThrowIfNull(heights);
-        if (heights.Count == 0)
-        {
-            return heights;
-        }
-
-        var highest = heights.Max();
-        var shown = Math.Max(1f, MathF.Floor((room + gap) / (highest + gap)));
-        var height = Math.Max(highest, MathF.Floor((room + gap) / shown) - gap);
-        return [.. heights.Select(_ => height)];
-    }
 
     public static InfoPlan Plan(IReadOnlyList<float> heights, float gap)
     {

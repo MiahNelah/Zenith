@@ -4,6 +4,7 @@ using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using Zenith.Core.Collectibles;
+using Zenith.Core.Overview;
 using Zenith.Core.Localization;
 
 namespace Zenith.Ui.Native;
@@ -12,7 +13,6 @@ namespace Zenith.Ui.Native;
 /// <param name="toList">Shows the usual list instead.</param>
 internal sealed class StandingPage(CollectibleKind kind, NativeSources sources, PreviewLinks preview, Action toList) : CardPage
 {
-    private const int Shown = 3; // cards in the window
     private const float FiltersWidth = 360f;
 
     private readonly StandingOverview people = sources.Standings;
@@ -61,10 +61,11 @@ internal sealed class StandingPage(CollectibleKind kind, NativeSources sources, 
         note = AddText(root, new Vector2(x, 0f), new Vector2(size.X - x, Bar));
         var top = Bar + Gap;
         var room = size.Y - top;
-        StandingCardNode.Room = MathF.Floor((room - (Shown * Gap)) / Shown) - 1f; // before the lists, which ask for it
+        StandingCardNode.Room = CardSizes.Fit(room, Gap); // before the lists, which ask for it
         cards = Cards(root, new Vector2(0f, top), new Vector2(size.X, room), card => open = card.Row.Id);
         head = Cards(root, new Vector2(0f, top), new Vector2(size.X, StandingCardNode.Room + (2f * Gap)), card => preview.Details(PageOf(card.Row.Id)));
         var below = top + StandingCardNode.Room + (2f * Gap);
+        StandingRankNode.Room = CardSizes.Fit(size.Y - below, Gap, StandingRankNode.Least);
         ranks = new ListNode<StandingLine, StandingRankNode>
         {
             Position = new Vector2(0f, below),
