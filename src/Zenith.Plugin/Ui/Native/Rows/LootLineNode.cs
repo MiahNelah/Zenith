@@ -27,6 +27,7 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
 
     public LootLineNode()
     {
+        title.AddTextFlags(TextFlags.Ellipsis);
         title.AttachNode(this);
         count.AttachNode(this);
         under.AttachNode(this);
@@ -60,6 +61,7 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
         EnableHighlight = false;
         var links = ReferenceData as LootLinks;
         title.String = itemData.Title ?? string.Empty;
+        title.TextTooltip = title.GetTextDrawSize(itemData.Title ?? string.Empty, false).X > title.Width ? itemData.Title ?? string.Empty : string.Empty; // cut
         count.String = itemData.Count;
         count.TextColor = itemData.Done ? Labels.Green : Labels.White;
         for (var i = 0; i < Icons; i++)

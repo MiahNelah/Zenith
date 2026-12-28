@@ -59,9 +59,10 @@ public static class DutyLoots
     /// <summary>R-1931: what is collected first, once; then the rest in the order of the fights.</summary>
     /// <param name="given">Everything the duty gives, what its sacks hold included.</param>
     /// <param name="itemOf">Null for what is not to be shown.</param>
-    public static IReadOnlyList<LootSection> Sections(DutyRow duty, IReadOnlyList<LootGroup> groups, IEnumerable<uint> given, Func<uint, LootItem?> itemOf, Language language)
+    public static IReadOnlyList<LootSection> Sections(DutyRow duty, IReadOnlyList<LootGroup> groups, IEnumerable<uint> given, Func<uint, LootItem?> itemOf, Func<uint, string?> bossName, Language language)
     {
         ArgumentNullException.ThrowIfNull(duty);
+        ArgumentNullException.ThrowIfNull(bossName);
         ArgumentNullException.ThrowIfNull(groups);
         ArgumentNullException.ThrowIfNull(given);
         ArgumentNullException.ThrowIfNull(itemOf);
@@ -81,20 +82,20 @@ public static class DutyLoots
         var single = Loot.Parts(groups, items.GetValueOrDefault).Count == 0; // R-752
         foreach (var part in groups.GroupBy(g => single ? 0 : g.Fight).OrderBy(g => g.Key))
         {
-            Add(single ? Loc.Get(language, sections.Count > 0 ? Text.LootRest : Text.LootTitle) : TitleOf(part.Key, duty, language), false,
+            Add(single ? Loc.Get(language, sections.Count > 0 ? Text.LootRest : Text.LootTitle) : TitleOf(part.First(), duty, bossName, language), false,
                 Sorted(part.SelectMany(g => g.Items).Distinct().Select(items.GetValueOrDefault).OfType<LootItem>().Where(i => !Collected(i))));
         }
 
         return sections;
     }
 
-    /// <summary>The boss by its number: its name may be a surprise.</summary>
-    private static string TitleOf(int part, DutyRow duty, Language language) => part switch
+    /// <summary>A boss by its name, by its number when the game gives none.</summary>
+    private static string TitleOf(LootGroup part, DutyRow duty, Func<uint, string?> bossName, Language language) => part.Fight switch
     {
         Loot.Coffers => Loc.Get(language, Text.LootCoffers),
         Loot.Bought => Loc.Get(language, Text.LootBought),
         Loot.Elsewhere => Loc.Get(language, Loot.HasOwnRewards(duty) ? Text.InfoRewards : Loot.GivenAtTheEnd(duty) ? Text.LootCompletion : Text.LootOther),
-        _ => Loc.Format(language, Text.LootBoss, part + 1),
+        _ => Loot.BossNames(part, bossName) is { Length: > 0 } name ? name : Loc.Format(language, Text.LootBoss, part.Fight + 1),
     };
 
     /// <summary>R-1933: never for an unknown loot. What cannot be read counts as missing.</summary>

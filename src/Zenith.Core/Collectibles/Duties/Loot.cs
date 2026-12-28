@@ -257,7 +257,7 @@ public static class Loot
             : row with { Inside = new InfoTarget(InfoKind.Container, item.Id), Status = Progress(item.Contents)?.Status, StatusText = Progress(item.Contents)?.Text };
     }
 
-    private static string BossNames(LootGroup group, Func<uint, string?> bossName)
+    internal static string BossNames(LootGroup group, Func<uint, string?> bossName)
     {
         const int MaxNames = 2;
         var names = group.Bosses.Select(bossName).Where(n => !string.IsNullOrWhiteSpace(n)).Select(n => Names.Capitalize(n!.Trim())).Distinct().ToList();

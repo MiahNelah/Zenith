@@ -24,14 +24,14 @@ public sealed class F203Tests
         _ => Item(id, id < 10, id % 2 == 1 ? RowStatus.Owned : RowStatus.Missing),
     };
 
-    private static IReadOnlyList<LootSection> Sections(params LootGroup[] groups) => DutyLoots.Sections(Duty(4), groups, [], ItemOf, Language.French);
+    private static IReadOnlyList<LootSection> Sections(params LootGroup[] groups) => DutyLoots.Sections(Duty(4), groups, [], ItemOf, id => id == 7 ? "le Béhémoth" : null, Language.French);
 
     [Fact]
     [Trait("Spec", "R-1931")]
     public void What_is_collected_comes_first_and_once()
     {
         var sections = Sections(new(0, [7], [1, 2, 11, 99]), new(1, [], [2, 10]), new(Loot.Coffers, [], [20, 11]), new(Loot.Elsewhere, [], [3]));
-        Assert.Equal(["À collectionner", "Boss 1", "Coffres du parcours", "Récompenses de fin d'instance"], sections.Select(s => s.Title).Where(t => t != "Boss 2"));
+        Assert.Equal(["À collectionner", "Le Béhémoth", "Boss 2", "Coffres du parcours", "Récompenses de fin d'instance"], sections.Select(s => s.Title)); // the game names no second boss
         Assert.Equal([10u, 11u], sections[0].Items.Select(i => i.Id)); // what is missing first
         Assert.Equal([2u, 1u], sections[1].Items.Select(i => i.Id));
         Assert.Equal([20u], sections[3].Items.Select(i => i.Id));
@@ -50,7 +50,7 @@ public sealed class F203Tests
     [Fact]
     [Trait("Spec", "R-1931")]
     public void What_the_sacks_hold_is_collected_too()
-        => Assert.Equal([12u], Assert.Single(DutyLoots.Sections(Duty(4), [], [12], ItemOf, Language.English)).Items.Select(i => i.Id));
+        => Assert.Equal([12u], Assert.Single(DutyLoots.Sections(Duty(4), [], [12], ItemOf, _ => null, Language.English)).Items.Select(i => i.Id));
 
     [Fact]
     [Trait("Spec", "R-1932")]

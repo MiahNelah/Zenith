@@ -18,7 +18,7 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
     {
         var holds = Holds();
         return DutyLoots.Sections(duty, catalog.LootOf(duty), raids.Everything(duty), id => spoilers.HidesItem(id) || details.Rewards([id]) is not [var item] ? null
-            : item is { Equipment: true, State: null } && holds is not null ? item with { State = new QuestState(holds(id) ? RowStatus.Owned : RowStatus.Missing, string.Empty, Nowhere) } : item, L.Language);
+            : item is { Equipment: true, State: null } && holds is not null ? item with { State = new QuestState(holds(id) ? RowStatus.Owned : RowStatus.Missing, string.Empty, Nowhere) } : item, details.BossName, L.Language);
     }
 
     /// <summary>R-1932: a piece is had wherever it is kept, even in an outfit of the dresser; null when that is not known or not followed.</summary>
