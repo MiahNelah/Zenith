@@ -108,8 +108,8 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
         }
 
         if (condition.PrerequisiteType == AfterDuty
-            && new[] { catalog.Raids, catalog.Trials, catalog.Dungeons }.SelectMany(c => c.Details.Values).FirstOrDefault(d => !d.Public && d.Instance == condition.Prerequisite.RowId) is { } duty
-            && Duties.KindOf(duty.ContentType) is { } kind)
+            && catalog.DutyTabs.SelectMany(t => t.Catalog.Details.Values).FirstOrDefault(d => !d.Public && d.Instance == condition.Prerequisite.RowId) is { } duty
+            && Duties.KindOf(duty) is { } kind)
         {
             add(Text.OriginDuty, Names.Capitalize(duty.Name), r => r with { Icon = duty.Icon, Inside = new InfoTarget(InfoKind.Duty, duty.Id, kind) });
         }

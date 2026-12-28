@@ -31,6 +31,24 @@ public sealed record RaidSeries(int Expansion, bool Alliance, IReadOnlyList<Raid
 {
     public IEnumerable<RaidFloor> Floors => Tiers.SelectMany(t => t.Floors);
 
+    /// <summary>R-1740: its tab.</summary>
+    public CollectibleKind Kind { get; init; } = Alliance ? CollectibleKind.AllianceRaid : CollectibleKind.Raid;
+
+    /// <summary>Only these have a normal and a savage version of a floor.</summary>
+    public bool Versioned => Kind == CollectibleKind.Raid;
+
+    /// <summary>R-1750: the dungeons or the trials of an expansion, a tier for each type.</summary>
+    public bool ByType => Kind is CollectibleKind.Dungeon or CollectibleKind.Trial;
+
+    /// <summary>R-1781: a single dungeon, whose card leads to its sheet.</summary>
+    public bool Alone => Kind is CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon;
+
+    /// <summary>What tells a card from another one.</summary>
+    public (CollectibleKind Kind, int Expansion, uint Duty) Key => (Kind, Expansion, Alone ? Tiers[0].Floors[0].Normal.Id : 0);
+
+    /// <summary>R-1742: a single tier needs no tabs.</summary>
+    public bool Tiered => Tiers.Count > 1;
+
     /// <summary>JournalGenre row that has its name, 0 for a series newer than the plugin.</summary>
     public uint Genre => RaidCards.GenreOf(Expansion, Alliance);
 }
@@ -51,6 +69,9 @@ public sealed record RaidTile(string Name, int Tier, IReadOnlyList<RaidVersion> 
 {
     public bool Masked => Versions.All(v => v.Masked);
 
+    /// <summary>R-571: false for what has no end.</summary>
+    public bool Counted => Versions.Any(v => Duties.Counted(v.Duty));
+
     public uint Image => Versions.FirstOrDefault(v => v.Image != 0)?.Image ?? 0;
 
     public bool Done => Versions.All(v => v.Done);
@@ -67,6 +88,18 @@ public sealed record RaidCard(RaidSeries Series, string Title, bool Known, IRead
     public bool Done => Known && Counts.Count > 0 && Counts.All(c => c.Done);
 
     public int Level { get; init; }
+
+    /// <summary>R-1751: those the card draws: without the exercises of the novices nor what has no picture.</summary>
+    public IReadOnlyList<RaidTile> Pictures => Series.Alone ? [] : Series.ByType ? [.. Tiles.Where(t => t.Versions[0].Duty is { Image: not 0 } duty && Duties.Category(duty.ContentType, duty.UiCategory, duty.EnglishName) != Duties.Novice).Take(RaidCards.MostTiles)] : Tiles;
+
+    /// <summary>R-1781: what is collected in a dungeon alone in its card, the missing ones first.</summary>
+    public IReadOnlyList<LootItem> Loot { get; init; } = [];
+
+    /// <summary>R-1840: what has no place in the card.</summary>
+    public int More => Math.Max(0, Loot.Count - EventCards.MostLoot);
+
+    /// <summary>The versions done, whatever the filter leaves out.</summary>
+    public (int Done, int Total) Progress { get; init; }
 }
 
 /// <summary>Spec F182: the raids by series.</summary>
@@ -74,7 +107,9 @@ public static partial class RaidCards
 {
     public const int MostTiers = 4;
     public const int MostFloors = 5; // in a tier
-    public const int MostCounts = 3;
+    public const int MostCounts = 5; // R-1750: four types, then the loot
+    public const int UsualCounts = 3;
+    public const int MostTiles = 40;
 
     private const string SavageMark = " (Savage)";
 
@@ -114,6 +149,29 @@ public static partial class RaidCards
             var tiers = NamesOf([.. groups.Select(g => (IReadOnlyList<string>)[.. g.Select(r => r.Name ?? string.Empty)])]);
             return [.. groups.Select((g, i) => new RaidTier(tiers[i].Tier, [.. g.Select((r, n) => new RaidFloor(tiers[i].Floors[n], r, savage.GetValueOrDefault((r.Expansion, Plain(r.EnglishName)))))]))];
         }
+    }
+
+    /// <summary>R-1750: the dungeons or the trials by expansion, then by type.</summary>
+    public static IReadOnlyList<RaidSeries> BuildByType(CollectibleKind kind, IEnumerable<DutyRow> duties, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(duties);
+        static string TypeOf(DutyRow d) => Duties.Category(d.ContentType, d.UiCategory, d.EnglishName);
+        var types = Duties.TypeLabels.Select(t => t.Category).ToList();
+        return [.. duties.Where(d => Duties.KindOf(d) == kind && d.Expansion is >= 0).DistinctBy(d => d.Id).GroupBy(d => d.Expansion!.Value).OrderBy(g => g.Key)
+            .Select(g => new RaidSeries(g.Key, false,
+            [
+                .. g.GroupBy(TypeOf, StringComparer.Ordinal).OrderBy(t => types.IndexOf(t.Key)).Select(t => new RaidTier(
+                    Loc.Get(language, Duties.TypeLabels[types.IndexOf(t.Key)].Label),
+                    [.. t.OrderBy(d => d.Level).ThenBy(d => d.SortKey).ThenBy(d => d.Id).Select(d => new RaidFloor(Names.Capitalize(d.Name) ?? string.Empty, d, null))])),
+            ]) { Kind = kind })];
+    }
+
+    /// <summary>R-1781: each dungeon by itself.</summary>
+    public static IReadOnlyList<RaidSeries> BuildAlone(CollectibleKind kind, IEnumerable<DutyRow> duties)
+    {
+        ArgumentNullException.ThrowIfNull(duties);
+        return [.. duties.Where(d => Duties.KindOf(d) == kind).DistinctBy(d => d.Id).OrderBy(d => d.Expansion ?? int.MaxValue).ThenBy(d => d.Level).ThenBy(d => d.SortKey).ThenBy(d => d.Id)
+            .Select(d => new RaidSeries(d.Expansion ?? 0, false, [new RaidTier(string.Empty, [new RaidFloor(Names.Capitalize(d.Name) ?? string.Empty, d, null)])]) { Kind = kind })];
     }
 
     private static string Plain(string? english) => (english ?? string.Empty).Replace(SavageMark, string.Empty, StringComparison.OrdinalIgnoreCase);
@@ -182,8 +240,9 @@ public static partial class RaidCards
 
     /// <summary>R-1720 to R-1723; null when the mode shows nothing of the series.</summary>
     /// <param name="loot">The loot of a version; only what is counted matters.</param>
+    /// <param name="steps">R-1781: the progress in a dungeon alone in its card, from whether it is done.</param>
     public static RaidCard? Card(
-        RaidSeries series, string title, bool known, RaidMode mode, Func<DutyRow, QuestState?> state, Func<DutyRow, bool> hides, Func<DutyRow, IEnumerable<LootItem>> loot, Language language)
+        RaidSeries series, string title, bool known, RaidMode mode, Func<DutyRow, QuestState?> state, Func<DutyRow, bool> hides, Func<DutyRow, IEnumerable<LootItem>> loot, Language language, Func<DutyRow, bool, IReadOnlyList<SideCount>>? steps = null)
     {
         ArgumentNullException.ThrowIfNull(series);
         ArgumentNullException.ThrowIfNull(state);
@@ -206,30 +265,76 @@ public static partial class RaidCards
             return some.Count == 0 ? null : new SideCount(Loc.Get(language, label), some.Count(v => v.Done), some.Count);
         }
 
+        IEnumerable<SideCount?> Types() => series.Tiers.Select((t, i) =>
+        {
+            var some = tiles.Where(f => f.Tier == i && f.Counted).ToList();
+            return some.Count == 0 ? null : new SideCount(t.Name, some.Count(f => f.Done), some.Count);
+        });
+
+        var ended = all.Where(v => Duties.Counted(v.Duty)).ToList();
         var items = all.SelectMany(v => loot(v.Duty)).Where(IsCounted).DistinctBy(i => i.Id).ToList();
+        var inside = series.Alone && known ? steps?.Invoke(all[0].Duty, all[0].Done) ?? [] : [];
+        IEnumerable<SideCount?> bars = series.Alone ? inside : series.ByType ? Types().Take(MostCounts - 1) : [Floors(series.Alliance ? Text.RaidAlliance : Text.RaidModeNormal, false), Floors(Text.RaidModeSavage, true)];
         return new RaidCard(
             series,
             tiles.TrueForAll(t => t.Masked) ? Spoilers.Mask : title,
             known,
-            [.. new[]
-            {
-                Floors(series.Alliance ? Text.RaidAlliance : Text.RaidModeNormal, false),
-                Floors(Text.RaidModeSavage, true),
-                items.Count == 0 ? null : new SideCount(Loc.Get(language, Text.LootTitle), items.Count(i => i.State!.Status == RowStatus.Owned), items.Count),
-            }.OfType<SideCount>()],
+            [.. bars.Append(items.Count == 0 ? null : new SideCount(Loc.Get(language, series.Alone ? Text.InfoRewards : Text.LootTitle), items.Count(i => i.State!.Status == RowStatus.Owned), items.Count)).OfType<SideCount>()],
             [.. series.Tiers.Select((t, i) => tiles.Where(f => f.Tier == i).ToList() is { Count: > 0 } own ? own.TrueForAll(f => f.Masked) ? Spoilers.Mask : t.Name : string.Empty)],
             tiles,
-            tiles.LastOrDefault(t => !t.Masked && t.Versions.Any(v => v.Done)) ?? tiles.Find(t => !t.Masked) ?? tiles[0])
+            Furthest() ?? tiles.Find(t => !t.Masked) ?? tiles[0])
         {
             Level = all.Max(v => v.Duty.Level),
+            Progress = inside.Count > 0 ? (inside.Sum(s => s.Owned), inside.Sum(s => s.Total)) : (ended.Count(v => v.Done), ended.Count),
+            Loot = series.Alone && !all[0].Masked ? Varied(items) : [],
         };
+
+        // R-1852: the missing ones first, then the collections with the fewest: a mount is not lost among the rolls.
+        static IReadOnlyList<LootItem> Varied(List<LootItem> items)
+        {
+            var many = items.CountBy(i => i.State!.Link.Section).ToDictionary(StringComparer.Ordinal);
+            return [.. items.OrderBy(i => i.State!.Status == RowStatus.Owned).ThenBy(i => many[i.State!.Link.Section]).ThenBy(i => i.State!.Link.Section, StringComparer.Ordinal)];
+        }
+
+        RaidTile? Furthest()
+        {
+            var done = tiles.Where(t => !t.Masked && t.Versions.Any(v => v.Done)).ToList();
+            return series.ByType ? done.LastOrDefault(t => t.Tier == done[0].Tier) : done.LastOrDefault(); // the types are not one after the other
+        }
+    }
+
+    /// <summary>R-1752: only the floors that are done, or that are left to do; null when there is none. What has no end is in neither.</summary>
+    public static RaidCard? Only(RaidCard? card, StandingFilter filter)
+    {
+        if (card is not { Known: true } || filter == StandingFilter.All)
+        {
+            return card; // nothing is known: nothing is hidden
+        }
+
+        if (card.Series.Alone) // R-1784: all its steps, the last floor of a dungeon without end
+        {
+            var (done, total) = card.Progress;
+            return total > 0 && done >= total == (filter == StandingFilter.Finished) ? card : null;
+        }
+
+        var some = card.Tiles.Where(t => t.Counted && t.Done == (filter == StandingFilter.Finished)).ToList();
+        return some.Count == 0 ? null : card with { Tiles = some };
+    }
+
+    /// <summary>R-1751: the pictures of all the types, one after the other: how many on a line, and their size, as large as the room allows.</summary>
+    public static (int Columns, float Width, float Height) Grid(int count, float width, float height, float gap)
+    {
+        const int Fewest = 4; // on a line, so that a few are not huge
+        return Enumerable.Range(Fewest, Math.Max(1, count - Fewest + 1))
+            .Select(c => (Columns: c, Size: Tile((Math.Max(1, count) + c - 1) / c, c, width, height, gap, 0f)))
+            .Select(g => (g.Columns, g.Size.Width, g.Size.Height)).MaxBy(g => g.Height);
     }
 
     /// <summary>R-1724: the tier to open: the first one that is not done, else the last one.</summary>
     public static int TierToShow(RaidCard card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return (card.Tiles.FirstOrDefault(t => !t.Masked && !t.Done) ?? card.Tiles.LastOrDefault(t => !t.Masked) ?? card.Tiles[0]).Tier;
+        return (card.Tiles.FirstOrDefault(t => t is { Masked: false, Counted: true, Done: false }) ?? card.Tiles.LastOrDefault(t => !t.Masked) ?? card.Tiles[0]).Tier;
     }
 
     /// <summary>R-1726: where a raid is among the series, null when it is in none.</summary>

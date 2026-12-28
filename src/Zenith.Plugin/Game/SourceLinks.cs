@@ -85,7 +85,7 @@ internal sealed class SourceLinks
         items = Index(data.GetExcelSheet<Item>(English).SelectMany(i => new[] { (i.RowId, i.Name.ExtractText()), (i.RowId, i.Plural.ExtractText()) }));
         people = Index(data.GetExcelSheet<ENpcResident>(English).Select(p => (p.RowId, p.Singular.ExtractText())), p => PersonRank(p) > 0);
         places = Index(data.GetExcelSheet<PlaceName>(English).Select(p => (p.RowId, p.Name.ExtractText())));
-        foreach (var (kind, all) in new[] { (CollectibleKind.Dungeon, catalog.Dungeons), (CollectibleKind.Trial, catalog.Trials), (CollectibleKind.Raid, catalog.Raids) })
+        foreach (var (kind, all) in catalog.DutyTabs)
         {
             foreach (var duty in all.Details.Values.Where(d => !string.IsNullOrWhiteSpace(d.EnglishName)))
             {
@@ -98,7 +98,7 @@ internal sealed class SourceLinks
         var happenings = data.GetExcelSheet<DynamicEvent>(English);
         foreach (var exact in new[] { true, false })
         {
-            foreach (var (kind, all) in new[] { (CollectibleKind.Dungeon, catalog.Dungeons), (CollectibleKind.Raid, catalog.Raids) })
+            foreach (var (kind, all) in catalog.DutyTabs.Where(t => t.Kind != CollectibleKind.Trial))
             {
                 foreach (var duty in all.Details.Values.Where(d => string.IsNullOrWhiteSpace(d.EnglishName)))
                 {

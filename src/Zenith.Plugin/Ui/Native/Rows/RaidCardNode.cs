@@ -35,7 +35,7 @@ internal static class CardColours
 /// <summary>What the cards and the pages of the raids have in common.</summary>
 internal static class RaidLooks
 {
-    public static Vector4 Accent(RaidSeries? series) => (series?.Expansion ?? 0, series?.Alliance ?? false) switch
+    public static Vector4 Accent(RaidSeries? series) => (series?.Expansion ?? 0, series is { Kind: CollectibleKind.AllianceRaid or CollectibleKind.Trial }) switch
     {
         (0, false) => new Vector4(0.95f, 0.36f, 0.22f, 1f),
         (0, true) => new Vector4(0.40f, 0.80f, 0.98f, 1f),
@@ -62,7 +62,7 @@ internal static class RaidLooks
         string.Join("\n",
         [
             Names.Capitalize(tile.Versions[0].Duty.Name) ?? tile.Name,
-            .. tile.Versions.Where(v => !v.Masked && State(v) is not null).Select(v => series.Alliance ? State(v)! : $"{Mode(series, v.Duty)} : {State(v)}"),
+            .. tile.Versions.Where(v => !v.Masked && State(v) is not null).Select(v => !series.Versioned ? State(v)! : $"{Mode(series, v.Duty)} : {State(v)}"),
         ]),
         tile.Locked,
         tile.Done,
@@ -109,7 +109,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         percent = Write(34, Labels.White);
         percent.AlignmentType = AlignmentType.Right;
         percent.FontType = FontType.TrumpGothic;
-        finished = Write(13, CardColours.Gold);
+        finished = Write(13, Labels.Green);
         for (var i = 0; i < RaidCards.MostCounts; i++)
         {
             bars.Add(new SideBar(this));
@@ -120,10 +120,10 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
             tiers.Add(Write(12, CardColours.Soft));
         }
 
-        for (var i = 0; i < RaidCards.MostTiers * RaidCards.MostFloors; i++) // all from the start (R-594)
+        for (var i = 0; i < RaidCards.MostTiles; i++) // all from the start (R-594)
         {
             var index = i;
-            var tile = new PictureTileNode { Open = () => Open(shown?.Tiles[index].Tier ?? 0), IsVisible = false };
+            var tile = new PictureTileNode { Open = () => Open(shown?.Pictures[index].Tier ?? 0), IsVisible = false };
             tile.AttachNode(this);
             tiles.Add(tile);
         }
@@ -200,7 +200,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         EnableSelection = false; // the list gives its lines another value
         EnableHighlight = false;
         ShowClickableCursor = !itemData.Tiles.All(t => t.Masked);
-        var another = shown is not { } former || (former.Series.Expansion, former.Series.Alliance) != (itemData.Series.Expansion, itemData.Series.Alliance);
+        var another = shown is not { } former || former.Series.Key != itemData.Series.Key;
         shown = itemData;
         if (another)
         {
@@ -218,29 +218,29 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? 34u : 20u;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? CardColours.Gold : Labels.White;
+        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
         var culture = CultureInfo.CurrentCulture;
         subtitle.String = string.Join("  ·  ", new[]
         {
-            (ReferenceData as RaidLinks)?.Expansion(itemData.Series.Expansion),
+            itemData.Series.ByType ? null : (ReferenceData as RaidLinks)?.Expansion(itemData.Series.Expansion), // its title
             itemData.Level > 0 ? $"{L.T(Text.InfoLevel)} {itemData.Level.ToString(culture)}" : null,
-            itemData.Series.Alliance ? L.T(Text.RaidAlliance) : null,
         }.Where(t => !string.IsNullOrEmpty(t)));
-        var versions = itemData.Tiles.SelectMany(t => t.Versions).ToList();
-        percent.String = itemData.Known ? $"{(versions.Count(v => v.Done) * 100 / versions.Count).ToString(culture)} %" : string.Empty;
-        percent.TextColor = versions.TrueForAll(v => v.Done) ? CardColours.Gold : RaidLooks.Accent(itemData.Series);
+        var (done, total) = itemData.Progress;
+        percent.String = itemData.Known && total > 0 ? $"{(done * 100 / total).ToString(culture)} %" : string.Empty;
+        percent.TextColor = done == total ? Labels.Green : RaidLooks.Accent(itemData.Series);
         finished.String = itemData.Done ? L.T(Text.SideDone) : string.Empty;
         for (var i = 0; i < bars.Count; i++)
         {
             bars[i].Show(itemData.Counts.ElementAtOrDefault(i), itemData.Known || (i == itemData.Counts.Count - 1 && itemData.Counts.Count > 1)); // the loot has states of its own
         }
 
+        var pictures = itemData.Pictures; // R-1751
         for (var i = 0; i < tiles.Count; i++)
         {
-            tiles[i].IsVisible = i < itemData.Tiles.Count;
-            if (i < itemData.Tiles.Count)
+            tiles[i].IsVisible = i < pictures.Count;
+            if (i < pictures.Count)
             {
-                tiles[i].Show(RaidLooks.Tile(itemData.Series, itemData.Tiles[i]));
+                tiles[i].Show(RaidLooks.Tile(itemData.Series, pictures[i]));
             }
         }
 
@@ -275,7 +275,13 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
     private void Arrange()
     {
         back.Arrange();
-        var rows = shown?.Tiles.Select((t, i) => (t.Tier, Index: i)).Where(t => t.Index < tiles.Count).GroupBy(t => t.Tier, t => t.Index).Select(g => (Tier: g.Key, Tiles: g.ToList())).ToList() ?? [];
+        if (shown?.Series.ByType == true)
+        {
+            ArrangeGrid(Math.Min(shown.Pictures.Count, tiles.Count));
+            return;
+        }
+
+        var rows = shown?.Pictures.Select((t, i) => (t.Tier, Index: i)).Where(t => t.Index < tiles.Count).GroupBy(t => t.Tier, t => t.Index).Select(g => (Tier: g.Key, Tiles: g.ToList())).ToList() ?? [];
         var above = shown?.Series.Alliance == true ? 0f : TierLine;
         var (width, height) = RaidCards.Tile(rows.Count, rows.Select(r => r.Tiles.Count).DefaultIfEmpty(1).Max(), GridWidth, Height - (2f * Pad), RowGap, above);
         var top = Height - Pad - (rows.Count * (above + height)) - (Math.Max(0, rows.Count - 1) * RowGap);
@@ -304,18 +310,38 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         Move();
     }
 
+    /// <summary>R-1751: the pictures at the bottom right, without the types.</summary>
+    private void ArrangeGrid(int count)
+    {
+        var (columns, width, height) = RaidCards.Grid(count, GridWidth, Height - (2f * Pad), TileGap);
+        var lines = (count + columns - 1) / columns;
+        var left = Width - Pad - (columns * width) - ((columns - 1) * TileGap);
+        var top = Height - Pad - (lines * height) - ((lines - 1) * TileGap);
+        for (var i = 0; i < count; i++)
+        {
+            CardBackdrop.Place(tiles[i], left + (i % columns * (width + TileGap)), top + (i / columns * (height + TileGap)), width, height);
+        }
+
+        foreach (var tier in tiers)
+        {
+            tier.String = string.Empty;
+        }
+
+        Move();
+    }
+
     /// <summary>The places and the colours of what moves.</summary>
     private void Move()
     {
         const float Emblem = 40f;
-        back.Paint(shown?.Done == true ? CardColours.Gold : RaidLooks.Accent(shown?.Series), entered, lit);
+        back.Paint(shown?.Done == true ? Labels.Green : RaidLooks.Accent(shown?.Series), entered, lit);
         var x = Pad - ((1f - entered) * Slide);
         CardBackdrop.Place(emblem, x, 10f, Emblem, Emblem);
         CardBackdrop.Place(title, x + Emblem + 10f, 6f, TextWidth - Emblem - 10f - PercentWidth, 34f);
         CardBackdrop.Place(subtitle, x + Emblem + 11f, 40f, TextWidth - Emblem - 11f, 16f);
         CardBackdrop.Place(percent, x + TextWidth - PercentWidth, 8f, PercentWidth, 34f);
         CardBackdrop.Place(finished, x, Height - 27f, TextWidth, 20f);
-        var step = Math.Max(32f, (Height - Top - Bottom) / bars.Count);
+        var step = Math.Max(32f, (Height - Top - Bottom) / Math.Max(RaidCards.UsualCounts, shown?.Counts.Count ?? 0));
         for (var i = 0; i < bars.Count; i++)
         {
             bars[i].Place(x, Top + (i * step), TextWidth);

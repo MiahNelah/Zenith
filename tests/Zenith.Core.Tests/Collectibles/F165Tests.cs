@@ -84,6 +84,11 @@ public sealed class F165Tests
 
     [Fact]
     [Trait("Spec", "R-1552")]
+    public void The_daily_quests_have_no_state()
+        => Assert.Equal([RowStatus.Owned, RowStatus.Owned, null, null], Standings.Quests(Vanu, _ => new QuestState(RowStatus.Owned, "Terminée", new WishLink("Quest", 0, null)), Language.French).Where(r => !r.IsHeader).Select(r => r.State?.Status));
+
+    [Fact]
+    [Trait("Spec", "R-1552")]
     [Trait("Category", "Adversarial")]
     public void A_quest_is_told_once_and_none_leaves_no_title()
     {

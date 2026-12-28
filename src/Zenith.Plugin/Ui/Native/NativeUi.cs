@@ -31,6 +31,15 @@ internal sealed record NativeSources(
     /// <summary>F183.</summary>
     public required StandingOverview Standings { get; init; }
 
+    /// <summary>F193.</summary>
+    public required JobOverview Jobs { get; init; }
+
+    /// <summary>F192.</summary>
+    public required EventOverview Events { get; init; }
+
+    /// <summary>F189.</summary>
+    public required MissingFinder Missing { get; init; }
+
     /// <summary>F39: the recommendations tab.</summary>
     public AdviceView? Advice { get; init; }
 

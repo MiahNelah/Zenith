@@ -154,6 +154,17 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
         }
     }
 
+    /// <summary>R-1791.</summary>
+    public void ApplyWishes(WishGroup group)
+    {
+        if (CurrentWishlist is { } list)
+        {
+            BulkWishes.Apply(list, group);
+            WishlistVersion++;
+            Save();
+        }
+    }
+
     /// <summary>R-440: removes every wish of the current character.</summary>
     public void ClearWishlist()
     {

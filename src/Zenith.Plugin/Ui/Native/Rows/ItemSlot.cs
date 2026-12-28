@@ -8,7 +8,7 @@ using Zenith.Core.Overview;
 
 namespace Zenith.Ui.Native;
 
-/// <summary>R-1725: the icon of an item in a card or a line: a golden frame while it is missing, a green one and a dimmed picture once obtained, a grey one when it is not followed.</summary>
+/// <summary>R-1725: the icon of an item in a card or a line: a golden frame while it is missing, a green one and a dimmed picture once obtained, all red when it was missed (R-1822), a grey one when it is not followed.</summary>
 internal sealed class ItemSlot
 {
     public const float Side = 32f;
@@ -16,6 +16,8 @@ internal sealed class ItemSlot
 
     private const float Border = 2f;
     private const float Obtained = 0.35f;
+
+    private static readonly Vector3 Reddish = new(1f, 0.45f, 0.42f);
 
     private readonly ColorImageNode around = new() { Position = QuestInfoRowNode.Away };
     private readonly IconImageNode image = new() { FitTexture = true, Position = QuestInfoRowNode.Away };
@@ -39,12 +41,14 @@ internal sealed class ItemSlot
         around.DisplayedColor = status switch
         {
             RowStatus.Owned => Labels.Green with { W = 0.7f },
+            RowStatus.Missing when item!.Missed => Labels.Red,
             RowStatus.Missing or RowStatus.Available => CardColours.Gold,
             _ => new Vector4(0.35f, 0.35f, 0.40f, 0.6f),
         };
         if (item is not null)
         {
             image.IconId = item.Icon;
+            image.MultiplyColor = item.Missed ? Reddish : Vector3.One;
             image.Alpha = status == RowStatus.Owned ? Obtained : 1f;
         }
 

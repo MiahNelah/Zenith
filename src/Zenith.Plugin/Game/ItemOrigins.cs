@@ -1,6 +1,7 @@
 using System.Globalization;
 using Zenith.Core.Collectibles;
 using Zenith.Core.Localization;
+using Zenith.Core.Overview;
 using Zenith.Core.Search;
 using Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
@@ -21,6 +22,8 @@ internal sealed class ItemOrigins
     private readonly Dictionary<uint, List<(OriginKind Kind, uint Source, SalvageResult Result)>> salvaged = []; // R-741: a crystal comes from thousands of items
     private readonly Lazy<Dictionary<uint, uint>> tomestones;
     private Lazy<MerchantPlaces> merchants;
+    private readonly Task<MerchantPlaces> reading;
+    private readonly Lazy<HashSet<uint>> tribal;
 
     /// <param name="duties">Those of the tabs, in the order to show.</param>
     /// <param name="people">Being read: half a second.</param>
@@ -36,7 +39,10 @@ internal sealed class ItemOrigins
         AddSalvage(OriginKind.Desynthesis, salvage.Desynthesis, i => i.Desynth > 0);
         AddSalvage(OriginKind.Reduction, salvage.Reduction, i => i.AetherialReduce > 0);
         Loot = loot;
+        goods = new(ReadGoods);
         tomestones = new(() => data.GetExcelSheet<TomestonesItem>().Where(t => t.Tomestones.RowId != 0).GroupBy(t => t.Tomestones.RowId).ToDictionary(g => g.Key, g => g.First().Item.RowId));
+        reading = people;
+        tribal = new(() => [.. data.GetExcelSheet<BeastTribe>().Select(t => t.CurrencyItem.RowId).Where(i => i != 0)]);
         merchants = new(() => people.GetAwaiter().GetResult());
         Games = prizes.ToDictionary(g => g.Id);
         AddDuties(loot);
@@ -74,6 +80,20 @@ internal sealed class ItemOrigins
 
     public IReadOnlyDictionary<uint, IReadOnlyList<LootGroup>> Loot { get; }
 
+    private readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<uint>>> goods; // R-1850: currency → what it buys
+
+    /// <summary>R-1850: what the shops give for these currencies.</summary>
+    public IEnumerable<uint> BoughtWith(IReadOnlyList<uint> currencies) => currencies.SelectMany(c => goods.Value.GetValueOrDefault(c) ?? []);
+
+    private Dictionary<uint, IReadOnlyList<uint>> ReadGoods()
+    {
+        var wanted = DungeonRewards.All.SelectMany(d => d.Currencies).ToHashSet();
+        return data.GetExcelSheet<SpecialShop>().SelectMany(shop => shop.Item.SelectMany(line => line.ItemCosts
+                .Where(c => c.CurrencyCost != 0 && wanted.Contains(c.ItemCost.RowId))
+                .SelectMany(c => line.ReceiveItems.Where(r => r.Item.RowId != 0).Select(r => (Currency: c.ItemCost.RowId, Item: r.Item.RowId)))))
+            .GroupBy(g => g.Currency).ToDictionary(g => g.Key, g => (IReadOnlyList<uint>)[.. g.Select(i => i.Item).Distinct()]);
+    }
+
     /// <summary><see cref="A"/>, <see cref="B"/>: what the kind needs; <see cref="Coffer"/>: the coffer that holds the item, 0 for none.</summary>
     private readonly record struct Way(OriginKind Kind, uint A = 0, uint B = 0, uint Coffer = 0);
 
@@ -84,6 +104,58 @@ internal sealed class ItemOrigins
     /// <summary>R-694: every way, the merchants whose place is known first.</summary>
     public IReadOnlyList<Origin> Of(uint item)
         => [.. !ways.TryGetValue(item, out var found) ? [] : found.OrderBy(w => w.Kind is OriginKind.Shop or OriginKind.Exchange && merchants.Value.Of(w.A)?.Place is null).Select(w => Describe(item, w)).OfType<Origin>()];
+
+    /// <summary>R-1770: false while the merchants are being read; asking for an offer would wait for them.</summary>
+    public bool KnowsSellers => reading.IsCompletedSuccessfully;
+
+    /// <summary>R-1770: the counters that sell an item itself, not a coffer that holds it.</summary>
+    public IReadOnlyList<ShopOffer> OffersOf(uint item)
+        => !ways.TryGetValue(item, out var found) ? [] : [.. found.Where(w => w.Coffer == 0).Select(w => OfferOf(item, w)).OfType<ShopOffer>()];
+
+    private ShopOffer? OfferOf(uint item, Way way)
+    {
+        const uint Gil = 1;
+        if (way.Kind is not (OriginKind.Shop or OriginKind.Exchange or OriginKind.Company) || Describe(item, way) is not { } told)
+        {
+            return null;
+        }
+
+        var offer = new ShopOffer(told.Text, [], told.Second, told.Third);
+        switch (way.Kind)
+        {
+            case OriginKind.Shop:
+                var price = data.GetExcelSheet<Item>().GetRowOrDefault(item)?.PriceMid ?? 0;
+                var line = data.GetSubrowExcelSheet<GilShopItem>().TryGetRow(way.A, out var lines) ? lines.Where(l => l.Item.RowId == item).Select(l => (GilShopItem?)l).FirstOrDefault() : null;
+                return line is not { } sold ? null : offer with
+                {
+                    Price = $"{told.Text} {ItemName(Gil)}",
+                    Costs = [(Gil, price)],
+                    Quests = [.. sold.QuestRequired.Select(q => q.RowId).Append(data.GetExcelSheet<GilShop>().GetRowOrDefault(way.A)?.Quest.RowId ?? 0).Where(q => q != 0)],
+                    Achievement = sold.AchievementRequired.RowId,
+                };
+            case OriginKind.Exchange:
+                var shop = data.GetExcelSheet<SpecialShop>().GetRowOrDefault(way.A)!.Value; // told above
+                var entry = shop.Item[(int)way.B];
+                (uint Currency, uint Count)[] costs = [.. entry.ItemCosts.Where(c => c.CurrencyCost != 0).Select(c => (Currency(c.ItemCost.RowId, shop.UseCurrencyType), c.CurrencyCost))]; // an unknown currency is never paid
+                return offer with
+                {
+                    Costs = costs,
+                    Quests = [.. new[] { entry.Quest.RowId, shop.Quest.RowId }.Where(q => q != 0)],
+                    Achievement = entry.AchievementUnlock.RowId,
+                    Tribal = costs.Any(c => tribal.Value.Contains(c.Currency)),
+                };
+            default:
+                var ranks = CompanyRanks(way.B, item, way.A);
+                return ranks is not { } rank ? null : offer with { Price = $"{Number(way.A)} {ItemName(FirstSeals + way.B)}", Costs = [(FirstSeals + way.B, way.A)], Company = (way.B, rank) };
+        }
+    }
+
+    /// <summary>The lowest rank that a Grand Company asks for an item at this price, null when it does not sell it.</summary>
+    private int? CompanyRanks(uint company, uint item, uint cost)
+    {
+        var shelves = data.GetExcelSheet<GCScripShopCategory>().Where(c => c.GrandCompany.RowId == company).Select(c => c.RowId).ToHashSet();
+        return data.GetSubrowExcelSheet<GCScripShopItem>().Where(s => shelves.Contains(s.RowId)).SelectMany(s => s).Where(l => l.Item.RowId == item && l.CostGCSeals == cost).Select(l => (int?)l.RequiredGrandCompanyRank.RowId).Min();
+    }
 
     private InfoTarget? SellerOf(uint shop) => merchants.Value.Keeper(shop) is { } npc ? new InfoTarget(InfoKind.Merchant, npc) : null; // R-1031
 
@@ -512,7 +584,7 @@ internal sealed class ItemOrigins
         {
             Second = coffer,
             Icon = duty.Icon,
-            Inside = Duties.KindOf(duty.ContentType) is { } kind ? new InfoTarget(InfoKind.Duty, duty.Id, kind) : null,
+            Inside = Duties.KindOf(duty) is { } kind ? new InfoTarget(InfoKind.Duty, duty.Id, kind) : null,
         };
     }
 

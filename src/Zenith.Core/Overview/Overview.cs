@@ -22,8 +22,11 @@ public static class Sections
         nameof(CollectibleKind.Craft), // R-650
         nameof(CollectibleKind.Instance), // F167
         nameof(CollectibleKind.Dungeon),
+        nameof(CollectibleKind.VariantDungeon), // R-1780
+        nameof(CollectibleKind.DeepDungeon),
         nameof(CollectibleKind.Trial),
         nameof(CollectibleKind.Raid),
+        nameof(CollectibleKind.AllianceRaid), // R-1740
         nameof(CollectibleKind.Leve),
         nameof(CollectibleKind.Quest),
         nameof(CollectibleKind.Mount),
@@ -303,6 +306,21 @@ public static class Wishlist
                && uint.TryParse(digits, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id) && id != 0
             ? (section, id)
             : null;
+    }
+
+    /// <summary>R-1741: the wishes of a tab that are now in another one; false when there is none.</summary>
+    public static bool Move(ISet<string> list, string from, string to, Func<uint, bool> moves)
+    {
+        ArgumentNullException.ThrowIfNull(list);
+        ArgumentNullException.ThrowIfNull(moves);
+        var moved = list.Select(k => (Key: k, Wish: Parse(k))).Where(k => k.Wish is { } wish && wish.Section == from && moves(wish.Id)).ToList();
+        foreach (var (key, wish) in moved)
+        {
+            list.Remove(key);
+            list.Add(Key(to, wish!.Value.Id));
+        }
+
+        return moved.Count > 0;
     }
 
     /// <summary>R-240: the character's list (null without a character), taking over the former shared list.</summary>

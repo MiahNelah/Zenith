@@ -14,6 +14,9 @@ public enum AdviceKind : byte
 
     /// <summary>R-1240.</summary>
     DoQuest,
+
+    /// <summary>R-1770.</summary>
+    Buy,
     StoreArmoire,
 
     /// <summary>R-1390.</summary>
@@ -70,6 +73,9 @@ public sealed record Advice(
 
     /// <summary>R-1240: the quest to do, null for an item.</summary>
     public QuestOffer? Quest { get; init; }
+
+    /// <summary>R-1770: where to buy it, null for the others.</summary>
+    public ShopOffer? Offer { get; init; }
 
     /// <summary>R-414: the names of the retainers holding the item, alphabetical; empty when unknown.</summary>
     public IReadOnlyList<string> RetainerNames { get; init; } = [];
@@ -325,6 +331,7 @@ public static class AdviceRows
         AdviceKind.Learn => Text.AdviceLearn,
         AdviceKind.CompleteOutfit => Text.AdviceCompleteOutfit,
         AdviceKind.DoQuest => Text.AdviceDoQuest,
+        AdviceKind.Buy => Text.AdviceBuy,
         AdviceKind.StoreArmoire => Text.AdviceStoreArmoire,
         AdviceKind.MoveToArmoire => Text.AdviceMoveToArmoire,
         AdviceKind.StoreDresser => Text.AdviceStoreDresser,
@@ -358,7 +365,7 @@ public static class AdviceRows
     {
         ArgumentNullException.ThrowIfNull(advice);
         ArgumentNullException.ThrowIfNull(kindTitle);
-        var parts = new List<string> { string.Join(", ", advice.Locations.Select(l => Location(advice, l, language))) };
+        var parts = new List<string> { Where(advice, language), advice.Offer?.Price ?? string.Empty };
         parts.AddRange(advice.Unlocks.Select(u => $"{kindTitle(u.Kind)} : {u.Name}"));
         if (advice.Set is { } set)
         {
@@ -379,7 +386,7 @@ public static class AdviceRows
         ArgumentNullException.ThrowIfNull(advice);
         ArgumentNullException.ThrowIfNull(kindTitle);
         List<string> collections = [.. advice.Unlocks.Select(u => kindTitle(u.Kind)).Distinct(StringComparer.Ordinal)];
-        List<string> details = [.. advice.Unlocks.Select(u => u.Name)];
+        List<string> details = [.. advice.Offer is { } offer ? [offer.Price] : Array.Empty<string>(), .. advice.Unlocks.Select(u => u.Name)];
         if (advice.Set is { } set)
         {
             collections.Add(Loc.Get(language, Text.ColumnOutfit));
@@ -391,8 +398,13 @@ public static class AdviceRows
             details.Add(string.Join(" / ", advice.Disposals.Select(d => Loc.Get(language, Label(d)))));
         }
 
-        return [advice.Quest is not null ? Loc.Get(language, Text.OriginQuest) : string.Join(", ", advice.Locations.Select(l => Location(advice, l, language))), string.Join(", ", collections), string.Join("; ", details)];
+        return [advice.Quest is not null ? Loc.Get(language, Text.OriginQuest) : Where(advice, language), string.Join(", ", collections), string.Join("; ", details)];
     }
+
+    /// <summary>R-1770: the seller and the zone of what is bought, else the places that hold the item.</summary>
+    private static string Where(Advice advice, Language language) => advice.Offer is { } offer
+        ? string.Join(", ", new[] { offer.Seller, offer.Zone }.Where(t => !string.IsNullOrWhiteSpace(t)))
+        : string.Join(", ", advice.Locations.Select(l => Location(advice, l, language)));
 
     /// <summary>R-413, R-414: a capitalised source, retainers named when known.</summary>
     private static string Location(Advice advice, AdviceSource source, Language language)

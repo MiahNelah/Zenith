@@ -162,6 +162,23 @@ internal static unsafe class ItemMenu
             }
         });
 
+    /// <summary>R-1790: choices that only concern the plugin.</summary>
+    public static void Choose(NodeBase node, IReadOnlyList<(string Label, Action Run)> choices)
+    {
+        if (menu is null || choices.Count == 0)
+        {
+            return;
+        }
+
+        menu.Clear();
+        foreach (var (label, run) in choices)
+        {
+            menu.AddItem(label, run);
+        }
+
+        menu.Open(node);
+    }
+
     private static void Open(NodeBase node, MenuTarget target, Action? open)
     {
         var entries = ItemMenus.Entries(target.ItemId, target.ItemId == 0 ? new ItemFacts(false, false) : facts(target.ItemId), open is not null, target.Ornament != 0, target.Preview is not null, target.Actions);

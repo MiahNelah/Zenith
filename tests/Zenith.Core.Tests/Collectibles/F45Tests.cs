@@ -23,7 +23,8 @@ public sealed class F45Tests
         DutyRow[] rows = [F45Data.Duty(1), F45Data.Duty(2, 5), F45Data.Duty(3, 28), F45Data.Duty(4, 37), F45Data.Duty(5, 4, "Trials (Endwalker)")];
         Assert.Equal([1u], Duties.Build(CollectibleKind.Dungeon, rows, Language.French).Rows.Select(r => r.Id));
         Assert.Equal([5u, 3u], Duties.Build(CollectibleKind.Trial, rows, Language.French).Rows.Select(r => r.Id));
-        Assert.Equal([2u, 4u], Duties.Build(CollectibleKind.Raid, rows, Language.French).Rows.Select(r => r.Id));
+        Assert.Equal([2u], Duties.Build(CollectibleKind.Raid, rows, Language.French).Rows.Select(r => r.Id));
+        Assert.Equal([4u], Duties.Build(CollectibleKind.AllianceRaid, rows, Language.French).Rows.Select(r => r.Id)); // R-1740
     }
 
     [Theory]

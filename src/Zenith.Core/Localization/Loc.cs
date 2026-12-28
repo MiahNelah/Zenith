@@ -258,6 +258,18 @@ public enum Text
     QuestCompany,
     DutyVariant,
     DutyDeep,
+    EventEdition,
+    EventEditions,
+    TabVariantDungeons,
+    TabDeepDungeons,
+    StepRoutes,
+    StepVersions,
+    StepFloors,
+    WishTypes,
+    WishAllMissing,
+    WishNothing,
+    WishAddGroup,
+    WishRemoveGroup,
     RaidBozja,
     DutyRoutes,
     DutyFloors,
@@ -298,6 +310,7 @@ public enum Text
     OriginDesynthesis,
     SalvageLevel,
     LootCoffersShort,
+    LootBought,
     LootOtherShort,
     CatchOther,
     TabMonsters,
@@ -461,6 +474,7 @@ public enum Text
     TabDungeons,
     TabTrials,
     TabRaids,
+    TabAllianceRaids,
     TabWeapons,
     TabArmour,
     TabCraft,
@@ -669,6 +683,7 @@ public enum Text
     AdviceMoveToArmoire,
     AdviceStoreDresser,
     AdviceDoQuest,
+    AdviceBuy,
     AdviceDispose,
     AdviceSetCount,
     DisposalMarket,
@@ -835,6 +850,12 @@ public enum Text
     RaidMore,
     RaidNoMode,
     StandingBack,
+    StandingUnfinished,
+    StandingFinished,
+    StandingNone,
+    DutyLeft,
+    DutyFinished,
+    DutyBack,
     StandingOthers,
     StandingAsked,
     OutfitGender,
@@ -1185,6 +1206,7 @@ public static class Loc
         [Text.OriginReduction] = ["Aetherial reduction", "Éthérolyse", "Raffinieren", "精選"],
         [Text.OriginDesynthesis] = ["Desynthesis", "Recyclage", "Materialverwertung", "分解"],
         [Text.SalvageFrom] = ["Obtained from", "Obtenu depuis", "Erhältlich aus", "入手元"],
+        [Text.LootBought] = ["For the currencies of the dungeon", "Contre les monnaies du donjon", "Gegen die Währungen des Dungeons", "ダンジョンの通貨と交換"], // R-1851
         [Text.LootCoffersShort] = ["Coffers", "Coffres", "Truhen", "宝箱"],
         [Text.LootOtherShort] = ["Elsewhere", "Ailleurs", "Anderswo", "その他"],
         [Text.CatchOther] = ["Not in the log", "Hors du carnet", "Nicht im Notizbuch", "手帳外"],
@@ -1378,6 +1400,19 @@ public static class Loc
         [Text.TabDungeons] = ["Dungeons", "Donjons", "Dungeons", "ダンジョン"],
         [Text.TabTrials] = ["Trials", "Défis", "Prüfungen", "討伐・討滅戦"],
         [Text.TabRaids] = ["Raids", "Raids", "Raids", "レイド"],
+        [Text.EventEdition] = ["{0} edition", "Édition {0}", "Ausgabe {0}", "{0}年"], // F192
+        [Text.EventEditions] = ["All editions", "Toutes les éditions", "Alle Ausgaben", "全開催分"],
+        [Text.TabVariantDungeons] = ["Variant dungeons", "Donjons à embranchements", "Variantendungeons", "ヴァリアントダンジョン"], // F188
+        [Text.TabDeepDungeons] = ["Deep dungeons", "Donjons sans fond", "Tiefe Gewölbe", "ディープダンジョン"],
+        [Text.StepRoutes] = ["Routes", "Voies", "Routen", "ルート"], // R-1781
+        [Text.StepVersions] = ["Difficulties", "Difficultés", "Schwierigkeiten", "難易度"],
+        [Text.StepFloors] = ["Floors", "Étages", "Ebenen", "階層"],
+        [Text.WishTypes] = ["Wish for what is missing here, by type", "Souhaiter ce qui manque ici, par type", "Fehlendes hier nach Art wünschen", "ここの未入手品を種類ごとにほしい物へ"], // F189
+        [Text.WishAllMissing] = ["Everything", "Tout", "Alles", "すべて"],
+        [Text.WishNothing] = ["Nothing to wish for here", "Rien à souhaiter ici", "Hier gibt es nichts zu wünschen", "ここに追加できる物はありません"],
+        [Text.WishAddGroup] = ["Wish: {0} ({1})", "Souhaiter : {0} ({1})", "Wünschen: {0} ({1})", "追加：{0}（{1}）"],
+        [Text.WishRemoveGroup] = ["Remove: {0} ({1})", "Retirer : {0} ({1})", "Entfernen: {0} ({1})", "削除：{0}（{1}）"],
+        [Text.TabAllianceRaids] = ["Alliance raids", "Raids en alliance", "Allianz-Raids", "アライアンスレイド"], // F184
         [Text.TabCraft] = ["Crafting", "Artisanat", "Handwerk", "製作"],
         [Text.CraftDone] = ["Crafted", "Fabriqué", "Hergestellt", "製作済み"],
         [Text.CraftToDo] = ["To craft", "À fabriquer", "Herzustellen", "未製作"],
@@ -1581,6 +1616,7 @@ public static class Loc
         [Text.AdviceMoveToArmoire] = ["To move from the dresser to the armoire", "À passer de la coiffeuse au bahut", "Von der Kommode ins Kostbarkeitenkabinett", "ミラージュドレッサーから愛蔵品キャビネットへ"], // R-1390
         [Text.AdviceStoreArmoire] = ["To store in the armoire", "À ranger au bahut personnel", "Ins Kostbarkeitenkabinett", "愛蔵品キャビネットへ"],
         [Text.AdviceDoQuest] = ["Quests giving what an outfit lacks", "Quêtes donnant tout ce qui manque à une tenue", "Aufträge, die ein Outfit vervollständigen", "衣装の不足分がそろうクエスト"],
+        [Text.AdviceBuy] = ["Wishes you can buy now", "Souhaits à acheter maintenant", "Jetzt käufliche Wünsche", "今すぐ交換・購入できるほしい物"], // R-1770
         [Text.AdviceStoreDresser] = ["To store in the glamour dresser", "À ranger dans la coiffeuse mirage", "In die Projektionskommode", "ミラージュドレッサーへ"],
         [Text.AdviceDispose] = ["Already obtained", "Déjà obtenu", "Bereits erhalten", "入手済み"],
         [Text.AdviceSetCount] = ["{0}: {1}/{2} pieces", "{0} : {1}/{2} pièces", "{0}: {1}/{2} Teile", "{0}：{1}/{2}点"],
@@ -1588,7 +1624,7 @@ public static class Loc
         [Text.DisposalVendor] = ["sell to a merchant", "vendre à un marchand", "an Händler verkaufen", "NPCに売却"],
         [Text.DisposalGrandCompany] = ["Grand Company delivery", "livraison à la Grande Compagnie", "Staatliche Gesellschaft", "グランドカンパニー納品"],
         [Text.DisposalDiscard] = ["discard", "à jeter", "wegwerfen", "捨てる"],
-        [Text.AdviceEmpty] = ["Nothing to recommend in your inventory, saddlebags and retainers.", "Aucune recommandation pour votre inventaire, vos sacoches et vos servants.", "Keine Empfehlungen für Inventar, Satteltaschen und Gehilfen.", "所持品・サドルバッグ・リテイナーにおすすめはありません。"],
+        [Text.AdviceEmpty] = ["Nothing to recommend for what you hold and what you wish for.", "Aucune recommandation pour vos objets et vos souhaits.", "Keine Empfehlungen für deine Gegenstände und Wünsche.", "所持品とほしい物リストにおすすめはありません。"],
         [Text.AdviceNotRead] = ["Open once to include them: {0}.", "À ouvrir une fois pour les inclure : {0}.", "Einmal öffnen, um sie einzubeziehen: {0}.", "一度開くと対象に含まれます：{0}。"], // R-406
         [Text.SourceArmory] = ["armory chest", "arsenal", "Arsenal", "アーマリーチェスト"], // R-407
         [Text.SourceEquipped] = ["equipped", "équipement porté", "angelegt", "装備中"],
@@ -1746,6 +1782,12 @@ public static class Loc
         [Text.RaidMore] = ["{0} more on the sheet", "{0} de plus sur la fiche", "{0} weitere auf dem Blatt", "詳細にあと{0}件"],
         [Text.RaidNoMode] = ["No raid here in this mode: {0}", "Aucun raid ici dans ce mode : {0}", "Kein Raid in diesem Modus: {0}", "このモードのレイドなし：{0}"],
         [Text.StandingBack] = ["Back to all of them", "Retour à la liste complète", "Zurück zur Übersicht", "一覧へ戻る"], // F183
+        [Text.StandingUnfinished] = ["In progress", "En cours", "In Arbeit", "進行中"], // F184
+        [Text.StandingFinished] = ["Finished", "Terminées", "Abgeschlossen", "完了"],
+        [Text.DutyLeft] = ["To do", "À faire", "Offen", "未達成"], // F185
+        [Text.DutyFinished] = ["Done", "Terminés", "Erledigt", "達成済み"],
+        [Text.DutyBack] = ["Back to the expansions", "Retour aux extensions", "Zurück zu den Erweiterungen", "拡張一覧へ戻る"],
+        [Text.StandingNone] = ["Nothing here with this filter: {0}", "Rien ici avec ce filtre : {0}", "Nichts mit diesem Filter: {0}", "この条件に該当なし：{0}"],
         [Text.StandingOthers] = ["Another condition", "Autre condition", "Andere Bedingung", "その他の条件"],
         [Text.StandingAsked] = ["Requests at rank {0}", "Demandes au rang {0}", "Wünsche auf Rang {0}", "ランク{0}の取引品"],
         [Text.OutfitGender] = ["Gender", "Sexe", "Geschlecht", "性別"], // F176

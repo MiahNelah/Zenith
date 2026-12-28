@@ -3054,7 +3054,7 @@ Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre les tribu
 
 - **R-1550** Onglet « Tribus », suivi : une ligne par tribu de `BeastTribe`, avec son emblème, par extension puis dans l'ordre du jeu. Le dernier rang est celui de la feuille : 4 pour les premières, 7 pour les Ixali, 8 pour les autres. Une tribu dont le jeu donne un rang plus haut que le dernier est « Au maximum ».
 - **R-1551** La fiche ajoute à celle de F164 le nom du rang (« Reconnu (2 / 8) ») et la devise de la tribu, cliquable.
-- **R-1552** Une page « Quêtes » liste les quêtes de la tribu, chacune avec le rang qu'elle demande : d'abord celles de son histoire, puis les quêtes quotidiennes ; dans chaque partie, par rang puis dans l'ordre du jeu. Aucun texte de journal.
+- **R-1552** Une page « Quêtes » liste les quêtes de la tribu, chacune avec le rang qu'elle demande : d'abord celles de son histoire, puis les quêtes quotidiennes ; dans chaque partie, par rang puis dans l'ordre du jeu. Les quotidiennes n'ont pas d'état : elles ne sont pas suivies. Aucun texte de journal.
 - **R-1553** La lecture passe par `GameStateReader` : `QuestManager` (instance, réputations : rang et points), lecture seule, ajoutée à la liste permise pour cette demande. Seuls les sept premiers bits du rang comptent, le dernier est un marqueur du jeu.
 
 ## F166 — Classes et métiers
@@ -3075,7 +3075,7 @@ Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : suivre toutes le
 
 Demande de l'utilisateur du 2026-12-24, reprise le 2026-12-27 : un onglet qui liste tout, sans filtre, et les onglets « Donjons », « Défis » et « Raids » en dessous. Les contenus annexes restent où ils sont.
 
-- **R-1570** Onglet « Instances » : toutes les lignes de « Donjons », « Défis » et « Raids », par extension puis dans l'ordre du jeu, avec leur type, leur détail et leur niveau. Les trois onglets passent dessous et se replient comme les autres (R-1261) ; l'emporte sur R-1250, où l'onglet du dessus ne montre pas ce que montrent les siens.
+- **R-1570** Onglet « Instances » : toutes les lignes de « Donjons », « Défis », « Raids » et « Raids en alliance » (R-1740), par extension puis dans l'ordre du jeu, avec leur type, leur détail et leur niveau. Ces onglets passent dessous et se replient comme les autres (R-1261) ; l'emporte sur R-1250, où l'onglet du dessus ne montre pas ce que montrent les siens.
 - **R-1571** L'onglet a l'état de ses trois onglets, mais ses lignes ne sont comptées qu'une fois : rien de plus dans l'avancement global, une seule notification, un souhait rangé dans l'onglet d'origine, une fiche qui est celle de l'onglet d'origine. Il a son propre réglage de suivi.
 - **I-1570** Une instance est dans « Instances » si et seulement si elle est dans un des trois onglets, et dans un seul.
 
@@ -3142,7 +3142,7 @@ Demande de l'utilisateur du 2026-12-27 : de grandes cartes, une par contenu, tro
 - **R-1642** Le fond est l'illustration de la zone débloquée la plus avancée, la première sinon. Chaque zone a sa vignette, sombre si elle est verrouillée, avec dans l'infobulle la quête qui l'ouvre. Un clic sur une vignette ouvre la fiche de la zone, un clic ailleurs celle de la zone du fond, un clic sur la prochaine quête sa chaîne.
 - **R-1643** Chaque contenu a sa couleur. Les textes glissent, les images apparaissent et les barres se remplissent à l'ouverture de l'onglet ; la carte et la vignette survolées s'éclairent. Un mouvement s'arrête exactement à sa fin.
 - **R-1644** Une quête ou une zone cachée (F92) est « ??? », sans lien ni image. Aucun texte d'histoire.
-- **R-1645** Une carte dont tout ce qui est compté est obtenu est dorée.
+- **R-1645** Une carte dont tout ce qui est compté est obtenu est verte, comme tout ce qui est obtenu ; le jaune veut dire en cours ou manquant (demande de l'utilisateur du 2026-12-28).
 - **R-1646** Les sous-onglets Eurêka, Bozja, île de Lunule et exploration cosmique disparaissent (l'emporte sur R-1250 et R-1366) ; un lien ou une page de démarrage qui y menait mène aux cartes.
 - **R-1647** Sur une carte de plusieurs zones, survoler une vignette change le fond pour l'illustration de cette zone, en fondu enchaîné ; il revient ensuite à la zone la plus avancée. Une zone cachée ne change rien (demande de l'utilisateur du 2026-12-27).
 - **R-1648** Quand l'histoire est finie, rien ne le dit en plus des barres ; seule une carte entièrement terminée porte « Tout est terminé » (demande de l'utilisateur).
@@ -3221,7 +3221,7 @@ Demande de l'utilisateur du 2026-12-27.
 
 Demande de l'utilisateur du 2026-12-27 : une interface sur mesure pour les raids et les raids en alliance, dans la fenêtre principale, sans passer par une fiche ; un filtre global normal / sadique.
 
-- **R-1720** L'onglet « Raids » montre une grande carte par série : pour chaque extension, celle à huit joueurs puis celle en alliance. Deux tiennent dans la fenêtre. Une carte a le nom que le journal donne à la série, une barre par difficulté, une pour le butin, et l'illustration de chaque combat, par palier ; un carré dit l'état de chaque version. Le fond est l'illustration du dernier combat terminé, sinon du premier ; survoler une vignette le change (comme R-1647). Mêmes mouvements que R-1643, une couleur par série, dorée quand tout est terminé.
+- **R-1720** L'onglet « Raids » montre une grande carte par série : pour chaque extension, celle à huit joueurs puis celle en alliance. Deux tiennent dans la fenêtre. Une carte a le nom que le journal donne à la série, une barre par difficulté, une pour le butin, et l'illustration de chaque combat, par palier ; un carré dit l'état de chaque version. Le fond est l'illustration du dernier combat terminé, sinon du premier ; survoler une vignette le change (comme R-1647). Mêmes mouvements que R-1643, une couleur par série, verte quand tout est terminé.
 - **R-1721** Le nom d'un palier et celui de ses combats viennent des noms du jeu, dans toutes les langues.
 - **R-1722** Le butin compté est ce qui se collectionne et que le mod suit (mascottes, montures, cartes, rouleaux…), une fois par série ; l'équipement n'est pas compté.
 - **R-1723** « Tous », « Normal » ou « Sadique » vaut pour toutes les cartes et toutes les pages de série, et il est retenu. Ce qu'un mode ne montre pas n'est pas compté ; une série sans rien à montrer n'a pas de carte. Un raid en alliance est normal.
@@ -3236,10 +3236,83 @@ Demande de l'utilisateur du 2026-12-27 : une interface sur mesure pour les raids
 
 Suite de F182, sur le même modèle (accord de l'utilisateur du 2026-12-27). R-1723 mis à part, les règles communes des cartes valent ici : page dans la fenêtre principale, retour (R-1724), cadres des objets (R-1725), liens (R-1726), bouton vers la liste (R-1727).
 
-- **R-1730** Trois cartes tiennent dans la fenêtre. Celle d'une tribu montre son rang, son histoire, les articles qui se collectionnent, la monnaie possédée, et l'illustration de chaque quête de son histoire ; le fond est celle de la dernière quête terminée, sinon de la première, ou celle que la souris survole. Un clic sur une illustration ouvre l'enchaînement de la quête. Une couleur par extension, dorée quand le dernier rang est atteint et que tout ce qui est compté l'est aussi.
+- **R-1730** Trois cartes tiennent dans la fenêtre. Celle d'une tribu montre son rang, son histoire, les articles qui se collectionnent, la monnaie possédée, et l'illustration de chaque quête de son histoire ; le fond est celle de la dernière quête terminée, sinon de la première, ou celle que la souris survole. Un clic sur une illustration ouvre l'enchaînement de la quête. Une couleur par extension, verte quand le dernier rang est atteint et que tout ce qui est compté l'est aussi.
 - **R-1731** La première barre porte le nom du rang et compte les points vers le suivant ; au dernier rang, ou avant le premier, elle compte les rangs.
 - **R-1732** Un clic sur la carte ouvre la page : la carte en haut, puis une ligne par rang (atteint en vert, en cours en jaune) avec les points à gagner et ce qu'il apporte : les articles vendus pour une tribu, les objets demandés puis les récompenses du rang pour un client. Ce qui demande autre chose qu'un rang est dans une dernière ligne.
 - **R-1733** La carte d'un client a son portrait, ses livraisons de la semaine, et ce qu'il demande au rang actuel (au premier avant de le connaître), par type.
 - **R-1734** Au-dessus des clients, le total des livraisons de la semaine, sur douze.
 - **I-1730** Une tribu cachée (F92) est « ??? » : ni image, ni monnaie, ni page. Une quête cachée est « ??? », sans image ni lien.
 - **I-1731** Un article n'est que dans une ligne, sauf s'il est vendu à plusieurs rangs.
+
+## F184 — Les raids en alliance à part, et le filtre des tribus et des commandes spéciales
+
+Demande de l'utilisateur du 2026-12-28.
+
+- **R-1740** « Raids en alliance » est un onglet à lui, sous « Instances » après « Raids » : les raids en alliance et les raids chaotiques, que le jeu nomme aussi raids en alliance. « Raids » garde les autres. Chacun a ses cartes, sa liste, son suivi, ses filtres et ses notifications ; l'emporte sur R-1720, où les deux séries d'une extension se suivent.
+- **R-1741** À la première ouverture, le nouvel onglet reprend les choix faits pour « Raids » : suivi, notification, colonnes, cartes ou liste. Les souhaits de raids en alliance y passent.
+- **R-1742** La page d'une série qui n'a qu'un palier n'a pas de barre d'onglets : ses combats prennent la place. L'onglet des raids en alliance n'a pas le choix normal / sadique (R-1723), qui n'y change rien.
+- **R-1743** Au-dessus des tribus et des clients : « Tous », « En cours » (tout ce qui n'est pas terminé), « Terminées », retenu pour chacun des deux onglets. Terminée a le sens de la carte verte (R-1730). Le filtre n'apparaît pas tant que rien n'est connu, et tout est alors montré ; le total de la semaine (R-1734) compte toujours tous les clients.
+
+## F185 — Les donjons et les défis en cartes
+
+- **R-1750** « Donjons » et « Défis » s'ouvrent en cartes, une par extension, comme les raids (R-1720) ; la liste reste disponible. La page d'une extension a un onglet par type. La carte compte les combats faits par type, puis le butin ; ce qui n'a pas de fin (R-571) est montré sans être compté.
+- **R-1751** La carte montre les images de tous les types à la suite, aussi grandes que la place le permet, 40 au plus. Les exercices des novices et ce qui n'a pas d'image n'y sont pas dessinés : ils restent dans les nombres et sur la page.
+- **R-1752** Au-dessus des cartes : « Tous », « À faire », « Terminés », retenu pour chacun des deux onglets. Les nombres et le pourcentage restent ceux de toute l'extension. Ce qui n'est pas compté n'est ni à faire ni terminé.
+
+## F186 — Souhaiter depuis une fiche, et lignes de déblocage
+
+- **R-1760** Une étoile à droite du nom, dans la fenêtre de détail, met ou retire le souhait de ce que montre la fiche, avec les règles des listes : absente sans personnage, pour un onglet non suivi ou sans état, et pour ce qui est obtenu, sauf si c'est déjà souhaité. Pour une tenue, elle vaut pour toutes les pièces manquantes (R-303).
+- **R-1761** Les lignes « Débloque » des utilisations d'un objet (R-727) mènent à la fiche de ce qu'il débloque, et y sont toutes. Une liste masquée d'une fiche est mise hors de la fenêtre (R-870), pour ne pas recevoir les clics à la place d'une autre.
+
+## F187 — Recommandations : les souhaits à acheter
+
+- **R-1770** Nouvelle rubrique « Souhaits à acheter maintenant » : chaque souhait non obtenu dont l'objet est vendu contre une monnaie, des objets, des sceaux de Grande Compagnie ou des gils, quand le personnage a de quoi payer tout le prix. La ligne dit le vendeur, la zone, le prix et ce que l'objet débloque. Une ligne par objet ; chaque souhait est évalué seul, même si deux se paient avec la même monnaie.
+- **R-1771** Rien n'est dit si l'objet est déjà possédé (sacs, arsenal, sacoches, servants), si une quête ou un haut fait demandé par la boutique manque (donc le rang d'une tribu), si le rang dans la Grande Compagnie ne suffit pas, ou si le vendeur est inconnu, sauf pour la monnaie d'une tribu.
+- **R-1772** Mis à jour quand les souhaits, l'inventaire ou les monnaies changent. L'emporte sur R-403 et sur R-400 pour ces objets.
+
+## F188 — Les donjons à embranchements et les donjons sans fond à part
+
+- **R-1780** Deux nouveaux onglets sous « Instances », après « Donjons » : « Donjons à embranchements » et « Donjons sans fond ». « Donjons » garde les autres : donjons, chasses au trésor, exercices des novices. L'emporte sur R-570 pour l'onglet de ces lignes.
+- **R-1781** Ils s'ouvrent en cartes, une par donjon. Un donjon à embranchements montre ses voies trouvées et ses difficultés terminées ; un donjon sans fond, le plus haut étage prouvé par les hauts faits (R-574). Puis le butin de collection, 36 objets au plus, ce qui manque d'abord. Ce qui n'est pas lisible n'est pas dit. Un clic ouvre la fiche du donjon.
+- **R-1782** À la première ouverture, les deux onglets reprennent les choix faits pour « Donjons » : suivi, notification, colonnes, cartes ou liste. Les souhaits y passent.
+- **R-1783** Un donjon sans fond n'a toujours pas de fin (R-571) : son onglet ne montre que le nombre de lignes et n'est pas dans le récapitulatif.
+- **R-1784** Le filtre « À faire » / « Terminés » (R-1752) vaut pour ces cartes : terminé quand toutes les étapes le sont, donc au dernier étage pour un donjon sans fond. Le butin ne compte pas.
+
+## F189 — Souhaiter tout ce qui manque, par type
+
+- **R-1790** Un bouton « + » dans la barre des cartes et des listes ouvre un menu : une action par type (montures, mascottes, cartes, tenues, etc.) avec le nombre d'éléments, et « Tout » s'il y a plusieurs types. Il porte sur ce que la page montre : les cartes ou les lignes qui passent les filtres et la recherche, ou la série, le palier ou la tribu ouverte.
+- **R-1791** L'action ajoute ce qui n'est pas encore souhaité. Si tout l'est déjà, elle retire tout, y compris ce qui avait été souhaité un par un.
+- **R-1792** Onglets concernés : instances, tribus, commandes spéciales, ALEA, événements et quêtes, par ce qu'ils donnent ; les collections, par leurs propres lignes. Une tribu ou un client compte pour ses articles et ses récompenses de rang.
+- **R-1793** Seulement ce qui manque : ni l'obtenu, ni ce que les réglages excluent, ni un onglet non suivi ou jamais lu, ni ce qui est masqué. Le contenu d'un coffre compte. Une pièce de tenue est souhaitée comme pièce (R-303).
+
+## F190 — Les quêtes quotidiennes des tribus ne sont pas suivies
+
+- **R-1800** Les quêtes répétables des tribus ne sont plus dans l'onglet « Quêtes » : ni ligne, ni état, ni filtre. L'emporte sur R-560. Seule la page « Quêtes » de leur tribu les liste (R-1552), et leur fiche s'ouvre toujours. Leurs quêtes d'histoire restent dans l'onglet, comme les autres quêtes répétables du jeu. L'anti-divulgâchage continue de s'appliquer à elles.
+
+## F191 — Les choix dans l'histoire d'une tribu
+
+- **R-1810** Des quêtes d'histoire qui s'excluent l'une l'autre (les trois stèles des Qitari) comptent pour une seule sur la carte. Avant le choix, les illustrations des deux versions sont montrées ; ensuite, seulement celle qui est faite.
+
+## F192 — Les événements en cartes
+
+- **R-1820** L'onglet « Événements » s'ouvre en cartes, une par événement, dans l'ordre de la liste ; un bouton revient à la liste (R-1727). La carte montre l'édition en cours, sinon la prochaine, sinon la dernière : ses dates (en vert si elle a lieu, en jaune si elle est à venir) et l'illustration de sa dernière quête, sinon celle de l'édition la plus récente qui en a une. Les barres : récompenses de cette édition, de toutes s'il y en a plusieurs, quêtes de l'édition. Puis les récompenses de cette édition seulement (demande de l'utilisateur du 2026-12-28), 36 au plus, ce qui manque d'abord ; « +n » compte le reste et ce qui n'est pas un objet. Un clic ouvre la fiche de l'événement, sur cette édition.
+- **R-1821** Quatre filtres : « Tous » ; « En cours », les événements qui ont lieu, les permanents compris ; « À faire », ceux qui ont lieu et dont une récompense de cette édition manque ; « Terminés », ceux dont toutes les récompenses connues, de toutes les éditions, sont obtenues, même passés. Les quêtes ne comptent pas. Sans récompense connue, un événement n'est ni « À faire » ni « Terminé ».
+- **R-1822** Une récompense manquante dont tous les événements sont finis a une case rouge et une image rougie, après celles qu'on peut encore obtenir. Elle reste dorée si une autre source existe (un défi, un haut fait), sauf la boutique en ligne, ou si la fin de l'événement n'est pas connue.
+- **R-1823** Une carte n'a que la hauteur de ce qu'elle montre, trois des plus hautes tenant dans la fenêtre. Un événement commencé et sans date de fin n'a pas de dates, seulement son état (« Permanent », « En cours »).
+
+## F193 — Les classes et métiers en cartes
+
+- **R-1830** L'onglet « Classes et métiers » s'ouvre en cartes, une par classe, job, artisan ou récolteur, sans les classes dont le job est débloqué (R-1563). La carte donne le rôle, le niveau, l'expérience du niveau en cours, les quêtes de R-1565 (chacune une fois, sans celles qu'un choix a rendues impossibles) et les tenues de R-1566, celles qui manquent d'abord, 36 au plus. Le fond est l'illustration de la dernière quête terminée, sinon de la première. Tant que le job est verrouillé, la quête qui le débloque est nommée. Hauteurs de R-1823. Un clic ouvre la fiche.
+- **R-1831** « Terminé » : au dernier niveau et toutes ses quêtes faites ; les tenues ne comptent pas. Filtres « Tous », « En cours » (tout ce qui n'est pas terminé), « Terminés » ; tout est montré tant que les niveaux ne sont pas connus.
+
+## F194 — Les cartes compactes des donjons à embranchements et sans fond
+
+- **R-1840** Les cartes de R-1781 ont la hauteur de ce qu'elles montrent, comme celles des événements (R-1823) : un donjon sans butin connu tient sur une petite carte. Au-delà de 36 objets, la carte dit combien d'autres il y a. Le reste de R-1781 et de R-1784 ne change pas.
+
+## F195 — Ce qu'achètent les monnaies des donjons à embranchements et sans fond
+
+Demande de l'utilisateur du 2026-12-28 : plus d'informations sur ces cartes.
+
+- **R-1850** Les récompenses d'un donjon à embranchements ou sans fond comprennent ce que ses monnaies achètent, lu dans les boutiques du jeu. Aucune feuille ne relie une monnaie à son donjon : la correspondance est dans le plugin (`DungeonRewards`), et un donjon plus récent n'a que son butin. Les versions du donjon partagent sa carte, donc leurs monnaies aussi. La carte montre ce qui se collectionne, et une tenue quand toutes ses pièces s'achètent ; son compteur s'appelle « Récompenses ». Complète R-1781.
+- **R-1851** La fiche du donjon a une partie « Articles », même quand elle est seule, avec tout ce que ces monnaies achètent. Le bouton « + » (F189) prend aussi ces objets. L'origine d'un objet reste « Échange » : le donjon ne le donne pas lui-même.
+- **R-1852** Les récompenses comprennent aussi ce que contiennent les sacs à faire expertiser d'un donjon sans fond, et ce que les textes de la communauté disent trouvé dans le donjon (un haut fait ou un prix ne compte pas). La fiche liste les sacs, dont le contenu s'ouvre d'un clic, sans répéter leurs objets à côté. Sur la carte, ce qui manque vient d'abord, puis les collections qui ont le moins d'objets : une monture ou une ombrelle passe avant les rouleaux d'orchestrion.

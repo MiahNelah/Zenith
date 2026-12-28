@@ -1,6 +1,7 @@
 using Zenith.Core.Collectibles;
 using Zenith.Core.Localization;
 using Zenith.Core.Overview;
+using Zenith.Core.Sources;
 using Zenith.Core.Search;
 using Zenith.Game;
 using Zenith.Services;
@@ -349,6 +350,42 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         return catalog.Events.Lines.Values.SelectMany(l => l.Runs).ToDictionary(r => r.Id, r => (IReadOnlyList<(uint, (CollectibleKind, uint), uint)>)[.. all.Where(a => catalog.Events.Calendar.SameEvent(a.Event, r.Id)).Select(a => a.Reward).Distinct()]);
     });
 
+    /// <summary>R-1792: what every run of an event gives, an outfit by its pieces.</summary>
+    public IEnumerable<uint> ItemsOfEvent(uint id)
+        => catalog.Events.Lines.TryGetValue(id, out var line) ? ItemsOfRuns(line.Runs) : [];
+
+    /// <summary>R-1820: the same for some of its runs.</summary>
+    public IEnumerable<uint> ItemsOfRuns(IEnumerable<EventRow> runs)
+        => runs.SelectMany(r => eventRewards.Value.GetValueOrDefault(r.Id, []))
+            .SelectMany(r => r.Outfit != 0 ? EntryOf(r.Outfit)?.Set.Pieces.Select(p => p.ItemId) ?? [] : [r.Item]);
+
+    /// <summary>R-1820: how much of what these runs give is obtained, each reward once.</summary>
+    public (int Owned, int Total)? RewardCount(IReadOnlyList<EventRow> runs)
+        => CraftRecipes.Opened(GivenBy(runs).Select(r => r.Outfit != 0 ? AreaCards.OutfitState(states.Outfits!, r.Outfit) : states.State(r.Line)));
+
+    /// <summary>R-1830: these outfits with their states, without what the settings leave out.</summary>
+    public IReadOnlyList<LootItem> OutfitsWorn(IEnumerable<uint> sets)
+        => [.. sets.Where(s => !states.LeavesOut(s) && EntryOf(s) is { Excluded: false }).Select(s => Single(s) is { } item ? item with { State = AreaCards.OutfitState(states.Outfits!, s) } : null).OfType<LootItem>()];
+
+    /// <summary>R-1820: those that are items; an outfit is one.</summary>
+    public IReadOnlyList<LootItem> RewardsOf(IReadOnlyList<EventRow> runs, DateOnly today)
+    {
+        LootItem? Of((uint Outfit, (CollectibleKind Kind, uint Id) Line, uint Item) reward)
+        {
+            var state = reward.Outfit != 0 ? AreaCards.OutfitState(states.Outfits!, reward.Outfit) : states.State(reward.Line);
+            return Single(reward.Item) is { } item
+                ? item with { State = state, Missed = state?.Status == RowStatus.Missing && EventCards.Missed(reward.Outfit != 0 ? EntryOf(reward.Outfit)?.Sources ?? [] : eventSources.Value.GetValueOrDefault(reward.Line) ?? [], today) }
+                : null;
+        }
+
+        return [.. GivenBy(runs).Select(Of).OfType<LootItem>()];
+    }
+
+    private readonly Lazy<IReadOnlyDictionary<(CollectibleKind, uint), IReadOnlyList<SetSource>>> eventSources = new(states.SourcesOfEvents); // as eventRewards
+
+    private IEnumerable<(uint Outfit, (CollectibleKind Kind, uint Id) Line, uint Item)> GivenBy(IReadOnlyList<EventRow> runs)
+        => runs.SelectMany(r => eventRewards.Value.GetValueOrDefault(r.Id, [])).Distinct().Where(r => !states.LeavesOut(r.Item));
+
     private (int Owned, int Total)? RunCount(EventRow run)
         => Counted((CollectibleKind.Event, run.Id), () => CraftRecipes.Opened(eventRewards.Value.GetValueOrDefault(run.Id, []).Where(r => !states.LeavesOut(r.Item))
             .Select(r => r.Outfit != 0 ? AreaCards.OutfitState(states.Outfits!, r.Outfit) : states.State(r.Line))));
@@ -588,12 +625,14 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     private IReadOnlyList<QuestInfoRow> MonsterOf(InfoTarget target)
         => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Rows(catalog.Monsters.Details[line], Given, duty => states.State((duty.Tab, duty.Id)), L.Language) : [];
 
-    /// <summary>R-727: the line of a collection that the item unlocks; a weapon or a fish is its own line.</summary>
+    private readonly Lazy<ILookup<uint, (CollectibleKind Kind, uint Id)>> unlockedBy = new(() => catalog.UnlockItems.ToLookup(u => u.Value, u => u.Key));
+
+    /// <summary>R-727: the lines of the collections that the item unlocks; a weapon or a fish is its own line.</summary>
     private IEnumerable<ItemUse> Unlocks(uint item)
     {
-        if (catalog.ItemTabs.TryGetValue(item, out var line) && catalog.UnlockItems.Values.Contains(item) && catalog.Collectibles[line.Kind].FirstOrDefault(c => c.Id == line.Id) is { } unlocked)
+        foreach (var (kind, line) in unlockedBy.Value[item].Select(u => (u.Kind, Line: catalog.Collectibles[u.Kind].FirstOrDefault(c => c.Id == u.Id || c.Variants.Contains(u.Id)))).Where(u => u.Line is not null).DistinctBy(u => (u.Kind, u.Line!.Id)))
         {
-            yield return new ItemUse(UseKind.Unlock, 0, unlocked.Name) { Second = Labels.Of(line.Kind), Icon = unlocked.Icon };
+            yield return new ItemUse(UseKind.Unlock, 0, line!.Name) { Second = Labels.Of(kind), Icon = line.Icon, Inside = new InfoTarget(InfoKind.Sources, line.Id, kind) }; // R-1761
         }
     }
 
@@ -608,7 +647,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         var bosses = data.GetExcelSheet<BNpcName>();
         return Loot.Rows(
             Names.Capitalize(duty.Name) ?? string.Empty,
-            Loot.Of(catalog.Origins.Loot, duty),
+            catalog.LootOf(duty),
             id => bosses.GetRowOrDefault(id)?.Singular.ExtractText().Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal), // German endings
             Given,
             L.Language,
@@ -617,7 +656,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     private DutyRow? DutyOf(InfoTarget target)
-        => (target.Tab switch { CollectibleKind.Dungeon => catalog.Dungeons, CollectibleKind.Trial => catalog.Trials, _ => catalog.Raids }).Details.GetValueOrDefault(target.Id);
+        => catalog.AllDuties.Details.GetValueOrDefault(target.Id);
 
     /// <summary>R-697.</summary>
     private IReadOnlyList<QuestInfoRow> FateOf(FateRow fate)
@@ -720,10 +759,11 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         {
             case InfoKind.Duty:
                 var end = DutyOf(target) is { } row && Loot.GivenAtTheEnd(row); // R-1140
-                var parts = DutyOf(target) is { } duty ? Loot.Parts(Loot.Of(catalog.Origins.Loot, duty), Won) : [];
+                var parts = DutyOf(target) is { } duty ? Loot.Parts(catalog.LootOf(duty), Won) : [];
                 return [.. Loot.Slots(parts).Select(p => Button(p, Loot.PartLabel(p, L.Language, end), target with { Part = p }, parts.Contains(p), p switch
                 {
                     Loot.Coffers => L.T(Text.LootCoffers),
+                    Loot.Bought => L.T(Text.LootBought),
                     Loot.Elsewhere => L.T(end ? Text.LootCompletion : Text.LootOther),
                     _ => null,
                 }))];

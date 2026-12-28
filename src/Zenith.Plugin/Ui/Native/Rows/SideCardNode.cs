@@ -35,7 +35,6 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private const int MostRanks = 2;
     private const float RankLine = 16f;
 
-    private static readonly Vector4 Gold = new(1f, 0.82f, 0.38f, 1f);
     private static readonly Vector4 Soft = new(0.78f, 0.80f, 0.86f, 1f);
 
     private readonly CardBackdrop back;
@@ -195,10 +194,10 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? 34u : 20u;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? Gold : Labels.White;
+        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
         subtitle.String = string.Join("  ·  ", new[] { itemData.Expansion is { } expansion ? Links?.Expansion(expansion) : null, itemData.Level > 0 ? $"{L.T(Text.InfoLevel)} {itemData.Level.ToString(CultureInfo.CurrentCulture)}" : null }.Where(t => !string.IsNullOrEmpty(t)));
         percent.String = itemData.Known ? $"{MathF.Floor(itemData.Main.Ratio * 100f).ToString(CultureInfo.CurrentCulture)} %" : string.Empty;
-        percent.TextColor = itemData.Main.Done ? Gold : Accent(content);
+        percent.TextColor = itemData.Main.Done ? Labels.Green : Accent(content);
         main.Show(itemData.Main, itemData.Known);
         rewards.Show(itemData.Rewards, itemData.Known);
         for (var i = 0; i < others.Count; i++)
@@ -263,7 +262,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         next.TextColor = ColorOfNext();
     }
 
-    private Vector4 ColorOfNext() => overNext ? Labels.White : ItemData is { Next: null } ? Gold : Labels.Yellow;
+    private Vector4 ColorOfNext() => overNext ? Labels.White : ItemData is { Next: null } ? Labels.Green : Labels.Yellow;
 
     private static void Place(NodeBase node, float x, float y, float width, float height) => CardBackdrop.Place(node, x, y, width, height);
 
@@ -287,7 +286,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private void Move()
     {
         const float Emblem = 40f;
-        var accent = ItemData?.Done == true ? Gold : Accent(content);
+        var accent = ItemData?.Done == true ? Labels.Green : Accent(content);
         var away = (1f - entered) * Slide;
         back.Paint(accent, entered, lit);
         var x = Pad - away;

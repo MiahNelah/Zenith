@@ -8,7 +8,7 @@ namespace Zenith.Core.Tests.Collectibles;
 [Trait("Feature", "F167")]
 public sealed class F167Tests
 {
-    private static readonly CollectibleKind[] Own = [CollectibleKind.Dungeon, CollectibleKind.Trial, CollectibleKind.Raid];
+    private static readonly CollectibleKind[] Own = [CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid];
 
     private static IEnumerable<uint> Ids(CollectibleKind kind, params DutyRow[] rows) => Duties.Build(kind, rows, Language.French).Rows.Select(r => r.Id);
 
@@ -29,7 +29,7 @@ public sealed class F167Tests
     public void The_three_tabs_go_under_it()
     {
         Assert.All(Own, k => Assert.Equal("Instance", SubTabs.LeaderOf(k.ToString())));
-        Assert.Equal(["Instance"], SubTabs.Tree(Sections.DefaultOrder, new HashSet<string> { "Instance" }).Select(t => t.Section).Where(s => s is "Instance" or "Dungeon" or "Trial" or "Raid"));
+        Assert.Equal(["Instance"], SubTabs.Tree(Sections.DefaultOrder, new HashSet<string> { "Instance" }).Select(t => t.Section).Where(s => s is "Instance" or "Dungeon" or "VariantDungeon" or "DeepDungeon" or "Trial" or "Raid" or "AllianceRaid"));
         Assert.Equal("SideContent", SubTabs.LeaderOf("Eureka")); // the side contents did not move
     }
 
@@ -40,7 +40,7 @@ public sealed class F167Tests
     {
         var tree = SubTabs.Tree(TabOrder.Apply(["Raid", "Mount", "Dungeon", "Trial"], Sections.DefaultOrder)).Select(t => t.Section).ToList();
         var at = tree.IndexOf("Instance");
-        Assert.Equal(["Instance", "Dungeon", "Trial", "Raid"], tree.Skip(at).Take(4));
+        Assert.Equal(["Instance", "Dungeon", "VariantDungeon", "DeepDungeon", "Trial", "Raid", "AllianceRaid"], tree.Skip(at).Take(7));
         Assert.Equal(Sections.DefaultOrder.Count(s => !SideContents.Replaced(s)) /* R-1646 */, tree.Count);
     }
 

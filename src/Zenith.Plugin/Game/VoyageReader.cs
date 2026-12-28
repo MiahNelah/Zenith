@@ -45,7 +45,7 @@ internal static class VoyageReader
         {
             var genres = g.Select(q => q.JournalGenre.ValueNullable?.Name.ExtractText().Trim()).Distinct().ToList();
             var quests = g.Select(NpcReader.QuestOf).ToList();
-            return new FestivalQuests(genres.Count == 1 ? genres[0] : null, g.Select(q => (uint)q.IconSpecial).FirstOrDefault(i => i != 0), quests);
+            return new FestivalQuests(genres.Count == 1 ? genres[0] : null, g.Select(q => (uint)q.IconSpecial).FirstOrDefault(i => i != 0), quests) { Pictures = [.. g.Select(q => (uint)q.Icon)] };
         });
         return GameEvents.Build(EmbeddedSources.Events, festivals, IconOf, Ui.L.Language);
     }

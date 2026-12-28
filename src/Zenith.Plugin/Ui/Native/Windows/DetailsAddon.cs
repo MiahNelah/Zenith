@@ -38,6 +38,8 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
     private ItemZoneNode? zone;
     private readonly RollSample sample = RollPlayer.Make(); // F152
     private CircleButtonNode? play; // R-1435
+    private WishStarNode? star; // R-1760
+    private (InfoTarget Page, int Wishes, int Version)? starred; // what it was made from
     private uint heard; // the roll its icon tells of
     private MenuTarget? menu;
     private TabBarNode? bar; // R-740, R-751
@@ -149,6 +151,15 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         play = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.Volume, TextTooltip = L.T(Text.RollPlay), IsVisible = false, Position = QuestInfoRowNode.Away, OnClick = () => sample.Switch(Roll) };
         play.AttachNode(this);
         heard = 0;
+        star = new WishStarNode { Size = new Vector2(Bar, Bar), FontSize = 22, IsVisible = false, Position = QuestInfoRowNode.Away, OnToggle = _ =>
+        {
+            if (target is { } page)
+            {
+                SheetWish.Toggle(client, page);
+            }
+        } };
+        star.AttachNode(this);
+        starred = null;
         bar = new TabBarNode { Position = ContentStartPosition, Size = new Vector2(ContentSize.X, Bar), IsVisible = false };
         bar.AttachNode(this);
         inBar = [];
@@ -198,6 +209,8 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         base.OnFinalize(addon);
         sample.Stop(); // closed without being hidden first
         play = null;
+        star = null;
+        starred = null;
         back = null;
         letters = null;
         framed = null;
@@ -340,9 +353,11 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         var x = icon == 0 ? 0f : IconSize + Gap + 4f;
         name.Position = ContentStartPosition + new Vector2(x, 0f);
         var rolls = Roll != 0;
-        name.Size = new Vector2(ContentSize.X - x - (rolls ? Bar + 4f : 0f), IconSize);
+        var wishable = star is { IsVisible: true };
+        star!.Position = wishable ? ContentStartPosition + new Vector2(ContentSize.X - Bar - 4f, (IconSize - Bar) / 2f) : QuestInfoRowNode.Away;
+        name.Size = new Vector2(ContentSize.X - x - (rolls ? Bar + 4f : 0f) - (wishable ? Bar + 4f : 0f), IconSize);
         play!.IsVisible = rolls;
-        play.Position = rolls ? ContentStartPosition + new Vector2(ContentSize.X - Bar - 4f, (IconSize - Bar) / 2f) : QuestInfoRowNode.Away;
+        play.Position = rolls ? ContentStartPosition + new Vector2(ContentSize.X - ((Bar + 4f) * (wishable ? 2 : 1)), (IconSize - Bar) / 2f) : QuestInfoRowNode.Away;
 
         titled = title;
         NameIt();
@@ -387,6 +402,10 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
             {
                 Place(node, ContentStartPosition + new Vector2(0f, y), new Vector2(ContentSize.X, high));
                 y += high;
+            }
+            else
+            {
+                node?.Position = QuestInfoRowNode.Away; // R-870, R-1761: else it could be over the lines of another list
             }
         }
 
@@ -472,6 +491,27 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         }
     }
 
+    /// <summary>R-1760: whether the page can be wished; the room of the name follows.</summary>
+    private void ShowStar(InfoTarget page)
+    {
+        var now = (page, client.Ui.WishlistVersion, client.UnlockVersion());
+        if (star is null || starred == now)
+        {
+            return;
+        }
+
+        starred = now;
+        var wish = SheetWish.StateOf(client, page);
+        var before = star.IsVisible;
+        star.IsVisible = wish != WishState.None;
+        star.SetValueSilent(wish == WishState.On);
+        star.TextTooltip = wish == WishState.None ? string.Empty : L.T(wish == WishState.On ? Text.RemoveFromWishlist : Text.AddToWishlist);
+        if (before != star.IsVisible)
+        {
+            ShowTitle(sources.Title(page));
+        }
+    }
+
     /// <summary>Only when the page or what the character has changed.</summary>
     private void Refresh()
     {
@@ -490,6 +530,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         }
 
         sample.Show(Roll); // R-1436
+        ShowStar(asked);
         if (play is not null && heard != sample.Playing) // R-1435
         {
             heard = sample.Playing;

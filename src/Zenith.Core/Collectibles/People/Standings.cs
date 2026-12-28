@@ -13,6 +13,9 @@ public sealed record StandingRank(int Rank, string? Name, int Required)
 /// <summary>R-1552. <see cref="Rank"/>: the one it asks for.</summary>
 public sealed record StandingQuest(NpcQuest Quest, int Rank, bool Daily)
 {
+    /// <summary>R-1810: the quests that doing this one makes impossible.</summary>
+    public IReadOnlyList<uint> Locks { get; init; } = [];
+
     /// <summary>R-1581.</summary>
     public int Reputation { get; init; }
 
@@ -228,7 +231,7 @@ public static class Standings
             return quests.Count == 0 ? [] : InfoTable.Section(
                 Loc.Get(language, title),
                 [new(Text.OriginQuest, 0f, true), new(Text.VoyageRank, 0.5f), new(Text.InfoReputation, 0.7f), new(Text.InfoRewards, 0.8f)],
-                [.. quests.Select(q => (new QuestInfoRow(string.Empty, q.Quest.Name) { Quest = q.Quest.Id, Icon = q.Quest.Icon, State = questState(q.Quest.Id) },
+                [.. quests.Select(q => (new QuestInfoRow(string.Empty, q.Quest.Name) { Quest = q.Quest.Id, Icon = q.Quest.Icon, State = daily ? null : questState(q.Quest.Id) /* a daily one is never over */ },
                     (IReadOnlyList<InfoCell>)[new InfoCell(q.Quest.Name, q.Quest.Icon), new InfoCell(NameOf(row, q.Rank)), new InfoCell(q.Reputation > 0 ? $"+{QuestInfo.Number(q.Reputation, language)}" : string.Empty), new InfoCell(string.Empty) { Tags = TagsOf(q.Gains) }]))],
                 language);
         }

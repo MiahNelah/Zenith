@@ -88,7 +88,7 @@ public static partial class Duties
     public const string UnrealTrial = "Unreal Trial";
 
     /// <summary>R-541: unlocked, then done.</summary>
-    public static bool IsDuty(CollectibleKind kind) => kind is CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid;
+    public static bool IsDuty(CollectibleKind kind) => kind is CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid or CollectibleKind.AllianceRaid or CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon;
 
     /// <summary>R-1571: the tab that shows again the lines of others; what gathers the lines of all tabs leaves it out.</summary>
     public static bool Repeats(CollectibleKind kind) => kind == CollectibleKind.Instance;
@@ -100,13 +100,22 @@ public static partial class Duties
     private const uint VariantType = 30;
 
     /// <summary>R-480: null for the other content types.</summary>
-    public static CollectibleKind? KindOf(uint contentType) => contentType switch
+    public static CollectibleKind? KindOf(uint contentType, string? uiCategory = null) => contentType switch
     {
-        2 or TreasureType or NoviceType or DeepType or VariantType => CollectibleKind.Dungeon, // R-570, R-1060
+        2 or TreasureType or NoviceType => CollectibleKind.Dungeon, // R-1060
+        VariantType => CollectibleKind.VariantDungeon, // R-1780
+        DeepType => CollectibleKind.DeepDungeon,
         4 or 28 => CollectibleKind.Trial, // R-540
-        5 or 37 or FieldType => CollectibleKind.Raid,
+        5 or 37 when Category(contentType, uiCategory) is AllianceRaid or ChaoticRaid => CollectibleKind.AllianceRaid, // R-1740
+        5 or FieldType => CollectibleKind.Raid,
         _ => null,
     };
+
+    public static CollectibleKind? KindOf(DutyRow duty)
+    {
+        ArgumentNullException.ThrowIfNull(duty);
+        return KindOf(duty.ContentType, duty.UiCategory);
+    }
 
     /// <summary>R-481.</summary>
     public static string Category(uint contentType, string? uiCategory, string? englishName = null) => contentType switch
@@ -259,6 +268,29 @@ public static partial class Duties
         return duty.ContentType is not (TreasureType or NoviceType or DeepType or FieldType or VariantType);
     }
 
+    /// <summary>R-1781: the steps of a dungeon that has a card of its own: its routes and its other versions, or its floors. Null for a reading that is not possible.</summary>
+    public static IReadOnlyList<SideCount> Steps(DutyRow duty, bool done, Func<uint, bool>? route, Func<uint, bool>? achievement, Func<uint, bool>? version, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(duty);
+        var steps = new List<SideCount>();
+        if (duty.Routes.Count > 0 && route is not null)
+        {
+            steps.Add(new SideCount(Loc.Get(language, Text.StepRoutes), duty.Routes.Count(r => route(r.Id)), duty.Routes.Count));
+        }
+
+        if (duty.Versions.Count > 0 && version is not null)
+        {
+            steps.Add(new SideCount(Loc.Get(language, Text.StepVersions), duty.Versions.Count(v => version(v.Id)) + (done ? 1 : 0), duty.Versions.Count + 1));
+        }
+
+        if (duty.Floors.Count > 0 && achievement is not null)
+        {
+            steps.Add(new SideCount(Loc.Get(language, Text.StepFloors), duty.Floors.Where(f => achievement(f.Achievement)).Select(f => f.Floor).DefaultIfEmpty(0).Max(), duty.Floors.Max(f => f.Floor)));
+        }
+
+        return steps;
+    }
+
     /// <summary>R-573, R-574. <paramref name="route"/>, <paramref name="achievement"/>: null when not readable.</summary>
     public static RowExtra? Extra(DutyRow duty, Func<uint, bool>? route, Func<uint, bool>? achievement, Language language, Func<uint, bool>? version = null)
     {
@@ -288,6 +320,9 @@ public static partial class Duties
         (UltimateRaid, Text.RaidUltimate),
     ];
 
+    /// <summary>R-1750: the types in the order of the filter, with their name.</summary>
+    public static IReadOnlyList<(string Category, Text Label)> TypeLabels => Types;
+
     /// <summary>R-577: the filter by type is the one by source.</summary>
     private static Facet TypeFacet(List<DutyRow> duties, Language language)
     {
@@ -312,7 +347,7 @@ public static partial class Duties
     {
         ArgumentNullException.ThrowIfNull(rows);
         var duties = rows
-            .Where(r => r.Id != 0 && r.Instance != 0 && !string.IsNullOrWhiteSpace(r.Name) && KindOf(r.ContentType) is { } own && (own == kind || Repeats(kind)) /* R-1570 */ && !IsSpecialEvent(r) && r.Public == (r.ContentType == FieldType))
+            .Where(r => r.Id != 0 && r.Instance != 0 && !string.IsNullOrWhiteSpace(r.Name) && KindOf(r) is { } own && (own == kind || Repeats(kind)) /* R-1570 */ && !IsSpecialEvent(r) && r.Public == (r.ContentType == FieldType))
             .DistinctBy(r => r.Id)
             .OrderBy(r => r.Expansion ?? int.MaxValue).ThenBy(r => r.ContentType).ThenBy(r => r.SortKey).ThenBy(r => r.Id)
             .ToList();

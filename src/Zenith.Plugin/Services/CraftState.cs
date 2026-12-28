@@ -44,6 +44,11 @@ internal sealed class CraftState(IPlayerState player, IUnlockState unlocks, IDat
     /// <summary>R-834: GrandCompany row, 0 for none.</summary>
     public uint Company => player.IsLoaded ? player.GrandCompany.RowId : 0;
 
+    /// <summary>R-1771: the rank in a Grand Company, 0 in the others.</summary>
+    public int CompanyRank(uint company) => company != 0 && company == Company && data.GetExcelSheet<GrandCompany>().GetRowOrDefault(company) is { } own ? player.GetGrandCompanyRank(own) : 0;
+
+    public bool? HasDone(uint quest) => data.GetExcelSheet<Quest>().GetRowOrDefault(quest) is { } row ? Done(row) : null;
+
     public bool? HasLevel(ClassJob job, int level) => player.IsLoaded ? player.GetClassJobLevel(job) >= level : null;
 
     public bool? Knows(SecretRecipeBook book) => player.IsLoaded ? unlocks.IsSecretRecipeBookUnlocked(book) : null;

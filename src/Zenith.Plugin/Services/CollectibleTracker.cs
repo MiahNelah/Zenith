@@ -162,8 +162,11 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Barding] = Read(CollectibleKind.Barding, data.GetExcelSheet<BuddyEquip>(), unlocks.IsBuddyEquipUnlocked), // R-472
             [CollectibleKind.Leve] = Read(CollectibleKind.Leve, data.GetExcelSheet<Leve>(), unlocks.IsLeveCompleted), // R-473
             [CollectibleKind.Dungeon] = ReadCompleted(catalog.Dungeons, cache.For(CollectibleKind.Quest)), // R-482
+            [CollectibleKind.VariantDungeon] = ReadCompleted(catalog.VariantDungeons, cache.For(CollectibleKind.Quest)), // F188
+            [CollectibleKind.DeepDungeon] = ReadCompleted(catalog.DeepDungeons, cache.For(CollectibleKind.Quest)),
             [CollectibleKind.Trial] = ReadCompleted(catalog.Trials, cache.For(CollectibleKind.Quest)), // R-540
             [CollectibleKind.Raid] = ReadCompleted(catalog.Raids, cache.For(CollectibleKind.Quest)),
+            [CollectibleKind.AllianceRaid] = ReadCompleted(catalog.AllianceRaids, cache.For(CollectibleKind.Quest)), // F184
             [CollectibleKind.Weapon] = Among(CollectibleKind.Weapon, weapons),
             [CollectibleKind.Tool] = Among(CollectibleKind.Tool, weapons),
             [CollectibleKind.Armour] = Among(CollectibleKind.Armour, weapons), // R-642
@@ -173,11 +176,14 @@ internal sealed class CollectibleTracker : IDisposable
         var available = new Dictionary<CollectibleKind, IReadOnlySet<uint>>
         {
             [CollectibleKind.Dungeon] = ReadUnlocked(catalog.Dungeons),
+            [CollectibleKind.VariantDungeon] = ReadUnlocked(catalog.VariantDungeons),
+            [CollectibleKind.DeepDungeon] = ReadUnlocked(catalog.DeepDungeons),
             [CollectibleKind.Trial] = ReadUnlocked(catalog.Trials),
             [CollectibleKind.Raid] = ReadUnlocked(catalog.Raids),
+            [CollectibleKind.AllianceRaid] = ReadUnlocked(catalog.AllianceRaids),
         };
 
-        CollectibleKind[] duties = [CollectibleKind.Dungeon, CollectibleKind.Trial, CollectibleKind.Raid]; // R-1571
+        CollectibleKind[] duties = [.. catalog.DutyTabs.Select(t => t.Kind)]; // R-1571
         live[CollectibleKind.Instance] = duties.SelectMany(k => live[k].Concat(cache.For(k))).ToHashSet();
         available[CollectibleKind.Instance] = duties.SelectMany(k => available[k].Concat(cache.AvailableFor(k) ?? available[k])).ToHashSet();
         foreach (var (kind, states) in ReadStandings()) // R-1542
@@ -325,8 +331,8 @@ internal sealed class CollectibleTracker : IDisposable
     /// <summary>R-573: always read again, never cached.</summary>
     private void UpdateRoutes()
     {
-        var now = GameStateReader.ReadRoutes([.. catalog.Dungeons.Details.Values.SelectMany(d => d.Routes).Select(r => r.Id)]);
-        var completed = GameStateReader.ReadCompletedInstances([.. catalog.Dungeons.Details.Values.SelectMany(d => d.Versions).Select(v => v.Id)]) ?? [];
+        var now = GameStateReader.ReadRoutes([.. catalog.VariantDungeons.Details.Values.SelectMany(d => d.Routes).Select(r => r.Id)]);
+        var completed = GameStateReader.ReadCompletedInstances([.. catalog.VariantDungeons.Details.Values.SelectMany(d => d.Versions).Select(v => v.Id)]) ?? [];
         if (now is null != routes is null || (now is not null && !now.SetEquals(routes!)) || !completed.SetEquals(versions))
         {
             routes = now;
@@ -334,6 +340,10 @@ internal sealed class CollectibleTracker : IDisposable
             Version++;
         }
     }
+
+    /// <summary>R-1781.</summary>
+    public IReadOnlyList<SideCount> DutySteps(DutyRow duty, bool done)
+        => Duties.Steps(duty, done, cache is null || routes is null ? null : routes.Contains, UnlockTest(CollectibleKind.Achievement), cache is null ? null : versions.Contains, Ui.L.Language);
 
     /// <summary>F53: what a duty's line adds; null for the plain ones.</summary>
     public RowExtra? DutyExtra(DutyRow duty)

@@ -10,8 +10,9 @@ using Zenith.Core.Localization;
 namespace Zenith.Ui.Native;
 
 /// <summary>Spec F182: the raids by series: a large card for each one, then its floors in the same place.</summary>
+/// <param name="kind">R-1740, R-1750: the raids, the alliance raids, the dungeons or the trials.</param>
 /// <param name="toList">Shows the usual list instead.</param>
-internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Action toList) : CardPage
+internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, PreviewLinks preview, Action toList) : CardPage
 {
     private const int Shown = 2; // cards in the window
     private const float ModesWidth = 360f;
@@ -25,13 +26,16 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
     private TabBarNode? tiers;
     private ListNode<RaidFloorLine, RaidFloorNode>? floors;
     private IReadOnlyList<string> tierNames = [];
+    private IReadOnlyList<DutyRow> onPage = []; // R-1790
     private (RaidSeries Series, int Tier)? open; // R-1724
-    private (int Version, RaidMode Mode, RaidSeries? Series, int Tier, BarLook Bars)? shown;
+    private (int Version, RaidMode Mode, StandingFilter Filter, RaidSeries? Series, int Tier, BarLook Bars)? shown;
+    private float top; // under the bar of the page
+    private float room;
     private bool choosing; // the bars tell their own choices as clicks
 
     private RaidMode Mode
     {
-        get => sources.Ui.Config.RaidMode;
+        get => kind == CollectibleKind.Raid ? sources.Ui.Config.RaidMode : RaidMode.All; // R-1742: the others have no other version
         set
         {
             if (!choosing && sources.Ui.Config.RaidMode != value)
@@ -42,26 +46,61 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
         }
     }
 
+    /// <summary>R-1752.</summary>
+    private bool Filtered => kind is CollectibleKind.Dungeon or CollectibleKind.Trial;
+
+    private StandingFilter Filter
+    {
+        get => Filtered ? sources.Ui.Config.StandingFilters.GetValueOrDefault(kind) : StandingFilter.All;
+        set
+        {
+            if (!choosing && Filter != value)
+            {
+                sources.Ui.Config.StandingFilters[kind] = value;
+                sources.Ui.Save();
+            }
+        }
+    }
+
     protected override void Build(ResNode root, Vector2 size)
     {
         list = Button(root, CircleButtonIcon.Document, Text.ViewList, toList);
-        back = Button(root, CircleButtonIcon.Undo, Text.RaidBack, Home);
-        modes = new TabBarNode { Position = new Vector2(Bar + Gap, 0f), Size = new Vector2(ModesWidth, Bar) };
-        modes.AttachNode(root);
-        choosing = true;
-        foreach (var mode in Enum.GetValues<RaidMode>())
+        back = Button(root, CircleButtonIcon.Undo, Filtered ? Text.DutyBack : Text.RaidBack, Home);
+        WishMenu.Button(root, new Vector2(Bar + Gap, 0f), Bar, sources, () => sources.Missing.OfDuties(onPage)); // F189
+        var x = (2f * Bar) + (3f * Gap);
+        if (kind == CollectibleKind.Raid || Filtered)
         {
-            modes.AddTab(LabelOf(mode), () => Mode = mode);
+            modes = new TabBarNode { Position = new Vector2(2f * (Bar + Gap), 0f), Size = new Vector2(ModesWidth, Bar) };
+            modes.AttachNode(root);
+            choosing = true;
+            if (Filtered)
+            {
+                foreach (var filter in Enum.GetValues<StandingFilter>())
+                {
+                    modes.AddTab(LabelOf(filter), () => Filter = filter);
+                }
+
+                modes.SelectTab(LabelOf(Filter));
+            }
+            else
+            {
+                foreach (var mode in Enum.GetValues<RaidMode>())
+                {
+                    modes.AddTab(LabelOf(mode), () => Mode = mode);
+                }
+
+                modes.SelectTab(LabelOf(Mode));
+            }
+
+            choosing = false;
+            x += ModesWidth + Gap;
         }
 
-        modes.SelectTab(LabelOf(Mode));
-        choosing = false;
-        var x = Bar + Gap + ModesWidth + (2f * Gap);
         title = AddText(root, new Vector2(x, 0f), new Vector2(size.X - x, Bar));
         title.FontSize = 16;
 
-        var top = Bar + Gap;
-        var room = size.Y - top;
+        top = Bar + Gap;
+        room = size.Y - top;
         RaidCardNode.Room = MathF.Floor((room - (Shown * Gap)) / Shown) - 1f; // before the list, which asks for it
         cards = new ListNode<RaidCard, RaidCardNode>
         {
@@ -70,7 +109,7 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
             ItemSpacing = Gap,
             EnableSelection = false,
             AutoResetScroll = false,
-            NodeReferenceData = new RaidLinks((series, tier) => open = (series, tier), sources.ExpansionName),
+            NodeReferenceData = new RaidLinks(Lead, sources.ExpansionName),
         };
         cards.AttachNode(root);
         tiers = new TabBarNode { Position = new Vector2(0f, top), Size = new Vector2(size.X, Bar), IsVisible = false };
@@ -110,13 +149,16 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
         base.OnHidden();
     }
 
+    /// <summary>R-1724: the floors of a series.</summary>
+    private void Lead(RaidSeries series, int tier) => open = (series, tier);
+
     /// <summary>R-1724: back to the series.</summary>
     public override void Home() => open = null;
 
     /// <summary>R-1726: the tier of a raid; false when no series has it.</summary>
     public override bool Reveal(uint id)
     {
-        if (RaidCards.Find(raids.Series, id) is not { } found)
+        if (RaidCards.Find(raids.Series, id) is not { } found || found.Series.Kind != kind)
         {
             return false;
         }
@@ -132,12 +174,13 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
             return;
         }
 
-        var now = (sources.UnlockVersion(), Mode, open?.Series, open?.Tier ?? 0, NativeBars.Current);
+        var now = (sources.UnlockVersion(), Mode, Filter, open?.Series, open?.Tier ?? 0, NativeBars.Current);
         if (shown != now)
         {
             var before = shown;
             shown = now;
-            Show(before?.Series != now.Series || before?.Tier != now.Item4 || before?.Mode != now.Mode, before?.Mode != now.Mode);
+            var filtered = before?.Mode != now.Mode || before?.Filter != now.Filter;
+            Show(before?.Series != now.Series || before?.Tier != now.Item5 || filtered, filtered);
         }
 
         var seconds = Elapsed();
@@ -160,25 +203,41 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
     /// <param name="moved">Another series, tier or mode: the floors from the top.</param>
     private void Show(bool moved, bool filtered)
     {
-        var card = open is { } at ? raids.Card(at.Series, Mode) : null;
+        var card = open is { } at ? raids.Card(at.Series, Mode, Filter) : null;
         var inSeries = open is not null;
         list!.IsVisible = !inSeries;
         back!.IsVisible = inSeries;
         cards!.IsVisible = !inSeries;
-        tiers!.IsVisible = inSeries;
         floors!.IsVisible = inSeries;
         if (open is not { } place)
         {
-            title!.String = string.Empty;
-            NativeLists.Show(cards, [.. raids.Cards(Mode)], filtered);
+            tiers!.IsVisible = false;
+            var all = raids.Cards(kind, Mode, Filter);
+            onPage = [.. all.SelectMany(c => c.Tiles).SelectMany(t => t.Versions).Where(v => !v.Masked).Select(v => v.Duty)];
+            title!.String = all.Count == 0 ? Nothing() : string.Empty;
+            NativeLists.Show(cards, [.. all], filtered);
             return;
         }
 
+        var above = place.Series.Tiered ? Bar + Gap : 0f; // R-1742
+        tiers!.IsVisible = place.Series.Tiered;
+        if (floors.Y != top + above)
+        {
+            floors.Position = new Vector2(0f, top + above);
+            floors.Size = new Vector2(floors.Width, room - above);
+        }
+
         var held = card?.Tiles.Select(t => t.Tier).Distinct().ToList() ?? [];
-        title!.String = card is null ? L.F(Text.RaidNoMode, LabelOf(Mode)) : card.Title;
+        title!.String = card is null ? Nothing() : card.Title;
         var tier = held.Contains(place.Tier) ? place.Tier : held.FirstOrDefault(); // the savage versions are not in every tier
-        ShowTiers(card, held, tier);
-        NativeLists.Show(floors, [.. (card?.Tiles ?? []).Where(t => t.Tier == tier).Select(t => new RaidFloorLine(card!.Series, t, [.. t.Versions.Select(raids.LootOf)]))], moved);
+        if (place.Series.Tiered)
+        {
+            ShowTiers(card, held, tier);
+        }
+
+        var here = (card?.Tiles ?? []).Where(t => t.Tier == tier).ToList();
+        onPage = [.. here.SelectMany(t => t.Versions).Where(v => !v.Masked).Select(v => v.Duty)];
+        NativeLists.Show(floors, [.. here.Select(t => new RaidFloorLine(card!.Series, t, [.. t.Versions.Select(raids.LootOf)]))], moved);
     }
 
     private void ShowTiers(RaidCard? card, List<int> held, int tier)
@@ -212,6 +271,10 @@ internal sealed class RaidPage(NativeSources sources, PreviewLinks preview, Acti
             open = at with { Tier = tier };
         }
     }
+
+    private string Nothing() => Filtered ? L.F(Text.StandingNone, LabelOf(Filter)) : L.F(Text.RaidNoMode, LabelOf(Mode));
+
+    private static string LabelOf(StandingFilter filter) => L.T(filter switch { StandingFilter.Unfinished => Text.DutyLeft, StandingFilter.Finished => Text.DutyFinished, _ => Text.FacetAll });
 
     private static string LabelOf(RaidMode mode) => L.T(mode switch { RaidMode.Normal => Text.RaidModeNormal, RaidMode.Savage => Text.RaidModeSavage, _ => Text.FacetAll });
 }

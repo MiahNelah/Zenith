@@ -116,11 +116,18 @@ public enum CollectibleKind : byte
     /// <summary>F166.</summary>
     Job,
 
-    /// <summary>F167: every duty, those of the three tabs under it.</summary>
+    /// <summary>F167: every duty, those of the tabs under it.</summary>
     Instance,
 
     /// <summary>F173.</summary>
     PortraitKit,
+
+    /// <summary>F184: apart from the other raids.</summary>
+    AllianceRaid,
+
+    /// <summary>F188: apart from the other dungeons.</summary>
+    VariantDungeon,
+    DeepDungeon,
 }
 
 /// <summary>A raw sheet row (Companion, Mount, TripleTriadCard + Resident).</summary>

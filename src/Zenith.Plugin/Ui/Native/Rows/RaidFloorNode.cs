@@ -64,9 +64,9 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
 
     private void Go(uint duty)
     {
-        if (duty != 0)
+        if (duty != 0 && shown is { } line)
         {
-            (ReferenceData as Action<InfoTarget>)?.Invoke(new InfoTarget(InfoKind.Duty, duty, CollectibleKind.Raid));
+            (ReferenceData as Action<InfoTarget>)?.Invoke(new InfoTarget(InfoKind.Duty, duty, line.Series.Kind));
         }
     }
 
@@ -90,9 +90,9 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
             var version = single ? line == 0 ? floor.Versions[0] : null : floor.Versions.ElementAtOrDefault(line);
             var (mode, state, more) = heads[line];
             var told = version is { Masked: false } known ? RaidLooks.State(known) : null;
-            mode.String = version is null ? string.Empty : version.Masked ? Spoilers.Mask : itemData.Series.Alliance ? told ?? string.Empty : RaidLooks.Mode(itemData.Series, version.Duty);
-            mode.TextColor = itemData.Series.Alliance ? CardColours.Of(version?.State?.Status) : Labels.White;
-            state.String = itemData.Series.Alliance ? string.Empty : told ?? string.Empty;
+            mode.String = version is null ? string.Empty : version.Masked ? Spoilers.Mask : !itemData.Series.Versioned ? told ?? string.Empty : RaidLooks.Mode(itemData.Series, version.Duty);
+            mode.TextColor = !itemData.Series.Versioned ? CardColours.Of(version?.State?.Status) : Labels.White;
+            state.String = !itemData.Series.Versioned ? string.Empty : told ?? string.Empty;
             state.TextColor = CardColours.Of(version?.State?.Status);
             duties[line] = version is { Masked: false } ? version.Duty.Id : single && !floor.Masked ? floor.Versions[0].Duty.Id : 0;
             var loot = itemData.Loot[single ? 0 : line];

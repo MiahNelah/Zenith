@@ -35,6 +35,14 @@ public sealed record StandingCard(CollectibleKind Kind, StandingRow Row, string 
 /// <param name="Rank">0 for what has another condition.</param>
 public sealed record StandingLine(int Rank, string Name, string Needs, bool? Reached, bool Current, IReadOnlyList<LootItem> Items);
 
+/// <summary>R-1743: the cards shown.</summary>
+public enum StandingFilter
+{
+    All,
+    Unfinished,
+    Finished,
+}
+
 /// <summary>Spec F183.</summary>
 public static class StandingCards
 {
@@ -53,7 +61,11 @@ public static class StandingCards
         ArgumentNullException.ThrowIfNull(hidesQuest);
         ArgumentNullException.ThrowIfNull(goods);
         var rank = Standings.RankOf(row, standing);
-        IReadOnlyList<StandingStep> steps = [.. row.Quests.Where(q => !q.Daily).DistinctBy(q => q.Quest.Id).Select(q => new StandingStep(q.Quest, q.Picture, stateOf(q.Quest.Id), masked || hidesQuest(q.Quest.Id)))];
+        var story = row.Quests.Where(q => !q.Daily).DistinctBy(q => q.Quest.Id).ToList();
+        bool Done(uint quest) => stateOf(quest) == RowStatus.Owned;
+        var open = story.Where(q => Done(q.Quest.Id) || !q.Locks.Any(Done)).ToList(); // R-1810: without what a choice made impossible
+        var asked = open.DistinctBy(q => q.Locks.Where(l => open.Any(o => o.Quest.Id == l && o.Locks.Contains(q.Quest.Id))).Append(q.Quest.Id).Min()).Count(); // one for each choice
+        IReadOnlyList<StandingStep> steps = [.. open.Select(q => new StandingStep(q.Quest, q.Picture, stateOf(q.Quest.Id), masked || hidesQuest(q.Quest.Id)))];
         var sold = goods.Where(RaidCards.IsCounted).DistinctBy(g => g.Id).ToList();
         return new StandingCard(
             kind,
@@ -64,7 +76,7 @@ public static class StandingCards
             [.. new[]
             {
                 Esteem(row, standing, language),
-                steps.Count == 0 || steps.All(s => s.State is null) ? null : new SideCount(Loc.Get(language, Text.SideStory), steps.Count(s => s.State == RowStatus.Owned), steps.Count),
+                steps.Count == 0 || steps.All(s => s.State is null) ? null : new SideCount(Loc.Get(language, Text.SideStory), steps.Count(s => s.State == RowStatus.Owned), asked),
                 sold.Count == 0 ? null : new SideCount(Loc.Get(language, Text.PageGoods), sold.Count(g => g.State!.Status == RowStatus.Owned), sold.Count),
             }.OfType<SideCount>()],
             row.Weekly > 0 ? new SideCount(Loc.Get(language, Text.StandingWeekly), rank is null ? 0 : Math.Clamp(standing!.Used, 0, row.Weekly), row.Weekly) : null,
@@ -119,6 +131,13 @@ public static class StandingCards
         ArgumentNullException.ThrowIfNull(item);
         return card.Masked ? [] : [.. card.Row.Requests.Where(r => r.Rank == card.AskedRank).GroupBy(r => r.Kind).OrderBy(g => g.Key)
             .Select(g => (g.Key, (IReadOnlyList<LootItem>)[.. g.Select(r => r.Item).Distinct().Select(item).OfType<LootItem>()])).Where(g => g.Item2.Count > 0)];
+    }
+
+    /// <summary>R-1743: all of them when nothing is known.</summary>
+    public static IReadOnlyList<StandingCard> Filter(IReadOnlyList<StandingCard> cards, StandingFilter filter)
+    {
+        ArgumentNullException.ThrowIfNull(cards);
+        return filter == StandingFilter.All || !cards.Any(c => c.Known) ? cards : [.. cards.Where(c => c.Done == (filter == StandingFilter.Finished))];
     }
 
     /// <summary>R-1734: the deliveries of the week, all clients together; null when nothing is known.</summary>

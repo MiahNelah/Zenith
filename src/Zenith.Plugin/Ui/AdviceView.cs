@@ -2,11 +2,12 @@ using Zenith.Core.Collectibles;
 using Zenith.Core.Outfits;
 using Zenith.Core.Overview;
 using Zenith.Game;
+using Zenith.Services;
 
 namespace Zenith.Ui;
 
 /// <summary>Spec F39: the recommendations about held items, recomputed when what they depend on changes.</summary>
-internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTab> tabs, GameDataCatalog catalog, Func<uint, DisposalFacts> facts, Configuration config)
+internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTab> tabs, GameDataCatalog catalog, Func<uint, DisposalFacts> facts, Configuration config, UiContext ui, CraftState character)
 {
     private readonly HashSet<uint> armoire = [.. catalog.Cabinet.Select(c => ItemIds.Normalize(c.ItemId))];
     private int key;
@@ -25,7 +26,10 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
     /// <summary>Changes with the quests done and with what is hidden.</summary>
     public Func<int> QuestVersion { get; init; } = () => 0;
 
+    private IReadOnlyList<Advice> held = [];
     private IReadOnlyList<Advice> current = [];
+    private (int Held, int Wishes, int Stock, bool Sellers)? bought; // what the purchases were made from
+    private readonly Dictionary<uint, IReadOnlyList<ShopOffer>> offersOf = [];
 
     /// <summary>R-406: no character, or sources never read.</summary>
     public bool Known => outfits.Known;
@@ -46,11 +50,50 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
             if (now != key)
             {
                 key = now;
-                current = outfits.Known ? Build(view) : [];
+                held = outfits.Known ? Build(view) : [];
+                bought = null;
+            }
+
+            var wished = ui.CurrentWishlist is { Count: > 0 } && outfits.Known;
+            var asked = (now, ui.WishlistVersion, wished ? character.Version : 0, catalog.Origins.KnowsSellers); // R-1772
+            if (bought != asked)
+            {
+                bought = asked;
+                var purchases = wished && catalog.Origins.KnowsSellers ? Buy(view) : [];
+                current = purchases.Count == 0 ? held : [.. held.Concat(purchases).OrderBy(a => a.Kind)];
             }
 
             return current;
         }
+    }
+
+    /// <summary>R-1770: the wishes the character can pay for.</summary>
+    private IReadOnlyList<Advice> Buy(CollectionView view)
+    {
+        var wishes = ui.CurrentWishlist!.Select(Wishlist.Parse).OfType<(string Section, uint Id)>().ToList();
+        var items = new List<WishedItem>();
+        if (outfits.Follows)
+        {
+            var pieces = wishes.Where(w => w.Section == Sections.OutfitPiece).Select(w => w.Id).ToHashSet();
+            var sets = pieces.Count == 0 ? [] : view.Entries.SelectMany(e => e.Progress.Pieces.Where(p => pieces.Contains(p.Piece.ItemId) && p.State == PieceState.Missing).Select(p => (Id: p.Piece.ItemId, e.Progress))).DistinctBy(p => p.Id).ToList();
+            items.AddRange(sets.Select(p => new WishedItem(p.Id, null, new AdviceSet(p.Progress.Set.SetId, p.Progress.Set.Name, p.Progress.Pieces.Count(x => x.Counting == PieceCounting.Counted && x.State != PieceState.Missing), p.Progress.Total))));
+        }
+
+        foreach (var tab in tabs.Where(t => t.Follows))
+        {
+            var ids = wishes.Where(w => w.Section != Sections.OutfitPiece && w.Section == tab.WishSection(w.Id)).Select(w => w.Id).ToHashSet();
+            items.AddRange(ids.Count == 0 ? [] : tab.View.Entries.Where(e => ids.Contains(e.Item.Id) && !e.Owned).Select(e => new WishedItem(tab.ItemOf(e.Item.Id), new UnlockTarget(tab.Kind, e.Item.Id, tab.NameOf(e.Item), false), null)));
+        }
+
+        var kept = outfits.Holdings;
+        return Purchases.Of(
+            items,
+            item => offersOf.TryGetValue(item, out var known) ? known : offersOf[item] = catalog.Origins.OffersOf(item),
+            character.Held,
+            offer => offer.Quests.All(q => character.HasDone(q) == true)
+                     && (offer.Achievement == 0 || tabs.Any(t => t.Kind == CollectibleKind.Achievement && t.IsObtained(offer.Achievement)))
+                     && (offer.Company.Company == 0 || character.CompanyRank(offer.Company.Company) >= offer.Company.Rank), // R-1771
+            new HashSet<uint>([.. kept.Bags, .. kept.Armory, .. kept.Equipped, .. kept.Saddlebag, .. kept.Retainers]));
     }
 
     private List<Advice> Build(CollectionView view)

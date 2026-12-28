@@ -26,7 +26,7 @@ public sealed class F49Tests
     [Trait("Spec", "R-530")]
     public void Default_order_is_gear_then_duties_then_the_rest()
     {
-        Assert.Equal(["Outfit", "Armour", "Weapon", "Tool", "Craft", "Instance", "Dungeon", "Trial", "Raid", "Leve"], Sections.DefaultOrder.Take(10));
+        Assert.Equal(["Outfit", "Armour", "Weapon", "Tool", "Craft", "Instance", "Dungeon", "VariantDungeon", "DeepDungeon", "Trial", "Raid", "AllianceRaid", "Leve"], Sections.DefaultOrder.Take(13));
         Assert.Equal(Enum.GetNames<CollectibleKind>().Where(k => k is not ("FieldOperation" or "Diadem" or "Firmament" or "IslandSanctuary" or "SoulCrystal")).Append(Sections.Outfit).Order(), Sections.DefaultOrder.Order());
     }
 

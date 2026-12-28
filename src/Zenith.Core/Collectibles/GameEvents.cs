@@ -6,7 +6,11 @@ using Zenith.Core.Sources;
 namespace Zenith.Core.Collectibles;
 
 /// <summary>R-1332: what the game says of a festival, by its quests. <see cref="Icon"/>: its emblem, 0 for none. <see cref="Genre"/>: their title in the journal, null when they have several.</summary>
-public sealed record FestivalQuests(string? Genre, uint Icon, IReadOnlyList<NpcQuest> Quests);
+public sealed record FestivalQuests(string? Genre, uint Icon, IReadOnlyList<NpcQuest> Quests)
+{
+    /// <summary>R-1820: the pictures of the quests, 0 for none.</summary>
+    public IReadOnlyList<uint> Pictures { get; init; } = [];
+}
 
 /// <summary>R-1332: a run of an event.</summary>
 public sealed record EventRow(uint Id, string Name, string Type, uint Icon, EventPeriod Period);

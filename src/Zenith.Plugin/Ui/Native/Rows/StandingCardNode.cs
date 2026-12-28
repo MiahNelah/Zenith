@@ -70,7 +70,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         rank = Write(34, Labels.White);
         rank.AlignmentType = AlignmentType.Right;
         rank.FontType = FontType.TrumpGothic;
-        finished = Write(13, CardColours.Gold);
+        finished = Write(13, Labels.Green);
         finished.AlignmentType = AlignmentType.Right;
         for (var i = 0; i < StandingCards.MostCounts; i++)
         {
@@ -182,14 +182,14 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? 34u : 20u;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? CardColours.Gold : Labels.White;
+        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
         subtitle.String = string.Join("  ·  ", new[]
         {
             (ReferenceData as StandingLinks)?.Expansion(itemData.Row.Expansion),
             itemData.Row.Level > 0 ? $"{L.T(Text.InfoLevel)} {itemData.Row.Level.ToString(culture)}" : null,
         }.Where(t => !string.IsNullOrEmpty(t)));
         rank.String = $"{itemData.Rank?.ToString(culture) ?? "?"} / {itemData.Row.Last.ToString(culture)}";
-        rank.TextColor = itemData.Rank >= itemData.Row.Last ? CardColours.Gold : Accent(itemData.Row);
+        rank.TextColor = itemData.Rank >= itemData.Row.Last ? Labels.Green : Accent(itemData.Row);
         finished.String = itemData.Done ? L.T(Text.SideDone) : string.Empty;
         IReadOnlyList<SideCount> counts = itemData.Week is { } week ? [.. itemData.Counts, week] : itemData.Counts;
         for (var i = 0; i < bars.Count; i++)
@@ -312,7 +312,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
     private void Move()
     {
         const float Emblem = 40f;
-        back.Paint(shown?.Done == true ? CardColours.Gold : Accent(shown?.Row), entered, lit);
+        back.Paint(shown?.Done == true ? Labels.Green : Accent(shown?.Row), entered, lit);
         var x = Pad - ((1f - entered) * Slide);
         var beside = emblem.IsVisible ? Emblem + 10f : 0f;
         CardBackdrop.Place(emblem, x, 8f, Emblem, Emblem);

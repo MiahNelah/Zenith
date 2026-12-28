@@ -58,6 +58,7 @@ internal static class JobReader
                 Limited = job.IsLimitedJob,
                 Crystal = crystal is { } stone ? (stone.RowId, Names.Capitalize(stone.Name.ExtractText()) ?? string.Empty, stone.Icon) : null,
                 Quests = [.. own.Select(NpcReader.QuestOf)],
+                Pictures = [.. own.Select(q => (uint)q.Icon)],
                 People = [.. own.Select(q => q.IssuerStart.RowId).Where(npcs.Lines.ContainsKey).GroupBy(n => npcs.Lines[n]).OrderByDescending(g => g.Count())
                     .Select(g => (Id: g.First(), Line: npcs.Details[g.Key])).Select(p => (p.Id, p.Line.Name?.Trim() ?? string.Empty, p.Line.Place))],
                 Outfits = [.. worn.Where(s => s.Jobs.Contains(job.RowId) && s.Jobs.IsSubsetOf(family)).Select(s => s.SetId)],

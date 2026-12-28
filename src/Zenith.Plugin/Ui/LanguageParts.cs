@@ -126,7 +126,10 @@ internal sealed class LanguageParts
                 {
                     CollectibleKind.Instance => catalog.AllDuties.Details,
                     CollectibleKind.Dungeon => catalog.Dungeons.Details,
+                    CollectibleKind.VariantDungeon => catalog.VariantDungeons.Details, // F188
+                    CollectibleKind.DeepDungeon => catalog.DeepDungeons.Details,
                     CollectibleKind.Raid => catalog.Raids.Details,
+                    CollectibleKind.AllianceRaid => catalog.AllianceRaids.Details, // F184
                     CollectibleKind.Trial => catalog.Trials.Details,
                     _ when Areas.Kinds.Contains(kind) => catalog.Areas[kind].Duties, // R-1181
                     _ => new Dictionary<uint, Core.Collectibles.DutyRow>(),
@@ -141,7 +144,7 @@ internal sealed class LanguageParts
                     CollectibleKind.Quest => collectibles.QuestCounted, // R-564
                     CollectibleKind.Emote => id => !baseEmotes.Contains(id), // R-1358
                     CollectibleKind.Job => collectibles.CountsJob, // R-1563
-                    CollectibleKind.Instance or CollectibleKind.Dungeon => id => catalog.AllDuties.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
+                    CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.DeepDungeon => id => catalog.AllDuties.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
                     _ => null,
                 },
                 QuestLine = id => spoilers.HidesQuest(id) ? null : catalog.Quests.LineOf(id), // R-612, R-934
@@ -208,8 +211,11 @@ internal sealed class LanguageParts
             Tab(CollectibleKind.Leve, catalog.Leves.Sources, catalog.Leves.Patches, null, catalog.Leves.Facets),
             Tab(CollectibleKind.Instance, catalog.AllDuties.Sources, catalog.AllDuties.Patches, null, catalog.AllDuties.Facets), // F167
             Tab(CollectibleKind.Dungeon, catalog.Dungeons.Sources, catalog.Dungeons.Patches, null, catalog.Dungeons.Facets), // F45
+            Tab(CollectibleKind.VariantDungeon, catalog.VariantDungeons.Sources, catalog.VariantDungeons.Patches, null, catalog.VariantDungeons.Facets), // F188
+            Tab(CollectibleKind.DeepDungeon, catalog.DeepDungeons.Sources, catalog.DeepDungeons.Patches, null, catalog.DeepDungeons.Facets),
             Tab(CollectibleKind.Trial, catalog.Trials.Sources, catalog.Trials.Patches, null, catalog.Trials.Facets), // F50
             Tab(CollectibleKind.Raid, catalog.Raids.Sources, catalog.Raids.Patches, null, catalog.Raids.Facets),
+            Tab(CollectibleKind.AllianceRaid, catalog.AllianceRaids.Sources, catalog.AllianceRaids.Patches, null, catalog.AllianceRaids.Facets), // F184
             Tab(CollectibleKind.Quest, catalog.Quests.Sources, catalog.Quests.Patches, null, [.. catalog.Quests.Facets, .. Filters(d => [QuestFactsReader.Rewards(d, catalog)])]), // F52
             Tab(CollectibleKind.Weapon, catalog.Weapons.Sources, catalog.Weapons.Patches, null, catalog.Weapons.Facets), // F47
             Tab(CollectibleKind.Tool, catalog.Tools.Sources, catalog.Tools.Patches, null, catalog.Tools.Facets),
@@ -235,8 +241,11 @@ internal sealed class LanguageParts
         IReadOnlyList<QuestInfoRow> Said(InfoTarget page, IReadOnlyList<QuestInfoRow> rows) => phrases?.Value.Rows(rows, page) ?? rows; // R-1473: before what is hidden
         linesOf = details.AreaLinesOf;
         var contents = new SideCards(data, catalog, craftState, spoilers, details, questCards, () => ordered, ui); // F174
-        Raids = new RaidOverview(data, catalog, spoilers, details, questCards, () => ordered); // F182
+        Raids = new RaidOverview(data, catalog, spoilers, details, questCards, () => ordered, ui.ExpansionName, collectibles.DutySteps); // F182
         Peoples = new StandingOverview(catalog, spoilers, details, craftState, () => ordered); // F183
+        Events = new EventOverview(catalog, spoilers, details, () => ordered); // F192
+        Jobs = new JobOverview(catalog, spoilers, details, collectibles, () => ordered); // F193
+        Missing = new MissingFinder(data, catalog, spoilers, details, LeavesOut, outfitView, () => ordered); // F189
         this.details = details;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
         fill = sources => sources with
@@ -246,6 +255,9 @@ internal sealed class LanguageParts
             Spoilers = spoilers, // F92
             Raids = Raids, // F182
             Standings = Peoples, // F183
+            Missing = Missing, // F189
+            Events = Events, // F192
+            Jobs = Jobs, // F193
             Chain = id => spoilers.Chain(Chained(Core.Collectibles.Quests.Chain(
                 catalog.Quests.Graph, id, OfQuests(collectibles.UnlockTest(CollectibleKind.Quest)), OfQuests(collectibles.AvailableTest(CollectibleKind.Quest)), L.Language, collectibles.QuestPossible, collectibles.QuestGone))), // R-565
             QuestCard = id => spoilers.Card(id, phrases is null ? questCards.For(id) : phrases.Value.Card(questCards.For(id))) is { } sheet ? sheet with { Rows = QuestTints.Apply(sheet.Rows, !config.QuestStateText) } : null, // R-1172
@@ -266,6 +278,15 @@ internal sealed class LanguageParts
             UnlockVersion = StateVersion,
         };
     }
+
+    /// <summary>F189.</summary>
+    public MissingFinder Missing { get; }
+
+    /// <summary>F192.</summary>
+    public EventOverview Events { get; }
+
+    /// <summary>F193.</summary>
+    public JobOverview Jobs { get; }
 
     public OutfitView Outfits { get; }
 
