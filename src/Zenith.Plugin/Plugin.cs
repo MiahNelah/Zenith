@@ -179,7 +179,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Spoilers = spoilers, // F92
             Raids = parts.Raids, // F182
             Loots = parts.Loots, // F203
-            DutyHere = () => duties.ContentFinderCondition.RowId, // R-1930
+            DutyHere = () => DutyLoots.Here(duties.ContentFinderCondition.RowId, client.TerritoryType), // R-1930, R-1950
             Settled = () => player.IsLoaded && !conditions[ConditionFlag.BetweenAreas] && !conditions[ConditionFlag.BetweenAreas51],
             Standings = parts.Peoples, // F183
             Missing = parts.Missing, // F189

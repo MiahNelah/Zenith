@@ -273,7 +273,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     /// <summary>R-1930, R-1933: closed by the player, the window stays so until another duty.</summary>
     private void ShowLoot()
     {
-        if (sources.Loots.Find(visit.Current) is not { } duty || !Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(duty)))
+        if (sources.Loots.Find(visit.Current) is not { } place || !Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(place)))
         {
             if (loot?.Exists == true)
             {
@@ -291,7 +291,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
             RememberClosePosition = false, // R-1934
             OpenWindowSoundEffectId = 0, // nobody asked for it
         };
-        loot.Show(duty);
+        loot.Show(place);
         if (!loot.Exists)
         {
             loot.Open();

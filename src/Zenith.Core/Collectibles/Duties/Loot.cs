@@ -23,7 +23,10 @@ public sealed record LootItem(uint Id, string Name, uint Icon, bool Equipment, Q
     /// <summary>What the mouse shows of what is not an item.</summary>
     public string Hint { get; init; } = string.Empty;
 
-    public InfoTarget Page => new(Kind, Id);
+    public InfoTarget Page => Line ?? new(Kind, Id);
+
+    /// <summary>R-1950: the line of its tab, for what no item gives; null for the rest.</summary>
+    public InfoTarget? Line { get; init; }
 
     /// <summary>R-1870: where it is on the map, null when unknown.</summary>
     public QuestPlace? Place { get; init; }

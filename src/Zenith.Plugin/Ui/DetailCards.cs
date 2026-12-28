@@ -410,6 +410,9 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     public (int Owned, int Total)? SideCount(SideContent content, IReadOnlyList<AreaRow> zones)
         => Counted((CollectibleKind.SideContent, uint.MaxValue - (uint)content), () => areas.Count(zones)); // no zone has these numbers
 
+    /// <summary>R-1951.</summary>
+    public (IReadOnlyList<LootItem> Collected, IReadOnlyList<LootPart> Parts) FieldLoot(AreaRow area, Func<WishLink, bool> hides) => (areas.Collected(area, hides), areas.Parts(area));
+
     private IReadOnlyList<QuestInfoRow> PackOf(uint id)
         => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards()) is { } count
             ? [new QuestInfoRow(L.T(Text.PackCards), $"{count.Owned} / {count.Total}") { Met = count.Owned == count.Total ? true : null }]

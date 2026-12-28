@@ -3385,3 +3385,8 @@ Demande de l'utilisateur du 2026-12-28. L'emporte sur R-1640, R-1730, R-1823, R-
 - **R-1942** Trois lignes d'icônes au plus, centrées en hauteur. Ce qui n'a pas de place est compté (« +5 ») dans la place qui suit la dernière icône.
 - **R-1943** Les images des zones d'un contenu annexe sont sur deux lignes, celles des quêtes d'une tribu sur trois au plus.
 - **R-1944** Les quatre combats d'un palier de raid tiennent sans défiler ; les rangs d'une tribu remplissent aussi la place par lignes entières. Les cartes des raids, donjons et défis, dont les images demandent de la place, restent à deux par fenêtre.
+
+## F205 — Le butin des opérations sur le terrain
+
+- **R-1950** La fenêtre de butin (F203) s'ouvre aussi à l'arrivée dans une zone d'Eurêka, de Bozja ou de l'île de Lunule, selon le même réglage (R-1933), et se ferme à la sortie. La zone est reconnue par son territoire. Les camps (Gangos, village d'accueil) n'ouvrent rien.
+- **R-1951** « À collectionner » réunit ce que les collections disent de la zone (R-1184), tenues comprises, et ce qui se collectionne dans ses raids, ses ALÉAs et ses coffres ; chaque récompense une fois. Une ligne sans objet a son icône, son nom dans l'infobulle et sa fiche. Suivent les autres objets : par raid de la zone, puis ALÉAs, puis coffres par sorte, puis ce qui n'est pas suivi. Les articles des marchands qui ne se collectionnent pas n'y sont pas. Mêmes règles d'anti-spoil et d'exclusion que les instances.

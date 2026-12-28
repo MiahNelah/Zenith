@@ -108,6 +108,40 @@ internal sealed class AreaCards(GameDataCatalog catalog, QuestCards states)
             : ObtainedFrom(source => Areas.Has(area, source, all.Value));
     }
 
+    /// <summary>R-1951: what the collections say it gives, as items; without a state when it is not followed.</summary>
+    /// <param name="hides">What is not to be shown: an outfit, or a line of a tab.</param>
+    public IReadOnlyList<LootItem> Collected(AreaRow area, Func<WishLink, bool> hides)
+    {
+        LootItem? Of(QuestInfoRow row)
+        {
+            if (row.State is not { } known || hides(known.Link))
+            {
+                return null;
+            }
+
+            var state = known.Status == RowStatus.Unknown ? null : known;
+            var item = row.ItemId == 0 ? null : Single(row.ItemId);
+            if (item is not null)
+            {
+                return item with { Kind = known.Link.Section == Sections.Outfit ? InfoKind.Outfit : InfoKind.Item, State = state };
+            }
+
+            return row.Icon != 0 && known.Link.Item != 0 && Enum.TryParse<CollectibleKind>(known.Link.Section, out var tab)
+                ? new LootItem(known.Link.Item, known.Link.Search ?? string.Empty, row.Icon, false, state) { Kind = InfoKind.Sources, Hint = known.Link.Search ?? string.Empty, Line = new InfoTarget(InfoKind.Sources, known.Link.Item, tab) }
+                : null;
+        }
+
+        return [.. Obtained(area).SelectMany(s => s.Rows).Select(Of).OfType<LootItem>()];
+    }
+
+    /// <summary>R-1951: what its raids, FATEs and coffers give.</summary>
+    public IReadOnlyList<LootPart> Parts(AreaRow area) =>
+    [
+        .. catalog.Raids.Details.Values.Where(d => d.Public && d.Place == area.Name).Select(d => new LootPart(Names.Capitalize(d.Name) ?? string.Empty, [.. catalog.LootOf(d).SelectMany(g => g.Items)])),
+        new(L.T(Text.TabFates), [.. catalog.Fates.Details.Values.Where(f => f.Zone == area.Name).SelectMany(f => f.Items).Select(i => i.Id)]),
+        .. catalog.Origins.Games.Values.Where(g => g.Field is { } field && area.Territories.Contains(field.Territory)).OrderBy(g => g.Id).Select(g => new LootPart(L.T(g.Field!.Kind), [.. g.Tiers.SelectMany(t => t.Items).Select(p => p.Item)])),
+    ];
+
     /// <summary>R-1367: how much of it is obtained, null when nothing is followed.</summary>
     public (int Owned, int Total)? Count(AreaRow area) => CraftRecipes.Opened(Obtained(area).SelectMany(s => s.Rows).Select(r => r.State));
 
