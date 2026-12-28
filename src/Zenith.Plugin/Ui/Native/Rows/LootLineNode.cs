@@ -26,6 +26,7 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
     private readonly HorizontalLineNode under = new();
     private readonly List<ItemSlot> slots = [];
     private readonly List<TextNode> stars = [];
+    private LootLine? shown;
 
     public LootLineNode()
     {
@@ -64,7 +65,8 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
         var links = ReferenceData as LootLinks;
         count.String = itemData.Count;
         count.TextColor = itemData.Done ? Labels.Green : Labels.White;
-        Entitle(itemData.Title ?? string.Empty, itemData.Count);
+        shown = itemData;
+        Entitle();
         for (var i = 0; i < Icons; i++)
         {
             var item = itemData.Items.ElementAtOrDefault(i);
@@ -76,8 +78,14 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
     }
 
     /// <summary>All the room the count leaves; smaller when it is long, then cut, whole under the mouse.</summary>
-    private void Entitle(string name, string told)
+    private void Entitle()
     {
+        if (shown is null || Width <= CountWidth)
+        {
+            return; // called again with its size
+        }
+
+        var (name, told) = (shown.Title ?? string.Empty, shown.Count);
         var room = Width - 4f - (told.Length == 0 ? 0f : MathF.Ceiling(count.GetTextDrawSize(told, false).X) + 10f);
         bool Fits() => title.GetTextDrawSize(name, false).X + 4f <= room;
         title.FontSize = Usual;
@@ -96,5 +104,7 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
         base.OnSizeChanged();
         CardBackdrop.Place(count, Width - CountWidth - 4f, 8f, CountWidth, 22f);
         CardBackdrop.Place(under, 0f, 31f, Width, 4f);
+        Entitle();
+        title.IsVisible = shown?.Title is not null;
     }
 }
