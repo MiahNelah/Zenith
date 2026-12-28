@@ -155,6 +155,17 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1685.</summary>
     public Core.Notifications.CardPlace CardPlace { get; set; }
 
+    /// <summary>R-1933.</summary>
+    public LootWindowMode LootWindow { get; set; }
+
+    /// <summary>R-1932.</summary>
+    public bool LootHideOwned { get; set; }
+
+    /// <summary>R-1934.</summary>
+    public bool LootOnRight { get; set; } = Core.Overview.ScreenSide.Default.Right;
+
+    public float LootTop { get; set; } = Core.Overview.ScreenSide.Default.Top;
+
     /// <summary>R-420: the page opened with the native window; empty for the recap.</summary>
     public string StartPage { get; set; } = string.Empty;
 

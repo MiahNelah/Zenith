@@ -81,7 +81,7 @@ internal sealed class SettingsPage(
         root = scroll.ContentNode;
         var y = 0f;
         var startY = y; // R-420: the drop-down is attached last, so that its list is drawn above the boxes
-        y += RowHeight + Gap;
+        y += 2 * (RowHeight + Gap);
         Heading(root, L.T(Text.OutfitSettings), size.X, ref y); // R-445
         Setting(root, L.T(Text.NativeArmoireCounts), () => config.Armoire == ArmoirePolicy.CountAsAcquired,
             on => config.Armoire = on ? ArmoirePolicy.CountAsAcquired : ArmoirePolicy.Exclude, size.X, ref y);
@@ -106,6 +106,7 @@ internal sealed class SettingsPage(
         scroll.Tall = y;
         scroll.Size = general.Size;
         areas.Add(scroll);
+        BuildLootWindow(root, startY + RowHeight + Gap);
         AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
         var start = new DropDownNode<int>
         {
@@ -528,6 +529,26 @@ internal sealed class SettingsPage(
     /// <summary>R-396: the default category style.</summary>
     private static void Heading(ResNode root, string text, float width, ref float y)
         => y += NativeSeparator.Category(root, text, new Vector2(0f, y), width);
+
+    /// <summary>R-1933.</summary>
+    private void BuildLootWindow(ResNode root, float y)
+    {
+        AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.LootWindow));
+        var choice = new DropDownNode<int>
+        {
+            Position = new Vector2(LabelWidth + Gap, y),
+            Size = new Vector2(ModeWidth, RowHeight),
+            Options = [(int)LootWindowMode.Missing, (int)LootWindowMode.Always, (int)LootWindowMode.Never],
+            GetLabelFunction = mode => L.T((LootWindowMode)mode switch { LootWindowMode.Always => Text.LootWindowAlways, LootWindowMode.Never => Text.LootWindowNever, _ => Text.LootWindowMissing }),
+            OnOptionSelected = mode =>
+            {
+                sources.Ui.Config.LootWindow = (LootWindowMode)mode;
+                sources.Ui.Save();
+            },
+        };
+        choice.AttachNode(root);
+        choice.SetValueSilent((int)sources.Ui.Config.LootWindow);
+    }
 
     /// <summary>R-1211.</summary>
     private void BuildNotice(ResNode root, float y)

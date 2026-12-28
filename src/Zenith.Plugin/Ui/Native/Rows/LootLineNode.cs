@@ -1,0 +1,82 @@
+using System.Numerics;
+using FFXIVClientStructs.FFXIV.Component.GUI;
+using KamiToolKit.Core.Interfaces;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Components;
+using KamiToolKit.UI.Nodes.Layout;
+using Zenith.Core.Collectibles;
+
+namespace Zenith.Ui.Native;
+
+/// <summary>What the lines of the loot window need.</summary>
+internal sealed record LootLinks(Action<InfoTarget> Open, Func<LootItem, bool> IsWished);
+
+/// <summary>Spec R-1931: a title with its count, or a line of icons, a star on what is wished.</summary>
+internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
+{
+    public const int Icons = 8;
+    private const float Start = 4f;
+    private const float CountWidth = 70f;
+    private const float StarSide = 16f;
+
+    private readonly CategoryTextNode title = new();
+    private readonly TextNode count = new() { FontSize = 14, AlignmentType = AlignmentType.Right };
+    private readonly HorizontalLineNode under = new();
+    private readonly List<ItemSlot> slots = [];
+    private readonly List<TextNode> stars = [];
+
+    public LootLineNode()
+    {
+        title.AttachNode(this);
+        count.AttachNode(this);
+        under.AttachNode(this);
+        for (var i = 0; i < Icons; i++) // all from the start (R-594)
+        {
+            slots.Add(new ItemSlot(this));
+        }
+
+        for (var i = 0; i < Icons; i++)
+        {
+            var star = new TextNode
+            {
+                String = "★", FontSize = 14, TextColor = Labels.Yellow, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f), TextFlags = TextFlags.Edge, AlignmentType = AlignmentType.Center,
+                Position = SlotAt(i) + new Vector2(ItemSlot.Side - StarSide + 2f, -2f), Size = new Vector2(StarSide, StarSide), IsVisible = false,
+            };
+            star.AttachNode(this);
+            stars.Add(star);
+        }
+    }
+
+    public static float ItemHeight => 38f;
+
+    /// <summary>That of a line.</summary>
+    public static float Room => Start + (Icons * ItemSlot.Pitch);
+
+    private static Vector2 SlotAt(int index) => new(Start + (index * ItemSlot.Pitch), 3f);
+
+    protected override void SetNodeData(LootLine itemData)
+    {
+        EnableSelection = false;
+        EnableHighlight = false;
+        var links = ReferenceData as LootLinks;
+        title.String = itemData.Title ?? string.Empty;
+        count.String = itemData.Count;
+        count.TextColor = itemData.Done ? Labels.Green : Labels.White;
+        for (var i = 0; i < Icons; i++)
+        {
+            var item = itemData.Items.ElementAtOrDefault(i);
+            slots[i].Show(item, SlotAt(i), links?.Open);
+            stars[i].IsVisible = item is not null && links?.IsWished(item) == true;
+        }
+
+        title.IsVisible = count.IsVisible = under.IsVisible = itemData.Title is not null; // last: a text shows its node again
+    }
+
+    protected override void OnSizeChanged()
+    {
+        base.OnSizeChanged();
+        CardBackdrop.Place(title, 0f, 8f, Width - CountWidth, 22f);
+        CardBackdrop.Place(count, Width - CountWidth - 4f, 8f, CountWidth, 22f);
+        CardBackdrop.Place(under, 0f, 31f, Width, 4f);
+    }
+}

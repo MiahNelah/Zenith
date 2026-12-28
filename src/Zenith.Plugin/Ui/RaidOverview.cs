@@ -62,7 +62,7 @@ internal sealed class RaidOverview(IDataManager data, GameDataCatalog catalog, S
     private IEnumerable<uint> ItemsOf(DutyRow duty) => catalog.LootOf(duty).SelectMany(g => g.Items).Distinct();
 
     /// <summary>R-1852: with what the sacks hold.</summary>
-    private IEnumerable<uint> Everything(DutyRow duty)
+    public IEnumerable<uint> Everything(DutyRow duty)
         => Duties.KindOf(duty) is CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon
             ? ItemsOf(duty).SelectMany(i => (catalog.Origins.Supplement.Containers.GetValueOrDefault(i) ?? []).Prepend(i)).Distinct() : ItemsOf(duty);
 
