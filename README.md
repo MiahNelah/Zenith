@@ -283,6 +283,7 @@ Ensembles de tenues :
 - **Carnet d'exploration en cartes (F198)** : une carte par zone, avec les points de vue qui manquent et ceux dont c'est l'heure
 - **Voies des donjons à embranchements (F200)** : la fiche dit lesquelles sont trouvées, avec leur récit et leur illustration
 - **Rail d'icônes (F202)** : huit familles à gauche, avec des icônes du jeu et leur nom en infobulle ; les onglets de la famille au-dessus de la page
+- **Butin à l'entrée d'une instance (F203)** : une petite fenêtre sur le côté de l'écran, par sections, avec ce qui est possédé et une case pour le masquer
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

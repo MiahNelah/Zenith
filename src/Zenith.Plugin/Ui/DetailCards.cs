@@ -654,16 +654,18 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             return [];
         }
 
-        var bosses = data.GetExcelSheet<BNpcName>();
         return Loot.Rows(
             Names.Capitalize(duty.Name) ?? string.Empty,
             catalog.LootOf(duty),
-            id => bosses.GetRowOrDefault(id)?.Singular.ExtractText().Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal), // German endings
+            BossName,
             Given,
             L.Language,
             target.Part,
             Loot.GivenAtTheEnd(duty));
     }
+
+    public string? BossName(uint id)
+        => data.GetExcelSheet<BNpcName>().GetRowOrDefault(id)?.Singular.ExtractText().Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal); // German endings
 
     private DutyRow? DutyOf(InfoTarget target)
         => catalog.AllDuties.Details.GetValueOrDefault(target.Id);

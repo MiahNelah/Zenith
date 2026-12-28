@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Conditions;
 using Zenith.Core.Collectibles;
 using Zenith.Game;
 using Zenith.Services;
@@ -58,6 +59,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         ISeStringEvaluator evaluator,
         ITextureProvider textures,
         IKeyState keys,
+        IDutyState duties,
+        ICondition conditions,
         IPluginLog log)
     {
         this.pluginInterface = pluginInterface;
@@ -175,6 +178,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
             Raids = parts.Raids, // F182
+            Loots = parts.Loots, // F203
+            DutyHere = () => duties.ContentFinderCondition.RowId, // R-1930
+            Settled = () => player.IsLoaded && !conditions[ConditionFlag.BetweenAreas] && !conditions[ConditionFlag.BetweenAreas51],
             Standings = parts.Peoples, // F183
             Missing = parts.Missing, // F189
             Events = parts.Events, // F192

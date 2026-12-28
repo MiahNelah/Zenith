@@ -242,6 +242,7 @@ internal sealed class LanguageParts
         linesOf = details.AreaLinesOf;
         var contents = new SideCards(data, catalog, craftState, spoilers, details, questCards, () => ordered, ui); // F174
         Raids = new RaidOverview(data, catalog, spoilers, details, questCards, () => ordered, ui.ExpansionName, collectibles.DutySteps); // F182
+        Loots = new LootOverview(catalog, spoilers, details, Raids, outfitView); // F203
         Peoples = new StandingOverview(catalog, spoilers, details, craftState, () => ordered); // F183
         Events = new EventOverview(catalog, spoilers, details, () => ordered); // F192
         Jobs = new JobOverview(catalog, spoilers, details, collectibles, () => ordered); // F193
@@ -257,6 +258,7 @@ internal sealed class LanguageParts
             Tabs = ordered,
             Spoilers = spoilers, // F92
             Raids = Raids, // F182
+            Loots = Loots, // F203
             Standings = Peoples, // F183
             Missing = Missing, // F189
             Events = Events, // F192
@@ -311,6 +313,9 @@ internal sealed class LanguageParts
     public SpoilerGuard Spoilers { get; }
 
     public RaidOverview Raids { get; }
+
+    /// <summary>F203.</summary>
+    public LootOverview Loots { get; }
 
     public StandingOverview Peoples { get; }
 

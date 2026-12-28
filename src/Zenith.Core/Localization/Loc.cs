@@ -989,6 +989,14 @@ public enum Text
     FamilyExploration,
     FamilyJobs,
     FamilyItems,
+    LootToCollect,
+    LootRest,
+    LootAllOwned,
+    LootHideOwned,
+    LootWindow,
+    LootWindowMissing,
+    LootWindowAlways,
+    LootWindowNever,
 }
 
 /// <summary>Translations (spec R-180, R-181, R-184). Game terms follow the client's own wording.</summary>
@@ -1874,6 +1882,14 @@ public static class Loc
         [Text.FamilyAdventure] = ["Adventure", "Aventure", "Abenteuer", "冒険"], // F202
         [Text.FamilyExploration] = ["Exploration", "Exploration", "Erkundung", "探検"], // F202
         [Text.FamilyJobs] = ["Jobs", "Métiers", "Berufe", "ジョブ"], // F202
+        [Text.LootToCollect] = ["To collect", "À collectionner", "Zum Sammeln", "コレクション"], // F203
+        [Text.LootRest] = ["Other loot", "Autre butin", "Weitere Beute", "その他の戦利品"],
+        [Text.LootAllOwned] = ["You have everything", "Vous avez tout", "Alles vorhanden", "すべて入手済み"],
+        [Text.LootHideOwned] = ["Hide what I have", "Masquer ce que je possède", "Vorhandenes ausblenden", "所持品を隠す"],
+        [Text.LootWindow] = ["Loot when entering a duty", "Butin à l'entrée d'une instance", "Beute beim Betreten", "突入時の戦利品"],
+        [Text.LootWindowMissing] = ["If something to collect is missing", "S'il manque un objet à collectionner", "Wenn etwas zum Sammeln fehlt", "未収集の品があるとき"],
+        [Text.LootWindowAlways] = ["Always", "Toujours", "Immer", "常に表示"],
+        [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
         [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166

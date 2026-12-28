@@ -28,6 +28,15 @@ internal sealed record NativeSources(
     /// <summary>F182.</summary>
     public required RaidOverview Raids { get; init; }
 
+    /// <summary>F203.</summary>
+    public required LootOverview Loots { get; init; }
+
+    /// <summary>R-1930: the ContentFinderCondition row of the duty the character is in, 0 for none.</summary>
+    public Func<uint> DutyHere { get; init; } = () => 0;
+
+    /// <summary>R-1930: false on a loading screen.</summary>
+    public Func<bool> Settled { get; init; } = () => false;
+
     /// <summary>F183.</summary>
     public required StandingOverview Standings { get; init; }
 
@@ -251,6 +260,41 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         if (ready)
         {
             ItemMenu.Tick();
+            if (visit.Moves(sources.DutyHere(), sources.Settled() && sources.Loots.Ready))
+            {
+                ShowLoot();
+            }
+        }
+    }
+
+    private readonly Core.Collectibles.DutyVisit visit = new();
+    private LootAddon? loot; // F203
+
+    /// <summary>R-1930, R-1933: closed by the player, the window stays so until another duty.</summary>
+    private void ShowLoot()
+    {
+        if (sources.Loots.Find(visit.Current) is not { } duty || !Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(duty)))
+        {
+            if (loot?.Exists == true)
+            {
+                loot.Close();
+            }
+
+            return;
+        }
+
+        loot ??= new LootAddon(sources, page => Open(new DetailsSide(sources.PageOf(page))), OpenSettings)
+        {
+            InternalName = "ZenithNativeLoot",
+            Title = L.T(Core.Localization.Text.LootTitle),
+            Subtitle = string.Empty, // R-383
+            RememberClosePosition = false, // R-1934
+            OpenWindowSoundEffectId = 0, // nobody asked for it
+        };
+        loot.Show(duty);
+        if (!loot.Exists)
+        {
+            loot.Open();
         }
     }
 
@@ -725,6 +769,12 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         }
 
         options.Clear();
+        if (loot is not null)
+        {
+            await loot.DisposeAsync();
+            loot = null;
+        }
+
         card = null;
         if (overlay is not null)
         {
