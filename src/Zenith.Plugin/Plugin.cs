@@ -38,6 +38,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly OtherLanguages languages; // F159
     private readonly NativeUi nativeUi;
     private readonly GameItemMenu gameItemMenu; // F180
+    private readonly IPluginLog log;
+    private readonly Action warmUp; // R-1910
+    private readonly CancellationTokenSource closing = new();
 
     public Plugin(
         IDalamudPluginInterface pluginInterface,
@@ -59,6 +62,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     {
         this.pluginInterface = pluginInterface;
         this.commands = commands;
+        this.log = log;
 
         TakeOverFormerData(pluginInterface, log); // F160: before anything is read
         var config = pluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
@@ -181,6 +185,16 @@ public sealed class Plugin : IAsyncDalamudPlugin
         });
         languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
+        const long AfterLogin = 3000;
+        Action[] ahead = [() => _ = outfitView.View, .. mainWindow.Tabs.Select(t => (Action)(() => _ = t.View)), () => _ = mainWindow.Recap.Current, () => _ = native.Advice?.Current, () => _ = epic.Current];
+        var steps = new Core.Overview.WarmUp(ahead.Length, AfterLogin);
+        warmUp = () =>
+        {
+            if (steps.Next(player.IsLoaded ? player.ContentId : 0, Environment.TickCount64) is { } step)
+            {
+                ahead[step]();
+            }
+        };
         this.framework = framework;
         framework.Update += UpdateLanguage;
         gameItemMenu = new GameItemMenu(gameMenus, gameGui, id => ItemFacts(id).Known, id => framework.RunOnTick(() => OpenSheet(id))); // F180: once the menu is closed
@@ -269,13 +283,19 @@ public sealed class Plugin : IAsyncDalamudPlugin
     {
         languages.Update();
         nativeUi.Tick(); // R-1710
+        warmUp();
     }
 
     /// <summary>F28: KamiToolKit is initialized here, as its documentation requires.</summary>
-    public Task LoadAsync(CancellationToken cancellationToken) => nativeUi.InitializeAsync(pluginInterface);
+    public async Task LoadAsync(CancellationToken cancellationToken)
+    {
+        await nativeUi.InitializeAsync(pluginInterface);
+        CodeWarmUp.Start(log, closing.Token);
+    }
 
     public async ValueTask DisposeAsync()
     {
+        await closing.CancelAsync();
         gameItemMenu.Dispose();
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read

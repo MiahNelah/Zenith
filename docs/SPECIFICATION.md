@@ -3350,3 +3350,9 @@ Demande de l'utilisateur du 2026-12-28 : plus d'informations sur ces cartes.
 - **R-1900** La fiche d'un donjon à embranchements a une page « Voies », après celles du butin : chaque voie avec l'icône et le titre du journal d'exploration, « Trouvée » ou « À trouver », puis chaque difficulté, terminée ou non, avec leur nombre. Aucun état tant que rien n'est lisible ou que l'onglet n'est pas suivi.
 - **R-1901** Un clic sur une voie trouvée ouvre son récit et son illustration, tels que le jeu les donne dans le journal. Une voie non trouvée garde son titre (déjà donné par R-573) mais n'a ni récit, ni image, ni clic. Le jeu ne dit nulle part comment trouver une voie : rien n'est inventé à ce sujet.
 - **R-1902** Sur la fiche d'un donjon à embranchements ou d'un donjon sans fond, la catégorie de butin « Ailleurs » s'appelle « Récompenses » (demande de l'utilisateur du 2026-12-28) ; les autres instances gardent leurs libellés.
+
+## F201 — Une première ouverture sans saccade
+
+- **R-1910** Trois secondes après la connexion d'un personnage, ce dont la première ouverture a besoin est calculé d'avance, une étape par image : chaque onglet, puis le récapitulatif, les recommandations et l'épopée. Recommencé pour un autre personnage. Rien n'est affiché ni envoyé.
+- **R-1911** Le code des fenêtres est compilé d'avance, sur un fil à part de la plus basse priorité, sans être exécuté ; ce travail s'arrête si le plugin est déchargé. Ce qui ne peut pas l'être l'est à l'usage, comme avant.
+- **R-1912** La recherche de nouveautés (R-424) s'arrête après 3 ms et reprend à l'image suivante, au lieu de relire tous les onglets d'un coup ; un onglet commencé est toujours fini.
