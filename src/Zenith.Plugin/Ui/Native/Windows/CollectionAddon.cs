@@ -444,10 +444,10 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             {
                 RecapId => new RailEntry(id, RecapView.Title, 61810, id == current),
                 EpicId => new RailEntry(id, L.T(Core.Localization.Text.Epic), 61757, id == current),
-                AdviceId => new RailEntry(id, L.T(Core.Localization.Text.TabAdvice), 61845, id == current, shownAdvice), // R-405
-                _ => new RailEntry(id, WishlistView.Title, 61817, id == current, wished),
+                AdviceId => new RailEntry(id, AdviceRows.TabTitle(shownAdvice, L.Language), 61845, id == current), // R-405
+                _ => new RailEntry(id, wished == 0 ? WishlistView.Title : $"{WishlistView.Title} ({wished})", 61817, id == current),
             })],
-            [.. TabFamilies.All.Select(f => new RailEntry(f.Id, L.T(f.Title), f.Icon, f == open, 0, done.Contains(f.Id)))]);
+            [.. TabFamilies.All.Select(f => new RailEntry(f.Id, L.T(f.Title), f.Icon, f == open, done.Contains(f.Id)))]);
         shownOrder = sources.Ui.TabOrderVersion;
         shownWishes = sources.Ui.WishlistVersion;
     }

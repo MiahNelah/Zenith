@@ -9,15 +9,15 @@ using KamiToolKit.UI.Nodes.Simplified;
 namespace Zenith.Ui.Native;
 
 /// <summary>R-1920: an entry of the rail, a page or a family.</summary>
-/// <param name="Count">Written on the icon, 0 for nothing.</param>
-/// <param name="Finished">R-1924.</param>
-internal sealed record RailEntry(string Id, string Title, uint Icon, bool Current, int Count = 0, bool Finished = false);
+/// <param name="Finished">R-1924: written on the icon.</param>
+internal sealed record RailEntry(string Id, string Title, uint Icon, bool Current, bool Finished = false);
 
 /// <summary>R-1920: the column of icons.</summary>
 internal sealed class RailNode : ResNode
 {
     private const float Side = 44f;
     private const float MostStep = 52f;
+    private const string Done = "100 %";
     private const float MarkHeight = 16f;
     private const float Apart = 10f; // between the pages and the families
 
@@ -55,7 +55,7 @@ internal sealed class RailNode : ResNode
         {
             var (icon, back, mark) = slots[i];
             icon.IsVisible = i < shown.Count;
-            back.IsVisible = mark.IsVisible = i < shown.Count && (shown[i].Count > 0 || shown[i].Finished);
+            back.IsVisible = mark.IsVisible = i < shown.Count && shown[i].Finished;
             if (i >= shown.Count)
             {
                 continue;
@@ -66,10 +66,7 @@ internal sealed class RailNode : ResNode
             icon.IconId = entry.Icon;
             icon.TextTooltip = entry.Title;
             CardBackdrop.Place(icon, left, top, Side, Side);
-            mark.String = entry.Finished ? "100 %" : $"{entry.Count}";
-            mark.TextColor = entry.Finished ? Labels.Green : Labels.White;
-            mark.FontSize = entry.Finished ? 12u : 14u;
-            var wide = MathF.Min(Side - 4f, MathF.Ceiling(mark.GetTextDrawSize(mark.String.ToString(), false).X) + 6f);
+            var wide = MathF.Min(Side - 4f, MathF.Ceiling(mark.GetTextDrawSize(Done, false).X) + 6f);
             CardBackdrop.Place(back, left + Side - 2f - wide, top + Side - 2f - MarkHeight, wide, MarkHeight);
             CardBackdrop.Place(mark, left + Side - 2f - wide, top + Side - 2f - MarkHeight, wide, MarkHeight);
             if (entry.Current)
@@ -83,7 +80,7 @@ internal sealed class RailNode : ResNode
     {
         var icon = new IconImageNode { FitTexture = true, ShowClickableCursor = true };
         var back = new ColorImageNode { DisplayedColor = new Vector4(0.05f, 0.05f, 0.06f, 0.85f) }; // the icons are as light as the text
-        var mark = new TextNode { FontSize = 14, AlignmentType = AlignmentType.Center, TextFlags = TextFlags.Edge, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f) };
+        var mark = new TextNode { String = Done, TextColor = Labels.Green, FontSize = 12, AlignmentType = AlignmentType.Center, TextFlags = TextFlags.Edge, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f) };
         icon.AttachNode(this);
         back.AttachNode(this);
         mark.AttachNode(this);
