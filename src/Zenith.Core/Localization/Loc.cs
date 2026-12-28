@@ -315,7 +315,6 @@ public enum Text
     VistaPoints,
     VistaNow,
     VistaExperience,
-    VistaExperienceLeft,
     LogPages,
     LootOtherShort,
     CatchOther,
@@ -847,7 +846,6 @@ public enum Text
     SideZones,
     SideQuests,
     SideNext,
-    SideDone,
     RaidModeNormal,
     RaidModeSavage,
     ViewCards,
@@ -1216,8 +1214,7 @@ public static class Loc
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gelände", "フィールド"], // R-1870
         [Text.VistaPoints] = ["Vistas", "Points de vue", "Aussichtspunkte", "探検地点"], // R-1880
         [Text.VistaNow] = ["Right hours now: {0}", "À la bonne heure : {0}", "Gerade zur richtigen Zeit: {0}", "現在の時間帯で可能：{0}"], // R-1881
-        [Text.VistaExperience] = ["EXP: {0}", "Expérience : {0}", "Routine: {0}", "経験値：{0}"], // R-1883
-        [Text.VistaExperienceLeft] = ["{0} left", "reste {0}", "noch {0}", "残り {0}"],
+        [Text.VistaExperience] = ["\uE0BC Experience", "\uE0BC Expérience", "\uE0BC Routine", "\uE0BC 経験値"], // R-1883: the symbol of the game
         [Text.LootBought] = ["For the currencies of the dungeon", "Contre les monnaies du donjon", "Gegen die Währungen des Dungeons", "ダンジョンの通貨と交換"], // R-1851
         [Text.LootCoffersShort] = ["Coffers", "Coffres", "Truhen", "宝箱"],
         [Text.LootOtherShort] = ["Elsewhere", "Ailleurs", "Anderswo", "その他"],
@@ -1785,7 +1782,6 @@ public static class Loc
         [Text.SideZones] = ["Areas unlocked", "Zones débloquées", "Freigeschaltete Gebiete", "開放エリア"],
         [Text.SideQuests] = ["Side quests", "Quêtes annexes", "Nebenaufträge", "サブクエスト"],
         [Text.SideNext] = ["Next quest: {0}", "Prochaine quête : {0}", "Nächster Auftrag: {0}", "次のクエスト：{0}"],
-        [Text.SideDone] = ["Everything is complete", "Tout est terminé", "Alles abgeschlossen", "すべて完了"],
         [Text.RaidModeNormal] = ["Normal", "Normal", "Normal", "ノーマル"], // F182
         [Text.RaidModeSavage] = ["Savage", "Sadique", "Episch", "零式"],
         [Text.ViewCards] = ["Show as cards", "Afficher en cartes", "Als Karten anzeigen", "カード表示"],

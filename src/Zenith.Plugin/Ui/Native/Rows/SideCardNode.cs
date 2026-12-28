@@ -216,8 +216,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             ranks[i].IsVisible = rank is not null;
         }
 
-        next.String = itemData.Next is { } quest ? L.F(Text.SideNext, quest.Name) : itemData.Done ? L.T(Text.SideDone) : string.Empty;
-        next.IsVisible = itemData.Next is not null || itemData.Done; // or it would take the clicks of the card
+        next.String = itemData.Next is { } quest ? L.F(Text.SideNext, quest.Name) : string.Empty;
+        next.IsVisible = itemData.Next is not null; // or it would take the clicks of the card
         next.TextTooltip = itemData.Next?.Name ?? string.Empty;
         next.ShowClickableCursor = itemData.Next is { Quest: not 0 };
         for (var i = 0; i < tiles.Count; i++)
@@ -262,7 +262,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         next.TextColor = ColorOfNext();
     }
 
-    private Vector4 ColorOfNext() => overNext ? Labels.White : ItemData is { Next: null } ? Labels.Green : Labels.Yellow;
+    private Vector4 ColorOfNext() => overNext ? Labels.White : Labels.Yellow;
 
     private static void Place(NodeBase node, float x, float y, float width, float height) => CardBackdrop.Place(node, x, y, width, height);
 
@@ -332,10 +332,12 @@ internal sealed class SideBar
     private const float LabelHeight = 17f;
     private const float BarHeight = 12f;
     private const float CountWidth = 110f;
+    private const float LongCount = 180f; // two numbers in millions (R-1883)
 
     private readonly TextNode label;
     private readonly TextNode count;
     private readonly StyledBar bar = new();
+    private float countWidth = CountWidth;
     private float target;
     private float shown;
 
@@ -360,6 +362,7 @@ internal sealed class SideBar
         label.IsVisible = count.IsVisible = bar.IsVisible = value is not null;
         label.String = value?.Label ?? string.Empty; // the game may ignore that it is hidden (R-870)
         count.String = value is null ? string.Empty : $"{(known ? value.Owned.ToString("N0", culture) : "?")} / {value.Total.ToString("N0", culture)}";
+        countWidth = value is { Total: >= 100_000 } ? LongCount : CountWidth;
         count.TextColor = known && value?.Done == true ? Labels.Green : Labels.White;
         target = known ? value?.Ratio ?? 0f : 0f;
         bar.Sync();
@@ -388,9 +391,9 @@ internal sealed class SideBar
     public void Place(float x, float y, float width)
     {
         label.Position = new Vector2(x, y);
-        label.Size = new Vector2(width - CountWidth, LabelHeight);
-        count.Position = new Vector2(x + width - CountWidth, y);
-        count.Size = new Vector2(CountWidth, LabelHeight);
+        label.Size = new Vector2(width - countWidth, LabelHeight);
+        count.Position = new Vector2(x + width - countWidth, y);
+        count.Size = new Vector2(countWidth, LabelHeight);
         bar.Position = new Vector2(x, y + LabelHeight + 1f);
         if (bar.Width != width)
         {

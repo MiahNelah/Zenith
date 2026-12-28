@@ -71,10 +71,14 @@ public sealed class F198Tests
     {
         var zone = Zone with { Vistas = [.. Zone.Vistas.Select(v => v with { Experience = 100 })] };
         VistaCard Of(Func<uint, bool>? seen, bool hidden = false) => VistaCards.Card(zone, seen, _ => hidden, _ => false, Language.French);
-        Assert.Equal((300, 200), Of(id => id == 1).Experience);
-        Assert.Equal((300, 0), Of(_ => true).Experience);
-        Assert.Equal((300, 300), Of(null).Experience);
-        Assert.Equal((0, 0), Of(_ => false, true).Experience);
+        var card = Of(id => id == 1);
+        Assert.Equal([(1, 3), (100, 300)], card.Bars.Select(b => (b.Owned, b.Total)));
+        Assert.Equal("\uE0BC Expérience", card.Experience!.Label);
+        Assert.Equal((1, 3), card.Progress); // of the vistas only
+        Assert.True(Of(_ => true).Experience!.Done);
+        Assert.Null(Of(null).Experience);
+        Assert.Null(Of(_ => false, true).Experience);
+        Assert.Single(Card(_ => false).Bars); // these give none
     }
 
     [Fact]

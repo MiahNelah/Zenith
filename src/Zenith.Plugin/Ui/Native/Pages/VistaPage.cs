@@ -116,35 +116,16 @@ internal sealed class VistaPage(NativeSources sources, PreviewLinks preview, Act
         var (done, total) = card.Progress;
         var zone = card.Zone;
         var region = card.Masked || zone.Region == zone.Name ? null : zone.Region;
-        return new LootCard(zone.Id, card.Title, string.Join("  ·  ", new[] { sources.ExpansionName(zone.Expansion), region }.Where(t => !string.IsNullOrEmpty(t))), card.Counts, card.Spots, RaidLooks.Accent(zone.Expansion ?? 0, false))
+        return new LootCard(zone.Id, card.Title, string.Join("  ·  ", new[] { sources.ExpansionName(zone.Expansion), region }.Where(t => !string.IsNullOrEmpty(t))), card.Bars, card.Spots, RaidLooks.Accent(zone.Expansion ?? 0, false))
         {
             Corner = total > 0 ? $"{(done * 100 / total).ToString(CultureInfo.CurrentCulture)} %" : string.Empty,
             CornerDone = card.Done,
             Done = card.Done,
-            Foot = string.Join("  ·  ", Foot(card)),
-            FootColour = card.Open > 0 ? CardColours.Gold : CardColours.Soft,
+            Foot = card.Open > 0 ? L.F(Text.VistaNow, card.Open) : string.Empty,
+            FootColour = CardColours.Gold,
             Image = card.Image,
             More = card.More,
         };
-    }
-
-    /// <summary>R-1881, R-1883: the first zones have hours and no experience, the others the contrary.</summary>
-    private static IEnumerable<string> Foot(VistaCard card)
-    {
-        if (card.Open > 0)
-        {
-            yield return L.F(Text.VistaNow, card.Open);
-        }
-
-        var (total, left) = card.Experience;
-        if (total > 0)
-        {
-            yield return L.F(Text.VistaExperience, total.ToString("N0", CultureInfo.CurrentCulture));
-            if (left > 0 && left < total)
-            {
-                yield return L.F(Text.VistaExperienceLeft, left.ToString("N0", CultureInfo.CurrentCulture));
-            }
-        }
     }
 
     private static string LabelOf(StandingFilter filter) => L.T(filter switch { StandingFilter.Unfinished => Text.StandingUnfinished, StandingFilter.Finished => Text.DutyFinished, _ => Text.FacetAll });

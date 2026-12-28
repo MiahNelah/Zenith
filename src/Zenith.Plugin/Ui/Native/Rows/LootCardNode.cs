@@ -57,7 +57,6 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
     private readonly TextNode subtitle;
     private readonly TextNode corner;
     private readonly TextNode foot;
-    private readonly TextNode finished;
     private readonly TextNode more;
     private readonly List<SideBar> bars = [];
     private readonly List<ItemSlot> slots = [];
@@ -76,8 +75,6 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         corner.AlignmentType = AlignmentType.Right;
         corner.FontType = FontType.TrumpGothic;
         foot = Write(13, CardColours.Soft);
-        finished = Write(13, Labels.Green);
-        finished.AlignmentType = AlignmentType.Right;
         more = Write(14, Labels.White);
         more.AlignmentType = AlignmentType.Right;
         for (var i = 0; i < 3; i++)
@@ -157,7 +154,6 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         subtitle.String = itemData.Subtitle;
         corner.String = itemData.Corner;
         corner.TextColor = itemData.CornerDone ? Labels.Green : itemData.Accent;
-        finished.String = itemData.Done ? L.T(Text.SideDone) : string.Empty;
         foot.String = itemData.Foot;
         foot.TextColor = itemData.FootColour;
         more.String = itemData.More > 0 ? $"+{itemData.More.ToString(CultureInfo.CurrentCulture)}" : string.Empty;
@@ -228,9 +224,8 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
             bars[i].Alpha = entered;
         }
 
-        CardBackdrop.Place(foot, x, Height - EventCards.Foot, TextWidth - 90f, 20f);
-        CardBackdrop.Place(finished, x + TextWidth - 90f, Height - EventCards.Foot, 90f, 20f);
-        foreach (var part in (NodeBase[])[emblem, title, subtitle, corner, foot, finished, more])
+        CardBackdrop.Place(foot, x, Height - EventCards.Foot, TextWidth, 20f);
+        foreach (var part in (NodeBase[])[emblem, title, subtitle, corner, foot, more])
         {
             part.Alpha = entered;
         }

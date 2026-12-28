@@ -93,7 +93,6 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
     private readonly TextNode title;
     private readonly TextNode subtitle;
     private readonly TextNode percent;
-    private readonly TextNode finished;
     private readonly List<SideBar> bars = [];
     private readonly List<TextNode> tiers = [];
     private readonly List<PictureTileNode> tiles = [];
@@ -111,7 +110,6 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         percent = Write(34, Labels.White);
         percent.AlignmentType = AlignmentType.Right;
         percent.FontType = FontType.TrumpGothic;
-        finished = Write(13, Labels.Green);
         for (var i = 0; i < RaidCards.MostCounts; i++)
         {
             bars.Add(new SideBar(this));
@@ -230,7 +228,6 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         var (done, total) = itemData.Progress;
         percent.String = itemData.Known && total > 0 ? $"{(done * 100 / total).ToString(culture)} %" : string.Empty;
         percent.TextColor = done == total ? Labels.Green : RaidLooks.Accent(itemData.Series);
-        finished.String = itemData.Done ? L.T(Text.SideDone) : string.Empty;
         for (var i = 0; i < bars.Count; i++)
         {
             bars[i].Show(itemData.Counts.ElementAtOrDefault(i), itemData.Known || (i == itemData.Counts.Count - 1 && itemData.Counts.Count > 1)); // the loot has states of its own
@@ -342,7 +339,6 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         CardBackdrop.Place(title, x + Emblem + 10f, 6f, TextWidth - Emblem - 10f - PercentWidth, 34f);
         CardBackdrop.Place(subtitle, x + Emblem + 11f, 40f, TextWidth - Emblem - 11f, 16f);
         CardBackdrop.Place(percent, x + TextWidth - PercentWidth, 8f, PercentWidth, 34f);
-        CardBackdrop.Place(finished, x, Height - 27f, TextWidth, 20f);
         var step = Math.Max(32f, (Height - Top - Bottom) / Math.Max(RaidCards.UsualCounts, shown?.Counts.Count ?? 0));
         for (var i = 0; i < bars.Count; i++)
         {
@@ -350,7 +346,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
             bars[i].Alpha = entered;
         }
 
-        foreach (var part in (NodeBase[])[emblem, title, subtitle, percent, finished, .. tiers, .. tiles])
+        foreach (var part in (NodeBase[])[emblem, title, subtitle, percent, .. tiers, .. tiles])
         {
             part.Alpha = entered;
         }

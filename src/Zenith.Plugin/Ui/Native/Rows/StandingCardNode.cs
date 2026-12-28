@@ -47,7 +47,6 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
     private readonly TextNode title;
     private readonly TextNode subtitle;
     private readonly TextNode rank;
-    private readonly TextNode finished;
     private readonly List<SideBar> bars = [];
     private readonly List<PictureTileNode> tiles = [];
     private readonly IconImageNode coin = new() { FitTexture = true };
@@ -70,8 +69,6 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         rank = Write(34, Labels.White);
         rank.AlignmentType = AlignmentType.Right;
         rank.FontType = FontType.TrumpGothic;
-        finished = Write(13, Labels.Green);
-        finished.AlignmentType = AlignmentType.Right;
         for (var i = 0; i < StandingCards.MostCounts; i++)
         {
             bars.Add(new SideBar(this));
@@ -190,7 +187,6 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         }.Where(t => !string.IsNullOrEmpty(t)));
         rank.String = $"{itemData.Rank?.ToString(culture) ?? "?"} / {itemData.Row.Last.ToString(culture)}";
         rank.TextColor = itemData.Rank >= itemData.Row.Last ? Labels.Green : Accent(itemData.Row);
-        finished.String = itemData.Done ? L.T(Text.SideDone) : string.Empty;
         IReadOnlyList<SideCount> counts = itemData.Week is { } week ? [.. itemData.Counts, week] : itemData.Counts;
         for (var i = 0; i < bars.Count; i++)
         {
@@ -328,11 +324,10 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         var foot = Height - 27f;
         CardBackdrop.Place(coin, x, foot, Coin, Coin);
         CardBackdrop.Place(held, x + Coin + 6f, foot, TextWidth - Coin - 136f, Coin);
-        CardBackdrop.Place(finished, x + TextWidth - 130f, foot, 130f, Coin);
         purse.Position = coin.IsVisible ? new Vector2(Pad, foot) : QuestInfoRowNode.Away;
         purse.Size = new Vector2(TextWidth - 136f, Coin);
         portrait.Alpha = entered;
-        foreach (var part in (NodeBase[])[emblem, title, subtitle, rank, finished, coin, held, .. tiles])
+        foreach (var part in (NodeBase[])[emblem, title, subtitle, rank, coin, held, .. tiles])
         {
             part.Alpha = entered;
         }

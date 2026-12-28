@@ -12,8 +12,10 @@ public sealed record VistaCard(VistaZone Zone, string Title, bool Masked, bool K
 
     public bool Done => Known && Counts.All(c => c.Done);
 
-    /// <summary>R-1883: of all its vistas, and of the missing ones; the same when nothing is known.</summary>
-    public (int Total, int Left) Experience { get; init; }
+    /// <summary>R-1883: that of the seen vistas, of all; null when they give none or nothing is known.</summary>
+    public SideCount? Experience { get; init; }
+
+    public IReadOnlyList<SideCount> Bars => Experience is null ? Counts : [.. Counts, Experience];
 
     public int More => Math.Max(0, Spots.Count - EventCards.MostLoot);
 }
@@ -59,7 +61,8 @@ public static class VistaCards
             zone.Vistas.Count(Now),
             masked ? [] : [.. zone.Vistas.OrderBy(v => Now(v) ? 0 : seen?.Invoke(v.Id) == true ? 2 : 1).Select(Of)])
         {
-            Experience = masked ? default : (zone.Vistas.Sum(v => v.Experience), zone.Vistas.Where(v => seen?.Invoke(v.Id) != true).Sum(v => v.Experience)),
+            Experience = masked || seen is null || zone.Vistas.Sum(v => v.Experience) is not (> 0 and var total) ? null
+                : new SideCount(Loc.Get(language, Text.VistaExperience), zone.Vistas.Where(v => seen(v.Id)).Sum(v => v.Experience), total),
         };
     }
 
