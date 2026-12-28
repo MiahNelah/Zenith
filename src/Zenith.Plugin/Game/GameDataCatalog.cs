@@ -20,12 +20,16 @@ internal sealed class GameDataCatalog
         AchievementCategoryNames = collectibles.AchievementCategoryNames;
         Titles = collectibles.Titles;
         UnlockItems = collectibles.UnlockItems;
+        told = Task.Run(ReadTold);
         Fish = collectibles.Fish;
         Vistas = collectibles.Vistas;
         Leves = collectibles.Extra.Leves;
         Dungeons = collectibles.Extra.Dungeons;
         Trials = collectibles.Extra.Trials;
         Raids = collectibles.Extra.Raids;
+        AllianceRaids = collectibles.Extra.AllianceRaids;
+        VariantDungeons = collectibles.Extra.VariantDungeons;
+        DeepDungeons = collectibles.Extra.DeepDungeons;
         Quests = collectibles.Extra.Quests;
         Weapons = collectibles.Extra.Weapons;
         Tools = collectibles.Extra.Tools;
@@ -127,6 +131,17 @@ internal sealed class GameDataCatalog
 
     public DutyCatalog Raids { get; }
 
+    /// <summary>F184.</summary>
+    public DutyCatalog AllianceRaids { get; }
+
+    /// <summary>F188.</summary>
+    public DutyCatalog VariantDungeons { get; }
+
+    public DutyCatalog DeepDungeons { get; }
+
+    /// <summary>The tabs of duties, each duty in one of them.</summary>
+    public IReadOnlyList<(CollectibleKind Kind, DutyCatalog Catalog)> DutyTabs => [(CollectibleKind.Dungeon, Dungeons), (CollectibleKind.VariantDungeon, VariantDungeons), (CollectibleKind.DeepDungeon, DeepDungeons), (CollectibleKind.Trial, Trials), (CollectibleKind.Raid, Raids), (CollectibleKind.AllianceRaid, AllianceRaids)];
+
     public QuestCatalog Quests { get; } // F52
 
     /// <summary>F47: weapons and their relic stages.</summary>
@@ -180,6 +195,23 @@ internal sealed class GameDataCatalog
         })))));
 
     public ItemOrigins Origins { get; private set; } // F64
+
+    private readonly Task<IReadOnlyDictionary<DungeonGifts, IReadOnlyList<uint>>> told; // R-1852: the texts are long to read
+
+    /// <summary>The loot of a duty; for a variant or a deep dungeon, with what the texts say and what its currencies buy (F195).</summary>
+    public IReadOnlyList<LootGroup> LootOf(DutyRow duty)
+    {
+        var won = Loot.Of(Origins.Loot, duty);
+        return DungeonRewards.Of(duty) is not { } dungeon ? won
+            : DungeonRewards.Merge(won, dungeon.Sacks.Concat(told.GetAwaiter().GetResult().GetValueOrDefault(dungeon) ?? []), Origins.BoughtWith(dungeon.Currencies), i => Origins.Supplement.Containers.GetValueOrDefault(i) ?? []);
+    }
+
+    private IReadOnlyDictionary<DungeonGifts, IReadOnlyList<uint>> ReadTold()
+    {
+        var lines = Services.EmbeddedSources.Written.SelectMany(kind => Services.EmbeddedSources.Original(kind).Sets
+            .Select(line => (Item: kind == CollectibleKind.Facewear ? line.Key : UnlockItems.GetValueOrDefault((kind, line.Key)), Sources: line.Value))).Where(l => l.Item != 0).ToList();
+        return DungeonRewards.All.ToDictionary(d => d, d => (IReadOnlyList<uint>)[.. lines.Where(l => l.Sources.Any(s => DungeonRewards.Gives(d, s))).Select(l => l.Item).Distinct()]);
+    }
 
     /// <summary>R-1482: the lines that are named by an item.</summary>
     public IEnumerable<(Core.Localization.NameKey Line, Core.Localization.NameKey Named)> SameNames
@@ -270,7 +302,7 @@ internal sealed class GameDataCatalog
 
     /// <summary>F44, F45, F47.</summary>
     private sealed record ExtraData(
-        LeveCatalog Leves, DutyCatalog Dungeons, DutyCatalog Trials, DutyCatalog Raids, RelicCatalog Weapons, RelicCatalog Tools, IReadOnlyList<RelicSeries> Series, Dictionary<string, string> Names, QuestCatalog Quests, ArmourCatalog Armours, CraftCatalog Crafts, FateCatalog Fates, ItemOrigins Origins,
+        LeveCatalog Leves, DutyCatalog Dungeons, DutyCatalog VariantDungeons, DutyCatalog DeepDungeons, DutyCatalog Trials, DutyCatalog Raids, DutyCatalog AllianceRaids, RelicCatalog Weapons, RelicCatalog Tools, IReadOnlyList<RelicSeries> Series, Dictionary<string, string> Names, QuestCatalog Quests, ArmourCatalog Armours, CraftCatalog Crafts, FateCatalog Fates, ItemOrigins Origins,
         IReadOnlyDictionary<(CollectibleKind Kind, uint Id), QuestPlace> Places,
         IReadOnlyDictionary<CollectibleKind, MiscCatalog> Misc, MonsterCatalog Monsters, NpcCatalog Npcs, IReadOnlyDictionary<CollectibleKind, AreaCatalog> Areas, VoyageCatalog Voyages, EventCatalog Events, CurrentCatalog Currents, LogCatalog HuntingLogs, IReadOnlyDictionary<CollectibleKind, StandingCatalog> Standings, JobCatalog Jobs, DutyCatalog AllDuties);
 
@@ -396,6 +428,12 @@ internal sealed class GameDataCatalog
         var raids = Duties.Build(CollectibleKind.Raid, duties, Ui.L.Language);
         catalogs[CollectibleKind.Dungeon] = Build(CollectibleKind.Dungeon, dungeons.Rows);
         catalogs[CollectibleKind.Raid] = Build(CollectibleKind.Raid, raids.Rows);
+        var alliances = Duties.Build(CollectibleKind.AllianceRaid, duties, Ui.L.Language); // F184
+        catalogs[CollectibleKind.AllianceRaid] = Build(CollectibleKind.AllianceRaid, alliances.Rows);
+        var variants = Duties.Build(CollectibleKind.VariantDungeon, duties, Ui.L.Language); // F188
+        catalogs[CollectibleKind.VariantDungeon] = Build(CollectibleKind.VariantDungeon, variants.Rows);
+        var deeps = Duties.Build(CollectibleKind.DeepDungeon, duties, Ui.L.Language);
+        catalogs[CollectibleKind.DeepDungeon] = Build(CollectibleKind.DeepDungeon, deeps.Rows);
         var allDuties = Duties.Build(CollectibleKind.Instance, duties, Ui.L.Language); // F167
         catalogs[CollectibleKind.Instance] = Build(CollectibleKind.Instance, allDuties.Rows);
         var series = Services.EmbeddedSources.LoadRelics();
@@ -407,7 +445,7 @@ internal sealed class GameDataCatalog
         catalogs[CollectibleKind.AetherCurrent] = Build(CollectibleKind.AetherCurrent, currents.Rows); // F147
         var events = VoyageReader.Events(data);
         catalogs[CollectibleKind.Event] = Build(CollectibleKind.Event, events.Rows);
-        var origins = new ItemOrigins(data, voyages, supplement, Services.EmbeddedSources.LoadSalvage(), Services.EmbeddedSources.LoadLoot(), Services.EmbeddedSources.LoadPrizes(), [.. new[] { dungeons, trials, raids }.SelectMany(c => c.Details.Values)], fates.Details, people);
+        var origins = new ItemOrigins(data, voyages, supplement, Services.EmbeddedSources.LoadSalvage(), Services.EmbeddedSources.LoadLoot(), Services.EmbeddedSources.LoadPrizes(), [.. new[] { dungeons, variants, deeps, trials, raids, alliances }.SelectMany(c => c.Details.Values)], fates.Details, people);
         Core.Overview.Facet OriginOf(IReadOnlyList<RawCollectible> rows) => Core.Collectibles.Origins.Facet(rows.Select(r => r.Id), origins.KindsOf, Ui.L.Language); // R-691
         var reserved = ItemPropertyReader.Reserved(data); // R-880, R-1113
         var (weapons, tools) = LoadWeapons(data, series, supplement.Retired);
@@ -477,7 +515,7 @@ internal sealed class GameDataCatalog
             catalogs[kind] = Build(kind, tab.Rows);
         }
 
-        var monsters = MonsterReader.Load(data, supplement, origins.Loot, [.. new[] { dungeons, trials, raids }.SelectMany(c => c.Details.Values)]);
+        var monsters = MonsterReader.Load(data, supplement, origins.Loot, [.. new[] { dungeons, variants, deeps, trials, raids, alliances }.SelectMany(c => c.Details.Values)]);
         catalogs[CollectibleKind.Monster] = Build(CollectibleKind.Monster, monsters.Rows);
         var npcs = NpcReader.Load(data, people.GetAwaiter().GetResult(), origins.Games.Values.Select(g => g.Npc).Where(n => n != 0).ToHashSet());
         catalogs[CollectibleKind.Npc] = Build(CollectibleKind.Npc, npcs.Rows);
@@ -489,7 +527,7 @@ internal sealed class GameDataCatalog
             catalogs[kind] = Build(kind, area.Rows);
         }
 
-        var extra = new ExtraData(leves, dungeons, trials, raids, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs, standings, jobs, allDuties);
+        var extra = new ExtraData(leves, dungeons, variants, deeps, trials, raids, alliances, weapons, tools, series, names, quests, armours, crafts, fates, origins, LoadPlaces(data, fates), misc, monsters, npcs, areas, voyages, events, currents, logs, standings, jobs, allDuties);
 
         return new CollectibleData(catalogs, hairRows, new SourceMetadata(frameSources), styleOfItem, achievementSources, achievementNames, titles, unlockItems, fish, vistas, extra);
     }
@@ -620,7 +658,7 @@ internal sealed class GameDataCatalog
                     c.SortKey,
                     c.ContentType.RowId == TreasureType ? Duties.TreasureExpansion(c.ClassJobLevelSync)
                         : c.TerritoryType.ValueNullable is { } territory ? (int)territory.ExVersion.RowId : null,
-                    english.TryGetRow(c.RowId, out var named) ? named.Name.ExtractText() : null) { Support = supported.Contains(c.RowId) }),
+                    english.TryGetRow(c.RowId, out var named) ? named.Name.ExtractText() : null) { Support = supported.Contains(c.RowId), Image = c.Image }),
             .. LoadVariantDungeons(data),
             .. LoadDeepDungeons(data),
             .. LoadBozjaRaids(data),
@@ -691,7 +729,7 @@ internal sealed class GameDataCatalog
 
     private static DutyRow DutyOf(ContentFinderCondition c, string name) => new(
         c.RowId, c.Content.RowId, name, c.ContentType.ValueNullable?.Icon ?? 0, c.ClassJobLevelRequired, c.ContentType.RowId, null, c.SortKey,
-        c.TerritoryType.ValueNullable is { } territory ? (int)territory.ExVersion.RowId : null);
+        c.TerritoryType.ValueNullable is { } territory ? (int)territory.ExVersion.RowId : null) { Image = c.Image };
 
     /// <summary>R-570, R-573: the notebook of a series goes with its first dungeon.</summary>
     private static IEnumerable<DutyRow> LoadVariantDungeons(IDataManager data)
@@ -999,6 +1037,7 @@ internal sealed class GameDataCatalog
     private static VistaCatalog LoadVistas(IDataManager data)
     {
         var levels = data.GetExcelSheet<Level>();
+        var growth = data.GetExcelSheet<ParamGrow>();
         var rows = data.GetExcelSheet<Adventure>().Select(a =>
         {
             var territory = levels.TryGetRow(a.Level.RowId, out var level) ? level.Territory.ValueNullable : null;
@@ -1011,7 +1050,11 @@ internal sealed class GameDataCatalog
                 a.Emote.ValueNullable?.Name.ExtractText(),
                 a.MinTime,
                 a.MaxTime,
-                territory is { } t ? (int)t.ExVersion.RowId : null);
+                territory is { } t ? (int)t.ExVersion.RowId : null)
+            {
+                Picture = ZonePicture.Of(territory?.LoadingImage.ValueNullable?.FileName.ExtractText()), // R-1880
+                Experience = a.MinLevel > 0 && growth.GetRowOrDefault((uint)a.MinLevel) is { } at ? Core.Collectibles.Vistas.Experience(a.MinLevel, at.ScaledQuestXP, at.QuestExpModifier) : 0,
+            };
         });
         return Core.Collectibles.Vistas.Build(rows.ToList(), Ui.L.Language);
     }

@@ -135,7 +135,7 @@ internal sealed class CollectibleTab
 
     /// <summary>R-1571: the tab a line comes from, this one but for the duties shown together.</summary>
     public CollectibleKind KindOf(uint id)
-        => Core.Collectibles.Duties.Repeats(Kind) && Duties.GetValueOrDefault(id) is { } duty ? Core.Collectibles.Duties.KindOf(duty.ContentType) ?? Kind : Kind;
+        => Core.Collectibles.Duties.Repeats(Kind) && Duties.GetValueOrDefault(id) is { } duty ? Core.Collectibles.Duties.KindOf(duty) ?? Kind : Kind;
 
     /// <summary>R-512: the tab has two categories, regular items and relics.</summary>
     public bool Split => Lines.Count > 0;
@@ -253,7 +253,7 @@ internal sealed class CollectibleTab
     public int? ExpansionOf(uint id)
     {
         expansions ??= catalog.ToDictionary(c => c.Id, c => Expansions.FromPatch(PatchTable.For(patches, c.Id, c.Variants)));
-        return expansions.GetValueOrDefault(id);
+        return expansions.TryGetValue(id, out var known) ? known : patches.TryGetValue(id, out var patch) ? Expansions.FromPatch(patch) : null; // R-1800: a quest without a line
     }
 
     private Dictionary<uint, string?>? patchOf;

@@ -31,7 +31,7 @@ public sealed class F53Tests
     public void Each_goes_to_its_tab_and_category()
     {
         DutyRow[] rows = [F53Data.Variant, F53Data.Deep, F53Data.Delubrum, F53Data.Castrum, F45Data.Duty(1)];
-        var dungeons = Duties.Build(CollectibleKind.Dungeon, rows, Language.French);
+        var dungeons = Duties.Build(CollectibleKind.Instance, rows.Take(2).Append(rows[4]), Language.French); // R-1780: a tab for each sort, this one has them all
         var raids = Duties.Build(CollectibleKind.Raid, rows, Language.French);
         string Category(DutyCatalog c, uint id) => c.Sources.For(id).Single().Category;
         Assert.Equal([1u, 174u, 868u], dungeons.Rows.Select(r => r.Id));
@@ -104,7 +104,7 @@ public sealed class F53Tests
     [Trait("Spec", "R-577")]
     public void Dungeons_are_grouped_by_type()
     {
-        var facet = Duties.Build(CollectibleKind.Dungeon, [F53Data.Variant, F53Data.Deep, F45Data.Duty(1)], Language.French).Facets.Single(f => f.Id == FacetBuilder.TypeFacet);
+        var facet = Duties.Build(CollectibleKind.Instance, [F53Data.Variant, F53Data.Deep, F45Data.Duty(1)], Language.French).Facets.Single(f => f.Id == FacetBuilder.TypeFacet);
         Assert.Equal(["Donjons", "Donjon à embranchements", "Donjon sans fond"], facet.Options.Select(o => o.Label));
         Assert.True(facet.GroupOnly);
         Assert.Equal("Par type", Loc.Get(Language.French, Groupings.Label(FacetBuilder.TypeFacet, false)));
@@ -125,7 +125,7 @@ public sealed class F53Tests
     [Trait("Spec", "R-573")]
     public void The_line_shows_it_after_the_sources()
     {
-        var c = Duties.Build(CollectibleKind.Dungeon, [F53Data.Variant, F45Data.Duty(1)], Language.French);
+        var c = Duties.Build(CollectibleKind.Instance, [F53Data.Variant, F45Data.Duty(1)], Language.French);
         var view = F44Data.View(CollectibleKind.Dungeon, c.Rows, c.Sources, new HashSet<uint>());
         var rows = DisplayRows.Items(view, new CollectibleQuery(), s => s.Label, Language.French, new ItemRowOptions { Extra = id => Duties.Extra(c.Details[id], F53Data.In(1), null, Language.French) });
         Assert.Equal(["Niv. 50", "Niv. 50; Voies : 1 / 3"], rows.Select(r => r.Sources));
@@ -179,7 +179,7 @@ public sealed class F53AdversarialTests
     [Fact]
     [Trait("Spec", "R-571")]
     public void The_instances_to_read_leave_out_those_without_state()
-        => Assert.Equal([868u], Duties.Build(CollectibleKind.Dungeon, [F53Data.Variant, F53Data.Deep], Language.French).Instances.Keys);
+        => Assert.Equal([868u], Duties.Build(CollectibleKind.Instance, [F53Data.Variant, F53Data.Deep], Language.French).Instances.Keys);
 
     [Fact]
     [Trait("Spec", "R-574")]

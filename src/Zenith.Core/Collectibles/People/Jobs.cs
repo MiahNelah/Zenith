@@ -41,6 +41,9 @@ public sealed record JobRow(uint Id, string? Name, uint Icon, JobRole Role, int 
 
     public IReadOnlyList<NpcQuest> Quests { get; init; } = [];
 
+    /// <summary>R-1830: the picture of each quest, 0 for none.</summary>
+    public IReadOnlyList<uint> Pictures { get; init; } = [];
+
     /// <summary>Who gives these quests.</summary>
     public IReadOnlyList<(uint Id, string Name, QuestPlace? Place)> People { get; init; } = [];
 
@@ -121,7 +124,7 @@ public static class Jobs
         return read.Values.Any(l => l.Level > 0);
     }
 
-    private static int LevelOf(JobRow row, JobLevel? at) => IsUnlocked(row, at) ? Math.Min(at!.Level, row.Cap) : 0;
+    internal static int LevelOf(JobRow row, JobLevel? at) => IsUnlocked(row, at) ? Math.Min(at!.Level, row.Cap) : 0;
 
     /// <summary>R-1561: null at the last level, while locked, and when nothing is known.</summary>
     public static (int Points, int Required)? Next(JobRow row, JobLevel? at, IReadOnlyDictionary<int, int> experience)

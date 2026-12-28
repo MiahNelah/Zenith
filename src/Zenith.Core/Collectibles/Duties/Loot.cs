@@ -14,6 +14,23 @@ public sealed record LootGroup(int Fight, IReadOnlyList<uint> Bosses, IReadOnlyL
 /// <summary>R-681. <see cref="State"/>: null when the plugin does not follow it.</summary>
 public sealed record LootItem(uint Id, string Name, uint Icon, bool Equipment, QuestState? State)
 {
+    /// <summary>R-1822: missing, and the events that gave it are over.</summary>
+    public bool Missed { get; init; }
+
+    /// <summary>What <see cref="Id"/> is: an item, a whole outfit (R-1853) a monster (R-1860) or an aether current (R-1870).</summary>
+    public InfoKind Kind { get; init; } = InfoKind.Item;
+
+    /// <summary>What the mouse shows of what is not an item.</summary>
+    public string Hint { get; init; } = string.Empty;
+
+    public InfoTarget Page => new(Kind, Id);
+
+    /// <summary>R-1870: where it is on the map, null when unknown.</summary>
+    public QuestPlace? Place { get; init; }
+
+    /// <summary>R-1870: the quest that gives it, 0 for none.</summary>
+    public uint Quest { get; init; }
+
     /// <summary>R-698: what this coffer contains, empty for any other item.</summary>
     public IReadOnlyList<LootItem> Contents { get; init; } = [];
 }
@@ -23,6 +40,7 @@ public static class Loot
 {
     public const int Coffers = 1000;
     public const int Elsewhere = 1001;
+    public const int Bought = 1002; // R-1851
 
     /// <summary>R-682: the CSV files of LuminaSupplemental, by duty (ContentFinderCondition row).</summary>
     public static IReadOnlyDictionary<uint, IReadOnlyList<LootGroup>> FromSupplemental(string bosses, string bossChests, string bossDrops, string chests, string chestItems, string drops)
@@ -114,14 +132,15 @@ public static class Loot
         ArgumentNullException.ThrowIfNull(groups);
         ArgumentNullException.ThrowIfNull(itemOf);
         var parts = groups.Where(g => g.Items.Any(i => itemOf(i) is not null)).Select(g => g.Fight).Distinct().Order().ToList();
-        return parts.Count == 1 || (parts.Contains(0) && parts.Count(p => p < Coffers) == 1) ? [] : parts;
+        return (parts.Count == 1 && parts[0] != Bought) || (parts.Contains(0) && parts.Count(p => p < Coffers) == 1) ? [] : parts;
     }
 
     /// <summary>R-773: every category to show for these parts, the empty ones included.</summary>
     public static IReadOnlyList<int> Slots(IReadOnlyList<int> parts)
     {
         ArgumentNullException.ThrowIfNull(parts);
-        return parts.Count == 0 ? [] : [.. Enumerable.Range(0, parts.Where(p => p < Coffers).Select(p => p + 1).DefaultIfEmpty().Max()), Coffers, Elsewhere];
+        IReadOnlyList<int> bought = parts.Contains(Bought) ? [Bought] : [];
+        return parts.Count == bought.Count ? bought : [.. Enumerable.Range(0, parts.Where(p => p < Coffers).Select(p => p + 1).DefaultIfEmpty().Max()), Coffers, Elsewhere, .. bought];
     }
 
     /// <summary>R-1140: what has no boss nor coffer is given at the end. So are the treasures of a hunt (R-1342). Not where the loot comes from elsewhere (deep and variant dungeons, field operations), nor for several contents.</summary>
@@ -142,6 +161,7 @@ public static class Loot
     public static string PartLabel(int part, Language language, bool end = false) => part switch
     {
         Coffers => Loc.Get(language, Text.LootCoffersShort),
+        Bought => Loc.Get(language, Text.PageGoods),
         Elsewhere => Loc.Get(language, end ? Text.LootCompletionShort : Text.LootOtherShort),
         _ => Loc.Format(language, Text.LootBoss, part + 1),
     };
@@ -227,7 +247,7 @@ public static class Loot
     {
         ArgumentNullException.ThrowIfNull(item);
         var row = new QuestInfoRow(string.Empty, item.Name) { Icon = item.Icon, Name = item.Name, ItemId = item.Id, State = item.State };
-        return item.State is not null || item.Contents.Count == 0 ? row with { Inside = new InfoTarget(InfoKind.Item, item.Id) } // R-1327
+        return item.State is not null || item.Contents.Count == 0 ? row with { Inside = item.Page } // R-1327
             : row with { Inside = new InfoTarget(InfoKind.Container, item.Id), Status = Progress(item.Contents)?.Status, StatusText = Progress(item.Contents)?.Text };
     }
 
@@ -242,7 +262,7 @@ public static class Loot
     {
         if (group.Fight >= Coffers)
         {
-            return Loc.Get(language, group.Fight == Coffers ? Text.LootCoffers : end ? Text.LootCompletion : Text.LootOther);
+            return Loc.Get(language, group.Fight == Coffers ? Text.LootCoffers : group.Fight == Bought ? Text.LootBought : end ? Text.LootCompletion : Text.LootOther);
         }
 
         var rank = Loc.Format(language, Text.LootBoss, group.Fight + 1);

@@ -45,6 +45,8 @@ public static class RowCells
 
     private static readonly IReadOnlyList<ListCell> Dungeons = Numbered(DutyType(), Text(Localization.Text.ColumnProgress, 110f, 1f, f => f.Extra ?? string.Empty), Level);
 
+    private static readonly IReadOnlyList<ListCell> Alone = Numbered(Text(Localization.Text.ColumnProgress, 110f, 1f, f => f.Extra ?? string.Empty), Level);
+
     private static readonly IReadOnlyList<ListCell> Raids = Numbered(DutyType(), Text(Localization.Text.InfoPlace, 110f, 2f, f => f.Extra ?? string.Empty), Level);
 
     private static readonly IReadOnlyList<ListCell> Zones = Numbered( // R-1181
@@ -64,7 +66,10 @@ public static class RowCells
         [CollectibleKind.Trial] = Trials,
         [CollectibleKind.Instance] = Numbered(DutyType(), Text(Localization.Text.ColumnDetail, 110f, 2f, f => f.Extra ?? string.Empty), Level), // R-1570
         [CollectibleKind.Dungeon] = Dungeons,
+        [CollectibleKind.VariantDungeon] = Alone, // R-1780
+        [CollectibleKind.DeepDungeon] = Alone,
         [CollectibleKind.Raid] = Raids,
+        [CollectibleKind.AllianceRaid] = Trials, // R-1740
         [CollectibleKind.Quest] = Numbered(
             Fact(Localization.Text.FacetType, 120f, 2f, f => f.Type, FacetBuilder.TypeFacet),
             Fact(Localization.Text.NativeExpansion, 100f, 1f, f => f.Expansion, Groupings.Expansion),

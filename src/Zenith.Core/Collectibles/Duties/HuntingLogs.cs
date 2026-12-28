@@ -110,7 +110,7 @@ public static class HuntingLogs
             language);
     }
 
-    private static int? Held(LogPage page, int target, LogProgress? progress, bool? done) => done == true ? page.Targets[target].Count : done is null ? null : Slain(page, target, progress);
+    internal static int? Held(LogPage page, int target, LogProgress? progress, bool? done) => done == true ? page.Targets[target].Count : done is null ? null : Slain(page, target, progress);
 
-    private static string NameOf(LogTarget target) => Names.Capitalize(target.Name.Trim()) ?? string.Empty;
+    internal static string NameOf(LogTarget target) => Names.Capitalize(target.Name.Trim()) ?? string.Empty;
 }

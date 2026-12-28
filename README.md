@@ -266,6 +266,21 @@ Ensembles de tenues :
 - **Fiche par la commande (F179)** : `/zenith <numéro>` ouvre la seule fiche d'un objet, d'une tenue ou d'une quête.
 - **Fiche par le clic droit (F180)** : « Ouvrir la fiche » dans les menus d'objets du jeu.
 - **Essayer toute une tenue (F181)** : toutes les pièces à la fois dans la fenêtre d'essayage, au clic droit sur une tenue.
+- **Raids en cartes (F182)** : une carte par série avec ses combats illustrés, la progression normale et sadique et le butin manquant ; la liste reste disponible
+- **Tribus et commandes spéciales en cartes (F183)** : rang, histoire illustrée, monnaie, articles manquants rang par rang ; portrait, demandes et livraisons de la semaine pour les clients
+- **Raids en alliance à part (F184)** : leur propre onglet ; tribus et commandes spéciales filtrées selon qu'elles sont terminées ou non
+- **Donjons et défis en cartes (F185)** : une carte par extension avec ses images, la progression par type et le butin ; filtre « À faire » / « Terminés »
+- **Souhaiter depuis une fiche (F186)** : étoile à côté du nom ; les lignes « Débloque » mènent à la fiche de l'élément
+- **Souhaits à acheter (F187)** : les recommandations signalent les souhaits que vos monnaies permettent d'acheter, monnaies tribales comprises
+- **Donjons à embranchements et donjons sans fond (F188)** : chacun son onglet, une carte par donjon avec ses voies, ses difficultés ou ses étages, et son butin
+- **Souhaits par type (F189)** : un bouton sur les cartes et les listes pour souhaiter d'un coup les montures, mascottes, cartes, tenues, etc. qui manquent
+- **Événements en cartes (F192)** : une carte par événement avec ses dates, ses récompenses et l'illustration de sa quête
+- **Classes et métiers en cartes (F193)** : une carte par job avec son niveau, son expérience, ses quêtes et ses tenues
+- **Donjons à embranchements et sans fond en cartes compactes (F194)** : chaque carte n'a que la hauteur de ce qu'elle montre
+- **Monnaies des donjons à embranchements et sans fond (F195)** : la carte et la fiche montrent aussi le contenu des sacs et ce que ces monnaies achètent, tenues comprises
+- **Bestiaire en cartes (F196)** : une carte par classe ou compagnie, avec le rang en cours, les monstres qui restent à chasser et leurs zones
+- **Vents éthérés en cartes (F197)** : une carte par zone ; un clic sur un vent qui manque ouvre la carte du jeu ou la quête
+- **Carnet d'exploration en cartes (F198)** : une carte par zone, avec les points de vue qui manquent et ceux dont c'est l'heure
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

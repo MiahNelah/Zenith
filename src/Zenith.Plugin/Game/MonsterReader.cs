@@ -112,7 +112,7 @@ internal static class MonsterReader
         var fights = new Dictionary<uint, List<MonsterDuty>>();
         foreach (var duty in duties)
         {
-            var line = new MonsterDuty(Names.Capitalize(duty.Name) ?? string.Empty, duty.Icon, Duties.KindOf(duty.ContentType) is { } kind ? new InfoTarget(InfoKind.Duty, duty.Id, kind) : null, duty.Expansion);
+            var line = new MonsterDuty(Names.Capitalize(duty.Name) ?? string.Empty, duty.Icon, Duties.KindOf(duty) is { } kind ? new InfoTarget(InfoKind.Duty, duty.Id, kind) : null, duty.Expansion);
             foreach (var boss in duty.Contents.Append(duty.Id).Distinct().Where(loot.ContainsKey).SelectMany(d => loot[d]).SelectMany(g => g.Bosses).Distinct())
             {
                 Of(fights, boss).Add(line);

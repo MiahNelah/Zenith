@@ -7,7 +7,7 @@ namespace Zenith;
 [Serializable]
 public sealed class Configuration : IPluginConfiguration
 {
-    public const int CurrentVersion = 3;
+    public const int CurrentVersion = 5;
 
     /// <summary>A file without it is of version 1.</summary>
     public int Version { get; set; } = 1;
@@ -25,10 +25,45 @@ public sealed class Configuration : IPluginConfiguration
             Spoilers = Spoilers.Upgraded();
         }
 
-        (ExcludeLegacy, ExcludePremium, ExcludeEvents, ExcludeGameMaster) = (true, false, false, true); // R-1110
-        OppositeGender = OppositeGenderPolicy.Exclude;
+        if (Version < 3)
+        {
+            (ExcludeLegacy, ExcludePremium, ExcludeEvents, ExcludeGameMaster) = (true, false, false, true); // R-1110
+            OppositeGender = OppositeGenderPolicy.Exclude;
+        }
+
+        if (Version < 4)
+        {
+            Split(nameof(CollectibleKind.Raid), nameof(CollectibleKind.AllianceRaid)); // R-1741
+            Raids.IncludeCategories.ExceptWith([Duties.AllianceRaid, Duties.ChaoticRaid]); // else the list would be empty
+        }
+
+        Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.VariantDungeon)); // R-1782
+        Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.DeepDungeon));
+        Dungeons.IncludeCategories.ExceptWith([Duties.VariantDungeon, Duties.DeepDungeon]);
         Version = CurrentVersion;
         return true;
+    }
+
+    /// <summary>R-1741, R-1782: a tab taken out of another one starts with the choices made for it.</summary>
+    private void Split(string from, string to)
+    {
+        foreach (var some in (HashSet<string>[])[UntrackedTabs, ListTabs])
+        {
+            if (some.Contains(from))
+            {
+                some.Add(to);
+            }
+        }
+
+        if (Notifications.TryGetValue(from, out var told))
+        {
+            Notifications.TryAdd(to, told);
+        }
+
+        if (Columns.TryGetValue(from, out var columns))
+        {
+            Columns.TryAdd(to, new Dictionary<string, bool>(columns));
+        }
     }
 
     public ArmoirePolicy Armoire { get; set; } = ArmoirePolicy.CountAsAcquired;
@@ -131,6 +166,18 @@ public sealed class Configuration : IPluginConfiguration
 
     /// <summary>R-920: sections left out.</summary>
     public HashSet<string> UntrackedTabs { get; set; } = [];
+
+    /// <summary>R-1723.</summary>
+    public RaidMode RaidMode { get; set; }
+
+    /// <summary>R-1743.</summary>
+    public Dictionary<CollectibleKind, StandingFilter> StandingFilters { get; set; } = [];
+
+    /// <summary>R-1821.</summary>
+    public EventFilter EventFilter { get; set; }
+
+    /// <summary>R-1727: the tabs shown as a list although they have cards.</summary>
+    public HashSet<string> ListTabs { get; set; } = [];
 
     /// <summary>R-1261: the entries of the side bar whose own are hidden.</summary>
     public HashSet<string> FoldedTabs { get; set; } = [];
@@ -291,7 +338,7 @@ public sealed class Configuration : IPluginConfiguration
         CollectibleKind.Armour => Armours,
         CollectibleKind.Craft => Crafts,
         CollectibleKind.Fate => Fates,
-        _ when Standings.IsRanked(kind) || kind is CollectibleKind.Instance or CollectibleKind.HuntingLog or CollectibleKind.AetherCurrent or CollectibleKind.Memento or CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SideContent || Areas.Kinds.Contains(kind) || MiscItems.Kinds.Contains(kind) => ItemsOf(kind),
+        _ when Standings.IsRanked(kind) || kind is CollectibleKind.Instance or CollectibleKind.AllianceRaid or CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon or CollectibleKind.HuntingLog or CollectibleKind.AetherCurrent or CollectibleKind.Memento or CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SideContent || Areas.Kinds.Contains(kind) || MiscItems.Kinds.Contains(kind) => ItemsOf(kind),
         _ => Cards,
     };
 }

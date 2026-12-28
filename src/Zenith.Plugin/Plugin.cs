@@ -70,6 +70,19 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
         L.Initialize(client.ClientLanguage, EmbeddedSources.LoadCategoryNames); // R-180
         var catalog = GameDataCatalog.Load(data);
+        var moved = false;
+        foreach (var wishes in config.Wishlists.Values.Append(config.Wishlist).OfType<HashSet<string>>())
+        {
+            moved |= Core.Overview.Wishlist.Move(wishes, nameof(CollectibleKind.Raid), nameof(CollectibleKind.AllianceRaid), catalog.AllianceRaids.Details.ContainsKey); // R-1741
+            moved |= Core.Overview.Wishlist.Move(wishes, nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.VariantDungeon), catalog.VariantDungeons.Details.ContainsKey); // R-1782
+            moved |= Core.Overview.Wishlist.Move(wishes, nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.DeepDungeon), catalog.DeepDungeons.Details.ContainsKey);
+        }
+
+        if (moved)
+        {
+            Save();
+        }
+
         var metadata = EmbeddedSources.Load(log, EmbeddedSources.Outfits, L.Suffix);
         log.Information("Loaded {Sets} outfit sets, {Sources} with sources.", catalog.Sets.Count, metadata.Sets.Count);
 
@@ -136,7 +149,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,
             mainWindow.PruneWishlist, ItemFacts, OrnamentOwned, SpellAction)
         {
-            Advice = new AdviceView(outfitView, mainWindow.Tabs, catalog, DisposalFacts, config) // F39
+            Advice = new AdviceView(outfitView, mainWindow.Tabs, catalog, DisposalFacts, config, ui, craftState) // F39, F187
             {
                 Offers = Task.Run(() => QuestFactsReader.Offers(data, catalog)), // R-1240
                 AvailableQuests = () => collectibles.AvailableTest(CollectibleKind.Quest),
@@ -157,6 +170,14 @@ public sealed class Plugin : IAsyncDalamudPlugin
             NoticePlace = new NoticePlace(gameGui).Read, // R-1685
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
+            Raids = parts.Raids, // F182
+            Standings = parts.Peoples, // F183
+            Missing = parts.Missing, // F189
+            Events = parts.Events, // F192
+            Jobs = parts.Jobs, // F193
+            Logs = parts.Logs, // F196
+            Currents = parts.Currents, // F197
+            Vistas = parts.Vistas, // F198
         });
         languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28

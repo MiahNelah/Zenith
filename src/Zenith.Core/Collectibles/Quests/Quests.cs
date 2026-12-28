@@ -296,7 +296,8 @@ public static class Quests
     {
         ArgumentNullException.ThrowIfNull(quests);
         var (graph, raw, variants) = QuestVariants.Merge(quests);
-        var listed = graph.Rows.Values.Where(q => q.Listed)
+        var journalled = graph.Rows.Values.Where(q => q.Listed).ToList();
+        var listed = journalled.Where(q => !IsDaily(q)) // R-1800
             .OrderBy(q => q.Section).ThenBy(q => q.Category).ThenBy(q => q.Genre).ThenBy(q => q.Sort).ThenBy(q => q.Id).ToList();
         var journal = new Facet(JournalFacet, Text.GroupJournal,
             [.. listed.DistinctBy(q => q.Category).Select(q => new FacetOption(Key(q.Category), JournalLabel(q)))],
@@ -308,7 +309,7 @@ public static class Quests
                 LastDay = q.LastDay,
                 Facts = new SourceFacts { Type = TypeName(q, language, null), Expansion = q.Expansion is { } expansion ? expansionName?.Invoke(expansion) : null, Place = q.GenreName?.Trim(), Level = q.Level },
             }])),
-            listed.Where(q => q.Expansion is >= 0).ToDictionary(q => q.Id, q => Expansions.Patch(q.Expansion!.Value)),
+            journalled.Where(q => q.Expansion is >= 0).ToDictionary(q => q.Id, /* R-1800: the daily ones too, for the spoilers */ q => Expansions.Patch(q.Expansion!.Value)),
             [
                 journal,
                 TypeFacet(listed, language, expansionName),
@@ -455,6 +456,13 @@ public static class Quests
             { Unlocks: true } => QuestType.Unlock,
             _ => QuestType.Side,
         };
+    }
+
+    /// <summary>R-1800: a daily quest of an allied society: nothing to follow, only the sheet of its people lists it.</summary>
+    public static bool IsDaily(QuestRow q)
+    {
+        ArgumentNullException.ThrowIfNull(q);
+        return q.Repeatable && TypeOf(q) == QuestType.Tribal;
     }
 
     /// <summary>R-592: the main scenario and the allied societies go by expansion; the keys sort in that order.</summary>

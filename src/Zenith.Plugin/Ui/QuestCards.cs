@@ -1,6 +1,7 @@
 using Zenith.Core.Collectibles;
 using Zenith.Core.Localization;
 using Zenith.Core.Overview;
+using Zenith.Core.Sources;
 using Zenith.Game;
 using Zenith.Services;
 using Dalamud.Plugin.Services;
@@ -14,7 +15,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     [
         CollectibleKind.Minion, CollectibleKind.Mount, CollectibleKind.TripleTriadCard, CollectibleKind.Emote, CollectibleKind.Hairstyle, CollectibleKind.Orchestrion,
         CollectibleKind.FashionAccessory, CollectibleKind.Facewear, CollectibleKind.Barding, CollectibleKind.Weapon, CollectibleKind.Tool, CollectibleKind.Armour,
-        CollectibleKind.Dungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.Quest, // R-1133
+        CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid, CollectibleKind.Quest, // R-1133
     ];
 
     private readonly Lazy<Dictionary<(CollectibleKind Kind, uint Id), (CollectibleTab Tab, Collectible Item)>> followed = new(() =>
@@ -42,7 +43,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
 
     private readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<uint>>> rollsFrom = new(() => CraftRecipes.MadeFrom(catalog.Collectibles[CollectibleKind.Orchestrion]));
 
-    private readonly Lazy<List<DutyRow>> duties = new(() => [.. new[] { catalog.Dungeons, catalog.Trials, catalog.Raids }.SelectMany(c => c.Details.Values)]);
+    private readonly Lazy<List<DutyRow>> duties = new(() => [.. catalog.DutyTabs.SelectMany(t => t.Catalog.Details.Values)]);
 
     /// <summary>R-1472.</summary>
     public void Prepare() => _ = (followed.Value, unlockedBy.Value, rollsFrom.Value, duties.Value);
@@ -75,7 +76,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     }
 
     private QuestContent Content(DutyRow duty)
-        => new(Names.Capitalize(duty.Name) ?? string.Empty, duty.Icon, Duties.KindOf(duty.ContentType) is { } kind ? State((kind, duty.Id)) : null);
+        => new(Names.Capitalize(duty.Name) ?? string.Empty, duty.Icon, Duties.KindOf(duty) is { } kind ? State((kind, duty.Id)) : null);
 
     public QuestState? StateOf(QuestGain gain) => gain.Kind switch
     {
@@ -135,6 +136,10 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     /// <summary>R-1430: the lines of the collections that an event gives, once for each event their sources name.</summary>
     public IEnumerable<(uint Event, (CollectibleKind Kind, uint Id) Line, uint Item)> FromEvents()
         => tabs.Where(Gathered).SelectMany(t => t.View.Entries.SelectMany(e => e.Sources.Where(s => s.Event != 0).Select(s => (s.Event, (t.Kind, e.Item.Id), t.ItemOf(e.Item.Id)))));
+
+    /// <summary>R-1822: every source of the lines that an event gives.</summary>
+    public IReadOnlyDictionary<(CollectibleKind, uint), IReadOnlyList<SetSource>> SourcesOfEvents()
+        => tabs.Where(Gathered).SelectMany(t => t.View.Entries.Where(e => e.Sources.Any(s => s.Event != 0)).Select(e => (Line: (t.Kind, e.Item.Id), e.Sources))).DistinctBy(e => e.Line).ToDictionary(e => e.Line, e => e.Sources);
 
     /// <summary>R-725, R-770: what a page shows, in its tab; null when no tab has it.</summary>
     public WishLink? TabOf(InfoTarget page)

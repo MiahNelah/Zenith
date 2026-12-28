@@ -20,7 +20,7 @@ namespace Zenith.Ui.Native;
 /// Spec R-273, R-276 to R-281, R-310: one collectible section. Toolbar (search, filters, reset), banner (count and
 /// notices), then the list. The filters live in the section's filters window (R-311).
 /// </summary>
-internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Action<string, Func<SectionOptions>> openOptions, PreviewLinks preview, Action<WishLink> open) : NativePage
+internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Action<string, Func<SectionOptions>> openOptions, PreviewLinks preview, Action<WishLink> open, Action? toCards = null) : NativePage
 {
     private const float SearchWidth = 320f;
 
@@ -328,6 +328,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
     private (string Search, int Filters, OwnershipFilter Ownership, ExpansionChoice Expansion, int Wishes, bool? Loaded, bool Coloured, int Notes)? shownFilters;
 
     private TabBarNode? categories; // R-512
+    private IReadOnlyList<uint> onPage = []; // R-1790
 
     private string CategoryLabel(bool relics)
         => L.T(relics ? Text.WeaponRelics : tab.Kind switch { CollectibleKind.Tool => Text.ToolSimple, CollectibleKind.Armour => Text.ArmourSimple, _ => Text.WeaponSimple });
@@ -352,6 +353,19 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         NativeToolbar.SettingsButton(root, x, () => openOptions(CollectionAddon.SettingsOf(tab.Section, !sources.Ui.Config.TrackingOff), MakeSettings)); // R-910
         x += Bar + Gap;
         resetButton = NativeToolbar.ResetButton(root, x, ResetFilters); // R-973
+
+        if (toCards is not null) // R-1727
+        {
+            x += Bar + Gap;
+            var cards = new CircleButtonNode { Position = new Vector2(x, 0f), Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.PinPaper, TextTooltip = L.T(Text.ViewCards), OnClick = toCards };
+            cards.AttachNode(root);
+        }
+
+        if (sources.Missing.Handles(tab.Kind)) // F189
+        {
+            x += Bar + Gap;
+            WishMenu.Button(root, new Vector2(x, 0f), Bar, sources, () => sources.Missing.Of(tab.Kind, onPage));
+        }
 
         banner = new ProgressBanner(root, new Vector2(0f, Bar + 2f), size.X, x + Bar + Gap, followed && !sources.Ui.Config.HideTabBars); // R-365, R-379, R-431, R-432, R-697
 
@@ -568,6 +582,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
 
         rows = sources.Spoilers.Lines(tab, rows, search.Length > 0, tab.RelicsShown); // R-933
         var listed = rows; // before the folds
+        onPage = [.. listed.Where(r => !r.IsHeader && !r.Masked).Select(r => r.Id).Distinct()];
 
         if (tab.Kind == CollectibleKind.Quest)
         {
@@ -608,7 +623,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         NativeToolbar.Enable(resetButton, narrowed); // R-973
         var share = followed && narrowed ? DisplayRows.Share(view, tab.Counted, tab.ItemsOf(IdsOf(listed), IdsOf(kept)), CultureInfo.CurrentCulture) : null; // R-960
         banner.Show(
-            followed ? DisplayRows.Progress(count.Owned, count.Total, view.Known, CultureInfo.CurrentCulture) with { Filter = share }
+            followed && (count.Total > 0 || view.Total == 0) /* R-1783 */ ? DisplayRows.Progress(count.Owned, count.Total, view.Known, CultureInfo.CurrentCulture) with { Filter = share }
                 : new BannerProgress(0f, rows.Where(r => !r.IsHeader).DistinctBy(r => r.Id).Count().ToString("N0", CultureInfo.CurrentCulture)), // R-697
             DisplayRows.HeaderNotices(notices)); // R-276, R-310, R-365, R-390
         footer?.Show(DisplayRows.Footer(share ?? (narrowed ? DisplayRows.Listed(IdsOf(kept).Count, CultureInfo.CurrentCulture) : null), view.Effects, L.Language)); // R-961, R-970, R-1114

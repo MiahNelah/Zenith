@@ -112,8 +112,11 @@ internal static class Labels
         CollectibleKind.Leve => Text.TabLeves,
         CollectibleKind.Instance => Text.TabInstances, // F167
         CollectibleKind.Dungeon => Text.TabDungeons,
+        CollectibleKind.VariantDungeon => Text.TabVariantDungeons, // F188
+        CollectibleKind.DeepDungeon => Text.TabDeepDungeons,
         CollectibleKind.Trial => Text.TabTrials,
         CollectibleKind.Raid => Text.TabRaids,
+        CollectibleKind.AllianceRaid => Text.TabAllianceRaids, // F184
         CollectibleKind.Quest => Text.TabQuests,
         CollectibleKind.Weapon => Text.TabWeapons,
         CollectibleKind.Tool => Text.TabTools,

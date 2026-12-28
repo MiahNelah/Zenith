@@ -53,6 +53,8 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     private readonly Action closeOptions;
     private readonly Action moved;
     private readonly PreviewLinks preview;
+    private readonly Dictionary<string, CardPage> cards = new(StringComparer.Ordinal); // R-1727, by section
+    private string? listOnce; // R-1726: the section, for a line that no card has
     private Vector2? shownAt;
 
     public CollectionAddon(NativeSources sources, Action<string, Func<SectionOptions>> openOptions, Action closeOptions, PreviewLinks preview, Action moved)
@@ -68,8 +70,34 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         pages[Sections.Outfit] = new OutfitPage(sources, openOptions, preview);
         foreach (var tab in sources.Tabs.Where(t => !Core.Collectibles.SideContents.Replaced(t.Section)))
         {
-            pages[tab.Section] = tab.Kind == Core.Collectibles.CollectibleKind.SideContent ? new SideContentPage(sources, preview) /* F174 */ : new SectionPage(tab, sources, openOptions, preview, Open);
+            pages[tab.Section] = tab.Kind == Core.Collectibles.CollectibleKind.SideContent ? new SideContentPage(sources, preview) /* F174 */ : new SectionPage(tab, sources, openOptions, preview, Open, tab.Kind is Core.Collectibles.CollectibleKind.Dungeon or Core.Collectibles.CollectibleKind.VariantDungeon or Core.Collectibles.CollectibleKind.DeepDungeon or Core.Collectibles.CollectibleKind.Trial or Core.Collectibles.CollectibleKind.Raid or Core.Collectibles.CollectibleKind.AllianceRaid or Core.Collectibles.CollectibleKind.Tribe or Core.Collectibles.CollectibleKind.Delivery or Core.Collectibles.CollectibleKind.Event or Core.Collectibles.CollectibleKind.Job or Core.Collectibles.CollectibleKind.HuntingLog or Core.Collectibles.CollectibleKind.AetherCurrent or Core.Collectibles.CollectibleKind.Vista ? () => ShowCards(tab.Section, true) : null);
         }
+
+        foreach (var kind in (Core.Collectibles.CollectibleKind[])[Core.Collectibles.CollectibleKind.Raid, Core.Collectibles.CollectibleKind.AllianceRaid, Core.Collectibles.CollectibleKind.Dungeon, Core.Collectibles.CollectibleKind.Trial]) // F182, F184, F185
+        {
+            cards[Sections.Of(kind)] = new RaidPage(kind, sources, preview, () => ShowCards(Sections.Of(kind), false));
+        }
+
+        foreach (var kind in (Core.Collectibles.CollectibleKind[])[Core.Collectibles.CollectibleKind.VariantDungeon, Core.Collectibles.CollectibleKind.DeepDungeon]) // F188, F194
+        {
+            cards[Sections.Of(kind)] = new DungeonPage(kind, sources, preview, () => ShowCards(Sections.Of(kind), false));
+        }
+
+        foreach (var kind in (Core.Collectibles.CollectibleKind[])[Core.Collectibles.CollectibleKind.Tribe, Core.Collectibles.CollectibleKind.Delivery]) // F183
+        {
+            cards[Sections.Of(kind)] = new StandingPage(kind, sources, preview, () => ShowCards(Sections.Of(kind), false));
+        }
+
+        cards[Sections.Of(Core.Collectibles.CollectibleKind.Event)] = new EventPage(sources, preview, () => ShowCards(Sections.Of(Core.Collectibles.CollectibleKind.Event), false)); // F192
+        cards[Sections.Of(Core.Collectibles.CollectibleKind.Job)] = new JobPage(sources, preview, () => ShowCards(Sections.Of(Core.Collectibles.CollectibleKind.Job), false)); // F193
+        cards[Sections.Of(Core.Collectibles.CollectibleKind.HuntingLog)] = new HuntingLogPage(sources, preview, () => ShowCards(Sections.Of(Core.Collectibles.CollectibleKind.HuntingLog), false)); // F196
+        cards[Sections.Of(Core.Collectibles.CollectibleKind.AetherCurrent)] = new CurrentPage(sources, preview, () => ShowCards(Sections.Of(Core.Collectibles.CollectibleKind.AetherCurrent), false)); // F197
+        cards[Sections.Of(Core.Collectibles.CollectibleKind.Vista)] = new VistaPage(sources, preview, () => ShowCards(Sections.Of(Core.Collectibles.CollectibleKind.Vista), false)); // F198
+        foreach (var (section, page) in cards)
+        {
+            pages[CardsOf(section)] = page;
+        }
+
 
         pages[SettingsId] = new SettingsPage(sources, StartPageChoices, TabEntries); // R-324, reached from the title bar (R-354)
         nativeSections = [Sections.Outfit, .. sources.Tabs.Select(t => t.Section)];
@@ -203,7 +231,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             RefreshSidebar(); // wishlist count
         }
 
-        if (pages.TryGetValue(current, out var page))
+        if (pages.TryGetValue(PageOf(current), out var page))
         {
             page.Refresh();
         }
@@ -238,6 +266,11 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     /// <summary>R-274: a native page, or the ImGui window for outfit sets; unknown ids do nothing.</summary>
     private void Navigate(string? id)
     {
+        listOnce = null;
+        if (id is not null && cards.TryGetValue(id, out var all))
+        {
+            all.Home(); // R-1724
+        }
 
         if (id is RecapId or EpicId or MainWindow.WishlistId or AdviceId or SettingsId)
         {
@@ -264,7 +297,11 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             case OutfitPage outfits:
                 outfits.Select(link.SetId, !link.KeepsDetails);
                 break;
+            case SectionPage when CardsWanted(link.Section) && cards[link.Section].Reveal(link.Item): // R-1726
+                listOnce = null;
+                break;
             case SectionPage section:
+                listOnce = link.Section;
                 section.Open(link);
                 break;
             case SideContentPage: // R-1646: the page of the zone says the rest
@@ -293,10 +330,31 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
     }
 
+    /// <summary>Not a section, only the other page of one.</summary>
+    private static string CardsOf(string section) => $"{section}Cards";
+
+    private bool CardsWanted(string section) => cards.ContainsKey(section) && !sources.Ui.Config.ListTabs.Contains(section);
+
+    /// <summary>R-1727: the cards or the list.</summary>
+    private string PageOf(string id) => CardsWanted(id) && listOnce != id ? CardsOf(id) : id;
+
+    private void ShowCards(string section, bool on)
+    {
+        listOnce = null;
+        if (on ? sources.Ui.Config.ListTabs.Remove(section) : sources.Ui.Config.ListTabs.Add(section))
+        {
+            sources.Ui.Save();
+        }
+
+        closeOptions();
+        Show(section);
+    }
+
     private void Show(string id)
     {
         id = SubTabs.PageOf(id); // R-1646
-        if (!pages.TryGetValue(id, out var page))
+        var key = PageOf(id);
+        if (!pages.TryGetValue(key, out var page))
         {
             return;
         }
@@ -313,9 +371,9 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             page.Build(this, origin, ContentSize - new Vector2(SidebarWidth + Gap, 0f));
         }
 
-        foreach (var (key, other) in pages)
+        foreach (var (one, other) in pages)
         {
-            other.SetVisible(key == id);
+            other.SetVisible(one == key);
         }
 
         page.Refresh();

@@ -25,6 +25,30 @@ internal sealed record NativeSources(
     /// <summary>F92.</summary>
     public required SpoilerGuard Spoilers { get; init; }
 
+    /// <summary>F182.</summary>
+    public required RaidOverview Raids { get; init; }
+
+    /// <summary>F183.</summary>
+    public required StandingOverview Standings { get; init; }
+
+    /// <summary>F198.</summary>
+    public required VistaOverview Vistas { get; init; }
+
+    /// <summary>F197.</summary>
+    public required CurrentOverview Currents { get; init; }
+
+    /// <summary>F196.</summary>
+    public required LogOverview Logs { get; init; }
+
+    /// <summary>F193.</summary>
+    public required JobOverview Jobs { get; init; }
+
+    /// <summary>F192.</summary>
+    public required EventOverview Events { get; init; }
+
+    /// <summary>F189.</summary>
+    public required MissingFinder Missing { get; init; }
+
     /// <summary>F39: the recommendations tab.</summary>
     public AdviceView? Advice { get; init; }
 

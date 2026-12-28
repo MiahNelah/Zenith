@@ -24,33 +24,20 @@ internal sealed record SideLinks(Action<SideZone> Zone, Action<uint> Quest, Func
 internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
 {
     private const float Pad = 14f;
-    private const float Edge = 2f;
     private const float TilePad = 9f;
     private const float TileGap = 4f;
     private const float TextWidth = 420f;
     private const float PercentWidth = 110f;
     private const float FadeWidth = 280f;
-    private const float FadeStep = 7f;
-    private const float GlowWidth = 90f;
     private const float Slide = 9f; // no further than the band at the left
     private const float Speed = 5f; // of the movements, per second
-    private const float Dim = 0.78f; // the picture away from the mouse
     private const int MostOthers = 3;
     private const int MostRanks = 2;
     private const float RankLine = 16f;
-    private const float Turn = 0.25f; // s, from a picture to another
 
-    private static readonly Vector4 Panel = new(0.055f, 0.060f, 0.085f, 1f);
-    private static readonly Vector4 Gold = new(1f, 0.82f, 0.38f, 1f);
     private static readonly Vector4 Soft = new(0.78f, 0.80f, 0.86f, 1f);
 
-    private readonly ColorImageNode panel = new() { DisplayedColor = Panel };
-    private readonly IconImageNode art = new() { FitTexture = true };
-    private readonly IconImageNode artOver = new() { FitTexture = true };
-    private readonly Crossfade pictures = new();
-    private readonly List<ColorImageNode> fade = [];
-    private readonly List<ColorImageNode> glow = [];
-    private readonly List<ColorImageNode> frame = [];
+    private readonly CardBackdrop back;
     private readonly IconImageNode emblem = new() { FitTexture = true };
     private readonly TextNode title;
     private readonly TextNode subtitle;
@@ -70,25 +57,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
 
     public SideCardNode()
     {
-        panel.AttachNode(this);
-        art.AttachNode(this);
-        artOver.AttachNode(this);
-        for (var x = 0f; x < FadeWidth; x += FadeStep)
-        {
-            var left = 1f - (x / FadeWidth);
-            fade.Add(Plain(Panel with { W = left * left * (3f - (2f * left)) }));
-        }
-
-        for (var x = 0f; x < GlowWidth; x += FadeStep)
-        {
-            glow.Add(Plain(Panel));
-        }
-
-        for (var i = 0; i < 5; i++) // four sides, then the band at the left
-        {
-            frame.Add(Plain(Panel));
-        }
-
+        back = new CardBackdrop(this, FadeWidth);
         emblem.AttachNode(this);
         title = Write(34, Labels.White);
         subtitle = Write(12, Soft);
@@ -196,7 +165,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         }
 
         var over = tiles.Find(t => t is { IsVisible: true, Under: true })?.Image ?? 0;
-        var turned = pictures.Step(over != 0 ? over : ItemData?.Shown.Image ?? 0, seconds, Turn); // R-1647
+        var turned = back.Step(over != 0 ? over : ItemData?.Shown.Image ?? 0, seconds); // R-1647
         if (turned || entered != in0 || lit != lit0)
         {
             Move();
@@ -212,7 +181,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         content = itemData.Id;
         if (another)
         {
-            pictures.Reset(itemData.Shown.Image);
+            back.Reset(itemData.Shown.Image);
         }
 
         emblem.IsVisible = itemData.Shown.Area.Icon != 0;
@@ -225,10 +194,10 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? 34u : 20u;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? Gold : Labels.White;
+        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
         subtitle.String = string.Join("  ·  ", new[] { itemData.Expansion is { } expansion ? Links?.Expansion(expansion) : null, itemData.Level > 0 ? $"{L.T(Text.InfoLevel)} {itemData.Level.ToString(CultureInfo.CurrentCulture)}" : null }.Where(t => !string.IsNullOrEmpty(t)));
         percent.String = itemData.Known ? $"{MathF.Floor(itemData.Main.Ratio * 100f).ToString(CultureInfo.CurrentCulture)} %" : string.Empty;
-        percent.TextColor = itemData.Main.Done ? Gold : Accent(content);
+        percent.TextColor = itemData.Main.Done ? Labels.Green : Accent(content);
         main.Show(itemData.Main, itemData.Known);
         rewards.Show(itemData.Rewards, itemData.Known);
         for (var i = 0; i < others.Count; i++)
@@ -247,8 +216,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             ranks[i].IsVisible = rank is not null;
         }
 
-        next.String = itemData.Next is { } quest ? L.F(Text.SideNext, quest.Name) : itemData.Done ? L.T(Text.SideDone) : string.Empty;
-        next.IsVisible = itemData.Next is not null || itemData.Done; // or it would take the clicks of the card
+        next.String = itemData.Next is { } quest ? L.F(Text.SideNext, quest.Name) : string.Empty;
+        next.IsVisible = itemData.Next is not null; // or it would take the clicks of the card
         next.TextTooltip = itemData.Next?.Name ?? string.Empty;
         next.ShowClickableCursor = itemData.Next is { Quest: not 0 };
         for (var i = 0; i < tiles.Count; i++)
@@ -273,13 +242,6 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         Arrange();
     }
 
-    private ColorImageNode Plain(Vector4 color)
-    {
-        var node = new ColorImageNode { DisplayedColor = color };
-        node.AttachNode(this);
-        return node;
-    }
-
     private TextNode Write(uint size, Vector4 color)
     {
         var node = new TextNode
@@ -300,29 +262,14 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         next.TextColor = ColorOfNext();
     }
 
-    private Vector4 ColorOfNext() => overNext ? Labels.White : ItemData is { Next: null } ? Gold : Labels.Yellow;
+    private Vector4 ColorOfNext() => overNext ? Labels.White : Labels.Yellow;
 
-    private static void Place(NodeBase node, float x, float y, float width, float height)
-    {
-        node.Position = new Vector2(x, y);
-        node.Size = new Vector2(Math.Max(1f, width), Math.Max(1f, height));
-    }
+    private static void Place(NodeBase node, float x, float y, float width, float height) => CardBackdrop.Place(node, x, y, width, height);
 
     /// <summary>The places of what does not move.</summary>
     private void Arrange()
     {
-        Place(panel, 0f, 0f, Width, Height);
-        var strip = Height - (2f * Edge);
-        for (var i = 0; i < glow.Count; i++)
-        {
-            Place(glow[i], Edge + (i * FadeStep), Edge, FadeStep, strip);
-        }
-
-        Place(frame[0], 0f, 0f, Width, Edge);
-        Place(frame[1], 0f, Height - Edge, Width, Edge);
-        Place(frame[2], Width - Edge, 0f, Edge, Height);
-        Place(frame[3], 0f, 0f, Edge, Height);
-        Place(frame[4], Edge, Edge, 3f, strip);
+        back.Arrange();
         if (ItemData is { } card)
         {
             var (width, height) = SideContents.Tile(card.Zones.Count, Height - (2f * TilePad), TileGap);
@@ -335,45 +282,13 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         Move();
     }
 
-    private void Paint(IconImageNode node, uint image, float alpha, float start)
-    {
-        node.IsVisible = image != 0 && alpha > 0f;
-        if (image != 0 && node.IconId != image)
-        {
-            node.IconId = image;
-        }
-
-        node.Alpha = alpha;
-        Place(node, start, Edge, Width - Edge - start, Height - (2f * Edge));
-    }
-
     /// <summary>R-1643: the places and the colours of what moves.</summary>
     private void Move()
     {
         const float Emblem = 40f;
-        var accent = ItemData?.Done == true ? Gold : Accent(content);
+        var accent = ItemData?.Done == true ? Labels.Green : Accent(content);
         var away = (1f - entered) * Slide;
-        var pictured = (Height - (2f * Edge)) * SideContents.PictureRatio;
-        var start = MathF.Floor(Math.Max(Edge, Width - Edge - pictured)); // whole: no line between the strips
-        var seen = entered * (Dim + ((1f - Dim) * lit));
-        Paint(art, pictures.Under, pictures.UnderAlpha * seen, start);
-        Paint(artOver, pictures.Over, pictures.OverAlpha * seen, start);
-        for (var i = 0; i < fade.Count; i++)
-        {
-            Place(fade[i], start + (i * FadeStep), Edge, FadeStep, Height - (2f * Edge));
-        }
-
-        for (var i = 0; i < glow.Count; i++)
-        {
-            var left = 1f - ((float)i / glow.Count);
-            glow[i].DisplayedColor = accent with { W = left * left * entered * (0.20f + (0.16f * lit)) };
-        }
-
-        for (var i = 0; i < frame.Count; i++)
-        {
-            frame[i].DisplayedColor = accent with { W = i == 4 ? 1f : 0.35f + (0.65f * lit) };
-        }
-
+        back.Paint(accent, entered, lit);
         var x = Pad - away;
         Place(emblem, x, 10f, Emblem, Emblem);
         Place(title, x + Emblem + 10f, 6f, TextWidth - Emblem - 10f - PercentWidth, 34f);
@@ -417,10 +332,12 @@ internal sealed class SideBar
     private const float LabelHeight = 17f;
     private const float BarHeight = 12f;
     private const float CountWidth = 110f;
+    private const float LongCount = 180f; // two numbers in millions (R-1883)
 
     private readonly TextNode label;
     private readonly TextNode count;
     private readonly StyledBar bar = new();
+    private float countWidth = CountWidth;
     private float target;
     private float shown;
 
@@ -445,6 +362,7 @@ internal sealed class SideBar
         label.IsVisible = count.IsVisible = bar.IsVisible = value is not null;
         label.String = value?.Label ?? string.Empty; // the game may ignore that it is hidden (R-870)
         count.String = value is null ? string.Empty : $"{(known ? value.Owned.ToString("N0", culture) : "?")} / {value.Total.ToString("N0", culture)}";
+        countWidth = value is { Total: >= 100_000 } ? LongCount : CountWidth;
         count.TextColor = known && value?.Done == true ? Labels.Green : Labels.White;
         target = known ? value?.Ratio ?? 0f : 0f;
         bar.Sync();
@@ -473,9 +391,9 @@ internal sealed class SideBar
     public void Place(float x, float y, float width)
     {
         label.Position = new Vector2(x, y);
-        label.Size = new Vector2(width - CountWidth, LabelHeight);
-        count.Position = new Vector2(x + width - CountWidth, y);
-        count.Size = new Vector2(CountWidth, LabelHeight);
+        label.Size = new Vector2(width - countWidth, LabelHeight);
+        count.Position = new Vector2(x + width - countWidth, y);
+        count.Size = new Vector2(countWidth, LabelHeight);
         bar.Position = new Vector2(x, y + LabelHeight + 1f);
         if (bar.Width != width)
         {

@@ -6,13 +6,26 @@ using Zenith.Core.Sources;
 namespace Zenith.Core.Collectibles;
 
 /// <summary>R-465: a sightseeing log entry (Adventure row), in sheet order.</summary>
-public sealed record VistaRow(uint Id, string? Name, uint Icon, string? Place, string? Region, string? Emote, int MinTime, int MaxTime, int? Expansion);
+public sealed record VistaRow(uint Id, string? Name, uint Icon, string? Place, string? Region, string? Emote, int MinTime, int MaxTime, int? Expansion)
+{
+    /// <summary>R-1880: the loading screen of its zone, 0 for none.</summary>
+    public uint Picture { get; init; }
+
+    /// <summary>R-1883: what it gives once, 0 for nothing.</summary>
+    public int Experience { get; init; }
+}
+
+/// <summary>R-1880: the vistas of one place, in sheet order. <see cref="Id"/>: that of the first one.</summary>
+public sealed record VistaZone(uint Id, string? Name, string? Region, int? Expansion, uint Picture, IReadOnlyList<VistaRow> Vistas);
 
 /// <summary>R-465: rows, sources and expansions (as patches) of the sightseeing log tab.</summary>
 public sealed record VistaCatalog(IReadOnlyList<RawCollectible> Rows, SourceMetadata Sources, IReadOnlyDictionary<uint, string> Patches)
 {
     /// <summary>R-531: by region (the filter by source already covers it).</summary>
     public IReadOnlyList<Facet> Facets { get; init; } = [];
+
+    /// <summary>R-1880: by expansion, then in the order of the sheet.</summary>
+    public IReadOnlyList<VistaZone> Zones { get; init; } = [];
 }
 
 /// <summary>Spec F43, sightseeing log.</summary>
@@ -53,8 +66,16 @@ public static class Vistas
         return new VistaCatalog(result, new SourceMetadata(sources), patches)
         {
             Facets = [FacetBuilder.Region([.. kept.Select(v => (v.Id, v.Region, v.Expansion))]) with { GroupOnly = true }],
+            Zones =
+            [
+                .. kept.Where(v => !string.IsNullOrWhiteSpace(v.Name) && v.Icon != 0).GroupBy(v => (Expansion: Math.Max(0, v.Expansion ?? 0), Place: v.Place?.Trim() ?? string.Empty)).OrderBy(z => z.Key.Expansion)
+                    .Select(z => new VistaZone(z.First().Id, z.Key.Place.Length > 0 ? z.Key.Place : z.First().Region?.Trim(), z.First().Region?.Trim(), z.First().Expansion, z.First().Picture, [.. z])),
+            ],
         };
     }
+
+    /// <summary>R-1883: from the ParamGrow row of its lowest level. The share is not in the game's files: it gives the five amounts that the community noted.</summary>
+    public static int Experience(int level, int scaledQuest, int questModifier) => level <= 0 ? 0 : scaledQuest * questModifier * 3 / 4;
 
     /// <summary>R-465: the rank within the expansion, on three digits.</summary>
     public static string Number(int order) => (order % PerExpansion).ToString("000", CultureInfo.InvariantCulture);
