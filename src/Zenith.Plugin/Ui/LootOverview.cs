@@ -35,17 +35,41 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
         return place.Duty is { } duty ? DutyLoots.Sections(duty, catalog.LootOf(duty), raids.Everything(duty), Of, details.BossName, L.Language) : [];
     }
 
+    private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing)? pieces;
+
+    /// <summary>R-1960: to be collected, or a piece of an outfit that is, and held nowhere.</summary>
+    public bool Lacks(uint item)
+    {
+        if (!outfits.Known || details.Rewards([item]) is not [var known] || Held()(item))
+        {
+            return false;
+        }
+
+        return known.Equipment ? outfits.Follows && Pieces().Contains(item) : known.State?.Status is RowStatus.Missing or RowStatus.Available;
+    }
+
+    private IReadOnlySet<uint> Pieces()
+    {
+        var view = outfits.View;
+        if (!ReferenceEquals(pieces?.View, view))
+        {
+            pieces = (view, view.Entries.Where(e => !e.Excluded).SelectMany(PieceWishes.Missing).ToHashSet());
+        }
+
+        return pieces!.Value.Missing;
+    }
+
     private bool Hides(WishLink link)
         => link.Section == Core.Overview.Sections.Outfit ? outfits.View.Entries.FirstOrDefault(e => e.Set.SetId == link.SetId) is { } set && spoilers.Hides(set, null) : spoilers.HidesLine(link);
 
     /// <summary>R-1932: a piece is had wherever it is kept, even in an outfit of the dresser; null when that is not known or not followed.</summary>
     private Func<uint, bool>? Holds()
     {
-        if (!outfits.Known || !outfits.Follows)
-        {
-            return null;
-        }
+        return outfits.Known && outfits.Follows ? Held() : null;
+    }
 
+    private Func<uint, bool> Held()
+    {
         var own = outfits.Holdings;
         IReadOnlySet<uint>[] places = [own.Inventory, own.Saddlebag, own.Retainers, own.Dresser, own.Armoire, Armours.Registered(catalog.Sets, own).ToHashSet()];
         return id => places.Any(p => p.Contains(id));

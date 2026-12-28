@@ -3390,3 +3390,11 @@ Demande de l'utilisateur du 2026-12-28. L'emporte sur R-1640, R-1730, R-1823, R-
 
 - **R-1950** La fenêtre de butin (F203) s'ouvre aussi à l'arrivée dans une zone d'Eurêka, de Bozja ou de l'île de Lunule, selon le même réglage (R-1933), et se ferme à la sortie. La zone est reconnue par son territoire. Les camps (Gangos, village d'accueil) n'ouvrent rien.
 - **R-1951** « À collectionner » réunit ce que les collections disent de la zone (R-1184), tenues comprises, et ce qui se collectionne dans ses raids, ses ALÉAs et ses coffres ; chaque récompense une fois. Une ligne sans objet a son icône, son nom dans l'infobulle et sa fiche. Suivent les autres objets : par raid de la zone, puis ALÉAs, puis coffres par sorte, puis ce qui n'est pas suivi. Les articles des marchands qui ne se collectionnent pas n'y sont pas. Mêmes règles d'anti-spoil et d'exclusion que les instances.
+
+## F206 — Ce qui manque, en rouge dans les boutiques du jeu
+
+Demande de l'utilisateur du 2026-12-28 : les fenêtres du jeu, et seulement ce qui se collectionne.
+
+- **R-1960** Chez les vendeurs et échangeurs du jeu, le nom d'un objet est en rouge s'il se collectionne, s'il manque et s'il n'est rangé nulle part (sacs, arsenal, sacoche, servants, commode, armoire). Une pièce d'équipement ne l'est que si elle manque à une tenue suivie. Ce qui n'est pas suivi, est laissé de côté (R-1425) ou n'est pas lu garde sa couleur. L'objet est reconnu à son nom, même coupé ou sur deux lignes ; dans le doute, rien n'est rouge.
+- **R-1961** Réglage *Général*, actif par défaut. Désactivé, les couleurs du jeu reviennent aussitôt, comme à l'arrêt du mod.
+- **R-1962** Exception à R-94 et R-95, confinée à `Zenith.Game.ShopTint` : elle n'écrit que les couleurs des textes de ces fenêtres, sur l'écran du joueur. Elle ne clique, n'achète et n'envoie rien. Les tests de sécurité n'autorisent que ces champs, et dans cette seule classe.

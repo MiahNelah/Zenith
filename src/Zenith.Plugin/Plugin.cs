@@ -38,6 +38,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly IFramework framework;
     private readonly OtherLanguages languages; // F159
     private readonly NativeUi nativeUi;
+    private readonly ShopTint shopTint;
     private readonly GameItemMenu gameItemMenu; // F180
     private readonly IPluginLog log;
     private readonly Action warmUp; // R-1910
@@ -61,6 +62,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         IKeyState keys,
         IDutyState duties,
         ICondition conditions,
+        IAddonLifecycle addons,
         IPluginLog log)
     {
         this.pluginInterface = pluginInterface;
@@ -241,6 +243,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             }
         }
 
+        shopTint = new ShopTint(
+            addons, log, () => config.ShopColours, () => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion), parts.Loots.Lacks,
+            () => items.Select(i => (i.RowId, i.Name.ExtractText()))); // F206
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {
@@ -303,6 +308,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     {
         await closing.CancelAsync();
         gameItemMenu.Dispose();
+        await framework.RunOnFrameworkThread(shopTint.Dispose);
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read
         foreach (var alias in CommandAliases)

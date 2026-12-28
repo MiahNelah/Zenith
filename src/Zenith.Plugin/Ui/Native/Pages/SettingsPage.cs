@@ -97,6 +97,9 @@ internal sealed class SettingsPage(
         y += Gap;
         BuildSpoilers(root, size.X, ref y);
         y += Gap;
+        Heading(root, L.T(Text.ShopColoursTitle), size.X, ref y); // R-1961
+        Setting(root, L.T(Text.ShopColours), () => config.ShopColours, on => config.ShopColours = on, size.X, ref y);
+        y += Gap;
         Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
         Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);
         var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Labels.Grey);
