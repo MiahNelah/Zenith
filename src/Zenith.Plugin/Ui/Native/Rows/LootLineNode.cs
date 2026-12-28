@@ -18,6 +18,8 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
     private const float Start = 4f;
     private const float CountWidth = 70f;
     private const float StarSide = 16f;
+    private const uint Usual = 14;
+    private const uint Small = 12;
 
     private readonly CategoryTextNode title = new();
     private readonly TextNode count = new() { FontSize = 14, AlignmentType = AlignmentType.Right };
@@ -27,7 +29,7 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
 
     public LootLineNode()
     {
-        title.AddTextFlags(TextFlags.Ellipsis);
+        title.TextFlags = TextFlags.Ellipsis; // not the size of its text, which would cut it before the end of the line
         title.AttachNode(this);
         count.AttachNode(this);
         under.AttachNode(this);
@@ -60,10 +62,9 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
         EnableSelection = false;
         EnableHighlight = false;
         var links = ReferenceData as LootLinks;
-        title.String = itemData.Title ?? string.Empty;
-        title.TextTooltip = title.GetTextDrawSize(itemData.Title ?? string.Empty, false).X > title.Width ? itemData.Title ?? string.Empty : string.Empty; // cut
         count.String = itemData.Count;
         count.TextColor = itemData.Done ? Labels.Green : Labels.White;
+        Entitle(itemData.Title ?? string.Empty, itemData.Count);
         for (var i = 0; i < Icons; i++)
         {
             var item = itemData.Items.ElementAtOrDefault(i);
@@ -74,10 +75,25 @@ internal sealed class LootLineNode : ListItemNode<LootLine>, IListItemNode
         title.IsVisible = count.IsVisible = under.IsVisible = itemData.Title is not null; // last: a text shows its node again
     }
 
+    /// <summary>All the room the count leaves; smaller when it is long, then cut, whole under the mouse.</summary>
+    private void Entitle(string name, string told)
+    {
+        var room = Width - 4f - (told.Length == 0 ? 0f : MathF.Ceiling(count.GetTextDrawSize(told, false).X) + 10f);
+        bool Fits() => title.GetTextDrawSize(name, false).X + 4f <= room;
+        title.FontSize = Usual;
+        if (!Fits())
+        {
+            title.FontSize = Small;
+        }
+
+        title.TextTooltip = Fits() ? string.Empty : name;
+        CardBackdrop.Place(title, 0f, 4f, room, 22f); // it adds 8 to its height
+        title.String = name;
+    }
+
     protected override void OnSizeChanged()
     {
         base.OnSizeChanged();
-        CardBackdrop.Place(title, 0f, 8f, Width - CountWidth, 22f);
         CardBackdrop.Place(count, Width - CountWidth - 4f, 8f, CountWidth, 22f);
         CardBackdrop.Place(under, 0f, 31f, Width, 4f);
     }
