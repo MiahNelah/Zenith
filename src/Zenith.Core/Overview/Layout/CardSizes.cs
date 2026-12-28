@@ -23,12 +23,12 @@ public static class CardSizes
 
     public const float FootHeight = 18f;
 
-    /// <summary>R-1940: the height for which whole cards fill the room, as many as it can hold.</summary>
+    /// <summary>R-1940: the height for which whole cards fill the room, as many as it can hold. The lists of the toolkit count a gap after the last card too.</summary>
     /// <param name="least">That of a card.</param>
     public static float Fit(float room, float gap, float least = Least)
     {
-        var count = Math.Max(1f, MathF.Floor((room + gap) / (least + gap)));
-        return Math.Max(least, MathF.Floor((room + gap) / count) - gap);
+        var count = Math.Max(1f, MathF.Floor(room / (least + gap)));
+        return Math.Max(least, MathF.Floor(room / count) - gap);
     }
 
     /// <summary>R-1942: how many icons to show, and what the place after them says is left.</summary>

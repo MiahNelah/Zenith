@@ -20,8 +20,18 @@ public sealed class F204Tests
         var height = CardSizes.Fit(room, Gap);
         Assert.True(height >= CardSizes.Least);
         Assert.Equal(shown, InfoHeights.Window(EventCards.Plan([.. Enumerable.Repeat(height, 10)], Gap), 0f, room).Count);
-        Assert.True(shown == 1 || room - ((shown * (height + Gap)) - Gap) is >= 0f and <= 4f);
+        Assert.True(shown == 1 || room - ((shown * (height + Gap)) - Gap) is >= 0f and <= Gap + 4f);
     }
+
+    [Theory]
+    [Trait("Spec", "R-1940")]
+    [Trait("Category", "Adversarial")]
+    [InlineData(528f, CardSizes.Least, 4)] // peoples, deliveries
+    [InlineData(562f, CardSizes.Least, 4)] // side contents
+    [InlineData(498f, CardSizes.Least, 3)]
+    [InlineData(494f, 112f, 4)] // the fights of a tier
+    public void The_lists_of_the_toolkit_show_as_many(float room, float least, int shown)
+        => Assert.Equal(shown, (int)(room / (CardSizes.Fit(room, Gap, least) + Gap))); // as ListNode counts its nodes
 
     [Fact]
     [Trait("Spec", "R-1941")]
