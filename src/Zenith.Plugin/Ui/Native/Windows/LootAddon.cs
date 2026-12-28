@@ -24,6 +24,7 @@ internal sealed unsafe class LootAddon(NativeSources sources, Action<InfoTarget>
     private CheckboxNode? hide;
     private SideKeeper? keeper;
     private DutyRow? duty;
+    private DutyRow? titled; // whose name is the title
     private IReadOnlyList<LootLine> lines = [];
     private (DutyRow Duty, int Unlocks, int Wishes, bool Hidden)? shown;
 
@@ -33,16 +34,24 @@ internal sealed unsafe class LootAddon(NativeSources sources, Action<InfoTarget>
 
     private (DutyRow Duty, int Unlocks, int Wishes, bool Hidden) Now => (duty!, sources.UnlockVersion(), sources.Ui.WishlistVersion, Config.LootHideOwned);
 
-    /// <summary>What to show, open or not.</summary>
+    /// <summary>The window is there, even hidden by the game (a cutscene), unlike <see cref="NativeAddon.IsOpen"/>.</summary>
+    public bool Exists => list is not null;
+
+    /// <summary>What to show, open or not. Not the title: once closed, the toolkit still holds the frame that is gone, and would write in it.</summary>
     public void Show(DutyRow entered)
     {
         duty = entered;
-        Title = Names.Capitalize(entered.Name) ?? L.T(Text.LootTitle);
-        if (!IsOpen)
+        if (!Exists)
         {
             Read();
             Size = Fitting();
         }
+    }
+
+    private void Entitle()
+    {
+        titled = duty;
+        Title = Names.Capitalize(duty?.Name) ?? L.T(Text.LootTitle);
     }
 
     private void Read()
@@ -55,6 +64,7 @@ internal sealed unsafe class LootAddon(NativeSources sources, Action<InfoTarget>
 
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
+        Entitle();
         keeper = new SideKeeper(new ScreenSide(Config.LootOnRight, Config.LootTop));
         var gear = new CircleButtonNode
         {
@@ -109,6 +119,11 @@ internal sealed unsafe class LootAddon(NativeSources sources, Action<InfoTarget>
         if (list is null || keeper is null || duty is null)
         {
             return;
+        }
+
+        if (titled != duty)
+        {
+            Entitle();
         }
 
         if (shown != Now)

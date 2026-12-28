@@ -275,7 +275,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     {
         if (sources.Loots.Find(visit.Current) is not { } duty || !Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(duty)))
         {
-            if (loot?.IsOpen == true)
+            if (loot?.Exists == true)
             {
                 loot.Close();
             }
@@ -292,7 +292,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
             OpenWindowSoundEffectId = 0, // nobody asked for it
         };
         loot.Show(duty);
-        if (!loot.IsOpen)
+        if (!loot.Exists)
         {
             loot.Open();
         }
