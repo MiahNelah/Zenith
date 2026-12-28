@@ -4,7 +4,7 @@ using Zenith.Core.Localization;
 namespace Zenith.Core.Overview;
 
 /// <summary>R-1920: an entry of the rail, with its tabs in their usual order.</summary>
-/// <param name="Icon">One of the game's duty types, or of its item categories.</param>
+/// <param name="Icon">One of the game's duty types or play styles, which share a border.</param>
 public sealed record TabFamily(string Id, Text Title, uint Icon, IReadOnlyList<string> Members)
 {
     /// <summary>R-1925: all its tabs are those of one group (R-1250), which are then its first level.</summary>
@@ -26,19 +26,19 @@ public static class TabFamilies
     public static IReadOnlyList<TabFamily> All { get; } =
     [
         new(Equipment, Text.FamilyEquipment, 61842, [Sections.Outfit, .. Of(CollectibleKind.Armour, CollectibleKind.Weapon, CollectibleKind.Tool)]),
-        new(Collections, Text.FamilyCollections, 61813, Of(
+        new(Collections, Text.FamilyCollections, 61767, Of(
             CollectibleKind.Mount, CollectibleKind.Minion, CollectibleKind.Barding, CollectibleKind.FashionAccessory, CollectibleKind.Facewear, CollectibleKind.Hairstyle, CollectibleKind.Emote,
             CollectibleKind.Orchestrion, CollectibleKind.FadedRoll, CollectibleKind.TripleTriadCard, CollectibleKind.PortraitFrame, CollectibleKind.PortraitKit)),
         new(Duties, Text.TabInstances, 61801, Of(
             CollectibleKind.Instance, CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid)),
-        new(Adventure, Text.FamilyAdventure, 61803, Of(
+        new(Adventure, Text.FamilyAdventure, 61825, Of(
             [CollectibleKind.Quest, CollectibleKind.Leve, CollectibleKind.Tribe, CollectibleKind.Delivery, CollectibleKind.SideContent, .. Areas.Kinds.Where(k => k != CollectibleKind.SideContent),
             CollectibleKind.Event, CollectibleKind.Achievement, CollectibleKind.Title])),
         new(Exploration, Text.FamilyExploration, 61821, Of(
             CollectibleKind.Vista, CollectibleKind.AetherCurrent, CollectibleKind.HuntingLog, CollectibleKind.Voyage, CollectibleKind.Fate, CollectibleKind.Monster, CollectibleKind.Npc)),
         new(Jobs, Text.FamilyJobs, 61816, Of(CollectibleKind.Job, CollectibleKind.Craft, CollectibleKind.Fish, CollectibleKind.Tackle, CollectibleKind.BlueMagic, CollectibleKind.Beast)),
-        new(Housing, Text.TabFurnishing, 60160, Of([.. MiscItems.Furnishings])),
-        new(Items, Text.FamilyItems, 61808, Of(
+        new(Housing, Text.TabFurnishing, 61761, Of([.. MiscItems.Furnishings])),
+        new(Items, Text.FamilyItems, 61758, Of(
             CollectibleKind.Material, CollectibleKind.Consumable, CollectibleKind.Materia, CollectibleKind.Dye, CollectibleKind.Gardening, CollectibleKind.Vessel, CollectibleKind.Memento,
             CollectibleKind.Misc, CollectibleKind.OtherMisc, CollectibleKind.Currency, CollectibleKind.Coffer, CollectibleKind.TreasureMap)),
     ];

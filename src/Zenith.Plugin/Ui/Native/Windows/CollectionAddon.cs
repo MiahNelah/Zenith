@@ -443,7 +443,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             [.. Pinned().Select(id => id switch // R-923: none, the families take their place
             {
                 RecapId => new RailEntry(id, RecapView.Title, 61810, id == current),
-                EpicId => new RailEntry(id, L.T(Core.Localization.Text.Epic), 61805, id == current),
+                EpicId => new RailEntry(id, L.T(Core.Localization.Text.Epic), 61757, id == current),
                 AdviceId => new RailEntry(id, L.T(Core.Localization.Text.TabAdvice), 61845, id == current, shownAdvice), // R-405
                 _ => new RailEntry(id, WishlistView.Title, 61817, id == current, wished),
             })],

@@ -18,9 +18,10 @@ internal sealed class RailNode : ResNode
 {
     private const float Side = 44f;
     private const float MostStep = 52f;
+    private const float MarkHeight = 16f;
     private const float Apart = 10f; // between the pages and the families
 
-    private readonly List<(IconImageNode Icon, TextNode Mark)> slots = [];
+    private readonly List<(IconImageNode Icon, ColorImageNode Back, TextNode Mark)> slots = [];
     private readonly SimpleImageNode chosen = Glow();
     private readonly SimpleImageNode hover = Glow();
     private readonly Action<string> pick;
@@ -52,9 +53,9 @@ internal sealed class RailNode : ResNode
         var left = MathF.Floor((Width - Side) / 2f);
         for (var i = 0; i < slots.Count; i++)
         {
-            var (icon, mark) = slots[i];
+            var (icon, back, mark) = slots[i];
             icon.IsVisible = i < shown.Count;
-            mark.IsVisible = i < shown.Count && (shown[i].Count > 0 || shown[i].Finished);
+            back.IsVisible = mark.IsVisible = i < shown.Count && (shown[i].Count > 0 || shown[i].Finished);
             if (i >= shown.Count)
             {
                 continue;
@@ -67,7 +68,10 @@ internal sealed class RailNode : ResNode
             CardBackdrop.Place(icon, left, top, Side, Side);
             mark.String = entry.Finished ? "100 %" : $"{entry.Count}";
             mark.TextColor = entry.Finished ? Labels.Green : Labels.White;
-            CardBackdrop.Place(mark, left - 4f, top + Side - 17f, Side + 2f, 16f);
+            mark.FontSize = entry.Finished ? 12u : 14u;
+            var wide = MathF.Min(Side - 4f, MathF.Ceiling(mark.GetTextDrawSize(mark.String.ToString(), false).X) + 6f);
+            CardBackdrop.Place(back, left + Side - 2f - wide, top + Side - 2f - MarkHeight, wide, MarkHeight);
+            CardBackdrop.Place(mark, left + Side - 2f - wide, top + Side - 2f - MarkHeight, wide, MarkHeight);
             if (entry.Current)
             {
                 Around(chosen, i);
@@ -78,8 +82,10 @@ internal sealed class RailNode : ResNode
     private void Add(int index)
     {
         var icon = new IconImageNode { FitTexture = true, ShowClickableCursor = true };
-        var mark = new TextNode { FontSize = 14, AlignmentType = AlignmentType.Right, TextFlags = TextFlags.Edge, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f) };
+        var back = new ColorImageNode { DisplayedColor = new Vector4(0.05f, 0.05f, 0.06f, 0.85f) }; // the icons are as light as the text
+        var mark = new TextNode { FontSize = 14, AlignmentType = AlignmentType.Center, TextFlags = TextFlags.Edge, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f) };
         icon.AttachNode(this);
+        back.AttachNode(this);
         mark.AttachNode(this);
         icon.AddEvent(AtkEventType.MouseClick, () =>
         {
@@ -96,7 +102,7 @@ internal sealed class RailNode : ResNode
             }
         });
         icon.AddEvent(AtkEventType.MouseOut, () => hover.IsVisible = false);
-        slots.Add((icon, mark));
+        slots.Add((icon, back, mark));
     }
 
     private void Around(SimpleImageNode glow, int index)
