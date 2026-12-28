@@ -20,6 +20,7 @@ internal sealed class PictureNode : ResNode
     /// <summary>The size of what is shown, before any scale.</summary>
     public Vector2 Extent { get; private set; } = ImageSize;
 
+    private static readonly Vector2 WideSize = new(420f, 238f); // R-1901: a route, 480x272
     private static readonly Vector2 CardSize = new(104f, 128f); // in the game's drawing of a card (CardTripleTriad), whose places are used here
     private static readonly Vector2[] StarPlaces = [new(16f, 4f), new(7f, 10f), new(24f, 10f), new(11f, 19f), new(21f, 19f)];
     private static readonly Vector2[] ValuePlaces = [new(44f, 90f), new(56f, 96f), new(44f, 102f), new(32f, 96f)]; // top, right, bottom, left
@@ -76,7 +77,8 @@ internal sealed class PictureNode : ResNode
     /// <param name="card">Null for a frame.</param>
     /// <param name="square">R-1359.</param>
     /// <param name="over">R-1622: what is over the image.</param>
-    public void Show(uint icon, CardFacts? card, bool square = false, IReadOnlyList<uint>? over = null)
+    /// <param name="wide">R-1901.</param>
+    public void Show(uint icon, CardFacts? card, bool square = false, IReadOnlyList<uint>? over = null, bool wide = false)
     {
         for (var i = 0; i < layers.Count; i++)
         {
@@ -87,7 +89,7 @@ internal sealed class PictureNode : ResNode
             }
         }
 
-        Extent = square ? SquareSize : PortraitKits.SizeOf(icon) is { } size ? Within(size) : ImageSize;
+        Extent = wide ? WideSize : square ? SquareSize : PortraitKits.SizeOf(icon) is { } size ? Within(size) : ImageSize;
         image.IconId = icon;
         image.Position = card is null ? Vector2.Zero : CardOffset;
         image.Size = card is null ? Extent : CardSize * CardScale;

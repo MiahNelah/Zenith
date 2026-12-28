@@ -3344,3 +3344,9 @@ Demande de l'utilisateur du 2026-12-28 : plus d'informations sur ces cartes.
 - **R-1892** Un lien vers un raid, un défi ou un donjon que le filtre ou le mode en cours laisse de côté l'ouvre dans la liste, sans changer ce filtre (complète R-1726).
 - **R-1893** « Souhaits à acheter maintenant » : le rang d'ALEA partagés n'est pas lisible. Un objet payé en gemmes bicolores n'y figure que s'il est vendu dès le premier rang, dans la première boutique d'un marchand qui en a plusieurs (`FateShop`) ; les autres sont laissés de côté (complète R-1771).
 - **R-1894** Changer ce que les réglages excluent met les cartes à jour aussitôt.
+
+## F200 — Les voies des donjons à embranchements
+
+- **R-1900** La fiche d'un donjon à embranchements a une page « Voies », après celles du butin : chaque voie avec l'icône et le titre du journal d'exploration, « Trouvée » ou « À trouver », puis chaque difficulté, terminée ou non, avec leur nombre. Aucun état tant que rien n'est lisible ou que l'onglet n'est pas suivi.
+- **R-1901** Un clic sur une voie trouvée ouvre son récit et son illustration, tels que le jeu les donne dans le journal. Une voie non trouvée garde son titre (déjà donné par R-573) mais n'a ni récit, ni image, ni clic. Le jeu ne dit nulle part comment trouver une voie : rien n'est inventé à ce sujet.
+- **R-1902** Sur la fiche d'un donjon à embranchements ou d'un donjon sans fond, la catégorie de butin « Ailleurs » s'appelle « Récompenses » (demande de l'utilisateur du 2026-12-28) ; les autres instances gardent leurs libellés.

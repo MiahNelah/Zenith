@@ -218,6 +218,7 @@ internal sealed class SpoilerGuard(IDataManager data, GameDataCatalog catalog, C
         {
             InfoKind.Duty or InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => Line(page.Tab, page.Id),
             InfoKind.Fate => Line(CollectibleKind.Fate, page.Id),
+            InfoKind.Route => catalog.VariantDungeons.Details.Values.FirstOrDefault(d => d.Routes.Any(r => r.Id == page.Id)) is { } dungeon && Line(CollectibleKind.VariantDungeon, dungeon.Id), // R-1901
             InfoKind.Recipe => Line(CollectibleKind.Craft, page.Id),
             InfoKind.Leve => Line(CollectibleKind.Leve, page.Id),
             InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(page.Id, out var line) && Line(CollectibleKind.Monster, line),

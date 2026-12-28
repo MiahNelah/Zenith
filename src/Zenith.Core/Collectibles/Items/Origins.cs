@@ -79,6 +79,9 @@ public enum InfoKind
     /// <summary>F166.</summary>
     Job,
 
+    /// <summary>R-1901: a route of a variant dungeon.</summary>
+    Route,
+
     /// <summary>F156.</summary>
     Outfit,
 }

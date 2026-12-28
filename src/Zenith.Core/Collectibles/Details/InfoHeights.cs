@@ -17,6 +17,7 @@ public static class InfoHeights
     public static int TextLines(InfoKind page) => page switch
     {
         InfoKind.Fish => 3,
+        InfoKind.Route => 14, // R-1901: nothing else is on its page
         InfoKind.Item or InfoKind.Recipe or InfoKind.Workshop => 4,
         _ => 6, // R-1344
     };

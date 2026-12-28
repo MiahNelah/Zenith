@@ -263,6 +263,9 @@ public enum Text
     TabVariantDungeons,
     TabDeepDungeons,
     StepRoutes,
+    RouteFound,
+    RouteLeft,
+    RouteStory,
     StepVersions,
     StepFloors,
     WishTypes,
@@ -1413,6 +1416,9 @@ public static class Loc
         [Text.EventEditions] = ["All editions", "Toutes les éditions", "Alle Ausgaben", "全開催分"],
         [Text.TabVariantDungeons] = ["Variant dungeons", "Donjons à embranchements", "Variantendungeons", "ヴァリアントダンジョン"], // F188
         [Text.TabDeepDungeons] = ["Deep dungeons", "Donjons sans fond", "Tiefe Gewölbe", "ディープダンジョン"],
+        [Text.RouteFound] = ["Found", "Trouvée", "Gefunden", "発見済み"], // R-1900
+        [Text.RouteLeft] = ["To find", "À trouver", "Zu finden", "未発見"],
+        [Text.RouteStory] = ["Story", "Récit", "Geschichte", "記録"], // R-1901
         [Text.StepRoutes] = ["Routes", "Voies", "Routen", "ルート"], // R-1781
         [Text.StepVersions] = ["Difficulties", "Difficultés", "Schwierigkeiten", "難易度"],
         [Text.StepFloors] = ["Floors", "Étages", "Ebenen", "階層"],

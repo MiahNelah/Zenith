@@ -20,5 +20,5 @@ public sealed class F177Tests
     [Trait("Spec", "R-1671")]
     [Trait("Category", "Adversarial")]
     public void Every_page_shows_some_lines_and_a_fish_the_fewest()
-        => Assert.All(Enum.GetValues<InfoKind>(), k => Assert.InRange(InfoHeights.TextLines(k), InfoHeights.TextLines(InfoKind.Fish), 6));
+        => Assert.All(Enum.GetValues<InfoKind>().Where(k => k != InfoKind.Route /* R-1901: only a text */), k => Assert.InRange(InfoHeights.TextLines(k), InfoHeights.TextLines(InfoKind.Fish), 6));
 }

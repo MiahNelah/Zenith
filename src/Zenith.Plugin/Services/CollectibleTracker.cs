@@ -341,16 +341,22 @@ internal sealed class CollectibleTracker : IDisposable
         }
     }
 
+    /// <summary>R-1900: whether a route is found, null when it is not readable.</summary>
+    public Func<uint, bool>? RouteTest => cache is null || routes is null ? null : routes.Contains;
+
+    /// <summary>R-1900: the same for the other versions of a variant dungeon.</summary>
+    public Func<uint, bool>? VersionTest => cache is null ? null : versions.Contains;
+
     /// <summary>R-1891: null while the game has not told the achievements and none is kept.</summary>
     private Func<uint, bool>? Achieved => AchievementListLoaded || cache?.For(CollectibleKind.Achievement).Count > 0 ? UnlockTest(CollectibleKind.Achievement) : null;
 
     /// <summary>R-1781.</summary>
     public IReadOnlyList<SideCount> DutySteps(DutyRow duty, bool done)
-        => Duties.Steps(duty, done, cache is null || routes is null ? null : routes.Contains, Achieved, cache is null ? null : versions.Contains, Ui.L.Language);
+        => Duties.Steps(duty, done, RouteTest, Achieved, VersionTest, Ui.L.Language);
 
     /// <summary>F53: what a duty's line adds; null for the plain ones.</summary>
     public RowExtra? DutyExtra(DutyRow duty)
-        => Duties.Extra(duty, cache is null || routes is null ? null : routes.Contains, Achieved, Ui.L.Language, cache is null ? null : versions.Contains);
+        => Duties.Extra(duty, RouteTest, Achieved, Ui.L.Language, VersionTest);
 
     /// <summary>
     /// R-502, R-504, R-510: items held anywhere, and the relic stages they or the achievements prove; computed again only
