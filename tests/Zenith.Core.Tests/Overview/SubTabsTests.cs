@@ -34,7 +34,7 @@ public sealed class SubTabsTests
     {
         var tab = Sections.DefaultOrder[index % Sections.DefaultOrder.Count];
         var leader = SubTabs.LeaderOf(tab);
-        return SubTabs.Leaders(Sections.DefaultOrder).Contains(leader) && SubTabs.LeaderOf(leader) == leader && (leader == tab || SubTabs.GroupOf(leader)!.Members.Contains(tab));
+        return TabFamilies.IsFirstLevel(leader) && SubTabs.LeaderOf(leader) == leader && (leader == tab || SubTabs.GroupOf(leader)!.Members.Contains(tab));
     }
 
     [Fact]
@@ -71,37 +71,6 @@ public sealed class SubTabsTests
         Assert.Equal(Areas.Eureka, Areas.GroupOf(CollectibleKind.Eureka));
         Assert.Null(Areas.GroupOf(CollectibleKind.Mount));
     }
-
-    [Fact]
-    [Trait("Spec", "R-1250")]
-    [Trait("Category", "Adversarial")]
-    public void The_side_bar_has_every_tab_once_under_its_own()
-    {
-        var tree = SubTabs.Tree(Sections.DefaultOrder.Reverse());
-        Assert.Equal(Sections.DefaultOrder.Where(s => !SideContents.Replaced(s)).Order() /* R-1646 */, tree.Select(t => t.Section).Order());
-        for (var i = 0; i < tree.Count; i++)
-        {
-            Assert.Equal(tree[i].Under, SubTabs.LeaderOf(tree[i].Section) != tree[i].Section);
-            Assert.True(!tree[i].Under || SubTabs.LeaderOf(tree[i - 1].Section) == SubTabs.LeaderOf(tree[i].Section));
-        }
-    }
-
-    [Property]
-    [Trait("Spec", "R-1261")]
-    [Trait("Category", "Adversarial")]
-    public bool The_entry_of_a_tab_is_always_in_the_side_bar(byte index, byte closed)
-    {
-        var folded = SubTabs.Groups.Where((_, i) => (closed >> i & 1) != 0).Select(g => g.Leader).ToHashSet();
-        var tree = SubTabs.Tree(Sections.DefaultOrder, folded).Select(t => t.Section).ToList();
-        return tree.Count(s => s == SubTabs.EntryOf(Sections.DefaultOrder[index % Sections.DefaultOrder.Count], folded)) == 1
-               && !SubTabs.Groups.Where(g => folded.Contains(g.Leader)).SelectMany(g => g.Members.Skip(1)).Any(tree.Contains);
-    }
-
-    [Fact]
-    [Trait("Spec", "R-1261")]
-    [Trait("Category", "Adversarial")]
-    public void A_name_that_folds_nothing_changes_nothing()
-        => Assert.Equal(SubTabs.Tree(Sections.DefaultOrder), SubTabs.Tree(Sections.DefaultOrder, new HashSet<string> { "Mount", "Tackle", "?" }));
 
     [Fact]
     [Trait("Spec", "R-1260")]

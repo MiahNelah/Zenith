@@ -3356,3 +3356,14 @@ Demande de l'utilisateur du 2026-12-28 : plus d'informations sur ces cartes.
 - **R-1910** Trois secondes après la connexion d'un personnage, ce dont la première ouverture a besoin est calculé d'avance, une étape par image : chaque onglet, puis le récapitulatif, les recommandations et l'épopée. Recommencé pour un autre personnage. Rien n'est affiché ni envoyé.
 - **R-1911** Le code des fenêtres est compilé d'avance, sur un fil à part de la plus basse priorité, sans être exécuté ; ce travail s'arrête si le plugin est déchargé. Ce qui ne peut pas l'être l'est à l'usage, comme avant.
 - **R-1912** La recherche de nouveautés (R-424) s'arrête après 3 ms et reprend à l'image suivante, au lieu de relire tous les onglets d'un coup ; un onglet commencé est toujours fini.
+
+## F202 — Navigation : rail d'icônes et onglets par famille
+
+L'emporte sur R-724, R-1250, R-1261, R-1365 et R-1366 pour la fenêtre native.
+
+- **R-1920** La colonne de gauche est un rail d'icônes du jeu (types de missions, et une catégorie d'objets pour le mobilier), sans texte : le nom est dans l'infobulle. En haut les pages (récapitulatif, épopée, souhaits, recommandations) selon R-923 et R-944 ; le nombre des deux dernières est écrit sur le coin de l'icône. Dessous, un peu à l'écart, huit familles : équipement, collections, instances, aventure, exploration, métiers, mobilier, objets. Tout onglet est dans une seule famille. Un halo entoure l'entrée de la page affichée, plus léger sous la souris.
+- **R-1921** Les onglets de la famille affichée sont au-dessus de la page. Cliquer sur une famille ouvre l'onglet qu'on y a vu en dernier depuis le chargement, sinon le premier. Un lien vers un onglet affiche sa famille. Les pages du haut et les paramètres n'ont pas d'onglets.
+- **R-1922** Ce sont les onglets du jeu. Ils passent à la ligne quand la place manque, répartis également, et chaque ligne occupe toute la largeur ; aucun n'est caché. La page prend la hauteur qui reste.
+- **R-1923** L'ordre choisi (R-520) vaut à l'intérieur de chaque famille, réglages et récapitulatif compris ; un ordre enregistré avant reste valable.
+- **R-1924** « 100 % » est écrit en vert sur l'icône d'une famille quand tous ses onglets suivis sont complets, selon les règles de R-1590.
+- **R-1925** Les sous-onglets de R-1250 ne sont pas au niveau des autres : ils sont sur une ligne à part, plus petits, sous leur onglet, celui-ci en premier, et seulement quand l'un d'eux est affiché. Leur onglet reste alors choisi sur la première ligne ; il n'est en vert que si tous le sont. Une famille faite d'un seul groupe (instances, mobilier) les a sur la première ligne. Un groupe reste entier quel que soit l'ordre choisi ; les réglages ne déplacent que les onglets de la première ligne.

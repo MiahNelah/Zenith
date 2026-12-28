@@ -30,25 +30,27 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     /// <summary>R-921: another window when the tab is not followed, its filters are not the same.</summary>
     internal static string FiltersOf(string section, bool followed) => followed ? section : $"{section}-";
 
-    private const float SidebarWidth = 190f;
+    private const float SidebarWidth = 54f; // R-1920
     private const float Gap = 8f;
+    private const int PinnedMost = 4; // see Pinned
     private const float GearSize = 28f;
 
     private readonly NativeSources sources;
     private readonly Dictionary<string, NativePage> pages = new(StringComparer.Ordinal);
     private readonly HashSet<string> nativeSections;
-    private ListNode<NavEntry, NavRowNode>? pinned; // R-380: recap and wishlist, above the line
-    private ListNode<NavEntry, NavRowNode>? sidebar;
+    private RailNode? rail; // R-1920
+    private TabStripNode? strip; // R-1921
+    private readonly Dictionary<string, string> lastOf = new(StringComparer.Ordinal); // R-1921: the tab last shown, by family
+    private readonly Dictionary<string, float> topOf = new(StringComparer.Ordinal); // where each page was built, by page
     private string current = RecapId;
     private int shownWishes = -1;
     private int shownAdvice = -1;
     private int shownOrder = -1;
     private IReadOnlySet<string> finished = new HashSet<string>(); // R-1590
+    private IReadOnlySet<string> finishedGroups = new HashSet<string>(); // R-1925: a tab with those under it
     private long finishedAt;
     private bool? shownHideBars;
     private int? shownTracking; // R-921
-    private NodeBase? separator;
-    private int? shownPinned;
 
     private readonly Action closeOptions;
     private readonly Action moved;
@@ -99,7 +101,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
 
-        pages[SettingsId] = new SettingsPage(sources, StartPageChoices, TabEntries); // R-324, reached from the title bar (R-354)
+        pages[SettingsId] = new SettingsPage(sources, StartPageChoices, () => [.. TabEntries().Where(t => TabFamilies.IsFirstLevel(t.Id))] /* R-1925 */); // R-324, reached from the title bar (R-354)
         nativeSections = [Sections.Outfit, .. sources.Tabs.Select(t => t.Section)];
     }
 
@@ -111,7 +113,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             EpicId => L.T(Core.Localization.Text.Epic),
             AdviceId => L.T(Core.Localization.Text.TabAdvice),
             _ => WishlistView.Title,
-        })), .. TreeEntries().Select(t => (t.Id, t.Title))]; // R-923
+        })), .. TabEntries()]; // R-923
 
     /// <summary>R-923, R-944: the pages above the line.</summary>
     private IReadOnlyList<string> Pinned()
@@ -120,54 +122,32 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     /// <summary>R-923: the page to open without another choice.</summary>
     private string UsualPage => sources.Ui.Config.TrackingOff ? TabEntries()[0].Id : RecapId;
 
-    /// <summary>R-520: the outfits and every collection, in the player's order.</summary>
-    private List<(string Id, string Title)> TabEntries() => [.. TreeEntries().Where(t => !t.Under).Select(t => (t.Id, t.Title))];
-
-    /// <summary>R-1250: the same, each one followed by those under it.</summary>
-    /// <param name="folded">Null for every entry.</param>
-    private List<(string Id, string Title, bool Under)> TreeEntries(HashSet<string>? folded = null)
+    /// <summary>R-520, R-1923: the outfits and every collection, by family, in the player's order.</summary>
+    private List<(string Id, string Title)> TabEntries()
     {
         var titles = sources.Tabs.ToDictionary(t => t.Section, t => t.Title, StringComparer.Ordinal);
         titles[Sections.Outfit] = OutfitView.Title;
-        return [.. SubTabs.Tree(sources.Ui.Ordered([Sections.Outfit, .. sources.Tabs.Select(t => t.Section)]), folded).Select(t => (t.Section, titles[t.Section], t.Under))];
+        return [.. sources.Ui.Ordered([.. titles.Keys]).Where(t => !Core.Collectibles.SideContents.Replaced(t)).Select(t => (t, titles[t]))]; // R-1646
     }
 
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
         current = OpenAt ?? Tracking.StartPage(sources.Ui.Config.StartPage is { } chosen ? SubTabs.PageOf(chosen) /* R-1646 */ : null, [.. StartPageChoices().Select(p => p.Id)], UsualPage); // R-420, R-923
         OpenAt = null;
-        // R-380: two lists with the game line between them, so that the line is never an entry (never selectable).
-        var pinnedHeight = 3 * NavRowNode.ItemHeight;
-        pinned = new ListNode<NavEntry, NavRowNode>
+        rail = new RailNode(PinnedMost + TabFamilies.All.Count, id =>
         {
-            Position = ContentStartPosition,
-            Size = new Vector2(SidebarWidth, pinnedHeight),
-            AllowReselection = true,
-            AutoResetScroll = false,
-            OnOptionSelected = entry => Navigate(entry.Id),
-        };
-        pinned.AttachNode(this);
-        separator = NativeSeparator.Below(RootNode, ContentStartPosition.Y + pinnedHeight + 3f, SidebarWidth - 4f, ContentStartPosition.X + 2f);
-        var listTop = pinnedHeight + 10f;
-        sidebar = new ListNode<NavEntry, NavRowNode>
-        {
-            Position = ContentStartPosition + new Vector2(0f, listTop),
-            Size = new Vector2(SidebarWidth, ContentSize.Y - listTop),
-            AllowReselection = true,
-            AutoResetScroll = false,
-            OnOptionSelected = entry =>
+            if (TabFamilies.All.Any(f => f.Id == id))
             {
-                if (entry.IsSeparator)
-                {
-                    RefreshSidebar(); // R-724: the page shown stays the chosen entry
-                }
-                else
-                {
-                    Navigate(entry.Id);
-                }
-            },
-        };
-        sidebar.AttachNode(this);
+                OpenFamily(id);
+            }
+            else
+            {
+                Navigate(id);
+            }
+        }) { Position = ContentStartPosition, Size = new Vector2(SidebarWidth, ContentSize.Y) };
+        rail.AttachNode(this);
+        strip = new TabStripNode(Navigate) { Position = PageStart, IsVisible = false };
+        strip.AttachNode(this);
         NativeSeparator.Vertical(RootNode, ContentStartPosition.X + SidebarWidth + (Gap / 2f), ContentStartPosition.Y, ContentSize.Y); // R-358, R-370
         if (WindowNode is KamiToolKit.UI.Nodes.Components.WindowNode window) // R-354: a round gear left of the close button
         {
@@ -248,11 +228,9 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     {
         base.OnFinalize(addon);
         closeOptions(); // R-772: closed without being hidden first
-        sidebar = null;
-        separator = null;
-        shownPinned = null;
+        rail = null;
+        strip = null;
         shownTracking = null;
-        pinned = null;
         shownAt = null;
         shownWishes = -1;
         shownAdvice = -1;
@@ -365,10 +343,21 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
         current = id;
+        if (TabFamilies.Of(id) is { } family)
+        {
+            lastOf[family.Id] = id;
+        }
+
+        var top = ShowStrip();
+        if (page.Built && topOf.GetValueOrDefault(key) != top)
+        {
+            page.Discard(); // R-1922: the tabs above it take another height
+        }
+
         if (!page.Built)
         {
-            var origin = ContentStartPosition + new Vector2(SidebarWidth + Gap, 0f);
-            page.Build(this, origin, ContentSize - new Vector2(SidebarWidth + Gap, 0f));
+            topOf[key] = top;
+            page.Build(this, PageStart + new Vector2(0f, top), new Vector2(PageWidth, ContentSize.Y - top));
         }
 
         foreach (var (one, other) in pages)
@@ -388,16 +377,35 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     /// <summary>R-335: the window on screen (position, size), null when closed.</summary>
     public (Vector2 Position, Vector2 Size)? Frame => IsOpen ? (RootNode.ScreenPosition, Size * RootNode.Scale) : null;
 
-    /// <summary>R-1261.</summary>
-    private void Fold(string id)
+    private Vector2 PageStart => ContentStartPosition + new Vector2(SidebarWidth + Gap, 0f);
+
+    private float PageWidth => ContentSize.X - SidebarWidth - Gap;
+
+    /// <summary>R-1921: the tab last shown in the family, else its first one.</summary>
+    private void OpenFamily(string id)
+        => Navigate(lastOf.GetValueOrDefault(id) ?? TabEntries().Select(t => t.Id).FirstOrDefault(t => TabFamilies.Of(t)?.Id == id));
+
+    /// <summary>R-1921: the tabs of the family shown; returns the height they take, 0 for a page of no family.</summary>
+    private float ShowStrip()
     {
-        if (!sources.Ui.Config.FoldedTabs.Remove(id))
+        if (strip is null)
         {
-            sources.Ui.Config.FoldedTabs.Add(id);
+            return 0f;
         }
 
-        sources.Ui.Save();
-        RefreshSidebar();
+        var family = TabFamilies.Of(current);
+        strip.IsVisible = family is not null;
+        if (family is null)
+        {
+            return 0f;
+        }
+
+        var tabs = TabEntries().Where(t => TabFamilies.Of(t.Id) == family).ToList();
+        var under = TabFamilies.Under(tabs.Select(t => t.Id), current);
+        return strip.Show(
+            [.. tabs.Where(t => TabFamilies.IsFirstLevel(t.Id)).Select(t => new StripTab(t.Id, t.Title, t.Id == (family.OneGroup ? current : SubTabs.LeaderOf(current)), (family.OneGroup ? finished : finishedGroups).Contains(t.Id)))],
+            [.. tabs.Where(t => under.Contains(t.Id)).Select(t => new StripTab(t.Id, t.Title, t.Id == current, finished.Contains(t.Id)))],
+            PageWidth);
     }
 
     /// <summary>R-1590: looked at once a second.</summary>
@@ -415,55 +423,31 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     }
 
     private IReadOnlySet<string> Finished()
-        => sources.Ui.Config.TrackingOff ? new HashSet<string>() : SubTabs.Finished(sources.Recap().Sections, sources.Ui.Config.FoldedTabs);
+        => sources.Ui.Config.TrackingOff ? new HashSet<string>() : SubTabs.Finished(sources.Recap().Sections, new HashSet<string>());
 
     private void RefreshSidebar()
     {
-        if (sidebar is null || pinned is null)
+        if (rail is null)
         {
             return;
         }
 
         var wished = sources.Ui.CurrentWishlist?.Count(k => Wishlist.Parse(k) is not null) ?? 0;
-        var folded = sources.Ui.Config.FoldedTabs;
-        NavEntry Entry(string id, string label) => new(id, label, id == SubTabs.EntryOf(current, folded));
         shownAdvice = sources.Advice?.Current.Count ?? 0;
         finished = Finished();
-        var above = Pinned();
-        var hasPinned = above.Count > 0; // R-923: else the tabs take their place
-        if (shownPinned != above.Count)
-        {
-            shownPinned = above.Count;
-            pinned.IsVisible = hasPinned;
-            var room = above.Count * NavRowNode.ItemHeight;
-            if (hasPinned)
+        finishedGroups = sources.Ui.Config.TrackingOff ? finished : SubTabs.Finished(sources.Recap().Sections, SubTabs.Groups.Select(g => g.Leader).ToHashSet(StringComparer.Ordinal));
+        var done = sources.Ui.Config.TrackingOff ? new HashSet<string>() : TabFamilies.Finished(sources.Recap().Sections); // R-1924
+        var open = TabFamilies.Of(current);
+        ShowStrip(); // its colours
+        rail.Show(
+            [.. Pinned().Select(id => id switch // R-923: none, the families take their place
             {
-                pinned.Size = new Vector2(SidebarWidth, room);
-            }
-
-            separator?.IsVisible = hasPinned;
-            separator?.Position = ContentStartPosition + new Vector2(2f, room + 3f);
-            var top = hasPinned ? room + 10f : 0f;
-            sidebar.Position = ContentStartPosition + new Vector2(0f, top);
-            sidebar.Size = new Vector2(SidebarWidth, ContentSize.Y - top);
-        }
-
-        if (hasPinned)
-        {
-            pinned.Options =
-            [
-                .. above.Select(id => Entry(id, id switch
-                {
-                    RecapId => RecapView.Title,
-                    EpicId => L.T(Core.Localization.Text.Epic),
-                    AdviceId => AdviceRows.TabTitle(shownAdvice, L.Language), // R-405
-                    _ => wished == 0 ? WishlistView.Title : $"{WishlistView.Title} ({wished})",
-                })),
-            ];
-        }
-
-        var tabs = TreeEntries(folded).ToLookup(t => Sections.IsBelow(SubTabs.LeaderOf(t.Id)), t => Entry(t.Id, t.Title) with { Under = t.Under, Finished = finished.Contains(t.Id), Folded = SubTabs.Folds(t.Id) ? folded.Contains(t.Id) : null, Fold = Fold }); // R-520, R-724
-        sidebar.Options = [.. tabs[false], new NavEntry(string.Empty, string.Empty, false) { IsSeparator = true }, .. tabs[true]];
+                RecapId => new RailEntry(id, RecapView.Title, 61810, id == current),
+                EpicId => new RailEntry(id, L.T(Core.Localization.Text.Epic), 61805, id == current),
+                AdviceId => new RailEntry(id, L.T(Core.Localization.Text.TabAdvice), 61845, id == current, shownAdvice), // R-405
+                _ => new RailEntry(id, WishlistView.Title, 61817, id == current, wished),
+            })],
+            [.. TabFamilies.All.Select(f => new RailEntry(f.Id, L.T(f.Title), f.Icon, f == open, 0, done.Contains(f.Id)))]);
         shownOrder = sources.Ui.TabOrderVersion;
         shownWishes = sources.Ui.WishlistVersion;
     }

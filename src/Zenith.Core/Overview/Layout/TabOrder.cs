@@ -19,14 +19,6 @@ public static class TabOrder
         return order;
     }
 
-    /// <summary>R-724: the tabs of the second group after the others, each group in its order.</summary>
-    public static IReadOnlyList<string> Grouped(IReadOnlyList<string> order, Func<string, bool> second)
-    {
-        ArgumentNullException.ThrowIfNull(order);
-        ArgumentNullException.ThrowIfNull(second);
-        return [.. order.OrderBy(second)]; // stable
-    }
-
     /// <summary>R-522: one place up (-1) or down (+1); unchanged at the ends.</summary>
     public static IReadOnlyList<string> Move(IReadOnlyList<string> order, int index, int step)
     {

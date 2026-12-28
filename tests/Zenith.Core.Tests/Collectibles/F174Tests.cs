@@ -218,19 +218,15 @@ public sealed class F174Tests
     [Trait("Category", "Adversarial")]
     public void The_old_tabs_lead_to_the_cards()
     {
-        var shown = SubTabs.Tree(Sections.DefaultOrder).Select(t => t.Section).ToList();
-        Assert.Contains("SideContent", shown);
         foreach (var old in new[] { "Eureka", "Bozja", "OccultCrescent", "CosmicExploration" })
         {
-            Assert.DoesNotContain(old, shown);
+            Assert.True(SideContents.Replaced(old));
             Assert.Equal("SideContent", SubTabs.PageOf(old));
             Assert.Equal("SideContent", SubTabs.EntryOf(old, new HashSet<string>()));
         }
 
         Assert.Equal("SideContent", SubTabs.PageOf("SideContent"));
         Assert.Equal("Raid", SubTabs.PageOf("Raid"));
-        Assert.False(SubTabs.Folds("SideContent"));
-        Assert.True(SubTabs.Folds("Instance"));
-        Assert.False(SubTabs.Folds("Raid"));
+        Assert.False(SideContents.Replaced("SideContent"));
     }
 }

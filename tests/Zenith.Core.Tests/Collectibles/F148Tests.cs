@@ -35,7 +35,7 @@ public sealed class F148Tests
     public void It_informs_without_being_followed()
     {
         Assert.False(Fates.HasState(CollectibleKind.Memento));
-        Assert.True(Sections.IsBelow(nameof(CollectibleKind.Memento)));
+        Assert.True(Sections.IsInformation(nameof(CollectibleKind.Memento)));
         Assert.False(Tracking.Follows(nameof(CollectibleKind.Memento), false, null));
         Assert.Equal("Objets précieux", Loc.Get(Language.French, Text.TabMementos));
     }
