@@ -87,9 +87,6 @@ public static class Sections
     /// <summary>R-724: a tab that informs, without anything to follow.</summary>
     public static bool IsInformation(string? section) => Enum.TryParse<CollectibleKind>(section, out var kind) && !Fates.HasState(kind);
 
-    /// <summary>R-1366: in the lower part of the side bar.</summary>
-    public static bool IsBelow(string? section) => IsInformation(section) && !Areas.Kinds.Any(k => k.ToString() == section);
-
     public static string Of(CollectibleKind kind) => kind.ToString();
 
     public static bool IsKnown(string? section) => section is not null && All.Contains(section, StringComparer.Ordinal);

@@ -13,6 +13,7 @@ internal sealed class UnlockNotifier : IDisposable
     private readonly Notifier notifier;
     private readonly IPlayerState player;
     private long next;
+    private int at; // R-1912: the tab to look at
     private readonly Dictionary<string, UnlockWatcher> watchers = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (object View, bool? Loaded, ulong Character)> observed = new(StringComparer.Ordinal);
 
@@ -36,10 +37,17 @@ internal sealed class UnlockNotifier : IDisposable
             return;
         }
 
-        next = now + Pause;
+        const double Most = 3; // ms in one update
+        var since = System.Diagnostics.Stopwatch.GetTimestamp();
         var character = player.IsLoaded ? player.ContentId : 0;
-        foreach (var tab in tabs)
+        while (at < tabs.Count)
         {
+            if (System.Diagnostics.Stopwatch.GetElapsedTime(since).TotalMilliseconds > Most)
+            {
+                return; // R-1912: the others at the next update
+            }
+
+            var tab = tabs[at++];
             if (!tab.Follows)
             {
                 watchers.Remove(tab.Section); // R-922: the first reading after this is no news
@@ -74,5 +82,8 @@ internal sealed class UnlockNotifier : IDisposable
                 notifier.Send(tab.Section, Announcement.Unlocked(tab.Title, tab.NameOf(entry.Item), entry.Item.Icon, L.Language, tab.ItemOf(entry.Item.Id)));
             }
         }
+
+        at = 0;
+        next = now + Pause;
     }
 }

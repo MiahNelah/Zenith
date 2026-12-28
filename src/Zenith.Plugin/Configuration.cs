@@ -179,9 +179,6 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1727: the tabs shown as a list although they have cards.</summary>
     public HashSet<string> ListTabs { get; set; } = [];
 
-    /// <summary>R-1261: the entries of the side bar whose own are hidden.</summary>
-    public HashSet<string> FoldedTabs { get; set; } = [];
-
     /// <summary>R-944.</summary>
     public bool HideEpic { get; set; }
 

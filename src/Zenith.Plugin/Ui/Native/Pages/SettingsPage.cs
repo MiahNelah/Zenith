@@ -241,12 +241,13 @@ internal sealed class SettingsPage(
         }
     }
 
-    /// <summary>R-522: one list per group; one line per place, on three columns, with its up and down buttons.</summary>
+    /// <summary>R-522, R-1923: one list per family; one line per place, with its up and down buttons.</summary>
     private void BuildTabOrder(ResNode root, Vector2 size)
     {
         const float ResetWidth = 240f;
-        const int Columns = 3;
-        var y = 0f;
+        const float Side = 24f; // eighteen lines in the highest column
+        const float Step = Side + 1f;
+        string[][] columns = [[TabFamilies.Equipment, TabFamilies.Collections], [TabFamilies.Duties, TabFamilies.Housing], [TabFamilies.Adventure, TabFamilies.Exploration], [TabFamilies.Jobs, TabFamilies.Items]];
         var reset = new TextButtonNode
         {
             Position = new Vector2(size.X - ResetWidth, -4f),
@@ -255,47 +256,46 @@ internal sealed class SettingsPage(
             OnClick = () => sources.Ui.SetTabOrder([]),
         };
         reset.AttachNode(root);
-        var columnWidth = (size.X - ((Columns - 1) * 2 * Gap)) / Columns;
-        var followed = tabEntries().Count(t => !Sections.IsBelow(t.Id)); // R-724, R-1366: these come first
-        List(Text.NativeTabsFollowed, 0, followed);
-        y += 2 * Gap;
-        List(Text.NativeTabsInformation, followed, tabEntries().Count - followed);
-
-        void List(Text title, int first, int count)
+        var width = (size.X - ((columns.Length - 1) * 2 * Gap)) / columns.Length;
+        var labels = new SortedDictionary<int, TextNode>(); // by place in the order
+        for (var column = 0; column < columns.Length; column++)
         {
-            Heading(root, L.T(title), size.X, ref y);
-            var rows = (count + Columns - 1) / Columns;
-            for (var i = 0; i < count; i++)
+            var at = new Vector2(column * (width + (2 * Gap)), 24f);
+            foreach (var family in columns[column].Select(id => TabFamilies.All.Single(f => f.Id == id)))
             {
-                var index = first + i;
-                var position = new Vector2((i / rows) * (columnWidth + (2 * Gap)), y + ((i % rows) * (RowHeight + 4f)));
-                void Button(CircleButtonIcon icon, Text tooltip, float x, int step)
+                at.Y += NativeSeparator.Category(root, L.T(family.Title), at, width);
+                var places = tabEntries().Select((t, i) => (t.Id, Index: i)).Where(t => TabFamilies.Of(t.Id) == family).Select(t => t.Index).ToList();
+                foreach (var index in places)
                 {
-                    var button = new CircleButtonNode
+                    if (index != places[0])
                     {
-                        Position = position + new Vector2(x, 0f),
-                        Size = new Vector2(RowHeight, RowHeight),
-                        Icon = icon,
-                        TextTooltip = L.T(tooltip),
-                        OnClick = () => sources.Ui.SetTabOrder(TabOrder.Move([.. tabEntries().Select(t => t.Id)], index, step)),
-                    };
-                    button.AttachNode(root);
-                }
+                        Button(at, CircleButtonIcon.UpArrow, Text.NativeMoveUp, index, -1);
+                    }
 
-                if (i > 0)
-                {
-                    Button(CircleButtonIcon.UpArrow, Text.NativeMoveUp, 0f, -1);
-                }
+                    if (index != places[^1])
+                    {
+                        Button(at + new Vector2(Side + 2f, 0f), CircleButtonIcon.ArrowDown, Text.NativeMoveDown, index, 1);
+                    }
 
-                if (i < count - 1)
-                {
-                    Button(CircleButtonIcon.ArrowDown, Text.NativeMoveDown, RowHeight + 2f, 1);
+                    labels[index] = AddText(root, at + new Vector2((2 * Side) + 10f, 0f), new Vector2(width - (2 * Side) - 10f, Side));
+                    at.Y += Step;
                 }
-
-                tabLabels.Add(AddText(root, position + new Vector2((2 * RowHeight) + 10f, 0f), new Vector2(columnWidth - (2 * RowHeight) - 10f, RowHeight)));
             }
+        }
 
-            y += rows * (RowHeight + 4f);
+        tabLabels.AddRange(labels.Values);
+
+        void Button(Vector2 position, CircleButtonIcon icon, Text tooltip, int index, int step)
+        {
+            var button = new CircleButtonNode
+            {
+                Position = position,
+                Size = new Vector2(Side, Side),
+                Icon = icon,
+                TextTooltip = L.T(tooltip),
+                OnClick = () => sources.Ui.SetTabOrder(TabOrder.Move([.. tabEntries().Select(t => t.Id)], index, step)),
+            };
+            button.AttachNode(root);
         }
     }
 

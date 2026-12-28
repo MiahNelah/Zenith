@@ -18,10 +18,6 @@ public sealed class F68Tests
     public void What_another_tab_has_is_left_out() => Assert.Equal([1u, 3u], Build([Row(1), Row(2), Row(3)], [2]).Rows.Select(r => r.Id));
 
     [Fact]
-    [Trait("Spec", "R-720")]
-    public void The_tab_is_the_last_one() => Assert.Equal("Misc", SubTabs.Leaders(Sections.DefaultOrder)[^1]);
-
-    [Fact]
     [Trait("Spec", "R-721")]
     public void They_have_no_state()
     {
@@ -106,22 +102,12 @@ public sealed class F68Tests
         return tabs.Count == MiscItems.Kinds.Count && tabs.SelectMany(t => t.Value.Rows).Select(r => r.Id).Order().SequenceEqual(types.Select((t, i) => (Type: (uint)t, Id: (uint)i + 1)).Where(i => i.Type != MiscItems.Seafood).Select(i => i.Id));
     }
 
-    [Property]
-    [Trait("Spec", "I-724")]
-    public bool Groups_keep_every_tab_in_order(byte[] tabs)
-    {
-        var order = tabs.Distinct().Select(t => $"{t}").ToList();
-        bool Second(string id) => id.Length == 2;
-        var grouped = TabOrder.Grouped(order, Second);
-        return grouped.SequenceEqual([.. order.Where(t => !Second(t)), .. order.Where(Second)]);
-    }
-
     [Fact]
     [Trait("Spec", "R-724")]
     public void Information_tabs_close_the_default_order()
         => Assert.Equal(
             ["SideContent", "Voyage", "Event", "Fate", "Monster", "Npc", "Memento", "Material", "Consumable", "Furnishing", "Materia", "Dye", "Gardening", "Vessel", "Misc"],
-            SubTabs.Leaders(Sections.DefaultOrder).SkipWhile(s => !Sections.IsInformation(s)));
+            Sections.DefaultOrder.Where(s => SubTabs.LeaderOf(s) == s).SkipWhile(s => !Sections.IsInformation(s)));
 
     [Fact]
     [Trait("Spec", "R-723")]

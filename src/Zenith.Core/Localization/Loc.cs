@@ -508,8 +508,6 @@ public enum Text
     BarPreview,
     WeaponSimple,
     NativeTabs,
-    NativeTabsFollowed,
-    NativeTabsInformation,
     NativeTabOrderReset,
     NativeMoveUp,
     NativeMoveDown,
@@ -972,8 +970,6 @@ public enum Text
     SheetFamily,
     SheetCommand,
     PageContents,
-    Fold,
-    Unfold,
     TabPainting,
     TabWallMounted,
     TabTabletop,
@@ -985,6 +981,14 @@ public enum Text
     TabCoffers,
     TabSoulCrystals,
     TabCurrency,
+
+    // F202
+    FamilyEquipment,
+    FamilyCollections,
+    FamilyAdventure,
+    FamilyExploration,
+    FamilyJobs,
+    FamilyItems,
 }
 
 /// <summary>Translations (spec R-180, R-181, R-184). Game terms follow the client's own wording.</summary>
@@ -1444,8 +1448,6 @@ public static class Loc
         [Text.TabWeapons] = ["Weapons", "Armes", "Waffen", "武器"],
         [Text.WeaponRelics] = ["Relics", "Reliques", "Reliktwaffen", "レリック"],
         [Text.NativeTabs] = ["Tabs", "Onglets", "Reiter", "タブ"],
-        [Text.NativeTabsFollowed] = ["Order of the collection tabs", "Ordre des onglets de suivi", "Reihenfolge der Sammlungsreiter", "収集タブの並び順"],
-        [Text.NativeTabsInformation] = ["Order of the information tabs", "Ordre des onglets d'information", "Reihenfolge der Informationsreiter", "情報タブの並び順"],
         [Text.NativeTabOrderReset] = ["Restore the original order", "Rétablir l'ordre d'origine", "Ursprüngliche Reihenfolge", "元の順序に戻す"],
         [Text.NativeMoveUp] = ["Move up", "Monter", "Nach oben", "上へ"],
         [Text.NativeMoveDown] = ["Move down", "Descendre", "Nach unten", "下へ"],
@@ -1835,8 +1837,6 @@ public static class Loc
         [Text.TabTabletop] = ["Tabletop", "Mobilier de table", "Tischdekoration", "卓上"],
         [Text.TabWallMounted] = ["Wall-mounted", "Mobilier mural", "Wanddekoration", "壁掛"],
         [Text.TabPainting] = ["Paintings", "Peintures", "Gemälde", "絵画"],
-        [Text.Unfold] = ["Show what is under it", "Déplier", "Aufklappen", "展開する"],
-        [Text.Fold] = ["Hide what is under it", "Replier", "Zuklappen", "折りたたむ"],
         [Text.PageContents] = ["Contents", "Contenu", "Inhalt", "中身"],
         [Text.SheetCommand] = ["Command", "Commande", "Befehl", "コマンド"],
         [Text.SheetFamily] = ["Family", "Famille", "Familie", "種族"],
@@ -1869,6 +1869,12 @@ public static class Loc
         [Text.PortraitPlate] = ["Plate: base", "Carte : fond", "Karte: Basis", "プレート：下地"],
         [Text.PortraitPlateDecoration] = ["Plate: decor", "Carte : décor", "Karte: Dekor", "プレート：装飾"],
         [Text.PortraitPlateHeader] = ["Plate: borders", "Carte : bords", "Karte: Ränder", "プレート：上下"],
+        [Text.FamilyEquipment] = ["Gear", "Équipement", "Ausrüstung", "装備"], // F202
+        [Text.FamilyCollections] = ["Collections", "Collections", "Sammlungen", "コレクション"], // F202
+        [Text.FamilyAdventure] = ["Adventure", "Aventure", "Abenteuer", "冒険"], // F202
+        [Text.FamilyExploration] = ["Exploration", "Exploration", "Erkundung", "探検"], // F202
+        [Text.FamilyJobs] = ["Jobs", "Métiers", "Berufe", "ジョブ"], // F202
+        [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166
         [Text.JobTank] = ["Tank", "Tank", "Verteidiger", "タンク"],

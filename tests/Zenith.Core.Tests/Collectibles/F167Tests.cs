@@ -29,7 +29,6 @@ public sealed class F167Tests
     public void The_three_tabs_go_under_it()
     {
         Assert.All(Own, k => Assert.Equal("Instance", SubTabs.LeaderOf(k.ToString())));
-        Assert.Equal(["Instance"], SubTabs.Tree(Sections.DefaultOrder, new HashSet<string> { "Instance" }).Select(t => t.Section).Where(s => s is "Instance" or "Dungeon" or "VariantDungeon" or "DeepDungeon" or "Trial" or "Raid" or "AllianceRaid"));
         Assert.Equal("SideContent", SubTabs.LeaderOf("Eureka")); // the side contents did not move
     }
 
@@ -38,10 +37,8 @@ public sealed class F167Tests
     [Trait("Category", "Adversarial")]
     public void An_order_saved_before_keeps_them_together()
     {
-        var tree = SubTabs.Tree(TabOrder.Apply(["Raid", "Mount", "Dungeon", "Trial"], Sections.DefaultOrder)).Select(t => t.Section).ToList();
-        var at = tree.IndexOf("Instance");
-        Assert.Equal(["Instance", "Dungeon", "VariantDungeon", "DeepDungeon", "Trial", "Raid", "AllianceRaid"], tree.Skip(at).Take(7));
-        Assert.Equal(Sections.DefaultOrder.Count(s => !SideContents.Replaced(s)) /* R-1646 */, tree.Count);
+        var order = TabFamilies.Order(["Raid", "Mount", "Dungeon", "Trial"], Sections.DefaultOrder);
+        Assert.Equal(Own.Select(k => k.ToString()).Append("Instance").Order(), order.SkipWhile(s => TabFamilies.Of(s)!.Id != TabFamilies.Duties).Take(7).Order());
     }
 
     [Fact]
