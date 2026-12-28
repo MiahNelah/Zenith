@@ -303,6 +303,9 @@ public static partial class RaidCards
         }
     }
 
+    /// <summary>R-1892: whether a card, null for one that is left out, has a duty.</summary>
+    public static bool Shows(RaidCard? card, uint duty) => card?.Tiles.Any(t => t.Versions.Any(v => v.Duty.Id == duty)) == true;
+
     /// <summary>R-1752: only the floors that are done, or that are left to do; null when there is none. What has no end is in neither.</summary>
     public static RaidCard? Only(RaidCard? card, StandingFilter filter)
     {
@@ -314,7 +317,7 @@ public static partial class RaidCards
         if (card.Series.Alone) // R-1784: all its steps, the last floor of a dungeon without end
         {
             var (done, total) = card.Progress;
-            return total > 0 && done >= total == (filter == StandingFilter.Finished) ? card : null;
+            return total == 0 /* R-1891: nothing is known */ || done >= total == (filter == StandingFilter.Finished) ? card : null;
         }
 
         var some = card.Tiles.Where(t => t.Counted && t.Done == (filter == StandingFilter.Finished)).ToList();

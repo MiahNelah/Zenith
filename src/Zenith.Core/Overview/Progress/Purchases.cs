@@ -15,6 +15,9 @@ public sealed record ShopOffer(string Price, IReadOnlyList<(uint Currency, uint 
     /// <summary>R-1771: a Grand Company and the rank in it, 0 for none.</summary>
     public (uint Company, int Rank) Company { get; init; }
 
+    /// <summary>R-1893: it asks for a shared FATE rank, which is not readable.</summary>
+    public bool Ranked { get; init; }
+
     /// <summary>The currency of a people: its counter is known even when its keeper is not.</summary>
     public bool Tribal { get; init; }
 }
@@ -25,6 +28,15 @@ public sealed record WishedItem(uint Item, UnlockTarget? Unlock, AdviceSet? Set)
 /// <summary>Spec F187: the wishes that the character can pay for.</summary>
 public static class Purchases
 {
+    public const uint Gemstone = 26807; // the bicolor one
+
+    /// <summary>R-1893: of the shops of each gemstone trader, by rank, those open from the first one. A single shop has its ranks line by line.</summary>
+    public static IReadOnlySet<uint> OpenShops(IEnumerable<IReadOnlyList<uint>> traders)
+    {
+        ArgumentNullException.ThrowIfNull(traders);
+        return traders.Select(t => t.Where(s => s != 0).Distinct().ToList()).Where(t => t.Count > 1).Select(t => t[0]).ToHashSet();
+    }
+
     /// <summary>One advice for each item, whatever the wishes it answers.</summary>
     /// <param name="held">How many of an item or of a currency; null when unknown.</param>
     /// <param name="open">R-1771: whether the character may use a counter.</param>
@@ -38,7 +50,7 @@ public static class Purchases
         return
         [
             .. wishes.Where(w => w.Item != 0 && !kept.Contains(ItemIds.Normalize(w.Item)) && held(w.Item) is null or 0).GroupBy(w => w.Item).OrderBy(g => g.Key)
-                .Select(g => (Wishes: g, Offer: offers(g.Key).FirstOrDefault(o => (o.Seller is not null || o.Tribal) && Pays(o, held) && open(o))))
+                .Select(g => (Wishes: g, Offer: offers(g.Key).FirstOrDefault(o => !o.Ranked && (o.Seller is not null || o.Tribal) && Pays(o, held) && open(o))))
                 .Where(g => g.Offer is not null)
                 .Select(g => new Advice(g.Wishes.Key, AdviceKind.Buy, [], [.. g.Wishes.Select(w => w.Unlock).OfType<UnlockTarget>().DistinctBy(u => (u.Kind, u.Id))], g.Wishes.Select(w => w.Set).FirstOrDefault(s => s is not null), []) { Offer = g.Offer, Advances = true }),
         ];

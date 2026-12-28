@@ -341,13 +341,16 @@ internal sealed class CollectibleTracker : IDisposable
         }
     }
 
+    /// <summary>R-1891: null while the game has not told the achievements and none is kept.</summary>
+    private Func<uint, bool>? Achieved => AchievementListLoaded || cache?.For(CollectibleKind.Achievement).Count > 0 ? UnlockTest(CollectibleKind.Achievement) : null;
+
     /// <summary>R-1781.</summary>
     public IReadOnlyList<SideCount> DutySteps(DutyRow duty, bool done)
-        => Duties.Steps(duty, done, cache is null || routes is null ? null : routes.Contains, UnlockTest(CollectibleKind.Achievement), cache is null ? null : versions.Contains, Ui.L.Language);
+        => Duties.Steps(duty, done, cache is null || routes is null ? null : routes.Contains, Achieved, cache is null ? null : versions.Contains, Ui.L.Language);
 
     /// <summary>F53: what a duty's line adds; null for the plain ones.</summary>
     public RowExtra? DutyExtra(DutyRow duty)
-        => Duties.Extra(duty, cache is null || routes is null ? null : routes.Contains, UnlockTest(CollectibleKind.Achievement), Ui.L.Language, cache is null ? null : versions.Contains);
+        => Duties.Extra(duty, cache is null || routes is null ? null : routes.Contains, Achieved, Ui.L.Language, cache is null ? null : versions.Contains);
 
     /// <summary>
     /// R-502, R-504, R-510: items held anywhere, and the relic stages they or the achievements prove; computed again only

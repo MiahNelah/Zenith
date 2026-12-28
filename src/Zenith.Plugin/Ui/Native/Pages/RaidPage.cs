@@ -25,7 +25,7 @@ internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, Prev
     private ListNode<RaidCard, RaidCardNode>? cards;
     private TabBarNode? tiers;
     private ListNode<RaidFloorLine, RaidFloorNode>? floors;
-    private IReadOnlyList<string> tierNames = [];
+    private IReadOnlyList<(int Tier, string Name)> tierTabs = [];
     private IReadOnlyList<DutyRow> onPage = []; // R-1790
     private (RaidSeries Series, int Tier)? open; // R-1724
     private (int Version, RaidMode Mode, StandingFilter Filter, RaidSeries? Series, int Tier, BarLook Bars)? shown;
@@ -130,7 +130,7 @@ internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, Prev
     protected override void ReleaseNodes()
     {
         (list, back, modes, title, cards, tiers, floors) = (null, null, null, null, null, null, null);
-        tierNames = [];
+        tierTabs = [];
         shown = null;
     }
 
@@ -155,10 +155,10 @@ internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, Prev
     /// <summary>R-1724: back to the series.</summary>
     public override void Home() => open = null;
 
-    /// <summary>R-1726: the tier of a raid; false when no series has it.</summary>
+    /// <summary>R-1726, R-1892: the tier of a raid; false when no series has it or when the filter leaves it out.</summary>
     public override bool Reveal(uint id)
     {
-        if (RaidCards.Find(raids.Series, id) is not { } found || found.Series.Kind != kind)
+        if (RaidCards.Find(raids.Series, id) is not { } found || found.Series.Kind != kind || !RaidCards.Shows(raids.Card(found.Series, Mode, Filter), id))
         {
             return false;
         }
@@ -243,17 +243,17 @@ internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, Prev
     private void ShowTiers(RaidCard? card, List<int> held, int tier)
     {
         string NameOf(int one) => card!.Tiers[one] is { Length: > 0 } name ? name : card.Title;
-        IReadOnlyList<string> names = [.. held.Select(NameOf)];
+        IReadOnlyList<(int Tier, string Name)> tabs = [.. held.Select(t => (t, NameOf(t))).DistinctBy(t => t.Item2)];
         choosing = true;
-        if (!names.SequenceEqual(tierNames))
+        if (!tabs.SequenceEqual(tierTabs)) // R-1890: the same names may lead to other tiers
         {
             tiers!.Clear();
-            foreach (var (one, name) in held.Zip(names).DistinctBy(n => n.Second))
+            foreach (var (one, name) in tabs)
             {
                 tiers.AddTab(name, () => Choose(one));
             }
 
-            tierNames = names;
+            tierTabs = tabs;
         }
 
         if (held.Contains(tier))

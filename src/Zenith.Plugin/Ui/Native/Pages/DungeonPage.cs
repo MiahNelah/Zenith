@@ -80,8 +80,8 @@ internal sealed class DungeonPage(CollectibleKind kind, NativeSources sources, P
     {
     }
 
-    /// <summary>The cards are all on the page.</summary>
-    public override bool Reveal(uint id) => RaidCards.Find(sources.Raids.Series, id) is { } found && found.Series.Kind == kind;
+    /// <summary>R-1892: the cards are all on the page, but for those that the filter leaves out.</summary>
+    public override bool Reveal(uint id) => RaidCards.Find(sources.Raids.Series, id) is { } found && found.Series.Kind == kind && RaidCards.Shows(sources.Raids.Card(found.Series, RaidMode.All, Filter), id);
 
     public override void Refresh()
     {

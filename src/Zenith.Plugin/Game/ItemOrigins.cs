@@ -24,6 +24,7 @@ internal sealed class ItemOrigins
     private Lazy<MerchantPlaces> merchants;
     private readonly Task<MerchantPlaces> reading;
     private readonly Lazy<HashSet<uint>> tribal;
+    private readonly Lazy<IReadOnlySet<uint>> openShops; // R-1893
 
     /// <param name="duties">Those of the tabs, in the order to show.</param>
     /// <param name="people">Being read: half a second.</param>
@@ -42,6 +43,7 @@ internal sealed class ItemOrigins
         goods = new(ReadGoods);
         tomestones = new(() => data.GetExcelSheet<TomestonesItem>().Where(t => t.Tomestones.RowId != 0).GroupBy(t => t.Tomestones.RowId).ToDictionary(g => g.Key, g => g.First().Item.RowId));
         reading = people;
+        openShops = new(() => Core.Overview.Purchases.OpenShops(data.GetExcelSheet<FateShop>().Select(f => (IReadOnlyList<uint>)[.. f.SpecialShop.Select(s => s.RowId)])));
         tribal = new(() => [.. data.GetExcelSheet<BeastTribe>().Select(t => t.CurrencyItem.RowId).Where(i => i != 0)]);
         merchants = new(() => people.GetAwaiter().GetResult());
         Games = prizes.ToDictionary(g => g.Id);
@@ -142,6 +144,7 @@ internal sealed class ItemOrigins
                     Costs = costs,
                     Quests = [.. new[] { entry.Quest.RowId, shop.Quest.RowId }.Where(q => q != 0)],
                     Achievement = entry.AchievementUnlock.RowId,
+                    Ranked = costs.Any(c => c.Item1 == Core.Overview.Purchases.Gemstone) && !openShops.Value.Contains(way.A),
                     Tribal = costs.Any(c => tribal.Value.Contains(c.Currency)),
                 };
             default:

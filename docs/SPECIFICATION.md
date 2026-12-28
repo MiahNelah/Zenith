@@ -3336,3 +3336,11 @@ Demande de l'utilisateur du 2026-12-28 : plus d'informations sur ces cartes.
 - **R-1881** En bas de la carte : combien de points manquants ont des heures imposées et sont à la bonne heure ; ils viennent en premier. Rien pour les points sans horaire. La météo n'est pas prise en compte. Relu à chaque heure d'Éorzéa.
 - **R-1882** Filtres « Tous », « En cours » (tout ce qui n'est pas terminé), « Terminés » ; tout est montré tant que rien n'est connu.
 - **R-1883** Une seconde barre, « Expérience » précédée du symbole du jeu : l'expérience des points vus, sur celle de tous les points du lieu ; elle ne compte pas dans le pourcentage de la carte. Par point : 0,75 × `ScaledQuestXP` × `QuestExpModifier` de `ParamGrow` au niveau minimal du point ; ce rapport n'est pas dans les fichiers du jeu, il redonne exactement les montants relevés par la communauté (8 775, 18 750, 40 500, 84 150, 186 480). Pas de barre pour A Realm Reborn, dont les points n'ont pas de niveau, ni pour une carte masquée.
+
+## F199 — Corrections de la relecture des cartes
+
+- **R-1890** Sur la page d'une série, d'un groupe de donjons ou de défis, chaque onglet ouvre toujours son propre palier, même après être passé par une autre extension dont les onglets ont les mêmes noms.
+- **R-1891** Tant que le jeu n'a jamais donné la liste des hauts faits au personnage, l'étage atteint dans un donjon sans fond est inconnu : ni barre ni pourcentage, « ? » dans la liste, et la carte reste visible quel que soit le filtre (précise R-1781, R-1784).
+- **R-1892** Un lien vers un raid, un défi ou un donjon que le filtre ou le mode en cours laisse de côté l'ouvre dans la liste, sans changer ce filtre (complète R-1726).
+- **R-1893** « Souhaits à acheter maintenant » : le rang d'ALEA partagés n'est pas lisible. Un objet payé en gemmes bicolores n'y figure que s'il est vendu dès le premier rang, dans la première boutique d'un marchand qui en a plusieurs (`FateShop`) ; les autres sont laissés de côté (complète R-1771).
+- **R-1894** Changer ce que les réglages excluent met les cartes à jour aussitôt.

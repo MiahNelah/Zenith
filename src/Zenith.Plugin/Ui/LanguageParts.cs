@@ -90,7 +90,7 @@ internal sealed class LanguageParts
         QuestCards? questCards = null; // made after the tabs, which ask it for the coffers
         DetailCards? sheets = null; // so are the sheets, asked for the maps and the zones
         var baseEmotes = data.GetExcelSheet<Lumina.Excel.Sheets.Emote>().Where(GameDataCatalog.IsBase).Select(e => e.RowId).ToHashSet(); // R-1358
-        int StateVersion() => HashCode.Combine(collectibles.Version, tracker.Version, ui.TrackingVersion, spoilers.Version, config.QuestStateText, config.CompactHeads, config.HideDescriptions, HashCode.Combine(config.OppositeGender, tracker.Character));
+        int StateVersion() => HashCode.Combine(collectibles.Version, tracker.Version, ui.TrackingVersion, spoilers.Version, config.QuestStateText, config.CompactHeads, config.HideDescriptions, HashCode.Combine(config.OppositeGender, tracker.Character, ui.Exclusion /* R-1894 */, collectibles.AchievementListLoaded /* R-1891 */));
         var wornBy = catalog.Sets.ToDictionary(s => s.SetId, s => s.Pieces.Select(p => p.Restriction).ToList());
         bool LeavesOut(uint item) => config.OppositeGender == Core.Outfits.OppositeGenderPolicy.Exclude
             && Core.Outfits.GenderRules.IsForOther(wornBy.GetValueOrDefault(item) ?? [catalog.Properties.GetValueOrDefault(item).Restriction], tracker.Character); // R-1425
