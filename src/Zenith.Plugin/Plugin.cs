@@ -308,7 +308,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     {
         await closing.CancelAsync();
         gameItemMenu.Dispose();
-        await framework.RunOnFrameworkThread(shopTint.Dispose);
+        await framework.RunOnFrameworkThread(shopTint.Dispose).ConfigureAwait(ConfigureAwaitOptions.ForceYielding); // the rest must not go on in the game's thread, where no window can be closed
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read
         foreach (var alias in CommandAliases)
