@@ -45,7 +45,10 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>The first line is the title.</summary>
     public IReadOnlyList<QuestInfoRow> For(InfoTarget target) => target.Kind switch
     {
+        InfoKind.Duty when target.Part == Duties.RoutePage => DutyOf(target) is { } variant
+            ? Duties.RouteRows(variant, Followed(t => t.RouteTest), Followed(t => t.VersionTest), Followed(t => t.UnlockTest(CollectibleKind.VariantDungeon))?.Invoke(variant.Id), L.Language) : [], // R-1900
         InfoKind.Duty => LootOf(target),
+        InfoKind.Route => RouteOf(target.Id) is { } route ? Duties.StoryRows(route.Name.ExtractText(), Say(route.Description), Followed(t => t.RouteTest)?.Invoke(target.Id) == true, L.Language) : [], // R-1901
         InfoKind.Fate => catalog.Fates.Details.TryGetValue(target.Id, out var fate) ? FateOf(fate) : [],
         InfoKind.Voyage => catalog.Voyages.Details.TryGetValue(target.Id, out var sector) ? Voyages.Rows(sector, catalog.Voyages, Single, i => data.GetExcelSheet<Item>().GetRowOrDefault(i)?.PriceLow ?? 0, L.Language) : [], // R-1331
         InfoKind.Event => catalog.Events.Shown(target) is { } shown ? GameEvents.Rows(shown.Line, shown.Run, catalog.Events, Given(shown.Run), QuestStateOf, L.Language) : [], // R-1370
@@ -161,7 +164,8 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     /// <summary>R-1622.</summary>
-    public IReadOnlyList<uint> LayersOf(InfoTarget page) => sheets.LayersOf(page);
+    public IReadOnlyList<uint> LayersOf(InfoTarget page)
+        => page.Kind != InfoKind.Route ? sheets.LayersOf(page) : Followed(t => t.RouteTest)?.Invoke(page.Id) == true && RouteOf(page.Id)?.Image is > 0 and var image ? [(uint)image] : []; // R-1901
 
     /// <summary>R-1435.</summary>
     public uint RollOf(InfoTarget page)
@@ -221,7 +225,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         uint IconOf(CollectibleKind kind) => catalog.Collectibles[kind].FirstOrDefault(c => c.Id == target.Id || c.Variants.Contains(target.Id))?.Icon ?? (kind == CollectibleKind.PortraitFrame ? sheets.PortraitImage(target.Id) : 0);
         var item = target.Kind switch
         {
-            InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => 0u,
+            InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job or InfoKind.Route => 0u,
             InfoKind.Recipe => data.GetExcelSheet<Recipe>().GetRowOrDefault(target.Id)?.ItemResult.RowId ?? 0,
             InfoKind.Workshop => data.GetExcelSheet<CompanyCraftSequence>().GetRowOrDefault(target.Id)?.ResultItem.RowId ?? 0,
             _ => target.Id,
@@ -231,6 +235,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             InfoKind.Duty => DutyOf(target)?.Icon ?? 0,
             InfoKind.Fate => catalog.Fates.Details.GetValueOrDefault(target.Id)?.Icon ?? 0,
             InfoKind.Leve => IconOf(CollectibleKind.Leve),
+            InfoKind.Route => (uint)Math.Max(0, RouteOf(target.Id)?.Icon ?? 0),
             InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => IconOf(target.Tab),
             _ => 0u,
         };
@@ -636,6 +641,11 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         }
     }
 
+    /// <summary>R-1900: what the character has done in the variant dungeons, null when they are not followed.</summary>
+    public Func<Func<CollectibleTracker, Func<uint, bool>?>, Func<uint, bool>?> Followed { get; init; } = _ => null;
+
+    private VVDNotebookContents? RouteOf(uint id) => data.GetExcelSheet<VVDNotebookContents>().GetRowOrDefault(id);
+
     /// <summary>R-680: the loot of a duty, a line of its tab.</summary>
     private IReadOnlyList<QuestInfoRow> LootOf(InfoTarget target)
     {
@@ -758,15 +768,22 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         switch (target.Kind)
         {
             case InfoKind.Duty:
-                var end = DutyOf(target) is { } row && Loot.GivenAtTheEnd(row); // R-1140
-                var parts = DutyOf(target) is { } duty ? Loot.Parts(catalog.LootOf(duty), Won) : [];
-                return [.. Loot.Slots(parts).Select(p => Button(p, Loot.PartLabel(p, L.Language, end), target with { Part = p }, parts.Contains(p), p switch
+                if (DutyOf(target) is not { } duty)
+                {
+                    return [];
+                }
+
+                var end = Loot.GivenAtTheEnd(duty); // R-1140
+                var parts = Loot.Parts(catalog.LootOf(duty), Won);
+                InfoButton[] loot = [.. Loot.Slots(parts).Select(p => Button(p, Loot.PartLabel(p, duty, L.Language), target with { Part = p }, parts.Contains(p), p switch
                 {
                     Loot.Coffers => L.T(Text.LootCoffers),
                     Loot.Bought => L.T(Text.LootBought),
-                    Loot.Elsewhere => L.T(end ? Text.LootCompletion : Text.LootOther),
+                    Loot.Elsewhere when !Loot.HasOwnRewards(duty) => L.T(end ? Text.LootCompletion : Text.LootOther),
                     _ => null,
                 }))];
+                return duty.Routes.Count == 0 ? loot
+                    : [.. loot.Length > 0 ? loot : [Button(0, L.T(Text.InfoRewards), target)], Button(Duties.RoutePage, L.T(Text.StepRoutes), target with { Part = Duties.RoutePage })]; // R-1900
             case InfoKind.Outfit:
                 return EntryOf(target.Id) is null ? [] : [Button((int)OutfitPart.Pieces, L.T(Text.PagePieces), target with { Part = (int)OutfitPart.Pieces }), Button((int)OutfitPart.Sources, L.T(Text.PageSources), target with { Part = (int)OutfitPart.Sources })]; // R-1462
             case InfoKind.Prizes:

@@ -154,6 +154,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         {
             InfoKind.Duty or InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => (page.Tab, page.Id),
             InfoKind.Fate => (CollectibleKind.Fate, page.Id),
+            InfoKind.Route => null, // R-1901: not the item that has its number
             InfoKind.Recipe => (CollectibleKind.Craft, page.Id),
             InfoKind.Leve => (CollectibleKind.Leve, page.Id),
             InfoKind.Monster => (CollectibleKind.Monster, catalog.Monsters.Lines.GetValueOrDefault(page.Id)),

@@ -156,6 +156,12 @@ public static class Loot
         return duty.ContentType == Treasure || (duty.ContentType is Dungeon or Trial or Raid or Ultimate or Chaotic && duty.Contents.All(c => c == duty.Id));
     }
 
+    /// <summary>R-1902: what the button of a part of this duty says; the whole loot of a variant or deep dungeon is its rewards.</summary>
+    public static string PartLabel(int part, DutyRow duty, Language language)
+        => part == Elsewhere && HasOwnRewards(duty) ? Loc.Get(language, Text.InfoRewards) : PartLabel(part, language, GivenAtTheEnd(duty));
+
+    public static bool HasOwnRewards(DutyRow duty) => Duties.KindOf(duty) is CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon;
+
     /// <summary>R-751: what the button of a part says.</summary>
     /// <param name="end">R-1140.</param>
     public static string PartLabel(int part, Language language, bool end = false) => part switch

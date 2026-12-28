@@ -49,7 +49,11 @@ public sealed record DutyRow(uint Id, uint Instance, string? Name, uint Icon, in
 public sealed record DutyHint(uint Quest, int Level, bool Announces);
 
 /// <summary>R-573: a VVDNotebookContents row, or another version of the duty.</summary>
-public sealed record DutyRoute(uint Id, string Name);
+public sealed record DutyRoute(uint Id, string Name)
+{
+    /// <summary>R-1900: that of the notebook, 0 for a version.</summary>
+    public uint Icon { get; init; }
+}
 
 /// <summary>R-574.</summary>
 public sealed record DutyFloor(int Floor, uint Achievement);
@@ -260,6 +264,37 @@ public static partial class Duties
         ArgumentNullException.ThrowIfNull(duty);
         return duty.Support ? [new QuestInfoRow(Loc.Get(language, Text.DutySupport), Loc.Get(language, Text.AnswerYes)) { Compact = true }] : [];
     }
+
+    /// <summary>R-1900: the part of the sheet that has the routes, after those of the loot.</summary>
+    public const int RoutePage = 2000;
+
+    /// <summary>R-1900: the routes then the versions of a variant dungeon, each with its state; a route that is found leads to its story.</summary>
+    /// <param name="route">Whether a route is found, null when unknown; the same for <paramref name="version"/>.</param>
+    /// <param name="done">Its usual version, null when unknown.</param>
+    public static IReadOnlyList<QuestInfoRow> RouteRows(DutyRow duty, Func<uint, bool>? route, Func<uint, bool>? version, bool? done, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(duty);
+        QuestInfoRow Line(string name, bool? got, Text yes, Text no) => new(string.Empty, name)
+        {
+            Status = got is { } known ? known ? RowStatus.Owned : RowStatus.Missing : null,
+            StatusText = got is { } told ? Loc.Get(language, told ? yes : no) : null,
+        };
+        string Heading(Text title, int? got, int total) => got is { } count ? $"{Loc.Get(language, title)} : {count} / {total}" : Loc.Get(language, title);
+        var usual = Names.Capitalize(duty.Name) ?? string.Empty;
+        return Areas.Sections(usual,
+        [
+            (Heading(Text.StepRoutes, route is null ? null : duty.Routes.Count(r => route(r.Id)), duty.Routes.Count),
+                [.. duty.Routes.Select(r => Line(r.Name, route?.Invoke(r.Id), Text.RouteFound, Text.RouteLeft) with { Icon = r.Icon, Inside = route?.Invoke(r.Id) == true ? new InfoTarget(InfoKind.Route, r.Id) : null })]),
+            (Heading(Text.StepVersions, version is null || done is null ? null : duty.Versions.Count(v => version(v.Id)) + (done == true ? 1 : 0), duty.Versions.Count + 1),
+                duty.Versions.Count == 0 ? [] : [Line(usual, done, Text.CompletionComplete, Text.DutyLeft), .. duty.Versions.Select(v => Line(Names.Capitalize(v.Name) ?? string.Empty, version?.Invoke(v.Id), Text.CompletionComplete, Text.DutyLeft))]),
+        ]);
+    }
+
+    /// <summary>R-1901: the story of a route; only its name while it is not known to be found.</summary>
+    public static IReadOnlyList<QuestInfoRow> StoryRows(string name, string? story, bool found, Language language)
+        => found && !string.IsNullOrWhiteSpace(story)
+            ? [new QuestInfoRow(name) { IsHeader = true }, new QuestInfoRow(Loc.Get(language, Text.RouteStory), story.Trim()) { Wraps = true }]
+            : [new QuestInfoRow(name) { IsHeader = true }];
 
     /// <summary>R-575.</summary>
     public static bool InDutyFinder(DutyRow duty)

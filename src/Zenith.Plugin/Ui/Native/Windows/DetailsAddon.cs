@@ -587,7 +587,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         var pictured = HasPreview(page) || portrait != 0 || layers.Count > 0;
         if (layers.Count > 0)
         {
-            picture?.Show(layers[0], null, over: [.. layers.Skip(1)]);
+            picture?.Show(layers[0], null, over: [.. layers.Skip(1)], wide: page.Kind == InfoKind.Route);
         }
         else if (pictured)
         {

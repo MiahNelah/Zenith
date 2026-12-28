@@ -752,7 +752,7 @@ internal sealed class GameDataCatalog
                 Contents = [duty.RowId, .. versions.Select(v => v.ContentFinderCondition.RowId)], // R-683
                 Versions = [.. versions.Select(v => v.ContentFinderCondition.Value).Select(v => new DutyRoute(v.Content.RowId, Duties.PlainName(v.Name.ExtractText())))],
                 Routes = notebooks.TryGetRow(series.Key, out var notebook)
-                    ? [.. notebook.Contents.Where(c => c.RowId != 0 && c.IsValid).Select(c => new DutyRoute(c.RowId, c.Value.Name.ExtractText()))]
+                    ? [.. notebook.Contents.Where(c => c.RowId != 0 && c.IsValid).Select(c => new DutyRoute(c.RowId, c.Value.Name.ExtractText()) { Icon = (uint)Math.Max(0, c.Value.Icon) })]
                     : [],
             };
         }
