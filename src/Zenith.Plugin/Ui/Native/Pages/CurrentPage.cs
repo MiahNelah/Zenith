@@ -7,8 +7,6 @@ namespace Zenith.Ui.Native;
 /// <param name="toList">Shows the usual list instead.</param>
 internal sealed class CurrentPage(NativeSources sources, PreviewLinks preview, Action toList) : StandingListPage<CurrentCard>(CollectibleKind.AetherCurrent, sources, preview, toList)
 {
-    protected override bool Even => true;
-
     protected override IReadOnlyList<CurrentCard> Read(StandingFilter filter) => CurrentCards.Filter(Sources.Currents.Cards(), filter);
 
     /// <summary>R-1870: the quest that gives a current, or its place on the map of the game.</summary>

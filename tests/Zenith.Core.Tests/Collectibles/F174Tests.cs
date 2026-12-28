@@ -128,8 +128,10 @@ public sealed class F174Tests
     [InlineData(9)]
     public void The_pictures_of_the_zones_stay_in_the_card(int zones)
     {
-        var (width, height) = SideContents.Tile(zones, 170f, 4f);
-        Assert.True((zones * height) + (Math.Max(0, zones - 1) * 4f) <= 170f);
+        var (columns, width, height) = SideContents.Tile(zones, 570f, 109f, 4f);
+        Assert.True(columns * 2 >= zones);
+        Assert.True((2f * height) + 4f <= 109f);
+        Assert.True((columns * width) + ((columns - 1) * 4f) <= 570f);
         Assert.InRange(width / height, 2.9f, 3.4f);
     }
 

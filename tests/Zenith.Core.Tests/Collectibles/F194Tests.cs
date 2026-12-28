@@ -30,13 +30,4 @@ public sealed class F194Tests
         Assert.Equal((0, 0), (card.Loot.Count, card.More));
         Assert.True(card.Shown.Masked);
     }
-
-    [Fact]
-    [Trait("Spec", "R-1840")]
-    public void A_card_without_loot_is_small()
-    {
-        const float Highest = 200f;
-        static float HeightOf(RaidCard c) => EventCards.HeightOf(c.Counts.Count, c.Loot.Count, c.More > 0, Highest);
-        Assert.True(HeightOf(Card(0)) < HeightOf(Card(40)));
-    }
 }

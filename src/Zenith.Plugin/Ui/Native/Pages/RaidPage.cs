@@ -5,6 +5,7 @@ using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using Zenith.Core.Collectibles;
+using Zenith.Core.Overview;
 using Zenith.Core.Localization;
 
 namespace Zenith.Ui.Native;
@@ -102,6 +103,7 @@ internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, Prev
         top = Bar + Gap;
         room = size.Y - top;
         RaidCardNode.Room = MathF.Floor((room - (Shown * Gap)) / Shown) - 1f; // before the list, which asks for it
+        RaidFloorNode.Room = CardSizes.Fit(room - Bar - Gap, Gap, RaidFloorNode.Least);
         cards = new ListNode<RaidCard, RaidCardNode>
         {
             Position = new Vector2(0f, top),

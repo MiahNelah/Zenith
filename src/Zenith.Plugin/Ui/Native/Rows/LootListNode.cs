@@ -3,14 +3,15 @@ using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using Zenith.Core.Collectibles;
+using Zenith.Core.Overview;
 
 namespace Zenith.Ui.Native;
 
-/// <summary>Spec R-1823: cards each as high as what it shows; made as <see cref="InfoListNode"/>.</summary>
+/// <summary>Spec R-1940: cards of one height, that fill the window; made as <see cref="InfoListNode"/>.</summary>
 internal sealed class LootListNode : ScrollingNode<ResNode>
 {
     private const float BarRoom = 12f;
-    private const int Notch = 90; // about a small card
+    private const int Notch = 66; // half a card
 
     private readonly Action<LootItem> open; // R-1870: a click on an icon
     private readonly float gap;
@@ -29,18 +30,11 @@ internal sealed class LootListNode : ScrollingNode<ResNode>
         clickable.AttachNode(this);
     }
 
-    /// <summary>The height of the highest card.</summary>
-    public float Highest { get; init; } = 190f;
-
-    /// <summary>R-1872: the same height for all, without a hole at the bottom.</summary>
-    public bool Even { get; init; }
-
     /// <summary>Back to the top when <paramref name="filtered"/>.</summary>
     public void Show(IReadOnlyList<LootCard> shown, bool filtered)
     {
         cards = shown;
-        IReadOnlyList<float> heights = [.. cards.Select(c => EventCards.HeightOf(c.Counts.Count, c.Loot.Count, c.More > 0, Highest))];
-        plan = EventCards.Plan(Even ? EventCards.Even(heights, Height, gap) : heights, gap);
+        plan = EventCards.Plan([.. cards.Select(_ => CardSizes.Fit(Height, gap))], gap);
         UpdateLayout();
         if (filtered)
         {

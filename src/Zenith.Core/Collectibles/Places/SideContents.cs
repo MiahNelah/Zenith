@@ -128,13 +128,13 @@ public static class SideContents
         };
     }
 
-    /// <summary>R-1642: the size of the pictures of the zones, in a column of this height.</summary>
-    public static (float Width, float Height) Tile(int zones, float room, float gap)
+    /// <summary>R-1642, R-1943: the pictures of the zones, on two lines.</summary>
+    public static (int Columns, float Width, float Height) Tile(int zones, float width, float room, float gap)
     {
-        const int Least = 3; // no larger for a single zone
-        var rows = Math.Max(Least, zones);
-        var height = MathF.Floor(Math.Max(1f, room - ((rows - 1) * gap)) / rows);
-        return (MathF.Round(height * PictureRatio), height);
+        const int Lines = 2; // no larger for a single zone
+        var columns = Math.Max(1, (zones + Lines - 1) / Lines);
+        var (one, height) = RaidCards.Tile(Lines, columns, width, room, gap, 0f);
+        return (columns, one, height);
     }
 
     /// <summary>R-1643: a step of a movement that slows down as it ends; exactly there at the end.</summary>
