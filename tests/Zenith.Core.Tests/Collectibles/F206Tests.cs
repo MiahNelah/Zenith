@@ -1,4 +1,3 @@
-using System.Text;
 using FsCheck.Xunit;
 using Zenith.Core.Collectibles;
 
@@ -40,20 +39,8 @@ public sealed class F206Tests
         Assert.Null(Names.Has("", _ => false));
     }
 
-    [Fact]
-    [Trait("Spec", "R-1960")]
-    public void The_colour_of_a_text_is_seen()
-    {
-        Assert.False(ShopNames.HasColour(Encoding.UTF8.GetBytes("Sifflet")));
-        Assert.True(ShopNames.HasColour([2, 0x48, 2, 5, 3, (byte)'a']));
-        Assert.True(ShopNames.HasColour([(byte)'a', 2, 0x13, 2, 5, 3]));
-        Assert.False(ShopNames.HasColour([2, 0x10, 1, 3])); // a line break
-        Assert.False(ShopNames.HasColour([2]));
-        Assert.False(ShopNames.HasColour([]));
-    }
-
     [Property]
     [Trait("Spec", "R-1960")]
     [Trait("Category", "Adversarial")]
-    public bool Any_text_can_be_read(string? text) => Names.Find(text) is not null && (ShopNames.HasColour(Encoding.UTF8.GetBytes(text ?? string.Empty)) || true);
+    public bool Any_text_can_be_read(string? text) => Names.Find(text) is not null;
 }

@@ -13,9 +13,9 @@ public sealed class ShopPolicyTests
 
     [Fact]
     [Trait("Spec", "R-1962")]
-    public void Only_the_colour_of_a_text_is_written_and_only_there()
+    public void No_field_of_the_game_is_written()
     {
-        Assert.Empty(Write(PluginPolicy.ShopGateway, Text, "TextColor", Colour));
+        Assert.NotEmpty(Write(PluginPolicy.ShopGateway, Text, "TextColor", Colour));
         Assert.NotEmpty(Write(PluginPolicy.ShopGateway, Node, "AddRed", "int16"));
         Assert.NotEmpty(Write(PluginPolicy.ShopGateway, Node, "ScreenX", "single"));
         Assert.NotEmpty(Write(PluginPolicy.ShopGateway, Node, "Width", "uint16"));

@@ -221,14 +221,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
             return table;
         }
 
-        IEnumerable<uint> Rarities() // R-1990: in every theme of the game
-        {
-            var colours = data.GetExcelSheet<Lumina.Excel.Sheets.UIColor>();
-            uint[] rare = [551, 553, 555, 561]; // green, blue, relic, pink
-            return rare.Select(colours.GetRow).SelectMany(c => (uint[])[c.Dark, c.Light, c.ClassicFF, c.ClearBlue, c.ClearWhite, c.ClearGreen, c.Unknown2, c.Unknown3])
-                .Select(System.Buffers.Binary.BinaryPrimitives.ReverseEndianness);
-        }
-
         IEnumerable<Core.Collectibles.FittingSet> FittingSets() // R-1970
         {
             var outfits = catalog.Sets.ToLookup(s => string.Join(',', s.Pieces.Select(p => p.ItemId).Distinct().Order()), s => ItemName(s.SetId));
@@ -263,7 +255,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
         shopTint = new ShopTint(
             addons, log, () => config.ShopColours, () => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion), parts.Loots.Has,
-            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets, Rarities); // F206, F207, F209
+            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets); // F206, F207, F209
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {

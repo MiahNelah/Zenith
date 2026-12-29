@@ -192,13 +192,7 @@ public static class PluginPolicy
 
     private const string Nodes = "FFXIVClientStructs.FFXIV.Component.GUI";
 
-    private static readonly AllowedMember[] TextColours =
-    [
-        new($"{Nodes}.AtkTextNode", "TextColor", "FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor"),
-        new("FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor", "RGBA", "uint32"),
-    ];
-
-    /// <summary>R-1962, R-1991: the colours of the texts of the shops, on the player's own screen (asked for by the user on 2026-12-28). It writes nothing else.</summary>
+    /// <summary>R-1962, R-1991: the symbols before the names of the shops, on the player's own screen (asked for by the user on 2026-12-28). It writes nothing else.</summary>
     public static ReadOnlyPolicy Shops { get; } = new(ShopGateway,
     [
         new($"{Nodes}.AtkUnitBase", "UldManager", $"{Nodes}.AtkUldManager", AddressAllowed: true),
@@ -210,9 +204,8 @@ public static class PluginPolicy
         new($"{Nodes}.AtkComponentNode", "Component", $"{Nodes}.AtkComponentBase*"),
         new($"{Nodes}.AtkTextNode", "NodeText", "FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", AddressAllowed: true),
         new("FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", "AsSpan", "System.ReadOnlySpan`1<byte>()"),
-        new($"{Nodes}.AtkTextNode", "SetText", "void(System.ReadOnlySpan`1<byte>)"), // R-1991: the same letters, other colour codes
-        .. TextColours,
-    ], writable: TextColours);
+        new($"{Nodes}.AtkTextNode", "SetText", "void(System.ReadOnlySpan`1<byte>)"), // R-1991: the same name after a symbol
+    ]);
 
     /// <summary>The read-only policy everywhere but in the item menu and the notifier, their own policy there (R-94, R-98, R-427).</summary>
     public static IReadOnlyList<string> Violations(IEnumerable<IlInstruction> instructions)

@@ -3396,15 +3396,15 @@ Demande de l'utilisateur du 2026-12-28. L'emporte sur R-1640, R-1730, R-1823, R-
 Demande de l'utilisateur du 2026-12-28 : les fenêtres du jeu, et seulement ce qui se collectionne.
 
 - **R-1960** Chez les vendeurs et échangeurs du jeu, le nom d'un objet est en rouge s'il se collectionne, s'il manque et s'il n'est rangé nulle part (sacs, arsenal, sacoche, servants, commode, armoire). Une pièce d'équipement ne l'est que si elle manque à une tenue suivie. Ce qui n'est pas suivi, est laissé de côté (R-1425) ou n'est pas lu garde sa couleur. L'objet est reconnu à son nom, même coupé ou sur deux lignes ; dans le doute, rien n'est rouge.
-- **R-1961** Réglage *Général*, actif par défaut. Désactivé, les couleurs du jeu reviennent aussitôt, comme à l'arrêt du mod.
-- **R-1962** Exception à R-94 et R-95, confinée à `Zenith.Game.ShopTint` : elle n'écrit que les couleurs des textes de ces fenêtres, sur l'écran du joueur. Elle ne clique, n'achète et n'envoie rien. Les tests de sécurité n'autorisent que ces champs, et dans cette seule classe.
+- **R-1961** Réglage *Général*, actif par défaut. Désactivé, les noms du jeu reviennent aussitôt, comme à l'arrêt du mod.
+- **R-1962** Exception à R-94 et R-95, confinée à `Zenith.Game.ShopTint` : elle n'écrit que les symboles de R-1990 devant les noms de ces fenêtres, sur l'écran du joueur. Elle ne clique, n'achète et n'envoie rien. Les tests de sécurité n'autorisent que l'écriture d'un texte, et dans cette seule classe.
 
 ## F207 — Les ensembles du Dreamfitting, en vert ou en rouge
 
 Demande de l'utilisateur du 2026-12-29.
 
 - **R-1970** Dans la fenêtre du Dreamfitting (`FittingShop`), le nom d'un ensemble est en vert si le personnage en a toutes les pièces, où qu'elles soient rangées (R-1960), en rouge s'il en manque au moins une. Il garde sa couleur si aucune de ses pièces ne compte dans une tenue suivie, ou si ce que le personnage possède n'est pas lu. Une pièce que la tenue ne compte pas ne change rien. L'ensemble est reconnu à son nom ou à celui de la tenue qui a les mêmes pièces ; dans le doute, il garde sa couleur. Les objets seuls suivent R-1960.
-- **R-1971** Même réglage que R-1961 et même exception que R-1962, étendue aux champs de couleur que demande le vert.
+- **R-1971** Même réglage que R-1961 et même exception que R-1962.
 
 ## F208 — Ce qui manque, en rouge aussi à l'hôtel des ventes et dans le butin
 
@@ -3412,12 +3412,12 @@ Demande de l'utilisateur du 2026-12-29.
 
 - **R-1980** R-1960 vaut aussi pour les échanges de Triple Triade et des îles célestes, la remise des objets collectionnables, l'hôtel des ventes (recherche et résultats), le partage du butin et les fenêtres de récompenses (quêtes, ALÉAs, Gold Saucer, exploration cosmique, JcJ). Même réglage (R-1961), même exception (R-1962). Les fenêtres de mirage n'en sont pas : on y voit surtout ce qu'on possède.
 
-## F209 — La couleur de rareté est préservée
+## F209 — Un symbole plutôt qu'une couleur
 
-Demande de l'utilisateur du 2026-12-29 : le rouge cachait la rareté des armes dans les échanges.
+Demandes de l'utilisateur du 2026-12-29 : le rouge cachait la rareté des armes dans les échanges ; le symbole essayé pour elles est ensuite étendu à tous les noms.
 
-- **R-1990** Un nom dont la couleur dit une rareté (vert, bleu, violet, rose) la garde : seul son contour prend la teinte. Un nom sans couleur propre ou blanc est teinté comme avant. Un texte dont les codes ne se lisent pas n'est pas touché.
-- **R-1991** L'exception de R-1962 s'étend aux codes de couleur contenus dans ces textes : le jeu efface la teinte d'une ligne animée. Les lettres ne changent jamais ; le texte d'origine revient quand la teinte n'a plus lieu d'être et à l'arrêt du mod. Rien d'autre n'est écrit.
+- **R-1990** Partout où F206, F207, F208 et F210 disent d'un nom qu'il est « en rouge » ou « en vert », il est précédé d'un symbole de la police du jeu, choisi par l'utilisateur : une étoile vide et rouge (☆) ou une étoile pleine et verte (★), une seule par nom. Le nom garde toujours sa couleur et son contour. Un texte dont les codes ne se lisent pas n'est pas touché. Essayés et écartés : le nom coloré, le contour coloré (un nom bleu passait pour un violet) et l'icône de l'objet teintée.
+- **R-1991** Le texte écrit est celui du jeu, à l'identique, après le symbole ; un symbole du mod déjà présent dans ce texte est remplacé, jamais doublé. Le texte d'origine revient quand la marque n'a plus lieu d'être et à l'arrêt du mod. Rien d'autre n'est écrit.
 
 ## F210 — Ce qui est obtenu, en vert
 
