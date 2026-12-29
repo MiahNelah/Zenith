@@ -44,6 +44,15 @@ public static class PluginPolicy
         new($"{Game}.WeatherManager", "Instance", $"{Game}.WeatherManager*()"),
         new($"{Game}.WeatherManager", "GetCurrentWeather", "byte()"),
 
+        // R-2181, R-2182: whether the player writes, and the keys of the game's own shortcuts (pure reads, for the user's request of a shortcut, 2026-12-29). Never SetKeybind.
+        new("FFXIVClientStructs.FFXIV.Client.UI.RaptureAtkModule", "Instance", "FFXIVClientStructs.FFXIV.Client.UI.RaptureAtkModule*()"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.RaptureAtkModule", "IsTextInputActive", "boolean()"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.UIInputData", "Instance", "FFXIVClientStructs.FFXIV.Client.UI.UIInputData*()"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.UIInputData", "GetKeybindSpan", "System.Span`1<FFXIVClientStructs.FFXIV.Client.System.Input.Keybind>()"),
+        new("FFXIVClientStructs.FFXIV.Client.System.Input.Keybind", "get_KeySettings", "System.Span`1<FFXIVClientStructs.FFXIV.Client.System.Input.KeySetting>()"),
+        new("FFXIVClientStructs.FFXIV.Client.System.Input.KeySetting", "Key", "FFXIVClientStructs.FFXIV.Client.System.Input.SeVirtualKey"),
+        new("FFXIVClientStructs.FFXIV.Client.System.Input.KeySetting", "KeyModifier", "FFXIVClientStructs.FFXIV.Client.System.Input.KeyModifierFlag"),
+
         // Glamour dresser: loaded flag, stored item ids, and the query telling which slots of a stored outfit are filled.
         new($"{Game}.MirageManager", "Instance", $"{Game}.MirageManager*()"),
         new($"{Game}.MirageManager", "PrismBoxLoaded", "boolean"),

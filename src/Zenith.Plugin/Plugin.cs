@@ -32,6 +32,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly CompletionNotifier notifier;
     private readonly SideLevelTracker sideLevels; // F175
     private readonly ReminderTracker reminders; // F221
+    private readonly KeyboardShortcut shortcut;
     private readonly Notifier alerts;
     private readonly UnlockNotifier unlockNotifier;
     private readonly MainWindow mainWindow;
@@ -103,6 +104,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         collectibles = new CollectibleTracker(framework, player, unlocks, data, catalog, log, pluginInterface.ConfigDirectory, tracker);
         sideLevels = new SideLevelTracker(framework, player, client, log, pluginInterface.ConfigDirectory);
         reminders = new ReminderTracker(framework, player, log, pluginInterface.ConfigDirectory);
+        var gameShortcuts = data.GetExcelSheet<Lumina.Excel.Sheets.ConfigKey>().Select(k => (Label: k.Label.ExtractText(), Name: k.Text.ExtractText().Trim())).Where(k => k.Label.Length > 0 && k.Name.Length > 0).DistinctBy(k => k.Label).ToDictionary(k => k.Label, k => k.Name);
+        shortcut = new KeyboardShortcut(framework, keys, config, Save, () => !player.IsLoaded || conditions[ConditionFlag.OccupiedInCutSceneEvent] || conditions[ConditionFlag.WatchingCutscene] || conditions[ConditionFlag.WatchingCutscene78], OpenMain, gameShortcuts); // F229
 
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
@@ -191,6 +194,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Raids = parts.Raids, // F182
             Loots = parts.Loots, // F203
             DutyHere = () => DutyLoots.Here(duties.ContentFinderCondition.RowId, client.TerritoryType), // R-1930, R-1950
+            Shortcut = shortcut, // F229
             Settled = () => player.IsLoaded && !conditions[ConditionFlag.BetweenAreas] && !conditions[ConditionFlag.BetweenAreas51],
             Standings = parts.Peoples, // F183
             Missing = parts.Missing, // F189
@@ -345,6 +349,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         await framework.RunOnFrameworkThread(itemTooltip.Dispose);
         await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding); // leaves the game's thread, where no window can be closed: only a task already done forces it
         framework.Update -= UpdateLanguage;
+        shortcut.Dispose();
         languages.Dispose(); // the names and the sheets that are being read
         foreach (var alias in CommandAliases)
         {

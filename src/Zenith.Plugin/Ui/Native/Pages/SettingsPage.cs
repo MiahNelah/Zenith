@@ -34,6 +34,11 @@ internal sealed class SettingsPage(
     private StyledBar? previewDone; // R-1611
     private readonly List<TextNode> tabLabels = []; // R-522
     private DropDownNode<int>? startPage;
+    private TextInputNode? keysField; // R-2180
+    private TextNode? keysNote;
+    private bool choosingKeys;
+    private bool keysAnswered;
+    private bool keysWritten; // the field wrote what was typed
     private IReadOnlyList<(string Id, string Title)> startPages = [];
     private int shownOrder = -1;
 
@@ -81,7 +86,7 @@ internal sealed class SettingsPage(
         root = scroll.ContentNode;
         var y = 0f;
         var startY = y; // R-420: the drop-down is attached last, so that its list is drawn above the boxes
-        y += 2 * (RowHeight + Gap);
+        y += 3 * (RowHeight + Gap);
         Heading(root, L.T(Text.OutfitSettings), size.X, ref y); // R-445
         Setting(root, L.T(Text.NativeArmoireCounts), () => config.Armoire == ArmoirePolicy.CountAsAcquired,
             on => config.Armoire = on ? ArmoirePolicy.CountAsAcquired : ArmoirePolicy.Exclude, size.X, ref y);
@@ -135,6 +140,7 @@ internal sealed class SettingsPage(
         scroll.Tall = y;
         scroll.Size = general.Size;
         areas.Add(scroll);
+        BuildShortcut(root, startY + (2 * (RowHeight + Gap)), size.X - ScrollRoom);
         BuildLootWindow(root, startY + RowHeight + Gap);
         AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
         var start = new DropDownNode<int>
@@ -555,11 +561,21 @@ internal sealed class SettingsPage(
         previewDone = null;
         tabLabels.Clear();
         startPage = null;
+        (keysField, keysNote, choosingKeys) = (null, null, false);
         shownOrder = -1;
+    }
+
+    protected override void OnHidden()
+    {
+        if (choosingKeys)
+        {
+            keysField?.ClearFocus();
+        }
     }
 
     public override void Refresh()
     {
+        ReadKeys();
         SyncTabOrder();
         previewDone?.Sync();
         preview?.Sync(); // R-492, R-493
@@ -599,6 +615,78 @@ internal sealed class SettingsPage(
     }
 
     /// <summary>R-1933.</summary>
+    private void BuildShortcut(ResNode root, float y, float width)
+    {
+        if (sources.Shortcut is null)
+        {
+            return;
+        }
+
+        AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.Shortcut));
+        const float NoteLeft = LabelWidth + ModeWidth + (3 * Gap);
+        keysNote = AddText(root, new Vector2(NoteLeft, y), new Vector2(width - NoteLeft, RowHeight), string.Empty, Labels.Grey);
+        keysField = new TextInputNode // the game gives it the keyboard: the keys pressed there do nothing else
+        {
+            Position = new Vector2(LabelWidth + Gap, y),
+            Size = new Vector2(ModeWidth, RowHeight),
+            PlaceholderString = L.T(Text.ShortcutNone),
+            AutoSelectAll = false,
+            OnFocused = () => ChooseKeys(true),
+            OnUnfocused = () => ChooseKeys(false),
+            OnInputReceived = _ => keysWritten = true,
+        };
+        keysField.AttachNode(root);
+        ChooseKeys(false);
+    }
+
+    private void ChooseKeys(bool on)
+    {
+        choosingKeys = on;
+        keysAnswered = false;
+        keysWritten = true;
+        if (keysNote is null || sources.Shortcut is not { } shortcut)
+        {
+            return;
+        }
+
+        var used = on ? [] : shortcut.UsedBy();
+        keysNote.String = on ? L.T(Text.ShortcutPress) : used.Count > 0 ? L.F(Text.ShortcutUsed, string.Join(", ", used)) : string.Empty; // R-2182
+        keysNote.TextColor = used.Count > 0 ? Labels.Yellow : Labels.Grey;
+        keysNote.TextTooltip = used.Count > 0 ? L.T(Text.ShortcutUsedHelp) : string.Empty;
+    }
+
+    /// <summary>R-2180: the keys pressed while the field is chosen.</summary>
+    private void ReadKeys()
+    {
+        if (keysField is null || sources.Shortcut is not { } shortcut)
+        {
+            return;
+        }
+
+        if (choosingKeys)
+        {
+            var (answer, combo) = shortcut.Read();
+            if (keysAnswered && answer == KeyAnswer.None)
+            {
+                keysField.ClearFocus(); // once the keys are up: the game would take them for itself
+            }
+            else if (!keysAnswered && answer != KeyAnswer.None)
+            {
+                keysAnswered = keysWritten = true;
+                if (answer != KeyAnswer.Cancelled)
+                {
+                    shortcut.Combo = combo;
+                }
+            }
+        }
+
+        if (keysWritten)
+        {
+            keysWritten = false;
+            keysField.SetValueSilent(shortcut.Name);
+        }
+    }
+
     private void BuildLootWindow(ResNode root, float y)
     {
         AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.LootWindow));

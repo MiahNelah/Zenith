@@ -5,6 +5,8 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using FFXIVClientStructs.FFXIV.Client.Game.MJI;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.System.Input;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 
@@ -173,6 +175,40 @@ internal static unsafe class GameStateReader
     {
         var manager = WeatherManager.Instance();
         return manager == null ? 0u : manager->GetCurrentWeather();
+    }
+
+    /// <summary>R-2181: a text field of the game has the keyboard.</summary>
+    public static bool IsWriting()
+    {
+        var module = RaptureAtkModule.Instance();
+        return module != null && module->IsTextInputActive();
+    }
+
+    /// <summary>R-2182: the keys of the game's own shortcuts, two at most for each one.</summary>
+    public static IReadOnlyList<(string Label, int Key, bool Shift, bool Ctrl, bool Alt)> ReadShortcuts()
+    {
+        var found = new List<(string, int, bool, bool, bool)>();
+        var data = UIInputData.Instance();
+        if (data == null)
+        {
+            return found;
+        }
+
+        var all = data->GetKeybindSpan();
+        for (var i = 0; i < all.Length; i++)
+        {
+            var settings = all[i].KeySettings;
+            for (var n = 0; n < settings.Length; n++)
+            {
+                var (key, with) = ((int)settings[n].Key, (int)settings[n].KeyModifier);
+                if (key != 0)
+                {
+                    found.Add((((InputId)i).ToString(), key, (with & 1) != 0, (with & 2) != 0, (with & 4) != 0));
+                }
+            }
+        }
+
+        return found;
     }
 
     /// <summary>R-1545: the custom deliveries, by their place in the sheet from 0; null while nothing is loaded.</summary>
