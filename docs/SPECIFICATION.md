@@ -3216,7 +3216,7 @@ Demande de l'utilisateur du 2026-12-27.
 Demande de l'utilisateur du 2026-12-27.
 
 - **R-1710** Le menu d'une tenue, dans la liste comme dans sa fiche, a l'entrée « Essayer toute la tenue » : ses pièces vont une à une, dans l'ordre des emplacements, dans la fenêtre d'essayage du jeu, par la même fonction que pour une seule pièce. Une autre tenue demandée entre-temps prend sa place.
-- **R-1711** Cette fenêtre ne garde les pièces ensemble que si son option « Mémoriser/Effacer les données d'essayage » est active. Le plugin lit cette option sans la changer : quand elle ne l'est pas, il essaie la première pièce, le dit dans le chat du joueur, et les autres suivent dès qu'elle est activée, pendant une minute.
+- **R-1711** (revue le 2026-12-29, demande de l'utilisateur) Cette fenêtre ne garde les pièces ensemble que si son option « Mémoriser/Effacer les données d'essayage » est active. Le plugin l'active le temps d'essayer chaque pièce après la première, puis remet aussitôt le choix du joueur, dans le même appel. La première pièce acceptée remplace donc ce qui était essayé, sauf si le joueur avait lui-même activé l'option. C'est le seul champ du jeu qu'écrit `Zenith.Ui.Native.ItemMenu` (exception à R-95) : une marque en mémoire, comme celle que pose la case du jeu, qui n'appelle rien quand on l'active. Mesuré en jeu par l'utilisateur le 2026-12-29 avec le moniteur réseau de Dalamud : aucun trafic remarqué pendant l'essayage d'une tenue.
 
 ## F182 — Les raids en cartes, par série
 

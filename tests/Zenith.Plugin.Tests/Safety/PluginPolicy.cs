@@ -115,12 +115,14 @@ public static class PluginPolicy
 
     private const string Agent = "FFXIVClientStructs.FFXIV.Client.UI.Agent";
 
+    private static readonly AllowedMember KeepsPieces = new($"{Agent}.AgentTryon", "SaveDeleteOutfit", "boolean");
+
     public static ReadOnlyPolicy Menu { get; } = new(MenuGateway,
     [
         new(ReadOnlyPolicy.EventDelegate, ".ctor", "void(object,intptr)"),
-        // R-1710: whether the fitting window keeps the pieces, only read.
+        // R-1711: whether the fitting window keeps the pieces, a mark in the memory of the game (asked for by the user on 2026-12-29).
         new($"{Agent}.AgentTryon", "Instance", $"{Agent}.AgentTryon*()"),
-        new($"{Agent}.AgentTryon", "SaveDeleteOutfit", "boolean"),
+        KeepsPieces,
         new($"{Agent}.AgentTryon", "TryOn", "boolean(uint32,uint32,byte,byte,uint32,boolean)"),
         new($"{Agent}.AgentRecipeNote", "Instance", $"{Agent}.AgentRecipeNote*()"),
         new($"{Agent}.AgentRecipeNote", "SearchRecipeByItemId", "void(uint32,uint32)"),
@@ -164,7 +166,7 @@ public static class PluginPolicy
         new($"{Agent}.AgentBannerEditor", "OpenForGearset", "void(int32)"),
         new("FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule", "Instance", "FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule*()"),
         new("FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureGearsetModule", "CurrentGearsetIndex", "int32"),
-    ], allowEventDelegate: true);
+    ], allowEventDelegate: true, writable: [KeepsPieces]);
 
     private const string GameNs = "FFXIVClientStructs.FFXIV.Client.Game";
 

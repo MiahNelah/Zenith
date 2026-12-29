@@ -190,7 +190,6 @@ public enum Text
     // Native polish (F32)
     MenuTryOn,
     MenuTryOnAll,
-    TryOnKeep,
     MenuCompare,
     NativeOrder,
     NativeAscending,
@@ -1399,7 +1398,6 @@ public static class Loc
         [Text.NativeLevels] = ["Card level", "Niveau des cartes", "Kartenstufe", "カードのレア度"],
         [Text.MenuTryOn] = ["Try On", "Essayer", "Anprobieren", "試着する"],
         [Text.MenuTryOnAll] = ["Try On Whole Outfit", "Essayer toute la tenue", "Ganzes Outfit anprobieren", "セットをまとめて試着する"], // R-1710
-        [Text.TryOnKeep] = ["To see all the pieces together, turn on \"{0}\" in the fitting window: the others will follow.", "Pour voir toutes les pièces ensemble, activez « {0} » dans la fenêtre d'essayage : les autres suivront.", "Um alle Teile zusammen zu sehen, aktiviere „{0}“ im Anprobefenster: Die übrigen folgen dann.", "すべての部位をまとめて見るには、試着ウィンドウで「{0}」を有効にしてください。残りが続けて表示されます。"], // R-1711
         [Text.MenuCompare] = ["Compare", "Comparer", "Vergleichen", "比較する"],
         [Text.MenuRecipe] = ["Search for Recipe", "Chercher la recette", "Rezept suchen", "レシピを検索"],
         [Text.MenuCopyName] = ["Copy Name", "Copier le nom", "Namen kopieren", "名前をコピー"],

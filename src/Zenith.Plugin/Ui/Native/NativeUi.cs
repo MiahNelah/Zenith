@@ -135,9 +135,6 @@ internal sealed record NativeSources(
     /// <summary>R-1137.</summary>
     public Func<Core.Collectibles.InfoTarget, int> HoursOf { get; init; } = _ => 0;
 
-    /// <summary>R-1711: the option of the fitting window, in the words of the game.</summary>
-    public string KeepsPieces { get; init; } = string.Empty;
-
     /// <summary>R-1685: where the notices of the game are.</summary>
     public Func<(System.Numerics.Vector2 Position, System.Numerics.Vector2 Size)?> NoticePlace { get; init; } = () => null;
 
@@ -231,7 +228,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     public async Task InitializeAsync(IDalamudPluginInterface pluginInterface)
     {
         await KamiToolKitLibrary.InitializeAsync(pluginInterface, "Zenith");
-        ItemMenu.Initialize(sources.ItemFacts, () => sources.Notifier?.Tell(L.F(Core.Localization.Text.TryOnKeep, sources.KeepsPieces))); // R-326, R-1711
+        ItemMenu.Initialize(sources.ItemFacts); // R-326
         overlay = new KamiToolKit.UI.Overlays.UiOverlay.OverlayController(); // R-1680
         await overlay.EnableAsync();
         ready = true;
