@@ -25,7 +25,7 @@ public static class VistaCards
 {
     /// <param name="seen">By vista, null when nothing is known.</param>
     /// <param name="hides">Whether a vista is hidden; the whole card is when all are.</param>
-    /// <param name="open">Whether the hours of a vista are now.</param>
+    /// <param name="open">Whether the hours and the weather of a vista are now.</param>
     public static VistaCard Card(VistaZone zone, Func<uint, bool>? seen, Func<uint, bool> hides, Func<uint, bool> open, Language language)
     {
         ArgumentNullException.ThrowIfNull(zone);
@@ -47,6 +47,7 @@ public static class VistaCards
                     name,
                     string.IsNullOrWhiteSpace(vista.Emote) ? null : $"{Loc.Get(language, Text.InfoEmote)} : {vista.Emote.Trim()}",
                     hours is null ? null : $"{Loc.Get(language, Text.ColumnHours)} : {hours}",
+                    vista.Weather is null ? null : $"{Loc.Get(language, Text.FishWeather)} : {vista.Weather}", // R-2130
                 }.OfType<string>()),
             };
         }

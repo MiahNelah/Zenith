@@ -55,6 +55,15 @@ internal sealed record NativeSources(
     /// <summary>F192.</summary>
     public required EventOverview Events { get; init; }
 
+    /// <summary>F219.</summary>
+    public required LogbookOverview Logbook { get; init; }
+
+    /// <summary>R-2090: the TerritoryType row where the character is, 0 for none.</summary>
+    public Func<uint> ZoneHere { get; init; } = () => 0;
+
+    /// <summary>R-2140: nothing that a window would disturb.</summary>
+    public Func<bool> Calm { get; init; } = () => false;
+
     /// <summary>F189.</summary>
     public required MissingFinder Missing { get; init; }
 
@@ -264,37 +273,106 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
             {
                 ShowLoot();
             }
+
+            if (zones.Moves(sources.ZoneHere(), sources.Settled()) && logbook is { Exists: false, Rests: true } && !byItself && !called) // R-2101
+            {
+                OpenLogbook(logbook);
+            }
+
+            Watch();
         }
     }
 
     private readonly Core.Collectibles.DutyVisit visit = new();
-    private LootAddon? loot; // F203
+    private readonly Core.Collectibles.DutyVisit zones = new(); // the same, of the zones
+    private LogbookAddon? logbook; // F203, F219
+    private bool byItself; // for a loot: it goes away with it
+    private bool called; // R-2140: opened for something that became possible, it does not come back with the next zone
+    private readonly Core.Collectibles.ReadyWatch watch = new();
+    private long watched;
+
+    /// <summary>R-2140: what happens in a fight or in a duty is told after it.</summary>
+    private void Watch()
+    {
+        var (config, now) = (sources.Ui.Config, Environment.TickCount64);
+        if (now - watched < 2000 || config.LogbookCalls == Core.Collectibles.LogbookCalls.None || !sources.Settled() || !sources.Calm() || sources.ZoneHere() is not (not 0 and var zone))
+        {
+            return;
+        }
+
+        watched = now;
+        if (sources.Logbook.Ready(zone, HashCode.Combine(sources.UnlockVersion(), sources.Ui.WishlistVersion), config.LogbookHidden, config.Reminders ? ~config.RemindersHidden : Core.Collectibles.ReminderKinds.None) is not { } possible
+            || !watch.Next(zone, possible, config.LogbookCalls))
+        {
+            return;
+        }
+
+        var window = Logbook();
+        if (window.Exists)
+        {
+            window.Stay();
+            return;
+        }
+
+        called |= !window.Rests;
+        OpenLogbook(window);
+    }
 
     /// <summary>R-1930, R-1933: closed by the player, the window stays so until another duty.</summary>
     private void ShowLoot()
     {
-        if (sources.Loots.Find(visit.Current) is not { } place || !Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(place)))
+        if (sources.Loots.Find(visit.Current) is { } place && Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(place)))
         {
-            if (loot?.Exists == true)
+            var window = Logbook();
+            if (!window.Exists)
             {
-                loot.Close();
+                byItself |= !window.Rests || called; // asked for before, it stays after the duty
+                OpenLogbook(window);
             }
+        }
+        else if (byItself && logbook is not null)
+        {
+            (byItself, called, logbook.Rests) = (false, false, false);
+            if (logbook.Exists)
+            {
+                logbook.Close();
+            }
+        }
+    }
 
+    private LogbookAddon Logbook() => logbook ??= new LogbookAddon(sources, page => Open(new DetailsSide(sources.PageOf(page))), quest => Open(new QuestSide(quest)), OpenSettings)
+    {
+        InternalName = "ZenithNativeLogbook",
+        Title = L.T(Core.Localization.Text.LogbookTitle),
+        Subtitle = string.Empty, // R-383
+        RememberClosePosition = false, // R-1934
+        OpenWindowSoundEffectId = 0, // it may open by itself
+    };
+
+    private static void OpenLogbook(LogbookAddon window)
+    {
+        window.Rests = false; // once: a duty and a zone may be entered together
+        window.Prepare();
+        window.Open();
+    }
+
+    /// <summary>R-2090.</summary>
+    public void ToggleLogbook()
+    {
+        if (!ready)
+        {
             return;
         }
 
-        loot ??= new LootAddon(sources, page => Open(new DetailsSide(sources.PageOf(page))), OpenSettings)
+        (byItself, called) = (false, false);
+        var window = Logbook();
+        if (window.Exists)
         {
-            InternalName = "ZenithNativeLoot",
-            Title = L.T(Core.Localization.Text.LootTitle),
-            Subtitle = string.Empty, // R-383
-            RememberClosePosition = false, // R-1934
-            OpenWindowSoundEffectId = 0, // nobody asked for it
-        };
-        loot.Show(place);
-        if (!loot.Exists)
+            window.Close();
+        }
+        else
         {
-            loot.Open();
+            OpenLogbook(window);
         }
     }
 
@@ -323,6 +401,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
             Title = "Zenith",
             Subtitle = string.Empty, // R-383: not the plugin name a second time
             Size = CollectionAddon.WindowSize,
+            Logbook = ToggleLogbook, LogbookOpen = () => logbook is { Exists: true }, // R-2090
         };
     }
 
@@ -769,10 +848,10 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         }
 
         options.Clear();
-        if (loot is not null)
+        if (logbook is not null)
         {
-            await loot.DisposeAsync();
-            loot = null;
+            await logbook.DisposeAsync();
+            logbook = null;
         }
 
         card = null;

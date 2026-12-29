@@ -47,6 +47,15 @@ public sealed record SourceFacts
     /// <summary>R-1000: <see cref="Hours"/> in minutes of the Eorzean day, both included; null for any time.</summary>
     public (int From, int To)? Open { get; init; }
 
+    /// <summary>R-2130: the names of the weathers it needs, null for any.</summary>
+    public string? Weather { get; init; }
+
+    /// <summary>R-2130: one of them is needed (Weather rows), none for any.</summary>
+    public IReadOnlyList<uint> Weathers { get; init; } = [];
+
+    /// <summary>R-2130: the weathers of the zone.</summary>
+    public IReadOnlyList<Collectibles.WeatherChance> Sky { get; init; } = [];
+
     public string? Type { get; init; }
 
     public string? Expansion { get; init; }

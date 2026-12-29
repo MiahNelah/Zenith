@@ -161,6 +161,30 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1932.</summary>
     public bool LootHideOwned { get; set; }
 
+    /// <summary>R-2095: not shown.</summary>
+    [Newtonsoft.Json.JsonProperty("HereHidden")] // its first name, in the saved settings
+    public LogbookSections LogbookHidden { get; set; }
+
+    /// <summary>R-2101: in seconds, 0 for never.</summary>
+    [Newtonsoft.Json.JsonProperty("HereHideAfter")] // its first name, in the saved settings
+    public int LogbookHideAfter { get; set; }
+
+    /// <summary>R-2094.</summary>
+    [Newtonsoft.Json.JsonProperty("HereClosed")] // its first name, in the saved settings
+    public LogbookSections LogbookClosed { get; set; }
+
+    /// <summary>R-2140.</summary>
+    public LogbookCalls LogbookCalls { get; set; } = LogbookCalls.All;
+
+    /// <summary>R-2112: all of them.</summary>
+    public bool Reminders { get; set; } = true;
+
+    /// <summary>R-2112: not shown.</summary>
+    public ReminderKinds RemindersHidden { get; set; }
+
+    /// <summary>R-2110.</summary>
+    public bool RemindersClosed { get; set; }
+
     /// <summary>R-1961, R-2030: the star of the wishes.</summary>
     public bool ShopColours { get; set; } = true;
 

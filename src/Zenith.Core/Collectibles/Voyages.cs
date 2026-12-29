@@ -139,7 +139,7 @@ public static partial class Voyages
 
     private static string? Quantity(VoyageDrop drop) => drop.Max <= 1 ? null : drop.Min >= drop.Max ? $"x{drop.Max}" : $"x{Math.Max(1, drop.Min)}-{drop.Max}";
 
-    private static string Duration(int minutes) => minutes % 60 == 0 ? $"{minutes / 60} h" : minutes < 60 ? $"{minutes} min" : $"{minutes / 60} h {minutes % 60:00}";
+    internal static string Duration(int minutes) => minutes % 60 == 0 ? $"{minutes / 60} h" : minutes < 60 ? $"{minutes} min" : $"{minutes / 60} h {minutes % 60:00}";
 
     [GeneratedRegex(@"\s*(?:[-–] .*)?[0-9]+$", RegexOptions.CultureInvariant)]
     private static partial Regex Numbered();

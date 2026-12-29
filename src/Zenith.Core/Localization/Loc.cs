@@ -1001,6 +1001,28 @@ public enum Text
     ShopMissing,
     ShopObtained,
     TooltipBar,
+    LogbookTitle,
+    LogbookHideAfter,
+    LogbookSeconds,
+    LogbookWishes,
+    LogbookOverall,
+    LogbookKeyQuests,
+    LogbookNothing,
+    EmotePerform,
+    LogbookCallReminders,
+    LogbookCallVistas,
+    LogbookCallFish,
+    Reminders,
+    RemindersShown,
+    RemindersReady,
+    ReminderRetainers,
+    ReminderSquadron,
+    ReminderMap,
+    ReminderAgain,
+    ReminderGather,
+    ReminderWait,
+    ReminderUnknown,
+    ReminderBell,
 }
 
 /// <summary>Translations (spec R-180, R-181, R-184). Game terms follow the client's own wording.</summary>
@@ -1898,6 +1920,28 @@ public static class Loc
         [Text.ShopMissing] = ["Add a red star before missing items", "Ajouter une étoile rouge devant les objets manquants", "Roten Stern vor fehlenden Gegenständen hinzufügen", "未入手の物に赤い星を付ける"], // R-2030
         [Text.ShopObtained] = ["Show a green star before obtained items", "Afficher une étoile verte devant les objets acquis", "Grünen Stern vor erhaltenen Gegenständen anzeigen", "入手済みの物に緑の星を付ける"],
         [Text.TooltipBar] = ["Show a progress bar in the tooltips of containers", "Afficher une barre de progression dans l'infobulle des conteneurs", "Fortschrittsbalken im Tooltip von Behältern anzeigen", "容器のツールチップに進捗バーを表示"], // R-2071
+        [Text.LogbookHideAfter] = ["Hide the window after", "Masquer la fenêtre après", "Fenster ausblenden nach", "ウィンドウを隠すまで"], // R-2101
+        [Text.LogbookSeconds] = ["{0} s", "{0} s", "{0} s", "{0}秒"],
+        [Text.LogbookTitle] = ["Logbook", "Journal de bord", "Logbuch", "冒険日誌"], // F219
+        [Text.LogbookWishes] = ["Wishes sold here", "Souhaits en vente ici", "Hier erhältliche Wünsche", "ここで手に入るほしい物"],
+        [Text.LogbookKeyQuests] = ["Key quests", "Quêtes importantes", "Wichtige Aufträge", "重要なクエスト"],
+        [Text.LogbookOverall] = ["Zone progress", "Avancement", "Fortschritt", "進行度"],
+        [Text.Reminders] = ["Reminders", "Rappels", "Erinnerungen", "リマインダー"], // F221
+        [Text.RemindersShown] = ["Show the reminders", "Afficher les rappels", "Erinnerungen anzeigen", "リマインダーを表示"],
+        [Text.RemindersReady] = ["{0} to do", "{0} à faire", "{0} offen", "{0}件"],
+        [Text.ReminderRetainers] = ["Retainers", "Servants", "Gehilfen", "リテイナー"],
+        [Text.ReminderSquadron] = ["Squadron", "Escouade", "Staffel", "冒険者小隊"],
+        [Text.ReminderMap] = ["Treasure map", "Carte au trésor", "Schatzkarte", "宝の地図"],
+        [Text.ReminderAgain] = ["To send out", "À relancer", "Bereit", "待機中"],
+        [Text.ReminderGather] = ["To gather", "À récolter", "Sammelbereit", "採集可能"],
+        [Text.ReminderWait] = ["in {0}", "dans {0}", "in {0}", "あと{0}"],
+        [Text.ReminderUnknown] = ["Not known yet", "Pas encore connu", "Noch unbekannt", "未確認"],
+        [Text.ReminderBell] = ["Use a summoning bell once.", "Utilisez une fois une sonnette.", "Benutze einmal eine Krämerglocke.", "呼び鈴を一度使ってください。"],
+        [Text.LogbookCallReminders] = ["Open it when a reminder is ready", "L'ouvrir quand un rappel est prêt", "Öffnen, wenn eine Erinnerung fällig ist", "リマインダーの準備ができたら開く"], // R-2140
+        [Text.LogbookCallVistas] = ["Open it when a vista can be recorded", "L'ouvrir quand un point de vue est faisable", "Öffnen, wenn ein Aussichtspunkt möglich ist", "探検手帳の条件が揃ったら開く"],
+        [Text.LogbookCallFish] = ["Open it when a missing fish can be caught", "L'ouvrir quand un poisson manquant est pêchable", "Öffnen, wenn ein fehlender Fisch fangbar ist", "未入手の魚が釣れるようになったら開く"],
+        [Text.EmotePerform] = ["Perform the emote: {0}", "Faire l'emote : {0}", "Emote ausführen: {0}", "エモートを実行：{0}"], // R-2120
+        [Text.LogbookNothing] = ["Nothing left to do here.", "Il ne reste rien à faire ici.", "Hier ist nichts mehr zu tun.", "ここでやることはありません。"],
         [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166

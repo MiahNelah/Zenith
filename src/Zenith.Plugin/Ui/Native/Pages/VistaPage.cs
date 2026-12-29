@@ -11,7 +11,7 @@ internal sealed class VistaPage(NativeSources sources, PreviewLinks preview, Act
     /// <summary>R-1881: the hours of the vistas are whole ones.</summary>
     protected override int Moment => EorzeaClock.Minute(DateTimeOffset.UtcNow) / 60;
 
-    protected override IReadOnlyList<VistaCard> Read(StandingFilter filter) => VistaCards.Filter(Sources.Vistas.Cards(EorzeaClock.Minute(DateTimeOffset.UtcNow)), filter);
+    protected override IReadOnlyList<VistaCard> Read(StandingFilter filter) => VistaCards.Filter(Sources.Vistas.Cards(DateTimeOffset.UtcNow), filter);
 
     protected override void Click(LootItem vista)
     {

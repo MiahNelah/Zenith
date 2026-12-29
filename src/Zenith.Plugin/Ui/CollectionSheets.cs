@@ -17,6 +17,9 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
     /// <summary>R-1326: whether a vista can be seen now.</summary>
     public required Func<uint, HoursState> HoursOf { get; init; }
 
+    /// <summary>R-2130.</summary>
+    public required Func<uint, HoursState> WeatherOf { get; init; }
+
     private readonly Lazy<Dictionary<uint, CardFacts>> cards = new(() => CardReader.Load(data).ToDictionary(c => c.Key, c => c.Value));
 
     private CardFacts? CardOf(uint card) => cards.Value.GetValueOrDefault(card);
@@ -201,6 +204,8 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
                 Add(Text.ColumnEmote, vista.Facts?.Emote, r => data.GetExcelSheet<Adventure>().GetRowOrDefault(id)?.Emote is { RowId: > 0 } asked ? r with { Icon = asked.ValueNullable?.Icon ?? 0, Inside = new InfoTarget(InfoKind.Sources, asked.RowId, CollectibleKind.Emote) } : r); // R-1346
                 var now = HoursOf(id); // R-1326
                 Add(Text.ColumnHours, vista.Facts?.Hours, r => r with { Met = now == HoursState.Open ? true : null, Near = now == HoursState.Soon });
+                var sky = WeatherOf(id); // R-2130
+                Add(Text.FishWeather, vista.Facts?.Weather, r => r with { Met = sky == HoursState.Open ? true : null, Near = sky == HoursState.Soon });
                 break;
             case CollectibleKind.Orchestrion:
                 Add(Text.ColumnCategory, data.GetExcelSheet<OrchestrionUiparam>().GetRowOrDefault(id)?.OrchestrionCategory.ValueNullable?.Name.ExtractText());

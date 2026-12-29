@@ -478,7 +478,7 @@ public static class Quests
         _ => q.SectionKey!,
     };
 
-    internal static string TypeName(QuestRow q, Language language, Func<int, string>? expansionName)
+    public static string TypeName(QuestRow q, Language language, Func<int, string>? expansionName)
     {
         var type = TypeOf(q);
         var name = Loc.Get(language, type switch

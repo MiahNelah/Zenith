@@ -57,6 +57,15 @@ internal static unsafe class ItemMenu
         }
     }
 
+    /// <summary>R-2120: after a click on its icon only, as in the game's window of emotes; nothing when the game would refuse it.</summary>
+    public static void Perform(uint emote)
+    {
+        if (emote is > 0 and <= ushort.MaxValue && AgentEmote.Instance() is var agent && agent is not null && agent->CanUseEmote((ushort)emote))
+        {
+            agent->ExecuteEmote((ushort)emote);
+        }
+    }
+
     public static void Dispose()
     {
         fitting.Start([]);

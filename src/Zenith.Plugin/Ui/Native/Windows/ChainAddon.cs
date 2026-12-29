@@ -353,6 +353,15 @@ internal sealed record QuestInfoActions(Action<WishLink> Open, Action<QuestPlace
     /// <summary>R-693: another page of the details window.</summary>
     public Action<InfoTarget>? Inside { get; init; }
 
+    /// <summary>R-2094.</summary>
+    public Action<string>? Fold { get; init; }
+
+    /// <summary>R-2120.</summary>
+    public Action<uint>? Perform { get; init; }
+
+    /// <summary>R-1931: a star on its icon.</summary>
+    public Func<LootItem, bool>? IsWished { get; init; }
+
     /// <summary>R-1463.</summary>
     public Action<QuestInfoRow, bool>? Wish { get; init; }
 }

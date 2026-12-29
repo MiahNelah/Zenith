@@ -12,7 +12,7 @@ public sealed record InfoParts(bool Title, bool Label, bool Icon, bool Quantity,
             return new InfoParts(false, false, false, false, false, false, false, false, false);
         }
 
-        var plain = !row.IsHeader && row.Cells is null;
+        var plain = !row.IsHeader && row.Cells is null && row.Slots is null && row.Reminder is null;
         return new InfoParts(
             row.IsHeader && (row.Label.Length > 0 || row.Cells is null), // R-1133: headings alone
             plain && row.Label.Length > 0,

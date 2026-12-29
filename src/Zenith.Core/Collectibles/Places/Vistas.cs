@@ -11,6 +11,15 @@ public sealed record VistaRow(uint Id, string? Name, uint Icon, string? Place, s
     /// <summary>R-1880: the loading screen of its zone, 0 for none.</summary>
     public uint Picture { get; init; }
 
+    /// <summary>R-2130: one of these is needed (Weather rows), none for any.</summary>
+    public IReadOnlyList<uint> Weathers { get; init; } = [];
+
+    /// <summary>R-2130: their names, null for any.</summary>
+    public string? Weather { get; init; }
+
+    /// <summary>R-2130: the weathers of its zone.</summary>
+    public IReadOnlyList<WeatherChance> Sky { get; init; } = [];
+
     /// <summary>R-1883: what it gives once, 0 for nothing.</summary>
     public int Experience { get; init; }
 }
@@ -54,8 +63,8 @@ public static class Vistas
             var rank = ranks[expansion] = ranks.GetValueOrDefault(expansion) + 1;
             result.Add(new RawCollectible(vista.Id, vista.Name, vista.Icon, (expansion * PerExpansion) + rank));
             var region = string.IsNullOrWhiteSpace(vista.Region) ? SourceCategories.Unknown : vista.Region.Trim();
-            var parts = new[] { vista.Place, vista.Emote, TimeWindow(vista.MinTime, vista.MaxTime) }.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim());
-            sources[vista.Id] = [new SetSource(region, string.Join(", ", parts)) { Facts = new SourceFacts { Place = vista.Place?.Trim(), Emote = vista.Emote?.Trim(), Hours = TimeWindow(vista.MinTime, vista.MaxTime), Open = Minutes(vista.MinTime, vista.MaxTime) } }];
+            var parts = new[] { vista.Place, vista.Emote, TimeWindow(vista.MinTime, vista.MaxTime), vista.Weather }.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim());
+            sources[vista.Id] = [new SetSource(region, string.Join(", ", parts)) { Facts = new SourceFacts { Place = vista.Place?.Trim(), Emote = vista.Emote?.Trim(), Hours = TimeWindow(vista.MinTime, vista.MaxTime), Open = Minutes(vista.MinTime, vista.MaxTime), Weather = vista.Weather, Weathers = vista.Weathers, Sky = vista.Sky } }];
             if (vista.Expansion is { } known && known >= 0)
             {
                 patches[vista.Id] = $"{(known + 2).ToString(CultureInfo.InvariantCulture)}.0";
@@ -82,7 +91,55 @@ public static class Vistas
 
     private static (int From, int To)? Minutes(int min, int max) => TimeWindow(min, max) is null ? null : (((min / 100) * 60) + (min % 100), ((max / 100) * 60) + (max % 100));
 
-    /// <summary>R-1211: the end is included.</summary>
+    /// <summary>R-2130: "AdventureId,Weathers", the Weather rows with a space between them.</summary>
+    public static IReadOnlyDictionary<uint, IReadOnlyList<uint>> ParseWeathers(string csv)
+    {
+        ArgumentNullException.ThrowIfNull(csv);
+        var read = new Dictionary<uint, IReadOnlyList<uint>>();
+        foreach (var line in csv.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (line.Split(',') is [var id, var weathers] && uint.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var vista))
+            {
+                read[vista] = [.. weathers.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => uint.Parse(w, NumberStyles.None, CultureInfo.InvariantCulture))];
+            }
+        }
+
+        return read;
+    }
+
+    /// <summary>R-2130: the hours and the weather together.</summary>
+    public static bool IsOpen(IReadOnlyList<SetSource> sources, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(sources);
+        return sources.Any(s => IsOpen([s], EorzeaClock.Minute(now)) && (s.Facts!.Weathers.Count == 0 || s.Facts.Weathers.Contains(EorzeaWeather.At(s.Facts.Sky, now))));
+    }
+
+    /// <summary>R-2130: soon when both will be there at the same time.</summary>
+    /// <param name="notice">In minutes on Earth.</param>
+    public static HoursState StateOf(IReadOnlyList<SetSource> sources, DateTimeOffset now, double notice)
+    {
+        const int Step = 30; // seconds
+        if (IsOpen(sources, now))
+        {
+            return HoursState.Open;
+        }
+
+        for (var after = Step; after < notice * 60; after += Step)
+        {
+            if (IsOpen(sources, now.AddSeconds(after)))
+            {
+                return HoursState.Soon;
+            }
+        }
+
+        return HoursState.Closed;
+    }
+
+    /// <summary>R-2130: the weather alone.</summary>
+    public static HoursState WeatherOf(IReadOnlyList<SetSource> sources, DateTimeOffset now, double notice)
+        => EorzeaWeather.Best(sources.Select(s => s.Facts is { Weathers.Count: > 0 } facts ? EorzeaWeather.StateAt(facts.Sky, facts.Weathers, now, notice) : HoursState.Closed));
+
+    /// <summary>R-1211: the hours alone, the end is included.</summary>
     public static HoursState StateOf(IReadOnlyList<SetSource> sources, int minute, double notice)
         => IsOpen(sources, minute) ? HoursState.Open
             : EorzeaWeather.Best(sources.Select(s => s.Facts?.Open is var (from, to) ? EorzeaClock.StateAt(minute, from, to + 1, notice) : HoursState.Closed));

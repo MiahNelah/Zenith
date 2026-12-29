@@ -21,9 +21,6 @@ public sealed record LootSection(string Title, bool Collection, IReadOnlyList<Lo
     public int Owned => Items.Count(DutyLoots.IsOwned);
 }
 
-/// <summary>R-1931: a line of the window: a title with its count, or some icons.</summary>
-public sealed record LootLine(string? Title, string Count, bool Done, IReadOnlyList<LootItem> Items);
-
 /// <summary>R-1951: some of what a field operation gives, under a title.</summary>
 public sealed record LootPart(string Title, IReadOnlyList<uint> Items);
 
@@ -142,12 +139,14 @@ public static class DutyLoots
     }
 
     /// <summary>R-1931, R-1932: the counts are those of the whole section, whatever is hidden.</summary>
+    /// <param name="closed">R-2094: the sections of which only the title is shown, by their <see cref="QuestInfoRow.Fold"/>.</param>
     /// <param name="width">How many icons in a line.</param>
-    public static IReadOnlyList<LootLine> Lines(IReadOnlyList<LootSection> sections, bool hideOwned, int width, Language language)
+    public static IReadOnlyList<QuestInfoRow> Rows(IReadOnlyList<LootSection> sections, bool hideOwned, IReadOnlySet<string> closed, int width, Language language)
     {
         ArgumentNullException.ThrowIfNull(sections);
+        ArgumentNullException.ThrowIfNull(closed);
         ArgumentOutOfRangeException.ThrowIfLessThan(width, 1);
-        var lines = new List<LootLine>();
+        var rows = new List<QuestInfoRow>();
         foreach (var section in sections)
         {
             var items = section.Items.Where(i => !hideOwned || !IsOwned(i)).ToList();
@@ -156,12 +155,15 @@ public static class DutyLoots
                 continue;
             }
 
-            var count = section.Known == 0 ? string.Empty : string.Create(CultureInfo.InvariantCulture, $"{section.Owned} / {section.Known}");
-            lines.Add(new LootLine(section.Title, count, section.Known > 0 && section.Owned == section.Known, []));
-            lines.AddRange(items.Chunk(width).Select(some => new LootLine(null, string.Empty, false, some)));
+            var key = $"loot {section.Title}";
+            rows.Add(LogbookInfo.Title(section.Title, section.Known == 0 ? null : string.Create(CultureInfo.InvariantCulture, $"{section.Owned} / {section.Known}"), key, closed.Contains(key)));
+            if (!closed.Contains(key))
+            {
+                rows.AddRange(items.Chunk(width).Select(some => new QuestInfoRow(string.Empty) { Slots = some }));
+            }
         }
 
-        return lines.Count == 0 && sections.Count > 0 ? [new LootLine(Loc.Get(language, Text.LootAllOwned), string.Empty, true, [])] : lines;
+        return rows.Count == 0 && sections.Count > 0 ? [new QuestInfoRow(string.Empty, Loc.Get(language, Text.LootAllOwned)) { Met = true }] : rows;
     }
 }
 
