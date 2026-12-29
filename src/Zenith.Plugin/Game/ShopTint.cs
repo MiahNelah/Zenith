@@ -12,6 +12,8 @@ namespace Zenith.Game;
 /// Spec F210: a green star, before what is already unlocked and the packs of cards that have nothing more to give.
 /// Spec F207: in the dreamfitting, the sets have the green star once complete, the red star until then.
 /// Spec F211: a yellow star, before what is wished, instead of the red one.
+/// Spec F212: in the duty finder, the star of a duty tells whether it still gives something to collect.
+/// R-2030: only the stars the player asks for.
 /// R-1962: the only class that changes a window of the game, and only by these symbols: names keep their letters and colours, nothing is clicked, bought or sent.
 /// </summary>
 internal sealed unsafe class ShopTint : IDisposable
@@ -21,6 +23,9 @@ internal sealed unsafe class ShopTint : IDisposable
 
     private const string Fitting = "FittingShop";
 
+    /// <summary>R-2020: these name duties, and no item.</summary>
+    private static readonly string[] Finders = ["ContentsFinder", "RaidFinder"];
+
     /// <summary>Where something is bought, exchanged or won (R-1980). A name the game does not have is never met.</summary>
     private static readonly string[] Shops =
     [
@@ -29,35 +34,45 @@ internal sealed unsafe class ShopTint : IDisposable
         "TripleTriadCoinExchange", "SkyIslandExchange2", "CollectablesShop", "XBMShop", "XBMContentsItemShop",
         "ItemSearch", "ItemSearchResult",
         "NeedGreed", "JournalDetail", "JournalResult", "FateReward", "GoldSaucerReward", "WKSReward", "PVPMKSReward",
+        .. Finders,
     ];
 
     private readonly IAddonLifecycle windows;
     private readonly IPluginLog log;
     private readonly Func<bool> wanted;
+    private readonly Func<NameMark, NameMark> shown;
     private readonly Func<int> version;
     private readonly Func<uint, bool?> has;
     private readonly Func<IReadOnlyList<uint>, bool?> complete;
     private readonly Func<uint, bool> wished;
+    private readonly Func<uint, NameMark> ofDuty;
     private readonly Lazy<Task<ShopNames>> names;
+    private readonly Lazy<Task<ShopNames>> duties;
     private readonly Lazy<Task<FittingSets>> sets;
     private readonly HashSet<nint> open = [];
     private readonly Dictionary<nint, Rewritten> rewritten = [];
-    private readonly Dictionary<(int Text, bool Fitting), NameMark> known = [];
+    private readonly Dictionary<(int Text, bool Fitting, bool Finder), NameMark> known = [];
     private FittingSets? fitting; // in the window being read
+    private bool finder; // likewise
     private int read;
     private bool failed;
 
-    /// <param name="wanted">The setting.</param>
+    /// <param name="wanted">One of the settings.</param>
+    /// <param name="shown">R-2030: what is left of a mark with the settings.</param>
     /// <param name="version">Changes with what the character has and wishes.</param>
     /// <param name="items">Their names in the language of the game; read once, at the first shop.</param>
     /// <param name="complete">R-1970: whether the character has all these pieces, null when they are not followed.</param>
     /// <param name="sets">Read once, at the first dreamfitting.</param>
     /// <param name="wished">R-2010.</param>
-    public ShopTint(IAddonLifecycle windows, IPluginLog log, Func<bool> wanted, Func<int> version, Func<uint, bool?> has, Func<IEnumerable<(uint Id, string Name)>> items,
-        Func<IReadOnlyList<uint>, bool?> complete, Func<IEnumerable<FittingSet>> sets, Func<uint, bool> wished)
+    /// <param name="duties">Their names in the language of the game; read once, at the first duty finder.</param>
+    /// <param name="ofDuty">R-2020.</param>
+    public ShopTint(IAddonLifecycle windows, IPluginLog log, Func<bool> wanted, Func<NameMark, NameMark> shown, Func<int> version, Func<uint, bool?> has, Func<IEnumerable<(uint Id, string Name)>> items,
+        Func<IReadOnlyList<uint>, bool?> complete, Func<IEnumerable<FittingSet>> sets, Func<uint, bool> wished,
+        Func<IEnumerable<(uint Id, string Name)>> duties, Func<uint, NameMark> ofDuty)
     {
-        (this.windows, this.log, this.wanted, this.version, this.has, this.complete, this.wished) = (windows, log, wanted, version, has, complete, wished);
+        (this.windows, this.log, this.wanted, this.shown, this.version, this.has, this.complete, this.wished, this.ofDuty) = (windows, log, wanted, shown, version, has, complete, wished, ofDuty);
         names = new(() => Task.Run(() => new ShopNames(items())));
+        this.duties = new(() => Task.Run(() => new ShopNames(duties())));
         this.sets = new(() => Task.Run(() => new FittingSets(sets())));
         windows.RegisterListener(AddonEvent.PreDraw, Shops, OnDraw);
         windows.RegisterListener(AddonEvent.PreFinalize, Shops, OnClose);
@@ -117,7 +132,9 @@ internal sealed unsafe class ShopTint : IDisposable
                 known.Clear();
             }
 
-            var ready = wanted() && names.Value.IsCompletedSuccessfully ? names.Value.Result : null;
+            finder = Finders.Contains(args.AddonName);
+            var all = finder ? duties : names;
+            var ready = wanted() && all.Value.IsCompletedSuccessfully ? all.Value.Result : null;
             fitting = null;
             if (ready is not null && args.AddonName == Fitting)
             {
@@ -210,16 +227,17 @@ internal sealed unsafe class ShopTint : IDisposable
             return NameMark.None;
         }
 
-        var key = (ShopNames.KeyOf(text), fitting is not null);
+        var key = (ShopNames.KeyOf(text), fitting is not null, finder);
         if (!known.TryGetValue(key, out var seen))
         {
             known[key] = seen = MarkOf(new ReadOnlySeStringSpan(text).ExtractText(), all);
         }
 
-        return seen;
+        return shown(seen);
     }
 
     private NameMark MarkOf(string text, ShopNames all)
-        => fitting?.Names(text) == true ? ShopStates.Mark(fitting.Complete(text, complete), fitting.Wished(text, wished)) // R-1970
+        => finder ? all.Mark(text, ofDuty)
+            : fitting?.Names(text) == true ? ShopStates.Mark(fitting.Complete(text, complete), fitting.Wished(text, wished)) // R-1970
             : ShopStates.Mark(all.Has(text, has), all.Wished(text, wished));
 }

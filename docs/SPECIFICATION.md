@@ -3396,7 +3396,7 @@ Demande de l'utilisateur du 2026-12-28. L'emporte sur R-1640, R-1730, R-1823, R-
 Demande de l'utilisateur du 2026-12-28 : les fenêtres du jeu, et seulement ce qui se collectionne.
 
 - **R-1960** Chez les vendeurs et échangeurs du jeu, le nom d'un objet est en rouge s'il se collectionne, s'il manque et s'il n'est rangé nulle part (sacs, arsenal, sacoche, servants, commode, armoire). Une pièce d'équipement ne l'est que si elle manque à une tenue suivie. Ce qui n'est pas suivi, est laissé de côté (R-1425) ou n'est pas lu garde sa couleur. L'objet est reconnu à son nom, même coupé ou sur deux lignes ; dans le doute, rien n'est rouge.
-- **R-1961** Réglage *Général*, actif par défaut. Désactivé, les noms du jeu reviennent aussitôt, comme à l'arrêt du mod.
+- **R-1961** Réglages *Général* (R-2030). Désactivés, les noms du jeu reviennent aussitôt, comme à l'arrêt du mod.
 - **R-1962** Exception à R-94 et R-95, confinée à `Zenith.Game.ShopTint` : elle n'écrit que les symboles de R-1990 devant les noms de ces fenêtres, sur l'écran du joueur. Elle ne clique, n'achète et n'envoie rien. Les tests de sécurité n'autorisent que l'écriture d'un texte, et dans cette seule classe.
 
 ## F207 — Les ensembles du Dreamfitting, en vert ou en rouge
@@ -3431,3 +3431,15 @@ Demande de l'utilisateur du 2026-12-29, pour le spécialiste des cartes du Gold 
 Demande de l'utilisateur du 2026-12-29.
 
 - **R-2010** Dans les fenêtres de F206 à F210, une étoile pleine et jaune (★) précède tout ce qui est dans la liste de souhaits du personnage, à la place de l'étoile rouge et quel que soit l'onglet où le souhait a été fait : objet de collection, arme, outil, pièce de tenue, poisson, objet fabriqué. Elle précède aussi ce qui mène à un souhait : l'objet dont on tire un rouleau d'orchestrion, la pochette ou le coffre qui le contient, l'ensemble incomplet du Dreamfitting dont une pièce est souhaitée. Un objet rangé mais pas encore utilisé reste souhaité, donc en jaune, tant qu'il est dans la liste ; ce qui est obtenu est en vert. Un nom que le jeu a coupé garde l'étoile de son nom entier ; si celui-ci n'est pas connu, il n'est en jaune que si tous les objets possibles sont souhaités. L'étoile suit la liste aussitôt.
+
+## F212 — Les étoiles dans l'outil de mission
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2020** Dans l'outil de mission et l'outil de raid, le nom d'une instance est précédé d'une étoile jaune si elle donne un objet souhaité (R-2010), sinon rouge s'il lui reste un objet de collection manquant. Quand tout est obtenu, il n'y a pas d'étoile (demande de l'utilisateur) : le vert de R-2000 ne vaut pas ici. L'équipement ne compte que s'il est souhaité. Un objet gagné mais pas encore utilisé ne manque plus. Pas d'étoile sans objet de collection suivi, si ce que le personnage possède n'est pas lu, ou si le nom désigne des instances qui ne sont pas du même avis. Ce que les réglages cachent (divulgâcheurs) ne compte pas. Même réglage que R-1961, même exception que R-1962.
+
+## F213 — Seulement les souhaits, sauf demande
+
+Demande de l'utilisateur du 2026-12-29 : des étoiles rouges partout sont de trop.
+
+- **R-2030** Trois réglages *Général*, un par étoile, valent pour toutes les fenêtres de F206 à F212 : la jaune (souhaits, celui de R-1961), active par défaut, la rouge (ce qui manque) et la verte (ce qui est obtenu), inactives. Ils sont indépendants et s'appliquent aussitôt. Sans l'étoile jaune, un objet souhaité est traité comme les autres. Sans aucune des trois, rien n'est écrit dans ces fenêtres.

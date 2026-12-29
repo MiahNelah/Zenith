@@ -18,6 +18,16 @@ public sealed class F211Tests
     [InlineData(true, false, NameMark.Obtained)]
     public void A_wish_comes_before_what_is_missing(bool? has, bool wished, NameMark expected) => Assert.Equal(expected, ShopStates.Mark(has, wished));
 
+    [Theory]
+    [Trait("Spec", "R-2030")]
+    [InlineData(NameMark.Wished, false, false, NameMark.Wished)]
+    [InlineData(NameMark.Missing, false, true, NameMark.None)]
+    [InlineData(NameMark.Missing, true, false, NameMark.Missing)]
+    [InlineData(NameMark.Obtained, true, false, NameMark.None)]
+    [InlineData(NameMark.Obtained, false, true, NameMark.Obtained)]
+    [InlineData(NameMark.None, true, true, NameMark.None)]
+    public void Each_star_has_its_setting(NameMark mark, bool missing, bool obtained, NameMark expected) => Assert.Equal(expected, ShopStates.Shown(mark, missing, obtained));
+
     [Fact]
     [Trait("Spec", "R-2010")]
     public void The_star_is_yellow_and_replaces_the_other_one()

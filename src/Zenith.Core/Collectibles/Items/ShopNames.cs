@@ -56,6 +56,14 @@ public sealed class ShopNames
         return told is [var only] ? only : null;
     }
 
+    /// <summary>R-2020: likewise, for the names of the duties.</summary>
+    public NameMark Mark(string? text, Func<uint, NameMark> mark)
+    {
+        ArgumentNullException.ThrowIfNull(mark);
+        NameMark[] told = [.. Find(text).Select(mark).Distinct()];
+        return told is [var only] ? only : NameMark.None;
+    }
+
     /// <summary>R-2010: one of the items that have this very name, or all those a cut one may be.</summary>
     public bool Wished(string? text, Func<uint, bool> wished)
     {
