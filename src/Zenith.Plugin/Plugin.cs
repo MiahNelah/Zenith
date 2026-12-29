@@ -145,7 +145,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var expansionNames = data.GetExcelSheet<Lumina.Excel.Sheets.ExVersion>().OrderBy(r => r.RowId).Select(r => r.Name.ExtractText()).ToList();
         var patches = EmbeddedSources.LoadPatches();
         var searched = new SearchNames(catalog, log); // F153
-        var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For };
+        var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For, Seen = () => new SeenWeather(client.TerritoryType, GameStateReader.ReadWeather(), DateTimeOffset.UtcNow) };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
         var craftState = new CraftState(player, unlocks, data) { SideLevels = sideLevels }; // F67
         WishedItems? wishedItems = null; // made last
@@ -266,15 +266,15 @@ public sealed class Plugin : IAsyncDalamudPlugin
             }
         }
 
-        int ShopVersion() => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion, ui.WishlistVersion, config.ShopColours);
+        int ShopVersion() => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion, ui.WishlistVersion, ui.StarVersion, config.ShopColours);
         wishedItems = new WishedItems(catalog, mainWindow.Tabs, outfitView, ui, ShopVersion);
         _ = Task.Run(parts.Logbook.Prepare);
         IEnumerable<(uint Id, string Name)> DutyNames() // R-2020: the game shows them with a capital
             => data.GetExcelSheet<Lumina.Excel.Sheets.ContentFinderCondition>().Select(c => (c.RowId, Core.Collectibles.Names.Capitalize(c.Name.ExtractText()) ?? string.Empty));
         bool Wished(uint item) => config.ShopColours && wishedItems.Has(item); // R-2030: else it is only missing
-        NameMark StarShown(NameMark mark) => ShopStates.Shown(mark, config.ShopMissing, config.ShopObtained);
+        NameMark StarShown(NameMark mark) => ShopStates.Shown(mark, config.StarTypes.Count > 0, config.ShopObtained);
         shopTint = new ShopTint(
-            addons, log, () => config.ShopColours || config.ShopMissing || config.ShopObtained, StarShown, ShopVersion, parts.Loots.Has,
+            addons, log, () => config.ShopColours || config.StarTypes.Count > 0 || config.ShopObtained, StarShown, ShopVersion, parts.Loots.Has,
             () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets,
             Wished, DutyNames, id => parts.Loots.OfDuty(id, Wished)); // F206, F207, F209, F211 to F213
         itemTooltip = new ItemTooltip(addons, gameGui, log, () => config.TooltipBar, () => nativeUi.IsReady, parts.Loots.Contents, id => items.GetRowOrDefault(id)?.Description.ExtractText(),

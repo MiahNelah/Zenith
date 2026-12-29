@@ -12,6 +12,9 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
 {
     private static readonly WishLink Nowhere = new(string.Empty, 0, null);
 
+    /// <summary>R-2150: whether what is missing of a section has a star.</summary>
+    public Func<string?, bool> Starred { get; init; } = _ => false;
+
     /// <summary>What the character has is read.</summary>
     public bool Ready => outfits.Known;
 
@@ -37,10 +40,40 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
 
     private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing, IReadOnlySet<uint> Counted, IReadOnlySet<uint> Left)? pieces;
 
-    /// <summary>R-1960, R-2000: null for what is not collected, not followed or not read.</summary>
+    /// <summary>R-1960, R-2000: true for what is obtained, false for what is missing among the types with a star (R-2150), null for the rest.</summary>
     public bool? Has(uint item)
-        => !outfits.Known || details.Rewards([item]) is not [var known] ? null
-            : ShopStates.Of(details.PackCount(item), known.Equipment, outfits.Follows && Pieces().Missing.Contains(item), known.State?.Status, Held()(item));
+    {
+        if (!outfits.Known || details.Rewards([item]) is not [var known])
+        {
+            return null;
+        }
+
+        if (ShopStates.Of(details.PackCount(item), known.Equipment, false, known.State?.Status, false) == true)
+        {
+            return true;
+        }
+
+        if (known.Equipment)
+        {
+            return Starred(Core.Overview.Sections.Outfit) && Pieces().Missing.Contains(item) && !Held()(item) ? false : null;
+        }
+
+        return Misses(item) && (details.PackMisses(item) is not null || !Held()(item)) ? false : null; // a pack is about its cards
+    }
+
+    /// <summary>R-2150, R-2151: a coffer has the types of what it holds.</summary>
+    private bool Misses(uint item)
+    {
+        if (details.PackMisses(item) is { } cards)
+        {
+            return cards && Starred(Core.Overview.Sections.Of(CollectibleKind.TripleTriadCard));
+        }
+
+        return details.Passive(item) is { } state ? Left(state)
+            : catalog.Origins.Supplement.Containers.TryGetValue(item, out var contents) && details.Rewards(contents.Distinct()).Any(c => details.Passive(c.Id) is { } held && Left(held));
+    }
+
+    private bool Left(QuestState state) => state.Status is RowStatus.Missing or RowStatus.Available && Starred(state.Link.Section);
 
     /// <summary>R-2070.</summary>
     public SideCount? Contents(uint item)
@@ -58,20 +91,26 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
 
         var held = Held();
         return ShopStates.Duty(
-            raids.Collected(duty).Where(i => !spoilers.HidesItem(i.Id)).Select(i => (i.State?.Status, held(i.Id))),
+            raids.Collected(duty).Where(i => !spoilers.HidesItem(i.Id)).Select(i => ((RowStatus?)(Misses(i.Id) ? RowStatus.Missing : RowStatus.Unknown), held(i.Id))),
             raids.Everything(duty).Any(i => wished(i) && !spoilers.HidesItem(i)));
     }
 
-    /// <summary>R-1970: null when that is not known or not followed.</summary>
+    /// <summary>R-1970: null when that is not known, not followed, or missing without a star.</summary>
     public bool? Complete(IReadOnlyList<uint> set)
     {
-        if (!outfits.Known || !outfits.Follows)
+        var starred = Starred(Core.Overview.Sections.Outfit);
+        if (!outfits.Known || (!outfits.Follows && !starred))
         {
             return null;
         }
 
         var (_, missing, counted, left) = Pieces();
-        return FittingSets.State(set, counted, missing, left, Held());
+        return FittingSets.State(set, counted, missing, left, Held()) switch
+        {
+            true when outfits.Follows => true,
+            false when starred => false, // R-2150
+            _ => null,
+        };
     }
 
     private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing, IReadOnlySet<uint> Counted, IReadOnlySet<uint> Left) Pieces()

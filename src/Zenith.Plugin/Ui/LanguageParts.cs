@@ -235,20 +235,20 @@ internal sealed class LanguageParts
         var defaultOrder = Core.Overview.Sections.DefaultOrder.ToList(); // R-530
         ordered = [.. tabs.OrderBy(t => defaultOrder.IndexOf(t.Section))];
         questCards = new QuestCards(data, catalog, ordered, collectibles) { Outfits = outfitView, LeavesOut = LeavesOut, Used = craftState.HasUsed }; // F58
-        var details = new DetailCards(data, catalog, questCards, craftState, client?.details) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, Followed = test => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.VariantDungeon)) ? test(collectibles) : null /* R-1900 */, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, StandingOf = (kind, row) => ui.Follows(Core.Overview.Sections.Of(kind)) ? collectibles.StandingOf(kind, row) : null, JobLevels = () => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.Job)) ? collectibles.JobLevels : null, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion }; // R-693
+        var details = new DetailCards(data, catalog, questCards, craftState, client?.details) { Shown = spoilers.Ways, Wished = () => ui.CurrentWishlist is null ? null : id => ui.IsWished(Core.Overview.Sections.OutfitPiece, id), KnownLines = client is null ? null : client.linesOf, Say = text => evaluator.Evaluate(text, language: data.Language).ExtractText(), Packs = packs, OwnedCards = OwnedCards, OwnedCurrents = OwnedCurrents, Followed = test => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.VariantDungeon)) ? test(collectibles) : null /* R-1900 */, DoneLogs = DoneLogs, LogProgress = () => collectibles.HuntingLogs, StandingOf = (kind, row) => ui.Follows(Core.Overview.Sections.Of(kind)) ? collectibles.StandingOf(kind, row) : null, JobLevels = () => ui.Follows(Core.Overview.Sections.Of(CollectibleKind.Job)) ? collectibles.JobLevels : null, HidesQuest = spoilers.HidesQuest, Outfits = outfitView, Notice = () => config.ScheduleNotice, HiddenVersion = () => spoilers.Version, CompactHeads = () => config.CompactHeads, Told = spoilers.Page, StateVersion = StateVersion, Seen = ui.Seen }; // R-693
         sheets = details;
         ChainView? Chained(ChainView? view) => phrases is null ? view : phrases.Value.Chain(view);
         IReadOnlyList<QuestInfoRow> Said(InfoTarget page, IReadOnlyList<QuestInfoRow> rows) => phrases?.Value.Rows(rows, page) ?? rows; // R-1473: before what is hidden
         linesOf = details.AreaLinesOf;
         var contents = new SideCards(data, catalog, craftState, spoilers, details, questCards, () => ordered, ui); // F174
         Raids = new RaidOverview(data, catalog, spoilers, details, questCards, () => ordered, ui.ExpansionName, collectibles.DutySteps); // F182
-        Loots = new LootOverview(catalog, spoilers, details, Raids, outfitView); // F203
+        Loots = new LootOverview(catalog, spoilers, details, Raids, outfitView) { Starred = ui.Starred }; // F203
         Peoples = new StandingOverview(catalog, spoilers, details, craftState, () => ordered); // F183
         Events = new EventOverview(catalog, spoilers, details, () => ordered); // F192
         Jobs = new JobOverview(catalog, spoilers, details, collectibles, () => ordered); // F193
         Logs = new LogOverview(data, catalog, details, craftState, Jobs); // F196
         Currents = new CurrentOverview(catalog, spoilers, details, () => ordered); // F197
-        Vistas = new VistaOverview(catalog, spoilers, collectibles, () => ordered); // F198
+        Vistas = new VistaOverview(catalog, spoilers, collectibles, () => ordered) { Seen = ui.Seen }; // F198
         Logbook = new LogbookOverview(data, catalog, spoilers, collectibles, details, Loots, () => ordered); // F219
         Missing = new MissingFinder(data, catalog, spoilers, details, LeavesOut, outfitView, () => ordered); // F189
         this.details = details;

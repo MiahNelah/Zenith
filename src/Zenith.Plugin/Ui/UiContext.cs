@@ -48,6 +48,17 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
         TrackingVersion++;
     }
 
+    /// <summary>R-2150: incremented when the types with a red star change.</summary>
+    public int StarVersion { get; private set; }
+
+    public bool Starred(string? section) => Core.Collectibles.StarTypes.Has(Config.StarTypes, section);
+
+    public Native.Toggle StarToggle(string section, string label) => new(label, () => Config.StarTypes.Contains(section), on =>
+    {
+        _ = on ? Config.StarTypes.Add(section) : Config.StarTypes.Remove(section);
+        StarVersion++;
+    });
+
     /// <summary>R-944: the page of the main scenario.</summary>
     public void SetEpic(bool on)
     {
@@ -90,6 +101,9 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
 
     /// <summary>F153: the names in the other languages, for what is searched.</summary>
     public Func<string?, Core.Search.OtherNames> NamesFor { get; init; } = _ => Core.Search.OtherNames.None;
+
+    /// <summary>R-2131: the weather the game shows; framework thread only.</summary>
+    public Func<Core.Collectibles.SeenWeather?> Seen { get; init; } = () => null;
 
     /// <summary>R-1112: null without character.</summary>
     public Func<Core.Outfits.Gender?> Gender { get; init; } = () => null;

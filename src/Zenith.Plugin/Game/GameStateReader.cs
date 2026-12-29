@@ -168,6 +168,21 @@ internal static unsafe class GameStateReader
         return new RemindersSeen(retainers, state->ActiveGcArmyExpedition == 0 ? 0L : (long)state->SquadronMissionCompletionTimestamp, ui->NextMapAllowanceTimestamp);
     }
 
+    /// <summary>R-2131: the weather the game shows where the character is, 0 when unknown.</summary>
+    public static uint ReadWeather()
+    {
+        var manager = WeatherManager.Instance();
+        return manager == null ? 0u : manager->GetCurrentWeather();
+    }
+
+    /// <summary>R-2131: the forecast of the game for a zone.</summary>
+    /// <param name="hours">Of Eorzea, from now.</param>
+    public static uint ReadForecast(ushort territory, int hours)
+    {
+        var manager = WeatherManager.Instance();
+        return manager == null ? 0u : manager->GetWeatherForHour(territory, hours);
+    }
+
     /// <summary>R-1545: the custom deliveries, by their place in the sheet from 0; null while nothing is loaded.</summary>
     public static Dictionary<int, Standing>? ReadDeliveries()
     {

@@ -86,12 +86,20 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         _ => null,
     };
 
+    /// <summary>R-2151: the state of an item even when its tab is not followed, for the stars; not what a coffer holds.</summary>
+    public QuestState? Passive(uint item) => PortraitState(item, true) ?? OwnState(item, true);
+
+    /// <summary>R-2151: likewise.</summary>
+    public Func<uint, bool>? Unlocks(CollectibleKind kind) => tracker.UnlockTest(kind);
+
+    private QuestState? OwnState(uint item) => OwnState(item, false);
+
     /// <summary>What a tab says of an item, or of what it makes.</summary>
-    private QuestState? OwnState(uint item)
-        => unlockedBy.Value[item].Select(State).FirstOrDefault(s => s is not null)
-                              ?? State((CollectibleKind.Weapon, item)) ?? State((CollectibleKind.Tool, item))
-                              ?? State((CollectibleKind.Armour, item)) // R-629
-                              ?? CraftRecipes.StateOf((rollsFrom.Value.GetValueOrDefault(item) ?? []).Select(roll => State((CollectibleKind.Orchestrion, roll)))); // R-1050
+    private QuestState? OwnState(uint item, bool passive)
+        => unlockedBy.Value[item].Select(k => State(k, passive)).FirstOrDefault(s => s is not null)
+                              ?? State((CollectibleKind.Weapon, item), passive) ?? State((CollectibleKind.Tool, item), passive)
+                              ?? State((CollectibleKind.Armour, item), passive) // R-629
+                              ?? CraftRecipes.StateOf((rollsFrom.Value.GetValueOrDefault(item) ?? []).Select(roll => State((CollectibleKind.Orchestrion, roll), passive))); // R-1050
 
     /// <summary>R-1201: null for what is not a coffer, or holds nothing that is followed.</summary>
     public (int Owned, int Total)? OpenedOf(uint item)
@@ -101,15 +109,15 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     public Func<uint, bool?> Used { get; init; } = _ => null;
 
     /// <summary>R-1601: most of these items give no frame, so that no tab has what they give.</summary>
-    private QuestState? PortraitState(uint item)
+    private QuestState? PortraitState(uint item, bool passive = false)
     {
         return data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item)?.ItemAction.ValueNullable?.Action.RowId == PortraitKits.Action
-               && KitState(item) is { } state && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
+               && KitState(item, passive) is { } state && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
             ? new QuestState(state, L.T(state == RowStatus.Owned ? Text.Owned : Text.Missing), link) : null;
     }
 
     /// <summary>R-1634: whether a portrait item was used.</summary>
-    public RowStatus? KitState(uint item) => PortraitKits.StateOf(Used(item), tabs.FirstOrDefault(t => t.Kind == CollectibleKind.PortraitFrame)?.Follows == true);
+    public RowStatus? KitState(uint item, bool passive = false) => PortraitKits.StateOf(Used(item), passive || tabs.FirstOrDefault(t => t.Kind == CollectibleKind.PortraitFrame)?.Follows == true);
 
     private QuestState? CofferState(uint item)
         => OpenedOf(item) is { } opened && TabOf(new InfoTarget(InfoKind.Item, item)) is { } link
@@ -170,7 +178,9 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
             : null;
     }
 
-    public QuestState? State((CollectibleKind Kind, uint Id) key)
+    public QuestState? State((CollectibleKind Kind, uint Id) key) => State(key, false);
+
+    private QuestState? State((CollectibleKind Kind, uint Id) key, bool passive)
     {
         if (!followed.Value.TryGetValue(key, out var found))
         {
@@ -178,6 +188,11 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
         }
 
         var (tab, item) = found;
+        if (passive && !tab.Follows && tab.FollowsItem(item.Id) && tracker.UnlockTest(tab.Kind) is { } has) // the tab itself says nothing
+        {
+            return new QuestState(item.Variants.Prepend(item.Id).Any(has) ? RowStatus.Owned : RowStatus.Missing, string.Empty, new WishLink(tab.Section, 0, tab.NameOf(item)) { Item = item.Id });
+        }
+
         if (!tab.Follows || !tab.FollowsItem(item.Id)) // R-1127
         {
             return new QuestState(RowStatus.Unknown, string.Empty, new WishLink(tab.Section, 0, tab.NameOf(item)) { Item = item.Id }); // R-922: only the way to it
