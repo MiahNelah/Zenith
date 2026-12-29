@@ -2,6 +2,11 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.2.0
+
+- Raccourci clavier au choix pour ouvrir Zenith, dans Paramètres > Général / Choose a keyboard shortcut to open Zenith, in Settings > General
+- La fenêtre peut se rouvrir sur la dernière page visitée : « Page à l'ouverture », dans Paramètres > Général / The window can reopen on the last page visited: "Page shown when opening", in Settings > General
+
 ## 0.1.0
 
 Première version publique / First public release.
