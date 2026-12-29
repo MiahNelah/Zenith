@@ -290,6 +290,7 @@ Ensembles de tenues :
 - **Essayage onirique (F207)** : une étoile verte pleine précède les ensembles complets, une étoile rouge les autres
 - **Hôtel des ventes et butin (F208)** : ce qui manque aux collections y a aussi son étoile rouge
 - **Couleurs préservées (F209)** : ces symboles ne changent ni le nom ni sa couleur, qui dit la rareté
+- **Souhaits (F211)** : l'étoile est jaune pour ce qui est dans la liste de souhaits
 - **Déjà obtenu (F210)** : une étoile verte pleine précède ce qui est débloqué et les pochettes de cartes complètes dans ces fenêtres
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.

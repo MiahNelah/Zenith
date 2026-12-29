@@ -28,6 +28,9 @@ public sealed class FittingSets
         return told is [var only] ? only : null;
     }
 
+    /// <summary>R-2010: the set it names has a piece that is wished.</summary>
+    public bool Wished(string? text, Func<uint, bool> wished) => names.Wished(text, id => pieces[id].Any(wished));
+
     /// <summary>R-1970: whether the character has all of a set; null when none of it is followed.</summary>
     /// <param name="counted">The pieces that count in the outfits that are followed.</param>
     /// <param name="missing">Those of them that are found nowhere.</param>

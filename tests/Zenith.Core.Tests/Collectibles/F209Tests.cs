@@ -22,7 +22,7 @@ public sealed class F209Tests
     [InlineData(Empty + Full + Empty + Blue, true, Full + Blue)]
     [InlineData(Full + "4C756E2E2E2E", true, Full + "4C756E2E2E2E")] // cut by the game, the star kept
     [InlineData("0212024403" + "4142", false, Empty + "0212024403" + "4142")] // a symbol of the game stays
-    public void A_symbol_comes_before_the_same_name(string hex, bool has, string expected) => Assert.Equal(expected, Convert.ToHexString(NameMarks.Of(Convert.FromHexString(hex), has)!));
+    public void A_symbol_comes_before_the_same_name(string hex, bool has, string expected) => Assert.Equal(expected, Convert.ToHexString(NameMarks.Of(Convert.FromHexString(hex), has ? NameMark.Obtained : NameMark.Missing)!));
 
     [Theory]
     [Trait("Spec", "R-1990")]
@@ -33,11 +33,11 @@ public sealed class F209Tests
     [InlineData("024804F202254142")] // not closed
     [InlineData("0248FF22")]
     [InlineData("414202")]
-    public void What_cannot_be_read_is_left(string hex) => Assert.Null(NameMarks.Of(Convert.FromHexString(hex), false));
+    public void What_cannot_be_read_is_left(string hex) => Assert.Null(NameMarks.Of(Convert.FromHexString(hex), NameMark.Missing));
 
     [Property]
     [Trait("Spec", "R-1991")]
     [Trait("Category", "Adversarial")]
-    public bool The_name_never_changes(byte[]? raw, bool has)
-        => NameMarks.Of(raw, has) is not { } made || made.AsSpan().EndsWith(NameMarks.Bare(raw));
+    public bool The_name_never_changes(byte[]? raw, NameMark mark)
+        => NameMarks.Of(raw, mark) is not { } made || made.AsSpan().EndsWith(NameMarks.Bare(raw));
 }

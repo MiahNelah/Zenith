@@ -56,6 +56,13 @@ public sealed class ShopNames
         return told is [var only] ? only : null;
     }
 
+    /// <summary>R-2010: one of the items that have this very name, or all those a cut one may be.</summary>
+    public bool Wished(string? text, Func<uint, bool> wished)
+    {
+        ArgumentNullException.ThrowIfNull(wished);
+        return items.TryGetValue(Bare(text), out var exact) ? exact.Exists(i => wished(i)) : Find(text) is { Count: > 0 } found && found.All(wished);
+    }
+
     /// <summary>To read each text once.</summary>
     public static int KeyOf(ReadOnlySpan<byte> raw)
     {

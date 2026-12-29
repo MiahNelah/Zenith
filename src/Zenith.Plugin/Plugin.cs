@@ -253,9 +253,11 @@ public sealed class Plugin : IAsyncDalamudPlugin
             }
         }
 
+        int ShopVersion() => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion, ui.WishlistVersion);
         shopTint = new ShopTint(
-            addons, log, () => config.ShopColours, () => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion), parts.Loots.Has,
-            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets); // F206, F207, F209
+            addons, log, () => config.ShopColours, ShopVersion, parts.Loots.Has,
+            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets,
+            new WishedItems(catalog, mainWindow.Tabs, outfitView, ui, ShopVersion).Has); // F206, F207, F209, F211
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {

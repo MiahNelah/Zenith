@@ -3425,3 +3425,9 @@ Demande de l'utilisateur du 2026-12-29, pour le spécialiste des cartes du Gold 
 
 - **R-2000** Dans les fenêtres de R-1960 et R-1980, le nom de ce qui se collectionne et qui est débloqué est en vert. Ce qui manque reste en rouge ; ce qui est rangé quelque part sans avoir été utilisé garde sa couleur. Une pièce d'équipement n'est jamais en vert.
 - **R-2001** Une pochette de cartes est en vert si toutes ses cartes sont obtenues, en rouge sinon, même s'il y en a une dans les sacs. Elle garde sa couleur si les cartes ne sont pas suivies.
+
+## F211 — Les souhaits, en jaune
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2010** Dans les fenêtres de F206 à F210, une étoile pleine et jaune (★) précède tout ce qui est dans la liste de souhaits du personnage, à la place de l'étoile rouge et quel que soit l'onglet où le souhait a été fait : objet de collection, arme, outil, pièce de tenue, poisson, objet fabriqué. Elle précède aussi ce qui mène à un souhait : l'objet dont on tire un rouleau d'orchestrion, la pochette ou le coffre qui le contient, l'ensemble incomplet du Dreamfitting dont une pièce est souhaitée. Un objet rangé mais pas encore utilisé reste souhaité, donc en jaune, tant qu'il est dans la liste ; ce qui est obtenu est en vert. Un nom que le jeu a coupé garde l'étoile de son nom entier ; si celui-ci n'est pas connu, il n'est en jaune que si tous les objets possibles sont souhaités. L'étoile suit la liste aussitôt.

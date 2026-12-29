@@ -1893,7 +1893,7 @@ public static class Loc
         [Text.LootWindowAlways] = ["Always", "Toujours", "Immer", "常に表示"],
         [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
         [Text.ShopColoursTitle] = ["Windows of the game", "Fenêtres du jeu", "Fenster des Spiels", "ゲームのウィンドウ"], // F206, F208
-        [Text.ShopColours] = ["Mark what I collect: red star when missing, green star when obtained", "Marquer ce qui se collectionne : étoile rouge si manquant, étoile verte si obtenu", "Sammelbares markieren: roter Stern, wenn es fehlt, grüner Stern, wenn erhalten", "収集品に印を付ける（未入手は赤い星、入手済みは緑の星）"],
+        [Text.ShopColours] = ["Mark what I collect: red star when missing, yellow when wished, green when obtained", "Marquer ce qui se collectionne : étoile rouge si manquant, jaune si souhaité, verte si obtenu", "Sammelbares markieren: roter Stern, wenn es fehlt, gelber, wenn gewünscht, grüner, wenn erhalten", "収集品に星印を付ける（未入手は赤、ほしい物は黄、入手済みは緑）"],
         [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166
