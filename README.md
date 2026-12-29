@@ -294,6 +294,7 @@ Ensembles de tenues :
 - **Récapitulatif en deux onglets (F214)** : « Par catégorie » et « Par extension », chacun sur toute la hauteur ; le dernier choisi est gardé
 - **Étoiles au choix (F213)** : seule l'étoile jaune des souhaits est affichée au départ ; un réglage pour chaque couleur, dans toutes ces fenêtres
 - **Outil de mission (F212)** : une étoile devant une instance dit qu'il y reste un objet souhaité (jaune) ou à collectionner (rouge)
+- **Carnet d'artisanat (F215)** : les mêmes étoiles devant les recettes et leurs ingrédients
 - **Déjà obtenu (F210)** : une étoile verte pleine précède ce qui est débloqué et les pochettes de cartes complètes dans ces fenêtres
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.

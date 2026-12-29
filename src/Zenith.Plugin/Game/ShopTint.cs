@@ -13,6 +13,7 @@ namespace Zenith.Game;
 /// Spec F207: in the dreamfitting, the sets have the green star once complete, the red star until then.
 /// Spec F211: a yellow star, before what is wished, instead of the red one.
 /// Spec F212: in the duty finder, the star of a duty tells whether it still gives something to collect.
+/// Spec F215: in the crafting log, the same stars before the recipes and their ingredients.
 /// R-2030: only the stars the player asks for.
 /// R-1962: the only class that changes a window of the game, and only by these symbols: names keep their letters and colours, nothing is clicked, bought or sent.
 /// </summary>
@@ -26,7 +27,7 @@ internal sealed unsafe class ShopTint : IDisposable
     /// <summary>R-2020: these name duties, and no item.</summary>
     private static readonly string[] Finders = ["ContentsFinder", "RaidFinder"];
 
-    /// <summary>Where something is bought, exchanged or won (R-1980). A name the game does not have is never met.</summary>
+    /// <summary>Where something is bought, exchanged, won (R-1980) or crafted (R-2050). A name the game does not have is never met.</summary>
     private static readonly string[] Shops =
     [
         "Shop", "ShopExchangeItem", "ShopExchangeCurrency", "ShopExchangeCoin", "InclusionShop", "GrandCompanyExchange", "FreeCompanyExchange",
@@ -34,6 +35,7 @@ internal sealed unsafe class ShopTint : IDisposable
         "TripleTriadCoinExchange", "SkyIslandExchange2", "CollectablesShop", "XBMShop", "XBMContentsItemShop",
         "ItemSearch", "ItemSearchResult",
         "NeedGreed", "JournalDetail", "JournalResult", "FateReward", "GoldSaucerReward", "WKSReward", "PVPMKSReward",
+        "RecipeNote",
         .. Finders,
     ];
 
