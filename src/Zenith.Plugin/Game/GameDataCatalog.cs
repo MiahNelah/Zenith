@@ -1057,6 +1057,7 @@ internal sealed class GameDataCatalog
                 Weathers = weathers,
                 Weather = weathers.Count == 0 ? null : string.Join(", ", weathers.Select(w => data.GetExcelSheet<Weather>().GetRowOrDefault(w)?.Name.ExtractText()).Where(n => !string.IsNullOrWhiteSpace(n)).Distinct()),
                 Sky = weathers.Count > 0 && territory is { } place ? WeatherReader.Of(data, place.RowId) : [],
+                SkyZone = territory?.RowId ?? 0,
                 Experience = a.MinLevel > 0 && growth.GetRowOrDefault((uint)a.MinLevel) is { } at ? Core.Collectibles.Vistas.Experience(a.MinLevel, at.ScaledQuestXP, at.QuestExpModifier) : 0,
             };
         });

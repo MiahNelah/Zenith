@@ -3,6 +3,14 @@ namespace Zenith.Core.Collectibles;
 /// <summary>The weathers of a zone (WeatherRate row): the chance of each, out of 100, in the order of the sheet.</summary>
 public readonly record struct WeatherChance(uint Weather, int Chance);
 
+/// <summary>R-2131: what the game showed in a zone (TerritoryType row), 0 when unknown.</summary>
+public sealed record SeenWeather(uint Zone, uint Weather, DateTimeOffset At)
+{
+    /// <summary>Null for another zone or another period: the forecast tells them.</summary>
+    public uint? In(uint zone, DateTimeOffset now)
+        => Weather != 0 && zone != 0 && zone == Zone && At.ToUnixTimeSeconds() / EorzeaWeather.Period == now.ToUnixTimeSeconds() / EorzeaWeather.Period ? Weather : null;
+}
+
 /// <summary>Spec F119, R-1212: the forecast, which only depends on the time; nothing is asked to the game.</summary>
 public static class EorzeaWeather
 {
@@ -46,11 +54,12 @@ public static class EorzeaWeather
 
     /// <summary>Whether one of <paramref name="wanted"/> is there now, or will be within <paramref name="notice"/> minutes.</summary>
     /// <param name="earlier">Periods to look back: 1 for the weather that must come before.</param>
-    public static HoursState StateAt(IReadOnlyList<WeatherChance> zone, IReadOnlyCollection<uint> wanted, DateTimeOffset now, double notice, int earlier = 0)
+    /// <param name="shown">R-2131: the weather the game shows now, null for the forecast.</param>
+    public static HoursState StateAt(IReadOnlyList<WeatherChance> zone, IReadOnlyCollection<uint> wanted, DateTimeOffset now, double notice, int earlier = 0, uint? shown = null)
     {
         ArgumentNullException.ThrowIfNull(wanted);
         bool Is(DateTimeOffset at) => wanted.Contains(At(zone, at.AddSeconds(-earlier * Period)));
-        if (Is(now))
+        if (shown is { } seen && earlier == 0 ? wanted.Contains(seen) : Is(now))
         {
             return HoursState.Open;
         }

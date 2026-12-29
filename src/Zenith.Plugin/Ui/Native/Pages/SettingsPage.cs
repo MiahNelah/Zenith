@@ -99,9 +99,10 @@ internal sealed class SettingsPage(
         y += Gap;
         Heading(root, L.T(Text.ShopColoursTitle), size.X, ref y); // R-1961
         Setting(root, L.T(Text.ShopColours), () => config.ShopColours, on => config.ShopColours = on, size.X, ref y);
-        Setting(root, L.T(Text.ShopMissing), () => config.ShopMissing, on => config.ShopMissing = on, size.X, ref y); // R-2030
         Setting(root, L.T(Text.ShopObtained), () => config.ShopObtained, on => config.ShopObtained = on, size.X, ref y);
         Setting(root, L.T(Text.TooltipBar), () => config.TooltipBar, on => config.TooltipBar = on, size.X, ref y); // R-2071
+        y += Gap;
+        BuildStars(root, size.X - ScrollRoom, ref y);
         y += Gap;
         Heading(root, L.T(Text.LogbookTitle), size.X, ref y); // R-2095
         BuildHideAfter(root, y); // its list opens over the whole window
@@ -237,6 +238,25 @@ internal sealed class SettingsPage(
         };
         choice.AttachNode(root);
         choice.SetValueSilent(sources.Ui.SimulatedStory is { } stage ? Math.Min(stage + 1, labels.Length - 1) : 0);
+    }
+
+    /// <summary>R-2150: one box for each type, on three columns.</summary>
+    private void BuildStars(ResNode root, float width, ref float y)
+    {
+        const int Columns = 3;
+        Heading(root, L.T(Text.ShopMissing), width, ref y);
+        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.ShopMissingHelp), Labels.Grey);
+        y += Line + 4f;
+        var rows = (StarTypes.All.Count + Columns - 1) / Columns;
+        var column = (width - ((Columns - 1) * Gap)) / Columns;
+        foreach (var (index, section) in StarTypes.All.Index())
+        {
+            var toggle = sources.Ui.StarToggle(section, section == Sections.Outfit ? L.T(Text.FamilyEquipment) : Labels.Of(Enum.Parse<CollectibleKind>(section)));
+            var at = y + ((index % rows) * (Line + 4f));
+            Setting(root, toggle.Label, toggle.Read, toggle.Write, column, ref at, (index / rows) * (column + Gap));
+        }
+
+        y += rows * (Line + 4f);
     }
 
     /// <summary>R-924: everything, then each tab, on three columns.</summary>

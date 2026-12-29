@@ -86,7 +86,13 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
 
     private HoursState VistaHours(uint vista) => Vistas.StateOf(catalog.Vistas.Sources.For(vista), EorzeaClock.Minute(DateTimeOffset.UtcNow), Notice());
 
-    private HoursState VistaWeather(uint vista) => Vistas.WeatherOf(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Notice()); // R-2130
+    /// <summary>R-2131.</summary>
+    public Func<SeenWeather?> Seen { get; init; } = () => null;
+
+    /// <summary>R-2132.</summary>
+    public string? VistaAwaits(uint vista) => Vistas.Awaited(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Seen());
+
+    private HoursState VistaWeather(uint vista) => Vistas.WeatherOf(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Notice(), Seen()); // R-2130
 
     /// <summary>R-1324, R-1325: a line of a collection; what an item gives is told by the page of this item.</summary>
     private IReadOnlyList<QuestInfoRow> SheetOf(InfoTarget line)
@@ -418,6 +424,12 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>The cards of a pack, null for any other item or when the cards are not followed.</summary>
     public (int Owned, int Total)? PackCount(uint id) => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards());
 
+    /// <summary>R-2151: whether cards of a pack are missing, even when they are not followed; null for what is not a pack.</summary>
+    public bool? PackMisses(uint id) => Cards.Count(Packs.GetValueOrDefault(id), states.Unlocks(CollectibleKind.TripleTriadCard)) is { } cards ? cards.Owned < cards.Total : null;
+
+    /// <summary>R-2151.</summary>
+    public QuestState? Passive(uint item) => states.Passive(item);
+
     /// <summary>R-1201, R-1364.</summary>
     private (int Owned, int Total)? OpenedCount(uint id) => IsHunt(id) ? HuntCount(id) : states.OpenedOf(id);
 
@@ -481,7 +493,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     /// <summary>R-2092: null for a vista that has no hours.</summary>
-    public HoursState? VistaNow(uint vista) => catalog.Vistas.Sources.For(vista).Any(s => s.Facts?.Open is not null) ? Vistas.StateOf(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Notice()) : null; // R-2130
+    public HoursState? VistaNow(uint vista) => catalog.Vistas.Sources.For(vista).Any(s => s.Facts?.Open is not null) ? Vistas.StateOf(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Notice(), Seen()) : null; // R-2130
 
     private readonly Dictionary<uint, IReadOnlyList<WeatherChance>> weathers = [];
 
@@ -501,7 +513,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             weathers[zone] = chances = WeatherReader.Of(data, zone);
         }
 
-        var here = new FishSky(DateTimeOffset.UtcNow, Notice(), chances.Count > 0 ? [chances] : []);
+        var here = new FishSky(DateTimeOffset.UtcNow, Notice(), chances.Count > 0 ? [chances] : []) { Shown = Seen()?.In(zone, DateTimeOffset.UtcNow) };
         return LogbookInfo.Every(guide.Hours is null ? null : here.Hours(guide), guide.Weather.Count == 0 ? null : here.Weather(guide.Weather), guide.WeatherBefore.Count == 0 ? null : here.Weather(guide.WeatherBefore, 1));
     }
 

@@ -64,7 +64,7 @@ internal sealed class LogbookOverview(IDataManager data, GameDataCatalog catalog
 
         IReadOnlyList<LogbookGroup> groups = asked.Place?.Duty is null ? [.. Groups(Usual(asked.Zone), asked.Version).Where(g => !asked.Hidden.HasFlag(g.Section))] : [];
         var zone = Usual(asked.Zone);
-        IReadOnlyList<LogbookGroup> now = [.. groups.Select(g => asked.Closed.HasFlag(g.Section) ? g : g with { Left = [.. g.Left.Select(s => s with { Hours = HoursOf(s, zone) })] })];
+        IReadOnlyList<LogbookGroup> now = [.. groups.Select(g => asked.Closed.HasFlag(g.Section) ? g : g with { Left = [.. g.Left.Select(s => s with { Hours = HoursOf(s, zone), Awaited = s.Kind == CollectibleKind.Vista ? details.VistaAwaits(s.Id) : null })] })];
         IReadOnlyList<QuestInfoRow> reminders = asked.Place?.Duty is null // R-2110: nothing can be done about them in a duty
             ? Core.Collectibles.Reminders.Rows(Reminders(), asked.Reminders, asked.RemindersClosed, DateTimeOffset.UtcNow.ToUnixTimeSeconds(), LengthOf, L.Language) : [];
         return new LogbookPage(LogbookInfo.Overall(loot, groups, L.Language), [.. reminders, .. LogbookInfo.Page(icons, now, asked.Closed, L.Language)], loot.Count > 0);

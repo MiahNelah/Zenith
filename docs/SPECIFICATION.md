@@ -3443,7 +3443,7 @@ Demande de l'utilisateur du 2026-12-29.
 
 Demande de l'utilisateur du 2026-12-29 : des étoiles rouges partout sont de trop.
 
-- **R-2030** Trois réglages *Général*, un par étoile, valent pour toutes les fenêtres de F206 à F212 : la jaune (souhaits, celui de R-1961), active par défaut, la rouge (ce qui manque) et la verte (ce qui est obtenu), inactives. Ils sont indépendants et s'appliquent aussitôt. Sans l'étoile jaune, un objet souhaité est traité comme les autres. Sans aucune des trois, rien n'est écrit dans ces fenêtres.
+- **R-2030** Trois réglages *Général*, un par étoile, valent pour toutes les fenêtres de F206 à F212 : la jaune (souhaits, celui de R-1961), active par défaut, la rouge (ce qui manque), type par type depuis F225, et la verte (ce qui est obtenu), inactives. Ils sont indépendants et s'appliquent aussitôt. Sans l'étoile jaune, un objet souhaité est traité comme les autres. Sans aucune des trois, rien n'est écrit dans ces fenêtres.
 
 ## F214 — Le récapitulatif en deux onglets
 
@@ -3518,3 +3518,17 @@ Demande de l'utilisateur du 2026-12-29 : la fenêtre rappelle ce qui peut être 
 ## F224 — Le journal s'ouvre quand quelque chose devient possible
 
 - **R-2140** Le journal s'ouvre de lui-même quand un rappel devient prêt, ou quand un point de vue ou un poisson non obtenu de la zone devient faisable (heure et météo) ; déjà ouvert, son délai repart. En arrivant dans une zone, un point de vue déjà faisable compte, pas un poisson : il y en a presque toujours un. Ce qui a déjà été signalé ne l'est plus tant que cela reste possible. Rien pendant un combat, une instance, une cinématique, une quête ou à la sonnette : c'est signalé après. Trois cases dans *Général*, actives au départ ; une section ou un rappel masqué n'ouvre rien. Ouvert ainsi puis masqué par le délai, il ne revient pas au changement de zone.
+
+## F225 — Le suivi passif : l'étoile rouge, type par type
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2150** L'étoile rouge a une case par type dans *Général*, à la place du réglage unique de R-2030 : équipement (tenues, armes, outils), montures, mascottes, bardes, accessoires de mode, lunettes, coiffures, emotes, partitions, cartes, portraits. Aucune n'est cochée au départ. Seul ce qui manque dans un type coché a l'étoile, dans toutes les fenêtres de F206 à F218 ; un coffre ou une instance l'a si l'un de ses objets l'aurait. Une pochette suit les cartes.
+- **R-2151** Un type coché a ses étoiles même si son onglet n'est pas suivi (R-922), ou si le suivi général est coupé : rien d'autre ne change dans Zenith. Ce que les règles de suivi (R-1127) ou les filtres globaux laissent de côté n'en a pas. Les étoiles jaune et verte ne changent pas.
+
+## F226 — La météo que le jeu affiche
+
+Retour de l'utilisateur du 2026-12-29 : l'heure et la météo d'un point de vue prêtaient encore à confusion.
+
+- **R-2131** Dans la zone du personnage, la météo du moment est celle que le jeu affiche, lue en mémoire, pour les points de vue et pour les poissons du journal ; la prévision vaut pour les autres zones et pour la suite. La prévision a été comparée à celle du jeu pour toutes les zones (268 cas, aucun écart).
+- **R-2132** Dans le journal, un point de vue qui n'est pas faisable dit ce qui manque : « attend » suivi des heures, de la météo ou des deux. Faisable, il montre ses heures et sa météo. Le survol donne toutes ses conditions.

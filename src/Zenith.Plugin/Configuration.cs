@@ -188,8 +188,8 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1961, R-2030: the star of the wishes.</summary>
     public bool ShopColours { get; set; } = true;
 
-    /// <summary>R-2030.</summary>
-    public bool ShopMissing { get; set; }
+    /// <summary>R-2150: the types with a red star, see <see cref="Core.Collectibles.StarTypes"/>.</summary>
+    public HashSet<string> StarTypes { get; set; } = [];
 
     /// <summary>R-2030.</summary>
     public bool ShopObtained { get; set; }

@@ -999,6 +999,7 @@ public enum Text
     ShopColoursTitle,
     ShopColours,
     ShopMissing,
+    ShopMissingHelp,
     ShopObtained,
     TooltipBar,
     LogbookTitle,
@@ -1008,6 +1009,7 @@ public enum Text
     LogbookOverall,
     LogbookKeyQuests,
     LogbookNothing,
+    LogbookAwaits,
     EmotePerform,
     LogbookCallReminders,
     LogbookCallVistas,
@@ -1917,7 +1919,8 @@ public static class Loc
         [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
         [Text.ShopColoursTitle] = ["Windows of the game", "Fenêtres du jeu", "Fenster des Spiels", "ゲームのウィンドウ"], // F206, F208
         [Text.ShopColours] = ["Add a yellow star for items in the wishlist", "Ajouter une étoile jaune pour les objets en liste de souhaits", "Gelben Stern für Gegenstände auf der Wunschliste hinzufügen", "ほしい物リストにある物に黄色い星を付ける"],
-        [Text.ShopMissing] = ["Add a red star before missing items", "Ajouter une étoile rouge devant les objets manquants", "Roten Stern vor fehlenden Gegenständen hinzufügen", "未入手の物に赤い星を付ける"], // R-2030
+        [Text.ShopMissing] = ["Red star before what is missing", "Étoile rouge devant ce qui manque", "Roter Stern vor Fehlendem", "未入手の物に赤い星"], // R-2150
+        [Text.ShopMissingHelp] = ["For the types ticked here, even when their tab is not followed.", "Pour les types cochés, même si leur onglet n'est pas suivi.", "Für die gewählten Arten, auch wenn ihr Reiter nicht erfasst wird.", "選んだ種類のみ。進捗管理していないタブでも表示します。"],
         [Text.ShopObtained] = ["Show a green star before obtained items", "Afficher une étoile verte devant les objets acquis", "Grünen Stern vor erhaltenen Gegenständen anzeigen", "入手済みの物に緑の星を付ける"],
         [Text.TooltipBar] = ["Show a progress bar in the tooltips of containers", "Afficher une barre de progression dans l'infobulle des conteneurs", "Fortschrittsbalken im Tooltip von Behältern anzeigen", "容器のツールチップに進捗バーを表示"], // R-2071
         [Text.LogbookHideAfter] = ["Hide the window after", "Masquer la fenêtre après", "Fenster ausblenden nach", "ウィンドウを隠すまで"], // R-2101
@@ -1941,6 +1944,7 @@ public static class Loc
         [Text.LogbookCallVistas] = ["Open it when a vista can be recorded", "L'ouvrir quand un point de vue est faisable", "Öffnen, wenn ein Aussichtspunkt möglich ist", "探検手帳の条件が揃ったら開く"],
         [Text.LogbookCallFish] = ["Open it when a missing fish can be caught", "L'ouvrir quand un poisson manquant est pêchable", "Öffnen, wenn ein fehlender Fisch fangbar ist", "未入手の魚が釣れるようになったら開く"],
         [Text.EmotePerform] = ["Perform the emote: {0}", "Faire l'emote : {0}", "Emote ausführen: {0}", "エモートを実行：{0}"], // R-2120
+        [Text.LogbookAwaits] = ["waits for {0}", "attend {0}", "wartet auf {0}", "{0}待ち"], // R-2132
         [Text.LogbookNothing] = ["Nothing left to do here.", "Il ne reste rien à faire ici.", "Hier ist nichts mehr zu tun.", "ここでやることはありません。"],
         [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167

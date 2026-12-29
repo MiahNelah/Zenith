@@ -20,6 +20,9 @@ public sealed record VistaRow(uint Id, string? Name, uint Icon, string? Place, s
     /// <summary>R-2130: the weathers of its zone.</summary>
     public IReadOnlyList<WeatherChance> Sky { get; init; } = [];
 
+    /// <summary>R-2131: this zone (TerritoryType row).</summary>
+    public uint SkyZone { get; init; }
+
     /// <summary>R-1883: what it gives once, 0 for nothing.</summary>
     public int Experience { get; init; }
 }
@@ -64,7 +67,7 @@ public static class Vistas
             result.Add(new RawCollectible(vista.Id, vista.Name, vista.Icon, (expansion * PerExpansion) + rank));
             var region = string.IsNullOrWhiteSpace(vista.Region) ? SourceCategories.Unknown : vista.Region.Trim();
             var parts = new[] { vista.Place, vista.Emote, TimeWindow(vista.MinTime, vista.MaxTime), vista.Weather }.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim());
-            sources[vista.Id] = [new SetSource(region, string.Join(", ", parts)) { Facts = new SourceFacts { Place = vista.Place?.Trim(), Emote = vista.Emote?.Trim(), Hours = TimeWindow(vista.MinTime, vista.MaxTime), Open = Minutes(vista.MinTime, vista.MaxTime), Weather = vista.Weather, Weathers = vista.Weathers, Sky = vista.Sky } }];
+            sources[vista.Id] = [new SetSource(region, string.Join(", ", parts)) { Facts = new SourceFacts { Place = vista.Place?.Trim(), Emote = vista.Emote?.Trim(), Hours = TimeWindow(vista.MinTime, vista.MaxTime), Open = Minutes(vista.MinTime, vista.MaxTime), Weather = vista.Weather, Weathers = vista.Weathers, Sky = vista.Sky, SkyZone = vista.SkyZone } }];
             if (vista.Expansion is { } known && known >= 0)
             {
                 patches[vista.Id] = $"{(known + 2).ToString(CultureInfo.InvariantCulture)}.0";
@@ -108,25 +111,27 @@ public static class Vistas
     }
 
     /// <summary>R-2130: the hours and the weather together.</summary>
-    public static bool IsOpen(IReadOnlyList<SetSource> sources, DateTimeOffset now)
+    /// <param name="seen">R-2131: what the game shows, before the forecast.</param>
+    public static bool IsOpen(IReadOnlyList<SetSource> sources, DateTimeOffset now, SeenWeather? seen = null)
     {
         ArgumentNullException.ThrowIfNull(sources);
-        return sources.Any(s => IsOpen([s], EorzeaClock.Minute(now)) && (s.Facts!.Weathers.Count == 0 || s.Facts.Weathers.Contains(EorzeaWeather.At(s.Facts.Sky, now))));
+        return sources.Any(s => IsOpen([s], EorzeaClock.Minute(now)) && (s.Facts!.Weathers.Count == 0 || s.Facts.Weathers.Contains(seen?.In(s.Facts.SkyZone, now) ?? EorzeaWeather.At(s.Facts.Sky, now))));
     }
 
     /// <summary>R-2130: soon when both will be there at the same time.</summary>
     /// <param name="notice">In minutes on Earth.</param>
-    public static HoursState StateOf(IReadOnlyList<SetSource> sources, DateTimeOffset now, double notice)
+    /// <param name="seen">See <see cref="IsOpen(IReadOnlyList{SetSource}, DateTimeOffset, SeenWeather)"/>.</param>
+    public static HoursState StateOf(IReadOnlyList<SetSource> sources, DateTimeOffset now, double notice, SeenWeather? seen = null)
     {
         const int Step = 30; // seconds
-        if (IsOpen(sources, now))
+        if (IsOpen(sources, now, seen))
         {
             return HoursState.Open;
         }
 
         for (var after = Step; after < notice * 60; after += Step)
         {
-            if (IsOpen(sources, now.AddSeconds(after)))
+            if (IsOpen(sources, now.AddSeconds(after), seen))
             {
                 return HoursState.Soon;
             }
@@ -136,8 +141,22 @@ public static class Vistas
     }
 
     /// <summary>R-2130: the weather alone.</summary>
-    public static HoursState WeatherOf(IReadOnlyList<SetSource> sources, DateTimeOffset now, double notice)
-        => EorzeaWeather.Best(sources.Select(s => s.Facts is { Weathers.Count: > 0 } facts ? EorzeaWeather.StateAt(facts.Sky, facts.Weathers, now, notice) : HoursState.Closed));
+    public static HoursState WeatherOf(IReadOnlyList<SetSource> sources, DateTimeOffset now, double notice, SeenWeather? seen = null)
+        => EorzeaWeather.Best(sources.Select(s => s.Facts is { Weathers.Count: > 0 } facts ? EorzeaWeather.StateAt(facts.Sky, facts.Weathers, now, notice, shown: seen?.In(facts.SkyZone, now)) : HoursState.Closed));
+
+    /// <summary>R-2132: the hours, the weather, or both, that are not there yet; null when all is.</summary>
+    public static string? Awaited(IReadOnlyList<SetSource> sources, DateTimeOffset now, SeenWeather? seen = null)
+    {
+        ArgumentNullException.ThrowIfNull(sources);
+        if (sources.FirstOrDefault(s => s.Facts is not null)?.Facts is not { } facts)
+        {
+            return null;
+        }
+
+        var hours = facts.Open is null || IsOpen(sources, EorzeaClock.Minute(now)) ? null : facts.Hours;
+        var weather = facts.Weathers.Count == 0 || WeatherOf(sources, now, 0, seen) == HoursState.Open ? null : facts.Weather;
+        return (hours, weather) is (null, null) ? null : string.Join(", ", new[] { hours, weather }.OfType<string>());
+    }
 
     /// <summary>R-1211: the hours alone, the end is included.</summary>
     public static HoursState StateOf(IReadOnlyList<SetSource> sources, int minute, double notice)

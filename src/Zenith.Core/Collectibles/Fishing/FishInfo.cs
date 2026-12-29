@@ -15,6 +15,9 @@ public sealed record FishFacts(LootItem Fish, FishGuide? Guide)
 /// <summary>R-1211, R-1212: the time, and the weathers of the zones where the fish is.</summary>
 public sealed record FishSky(DateTimeOffset Now, double Notice, IReadOnlyList<IReadOnlyList<WeatherChance>> Zones)
 {
+    /// <summary>R-2131: the weather the game shows, when there is only the zone of the character.</summary>
+    public uint? Shown { get; init; }
+
     public HoursState Hours(FishGuide guide)
     {
         ArgumentNullException.ThrowIfNull(guide);
@@ -22,7 +25,7 @@ public sealed record FishSky(DateTimeOffset Now, double Notice, IReadOnlyList<IR
     }
 
     public HoursState Weather(IReadOnlyList<uint> wanted, int earlier = 0)
-        => wanted.Count == 0 ? HoursState.Closed : EorzeaWeather.Best(Zones.Select(z => EorzeaWeather.StateAt(z, wanted, Now, Notice, earlier)));
+        => wanted.Count == 0 ? HoursState.Closed : EorzeaWeather.Best(Zones.Select(z => EorzeaWeather.StateAt(z, wanted, Now, Notice, earlier, Shown)));
 
     /// <summary>Changes when a line has to change its colour.</summary>
     public int Key(FishGuide guide)

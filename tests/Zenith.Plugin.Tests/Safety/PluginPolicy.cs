@@ -40,6 +40,11 @@ public static class PluginPolicy
         new($"{Game}.UI.PlayerState", "SquadronMissionCompletionTimestamp", "int32"),
         new($"{Game}.UI.UIState", "NextMapAllowanceTimestamp", "int64"),
 
+        // R-2131: the weather shown and the forecast (pure queries, for the user's report of a wrong weather, 2026-12-29).
+        new($"{Game}.WeatherManager", "Instance", $"{Game}.WeatherManager*()"),
+        new($"{Game}.WeatherManager", "GetCurrentWeather", "byte()"),
+        new($"{Game}.WeatherManager", "GetWeatherForHour", "byte(uint16,int32)"),
+
         // Glamour dresser: loaded flag, stored item ids, and the query telling which slots of a stored outfit are filled.
         new($"{Game}.MirageManager", "Instance", $"{Game}.MirageManager*()"),
         new($"{Game}.MirageManager", "PrismBoxLoaded", "boolean"),

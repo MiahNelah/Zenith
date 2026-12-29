@@ -56,6 +56,9 @@ public sealed record SourceFacts
     /// <summary>R-2130: the weathers of the zone.</summary>
     public IReadOnlyList<Collectibles.WeatherChance> Sky { get; init; } = [];
 
+    /// <summary>R-2131: this zone (TerritoryType row).</summary>
+    public uint SkyZone { get; init; }
+
     public string? Type { get; init; }
 
     public string? Expansion { get; init; }

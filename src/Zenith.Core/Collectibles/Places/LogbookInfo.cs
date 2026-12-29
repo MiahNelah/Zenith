@@ -20,6 +20,9 @@ public sealed record LogbookSpot(string Name, uint Icon, QuestPlace? Place)
 
     /// <summary>After the name: the hours, or who sells it.</summary>
     public string? Note { get; init; }
+
+    /// <summary>R-2132: in the place of <see cref="Note"/>, what it still needs; null for nothing.</summary>
+    public string? Awaited { get; init; }
 }
 
 /// <summary>R-2091: the sections, in their order; R-2095: a set of them is saved.</summary>
@@ -102,7 +105,7 @@ public static class LogbookInfo
                 rows.Add(QuestInfo.Held(Loc.Get(language, Text.Owned), held.Owned, held.Total));
             }
 
-            rows.AddRange(group.Left.OrderBy(Rank).Select(Line)); // a stable order
+            rows.AddRange(group.Left.OrderBy(Rank).Select(s => Line(s, language))); // a stable order
         }
 
         return rows.Count > 0 ? rows : [new QuestInfoRow(string.Empty, Loc.Get(language, Text.LogbookNothing))];
@@ -117,7 +120,10 @@ public static class LogbookInfo
         _ => 3,
     };
 
-    private static QuestInfoRow Line(LogbookSpot spot) => new(string.Empty, string.IsNullOrWhiteSpace(spot.Note) ? spot.Name : $"{spot.Name} ({spot.Note})")
+    private static string Told(LogbookSpot spot, Language language)
+        => (spot.Awaited is { Length: > 0 } awaited ? Loc.Format(language, Text.LogbookAwaits, awaited) : spot.Note) is { Length: > 0 } note && !string.IsNullOrWhiteSpace(note) ? $"{spot.Name} ({note})" : spot.Name;
+
+    private static QuestInfoRow Line(LogbookSpot spot, Language language) => new(string.Empty, Told(spot, language))
     {
         Icon = spot.Icon,
         Inside = spot.Page,
@@ -126,6 +132,7 @@ public static class LogbookInfo
         Emote = spot.Emote,
         Met = spot.Hours == HoursState.Open ? true : null,
         Near = spot.Hours == HoursState.Soon,
+        Tooltip = spot.Awaited is null || string.IsNullOrWhiteSpace(spot.Note) ? null : $"{spot.Name} ({spot.Note})", // all its conditions
         Compact = true,
     };
 
