@@ -205,6 +205,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-420: the page opened with the native window; empty for the recap.</summary>
     public string StartPage { get; set; } = string.Empty;
 
+    /// <summary>R-2190: the page last shown, never the settings.</summary>
+    public string LastPage { get; set; } = string.Empty;
+
     /// <summary>R-2180: opens the window; null for none.</summary>
     public Core.Overview.KeyCombo? Shortcut { get; set; }
 

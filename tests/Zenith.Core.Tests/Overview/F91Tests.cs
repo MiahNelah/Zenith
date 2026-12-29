@@ -88,6 +88,16 @@ public sealed class F91Tests
     }
 
     [Theory]
+    [Trait("Spec", "R-2190")]
+    [InlineData(Tracking.LastVisited, "b", "b")]
+    [InlineData(Tracking.LastVisited, "gone", "Recap")]
+    [InlineData(Tracking.LastVisited, "", "Recap")] // nothing visited yet
+    [InlineData("a", "b", "a")] // another choice
+    [InlineData("", "b", "Recap")]
+    public void The_page_last_shown_opens_when_it_is_the_choice(string saved, string last, string expected)
+        => Assert.Equal(expected, Tracking.StartPage(saved, last, ["Recap", "a", "b"], "Recap"));
+
+    [Theory]
     [Trait("Spec", "R-921")]
     [Trait("Category", "Adversarial")]
     [InlineData("Zodiac (? / 12)", "Zodiac (12)")]

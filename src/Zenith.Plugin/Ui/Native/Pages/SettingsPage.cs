@@ -157,8 +157,7 @@ internal sealed class SettingsPage(
             },
         };
         start.AttachNode(root);
-        var startIndex = Math.Max(0, startPages.ToList().FindIndex(p => p.Id == config.StartPage));
-        start.SetValueSilent(startIndex);
+        start.SetValueSilent(StartIndex());
         startPage = start;
         BuildTabOrder(order, size);
         BuildTracking(tracking, size.X);
@@ -371,8 +370,11 @@ internal sealed class SettingsPage(
 
         startPages = startPageChoices();
         startPage.Options = [.. Enumerable.Range(0, startPages.Count)];
-        startPage.SetValueSilent(Math.Max(0, startPages.ToList().FindIndex(p => p.Id == sources.Ui.Config.StartPage)));
+        startPage.SetValueSilent(StartIndex());
     }
+
+    /// <summary>The page chosen, else the first one: before it is the page last shown (R-2190).</summary>
+    private int StartIndex() => startPages.ToList().FindIndex(p => p.Id == sources.Ui.Config.StartPage) is >= 0 and var chosen ? chosen : 1;
 
     /// <summary>R-490 to R-493: shape and colours of the bars, with a framed preview under them.</summary>
     private void BuildBar(ResNode root, float y, float width)

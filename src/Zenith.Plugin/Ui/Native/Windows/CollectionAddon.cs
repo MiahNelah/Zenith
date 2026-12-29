@@ -101,7 +101,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
 
-        pages[SettingsId] = new SettingsPage(sources, StartPageChoices, () => [.. TabEntries().Where(t => TabFamilies.IsFirstLevel(t.Id))] /* R-1925 */); // R-324, reached from the title bar (R-354)
+        pages[SettingsId] = new SettingsPage(sources, () => [(Tracking.LastVisited, L.T(Core.Localization.Text.StartPageLast)), .. StartPageChoices()], () => [.. TabEntries().Where(t => TabFamilies.IsFirstLevel(t.Id))] /* R-1925 */); // R-324, reached from the title bar (R-354)
         nativeSections = [Sections.Outfit, .. sources.Tabs.Select(t => t.Section)];
     }
 
@@ -132,7 +132,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
-        current = OpenAt ?? Tracking.StartPage(sources.Ui.Config.StartPage is { } chosen ? SubTabs.PageOf(chosen) /* R-1646 */ : null, [.. StartPageChoices().Select(p => p.Id)], UsualPage); // R-420, R-923
+        current = OpenAt ?? Tracking.StartPage(sources.Ui.Config.StartPage is { } chosen ? SubTabs.PageOf(chosen) /* R-1646 */ : null, SubTabs.PageOf(sources.Ui.Config.LastPage), [.. StartPageChoices().Select(p => p.Id)], UsualPage); // R-420, R-923
         OpenAt = null;
         rail = new RailNode(PinnedMost + TabFamilies.All.Count, id =>
         {
@@ -383,6 +383,15 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
         current = id;
+        if (id != SettingsId && sources.Ui.Config.LastPage != id) // R-2190
+        {
+            sources.Ui.Config.LastPage = id;
+            if (sources.Ui.Config.StartPage == Tracking.LastVisited)
+            {
+                sources.Ui.Save();
+            }
+        }
+
         if (TabFamilies.Of(id) is { } family)
         {
             lastOf[family.Id] = id;

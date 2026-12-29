@@ -19,6 +19,13 @@ public static partial class Tracking
         _ = on ? untracked.Remove(section) : untracked.Add(section);
     }
 
+    /// <summary>R-2190: not a page, the choice of the one last shown.</summary>
+    public const string LastVisited = "Last";
+
+    /// <summary>R-2190: the page last shown when that is the choice; R-923 for the rest.</summary>
+    public static string StartPage(string? saved, string? last, IReadOnlyList<string> pages, string usual)
+        => StartPage(saved == LastVisited ? last : saved, pages, usual);
+
     /// <summary>R-923: the page chosen, else the usual one, else the first of those left.</summary>
     public static string StartPage(string? saved, IReadOnlyList<string> pages, string usual)
     {
