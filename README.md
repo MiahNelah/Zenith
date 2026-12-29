@@ -291,6 +291,7 @@ Ensembles de tenues :
 - **Hôtel des ventes et butin (F208)** : ce qui manque aux collections y a aussi son étoile rouge
 - **Couleurs préservées (F209)** : ces symboles ne changent ni le nom ni sa couleur, qui dit la rareté
 - **Souhaits (F211)** : l'étoile est jaune pour ce qui est dans la liste de souhaits
+- **Récapitulatif en deux onglets (F214)** : « Par catégorie » et « Par extension », chacun sur toute la hauteur ; le dernier choisi est gardé
 - **Étoiles au choix (F213)** : seule l'étoile jaune des souhaits est affichée au départ ; un réglage pour chaque couleur, dans toutes ces fenêtres
 - **Outil de mission (F212)** : une étoile devant une instance dit qu'il y reste un objet souhaité (jaune) ou à collectionner (rouge)
 - **Déjà obtenu (F210)** : une étoile verte pleine précède ce qui est débloqué et les pochettes de cartes complètes dans ces fenêtres

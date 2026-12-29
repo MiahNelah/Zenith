@@ -208,6 +208,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-912: by section, the columns that are not as they are by default.</summary>
     public Dictionary<string, Dictionary<string, bool>> Columns { get; set; } = [];
 
+    /// <summary>R-2040: the recap was left on its expansions.</summary>
+    public bool RecapByExpansion { get; set; }
+
     /// <summary>R-432: tabs without progress bar (one-line header).</summary>
     public bool HideTabBars { get; set; }
 
