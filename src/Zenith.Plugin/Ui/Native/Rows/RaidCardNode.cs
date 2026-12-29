@@ -78,7 +78,6 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
     private const float Pad = 14f;
     private const float TextWidth = 390f;
     private const float PercentWidth = 110f;
-    private const float FadeWidth = 455f;
     private const float GridWidth = 452f;
     private const float TileGap = 4f;
     private const float RowGap = 7f;
@@ -103,7 +102,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
 
     public RaidCardNode()
     {
-        back = new CardBackdrop(this, FadeWidth);
+        back = new CardBackdrop(this);
         emblem.AttachNode(this);
         title = Write(34, Labels.White);
         subtitle = Write(12, CardColours.Soft);

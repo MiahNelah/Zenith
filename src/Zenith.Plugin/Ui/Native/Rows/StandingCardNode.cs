@@ -26,7 +26,6 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
     private const float Pad = 14f;
     private const float TextWidth = 390f;
     private const float RankWidth = 100f;
-    private const float FadeWidth = 455f;
     private const float RightWidth = 452f;
     private const float TileGap = 5f;
     private const int Columns = 4;
@@ -61,7 +60,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
 
     public StandingCardNode()
     {
-        back = new CardBackdrop(this, FadeWidth);
+        back = new CardBackdrop(this);
         portrait.AttachNode(this);
         emblem.AttachNode(this);
         title = Write(CardSizes.TitleFont, Labels.White);

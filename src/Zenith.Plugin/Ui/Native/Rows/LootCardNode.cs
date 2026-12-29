@@ -45,7 +45,6 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
     private const float Pad = 14f;
     private const float TextWidth = 390f;
     private const float CornerWidth = 100f;
-    private const float FadeWidth = 455f;
     private const float Slide = 9f;
     private const float Speed = 5f;
     private const float Emblem = CardSizes.Emblem;
@@ -66,7 +65,7 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
 
     public LootCardNode()
     {
-        back = new CardBackdrop(this, FadeWidth);
+        back = new CardBackdrop(this);
         emblem.AttachNode(this);
         title = Write(CardSizes.TitleFont, Labels.White);
         subtitle = Write(12, CardColours.Soft);

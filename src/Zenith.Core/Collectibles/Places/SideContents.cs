@@ -69,6 +69,21 @@ public static class SideContents
     /// <summary>Of the pictures of the duties and of the quests.</summary>
     public const float PictureRatio = 1128f / 360f;
 
+    /// <summary>R-2160: the part of a picture that fills a card without stretching it, in the middle.</summary>
+    /// <param name="picture">Its size.</param>
+    /// <param name="room">That of the card.</param>
+    public static (float X, float Y, float Width, float Height) Crop((float Width, float Height) picture, (float Width, float Height) room)
+    {
+        if (picture.Width <= 0f || picture.Height <= 0f || room.Width <= 0f || room.Height <= 0f)
+        {
+            return default;
+        }
+
+        var scale = Math.Min(picture.Width / room.Width, picture.Height / room.Height);
+        var (width, height) = (MathF.Floor(room.Width * scale), MathF.Floor(room.Height * scale)); // the game counts in whole pixels
+        return (MathF.Floor((picture.Width - width) / 2f), MathF.Floor((picture.Height - height) / 2f), width, height);
+    }
+
     private const int Chapter = 100;
     private const int Weapons = 50; // in a chapter of the Bozjan quests
 
