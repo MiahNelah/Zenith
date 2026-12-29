@@ -3468,5 +3468,11 @@ Demande de l'utilisateur du 2026-12-29.
 Demande de l'utilisateur du 2026-12-29 ; rien d'autre n'est ajouté aux infobulles, déjà chargées.
 
 - **R-2070** Dans l'infobulle du jeu, la description d'un contenant (R-2060) commence par ce qui en est obtenu sur le total (R-1201). Une seule fois, même si un autre plugin ajoute ou déplace du texte. Rien pour les autres objets, ni pour un contenant dont rien n'est suivi ou que les réglages cachent.
-- **R-2071** Un réglage *Général*, actif par défaut. Exception à R-94, confinée à `Zenith.Ui.Native.ItemTooltip` : elle ne change que le texte de la description, avant que le jeu mette l'infobulle en page, et seulement s'il commence comme celle de l'objet survolé.
+- **R-2071** Un réglage *Général*, actif par défaut. Exception à R-94, confinée à `Zenith.Ui.Native.ItemTooltip` : elle ne change que les textes du nom (R-2080) et de la description, avant que le jeu mette l'infobulle en page, et seulement s'ils commencent comme ceux de l'objet survolé. Le réglage ne vaut que pour la barre.
 - **R-2072** Une ligne sans ombre, le libellé à gauche et le nombre à droite (vert quand tout est obtenu), puis une barre fine sur toute la largeur de la description, avec la forme et les couleurs choisies (R-1611). Essayés et écartés : des carrés, une barre à côté du nombre, le texte écrit dans la barre. Si un autre plugin écrit avant elle, sa place n'est pas connue : le nombre est écrit à la place, rouge à zéro, jaune ensuite, vert quand tout est obtenu. La barre est retirée avec la fenêtre du jeu et à l'arrêt du plugin.
+
+## F218 — L'étoile dans l'infobulle du jeu
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2080** Dans l'infobulle du jeu, le nom d'un objet est précédé de l'étoile qu'il aurait dans une boutique (R-1960, R-2000, R-2010), avec les réglages de R-2030, où que l'objet soit survolé. Une seule étoile, et aucune ligne de plus.

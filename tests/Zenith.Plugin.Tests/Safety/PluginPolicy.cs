@@ -211,7 +211,7 @@ public static class PluginPolicy
 
     public const string TooltipGateway = "Zenith.Ui.Native.ItemTooltip";
 
-    /// <summary>R-2071, R-2072: the count before the description of a container, on the player's own screen (asked for by the user on 2026-12-29), and where this text is, only read. It writes nothing else.</summary>
+    /// <summary>R-2071, R-2072, R-2080: the star before a name and the count before the description of a container, on the player's own screen (asked for by the user on 2026-12-29), and where this text is, only read. It writes nothing else.</summary>
     public static ReadOnlyPolicy Tooltip { get; } = new(TooltipGateway,
     [
         new($"{Nodes}.StringArrayData", "Size", "int32"),
