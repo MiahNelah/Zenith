@@ -38,6 +38,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly IFramework framework;
     private readonly OtherLanguages languages; // F159
     private readonly NativeUi nativeUi;
+    private readonly ShopTint shopTint;
     private readonly GameItemMenu gameItemMenu; // F180
     private readonly IPluginLog log;
     private readonly Action warmUp; // R-1910
@@ -61,6 +62,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         IKeyState keys,
         IDutyState duties,
         ICondition conditions,
+        IAddonLifecycle addons,
         IPluginLog log)
     {
         this.pluginInterface = pluginInterface;
@@ -179,7 +181,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Spoilers = spoilers, // F92
             Raids = parts.Raids, // F182
             Loots = parts.Loots, // F203
-            DutyHere = () => duties.ContentFinderCondition.RowId, // R-1930
+            DutyHere = () => DutyLoots.Here(duties.ContentFinderCondition.RowId, client.TerritoryType), // R-1930, R-1950
             Settled = () => player.IsLoaded && !conditions[ConditionFlag.BetweenAreas] && !conditions[ConditionFlag.BetweenAreas51],
             Standings = parts.Peoples, // F183
             Missing = parts.Missing, // F189
@@ -219,6 +221,16 @@ public sealed class Plugin : IAsyncDalamudPlugin
             return table;
         }
 
+        IEnumerable<Core.Collectibles.FittingSet> FittingSets() // R-1970
+        {
+            var outfits = catalog.Sets.ToLookup(s => string.Join(',', s.Pieces.Select(p => p.ItemId).Distinct().Order()), s => ItemName(s.SetId));
+            foreach (var set in data.GetExcelSheet<Lumina.Excel.Sheets.FittingShopItemSet>())
+            {
+                uint[] pieces = [.. set.Item.Select(i => i.RowId).Where(i => i != 0).Distinct().Order()];
+                yield return new(set.RowId, pieces, [set.Name.ExtractText(), .. outfits[string.Join(',', pieces)]]);
+            }
+        }
+
         NativeSources InLanguage(Core.Localization.Language language, Task<Core.Localization.NameTable> names, CancellationToken token) // R-1447
         {
             var since = System.Diagnostics.Stopwatch.StartNew();
@@ -241,6 +253,11 @@ public sealed class Plugin : IAsyncDalamudPlugin
             }
         }
 
+        int ShopVersion() => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion, ui.WishlistVersion);
+        shopTint = new ShopTint(
+            addons, log, () => config.ShopColours, ShopVersion, parts.Loots.Has,
+            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets,
+            new WishedItems(catalog, mainWindow.Tabs, outfitView, ui, ShopVersion).Has); // F206, F207, F209, F211
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {
@@ -303,6 +320,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
     {
         await closing.CancelAsync();
         gameItemMenu.Dispose();
+        await framework.RunOnFrameworkThread(shopTint.Dispose);
+        await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding); // leaves the game's thread, where no window can be closed: only a task already done forces it
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read
         foreach (var alias in CommandAliases)

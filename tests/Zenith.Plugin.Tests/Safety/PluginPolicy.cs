@@ -188,6 +188,25 @@ public static class PluginPolicy
         new($"{GameNs}.OrchestrionManager", "StopSample", "void()"),
     ]);
 
+    public const string ShopGateway = "Zenith.Game.ShopTint";
+
+    private const string Nodes = "FFXIVClientStructs.FFXIV.Component.GUI";
+
+    /// <summary>R-1962, R-1991: the symbols before the names of the shops, on the player's own screen (asked for by the user on 2026-12-28). It writes nothing else.</summary>
+    public static ReadOnlyPolicy Shops { get; } = new(ShopGateway,
+    [
+        new($"{Nodes}.AtkUnitBase", "UldManager", $"{Nodes}.AtkUldManager", AddressAllowed: true),
+        new($"{Nodes}.AtkComponentBase", "UldManager", $"{Nodes}.AtkUldManager", AddressAllowed: true),
+        new($"{Nodes}.AtkUldManager", "NodeList", $"{Nodes}.AtkResNode**"),
+        new($"{Nodes}.AtkUldManager", "NodeListCount", "uint16"),
+        new($"{Nodes}.AtkResNode", "Type", $"{Nodes}.NodeType"),
+        new($"{Nodes}.AtkResNode", "IsVisible", "boolean()"),
+        new($"{Nodes}.AtkComponentNode", "Component", $"{Nodes}.AtkComponentBase*"),
+        new($"{Nodes}.AtkTextNode", "NodeText", "FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", AddressAllowed: true),
+        new("FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", "AsSpan", "System.ReadOnlySpan`1<byte>()"),
+        new($"{Nodes}.AtkTextNode", "SetText", "void(System.ReadOnlySpan`1<byte>)"), // R-1991: the same name after a symbol
+    ]);
+
     /// <summary>The read-only policy everywhere but in the item menu and the notifier, their own policy there (R-94, R-98, R-427).</summary>
     public static IReadOnlyList<string> Violations(IEnumerable<IlInstruction> instructions)
     {
@@ -195,10 +214,11 @@ public static class PluginPolicy
         static bool In(IlInstruction i, string gateway) => i.CallerType == gateway || i.CallerType.StartsWith(gateway + "+", StringComparison.Ordinal);
         return
         [
-            .. Instance.Violations(all.Where(i => !In(i, MenuGateway) && !In(i, NotifyGateway) && !In(i, SampleGateway))),
+            .. Instance.Violations(all.Where(i => !In(i, MenuGateway) && !In(i, NotifyGateway) && !In(i, SampleGateway) && !In(i, ShopGateway))),
             .. Menu.Violations(all.Where(i => In(i, MenuGateway))),
             .. Notify.Violations(all.Where(i => In(i, NotifyGateway))),
             .. Sample.Violations(all.Where(i => In(i, SampleGateway))),
+            .. Shops.Violations(all.Where(i => In(i, ShopGateway))),
         ];
     }
 }

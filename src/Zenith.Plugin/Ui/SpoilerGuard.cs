@@ -107,6 +107,9 @@ internal sealed class SpoilerGuard(IDataManager data, GameDataCatalog catalog, C
             : Spoilers.Hidden(Rules, story, new SpoilerSubject(null, false, false, ranges.Value.Of(item), LevelOf(item)));
     }
 
+    /// <summary>R-1951: the line of a tab, by its section.</summary>
+    public bool HidesLine(WishLink link) => Active() && tabs().FirstOrDefault(t => t.Section == link.Section) is { } tab && Hides(tab, link.Item);
+
     /// <param name="id">A version of the quest or the line that shows it.</param>
     public bool HidesQuest(uint id)
         => Active() && TabOf(CollectibleKind.Quest) is { } tab && Hides(tab, catalog.Quests.LineOf(id)?.Id ?? id);

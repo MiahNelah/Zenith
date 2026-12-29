@@ -3385,3 +3385,49 @@ Demande de l'utilisateur du 2026-12-28. L'emporte sur R-1640, R-1730, R-1823, R-
 - **R-1942** Trois lignes d'icônes au plus, centrées en hauteur. Ce qui n'a pas de place est compté (« +5 ») dans la place qui suit la dernière icône.
 - **R-1943** Les images des zones d'un contenu annexe sont sur deux lignes, celles des quêtes d'une tribu sur trois au plus.
 - **R-1944** Les quatre combats d'un palier de raid tiennent sans défiler ; les rangs d'une tribu remplissent aussi la place par lignes entières. Les cartes des raids, donjons et défis, dont les images demandent de la place, restent à deux par fenêtre.
+
+## F205 — Le butin des opérations sur le terrain
+
+- **R-1950** La fenêtre de butin (F203) s'ouvre aussi à l'arrivée dans une zone d'Eurêka, de Bozja ou de l'île de Lunule, selon le même réglage (R-1933), et se ferme à la sortie. La zone est reconnue par son territoire. Les camps (Gangos, village d'accueil) n'ouvrent rien.
+- **R-1951** « À collectionner » réunit ce que les collections disent de la zone (R-1184), tenues comprises, et ce qui se collectionne dans ses raids, ses ALÉAs et ses coffres ; chaque récompense une fois. Une ligne sans objet a son icône, son nom dans l'infobulle et sa fiche. Suivent les autres objets : par raid de la zone, puis ALÉAs, puis coffres par sorte, puis ce qui n'est pas suivi. Les articles des marchands qui ne se collectionnent pas n'y sont pas. Mêmes règles d'anti-spoil et d'exclusion que les instances.
+
+## F206 — Ce qui manque, en rouge dans les boutiques du jeu
+
+Demande de l'utilisateur du 2026-12-28 : les fenêtres du jeu, et seulement ce qui se collectionne.
+
+- **R-1960** Chez les vendeurs et échangeurs du jeu, le nom d'un objet est en rouge s'il se collectionne, s'il manque et s'il n'est rangé nulle part (sacs, arsenal, sacoche, servants, commode, armoire). Une pièce d'équipement ne l'est que si elle manque à une tenue suivie. Ce qui n'est pas suivi, est laissé de côté (R-1425) ou n'est pas lu garde sa couleur. L'objet est reconnu à son nom, même coupé ou sur deux lignes ; dans le doute, rien n'est rouge.
+- **R-1961** Réglage *Général*, actif par défaut. Désactivé, les noms du jeu reviennent aussitôt, comme à l'arrêt du mod.
+- **R-1962** Exception à R-94 et R-95, confinée à `Zenith.Game.ShopTint` : elle n'écrit que les symboles de R-1990 devant les noms de ces fenêtres, sur l'écran du joueur. Elle ne clique, n'achète et n'envoie rien. Les tests de sécurité n'autorisent que l'écriture d'un texte, et dans cette seule classe.
+
+## F207 — Les ensembles du Dreamfitting, en vert ou en rouge
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-1970** Dans la fenêtre du Dreamfitting (`FittingShop`), le nom d'un ensemble est en vert si le personnage en a toutes les pièces, où qu'elles soient rangées (R-1960), en rouge s'il en manque au moins une. Il garde sa couleur si aucune de ses pièces ne compte dans une tenue suivie, ou si ce que le personnage possède n'est pas lu. Une pièce que la tenue ne compte pas ne change rien. L'ensemble est reconnu à son nom ou à celui de la tenue qui a les mêmes pièces ; dans le doute, il garde sa couleur. Les objets seuls suivent R-1960.
+- **R-1971** Même réglage que R-1961 et même exception que R-1962.
+
+## F208 — Ce qui manque, en rouge aussi à l'hôtel des ventes et dans le butin
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-1980** R-1960 vaut aussi pour les échanges de Triple Triade et des îles célestes, la remise des objets collectionnables, l'hôtel des ventes (recherche et résultats), le partage du butin et les fenêtres de récompenses (quêtes, ALÉAs, Gold Saucer, exploration cosmique, JcJ). Même réglage (R-1961), même exception (R-1962). Les fenêtres de mirage n'en sont pas : on y voit surtout ce qu'on possède.
+
+## F209 — Un symbole plutôt qu'une couleur
+
+Demandes de l'utilisateur du 2026-12-29 : le rouge cachait la rareté des armes dans les échanges ; le symbole essayé pour elles est ensuite étendu à tous les noms.
+
+- **R-1990** Partout où F206, F207, F208 et F210 disent d'un nom qu'il est « en rouge » ou « en vert », il est précédé d'un symbole de la police du jeu, choisi par l'utilisateur : une étoile vide et rouge (☆) ou une étoile pleine et verte (★), une seule par nom. Le nom garde toujours sa couleur et son contour. Un texte dont les codes ne se lisent pas n'est pas touché. Essayés et écartés : le nom coloré, le contour coloré (un nom bleu passait pour un violet) et l'icône de l'objet teintée.
+- **R-1991** Le texte écrit est celui du jeu, à l'identique, après le symbole ; un symbole du mod déjà présent dans ce texte est remplacé, jamais doublé. Le texte d'origine revient quand la marque n'a plus lieu d'être et à l'arrêt du mod. Rien d'autre n'est écrit.
+
+## F210 — Ce qui est obtenu, en vert
+
+Demande de l'utilisateur du 2026-12-29, pour le spécialiste des cartes du Gold Saucer.
+
+- **R-2000** Dans les fenêtres de R-1960 et R-1980, le nom de ce qui se collectionne et qui est débloqué est en vert. Ce qui manque reste en rouge ; ce qui est rangé quelque part sans avoir été utilisé garde sa couleur. Une pièce d'équipement n'est jamais en vert.
+- **R-2001** Une pochette de cartes est en vert si toutes ses cartes sont obtenues, en rouge sinon, même s'il y en a une dans les sacs. Elle garde sa couleur si les cartes ne sont pas suivies.
+
+## F211 — Les souhaits, en jaune
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2010** Dans les fenêtres de F206 à F210, une étoile pleine et jaune (★) précède tout ce qui est dans la liste de souhaits du personnage, à la place de l'étoile rouge et quel que soit l'onglet où le souhait a été fait : objet de collection, arme, outil, pièce de tenue, poisson, objet fabriqué. Elle précède aussi ce qui mène à un souhait : l'objet dont on tire un rouleau d'orchestrion, la pochette ou le coffre qui le contient, l'ensemble incomplet du Dreamfitting dont une pièce est souhaitée. Un objet rangé mais pas encore utilisé reste souhaité, donc en jaune, tant qu'il est dans la liste ; ce qui est obtenu est en vert. Un nom que le jeu a coupé garde l'étoile de son nom entier ; si celui-ci n'est pas connu, il n'est en jaune que si tous les objets possibles sont souhaités. L'étoile suit la liste aussitôt.

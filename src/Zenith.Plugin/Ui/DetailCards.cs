@@ -410,8 +410,14 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     public (int Owned, int Total)? SideCount(SideContent content, IReadOnlyList<AreaRow> zones)
         => Counted((CollectibleKind.SideContent, uint.MaxValue - (uint)content), () => areas.Count(zones)); // no zone has these numbers
 
+    /// <summary>R-1951.</summary>
+    public (IReadOnlyList<LootItem> Collected, IReadOnlyList<LootPart> Parts) FieldLoot(AreaRow area, Func<WishLink, bool> hides) => (areas.Collected(area, hides), areas.Parts(area));
+
+    /// <summary>The cards of a pack, null for any other item or when the cards are not followed.</summary>
+    public (int Owned, int Total)? PackCount(uint id) => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards());
+
     private IReadOnlyList<QuestInfoRow> PackOf(uint id)
-        => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards()) is { } count
+        => PackCount(id) is { } count
             ? [new QuestInfoRow(L.T(Text.PackCards), $"{count.Owned} / {count.Total}") { Met = count.Owned == count.Total ? true : null }]
             : (IsHunt(id) ? HuntCount(id) : states.OpenedOf(id)) is { } opened // R-1201, R-1364
                 ? [new QuestInfoRow(L.T(Text.ContentsObtained), $"{opened.Owned} / {opened.Total}") { Met = opened.Owned == opened.Total ? true : null }]

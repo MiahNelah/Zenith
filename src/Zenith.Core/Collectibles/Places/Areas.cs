@@ -102,6 +102,10 @@ public static class Areas
         Side(Cosmic, 1319, 71019, Crafts),
     ];
 
+    /// <summary>R-1950: the field operation of a TerritoryType row, null for any other place, their camps included.</summary>
+    public static AreaSource? Operation(uint territory)
+        => All.FirstOrDefault(a => a is { Content: not 0, Group: Eureka or Bozja or Occult } && a.Territories.Contains(territory));
+
     private static AreaSource Field(string group, IReadOnlyList<uint> territories, uint content, uint quest, uint type) => new(TabOf(group), group, territories, content, quest, type);
 
     private static AreaSource Side(string group, uint territory, uint quest, uint type) => new(TabOf(group), group, [territory], 0, quest, type);

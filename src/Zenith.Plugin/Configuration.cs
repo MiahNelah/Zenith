@@ -161,6 +161,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1932.</summary>
     public bool LootHideOwned { get; set; }
 
+    /// <summary>R-1961.</summary>
+    public bool ShopColours { get; set; } = true;
+
     /// <summary>R-1934.</summary>
     public bool LootOnRight { get; set; } = Core.Overview.ScreenSide.Default.Right;
 

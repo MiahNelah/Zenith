@@ -23,24 +23,24 @@ internal sealed unsafe class LootAddon(NativeSources sources, Action<InfoTarget>
     private ListNode<LootLine, LootLineNode>? list;
     private CheckboxNode? hide;
     private SideKeeper? keeper;
-    private DutyRow? duty;
-    private DutyRow? titled; // whose name is the title
+    private LootPlace? place;
+    private LootPlace? titled; // whose name is the title
     private IReadOnlyList<LootLine> lines = [];
-    private (DutyRow Duty, int Unlocks, int Wishes, bool Hidden)? shown;
+    private (LootPlace Place, int Unlocks, int Wishes, bool Hidden)? shown;
 
     private static float Wide => LootLineNode.Room + BarRoom + 32f;
 
     private Configuration Config => sources.Ui.Config;
 
-    private (DutyRow Duty, int Unlocks, int Wishes, bool Hidden) Now => (duty!, sources.UnlockVersion(), sources.Ui.WishlistVersion, Config.LootHideOwned);
+    private (LootPlace Place, int Unlocks, int Wishes, bool Hidden) Now => (place!, sources.UnlockVersion(), sources.Ui.WishlistVersion, Config.LootHideOwned);
 
     /// <summary>The window is there, even hidden by the game (a cutscene), unlike <see cref="NativeAddon.IsOpen"/>.</summary>
     public bool Exists => list is not null;
 
     /// <summary>What to show, open or not. Not the title: once closed, the toolkit still holds the frame that is gone, and would write in it.</summary>
-    public void Show(DutyRow entered)
+    public void Show(LootPlace entered)
     {
-        duty = entered;
+        place = entered;
         if (!Exists)
         {
             Read();
@@ -50,14 +50,14 @@ internal sealed unsafe class LootAddon(NativeSources sources, Action<InfoTarget>
 
     private void Entitle()
     {
-        titled = duty;
-        Title = Names.Capitalize(duty?.Name) ?? L.T(Text.LootTitle);
+        titled = place;
+        Title = Names.Capitalize(place?.Name) ?? L.T(Text.LootTitle);
     }
 
     private void Read()
     {
         shown = Now;
-        lines = DutyLoots.Lines(sources.Loots.Sections(duty!), Config.LootHideOwned, LootLineNode.Icons, L.Language);
+        lines = DutyLoots.Lines(sources.Loots.Sections(place!), Config.LootHideOwned, LootLineNode.Icons, L.Language);
     }
 
     private Vector2 Fitting() => new(Wide, Chrome + Bar + (Math.Clamp(lines.Count, 1, MostLines) * LootLineNode.ItemHeight) + 4f);
@@ -112,23 +112,23 @@ internal sealed unsafe class LootAddon(NativeSources sources, Action<InfoTarget>
 
     private static Vector2 Screen => ImGui.GetMainViewport().Size;
 
-    private bool IsWished(LootItem item) => sources.Ui.IsWished(Sections.OutfitPiece, item.Id) || SheetWish.StateOf(sources, item.Page) == WishState.On;
+    private bool IsWished(LootItem item) => (item.Line is null && sources.Ui.IsWished(Sections.OutfitPiece, item.Id)) || SheetWish.StateOf(sources, item.Page) == WishState.On;
 
     protected override void OnUpdate(AtkUnitBase* addon)
     {
-        if (list is null || keeper is null || duty is null)
+        if (list is null || keeper is null || place is null)
         {
             return;
         }
 
-        if (titled != duty)
+        if (titled != place)
         {
             Entitle();
         }
 
         if (shown != Now)
         {
-            var another = shown?.Duty != duty || shown?.Hidden != Config.LootHideOwned;
+            var another = shown?.Place != place || shown?.Hidden != Config.LootHideOwned;
             Read();
             if (Fitting() is var size && size != Size)
             {

@@ -24,9 +24,20 @@ public sealed record LootSection(string Title, bool Collection, IReadOnlyList<Lo
 /// <summary>R-1931: a line of the window: a title with its count, or some icons.</summary>
 public sealed record LootLine(string? Title, string Count, bool Done, IReadOnlyList<LootItem> Items);
 
+/// <summary>R-1951: some of what a field operation gives, under a title.</summary>
+public sealed record LootPart(string Title, IReadOnlyList<uint> Items);
+
 /// <summary>Spec F203: the loot of the duty the character is in.</summary>
 public static class DutyLoots
 {
+    private const uint FirstField = 10_000_000; // apart from the ContentFinderCondition rows
+
+    /// <summary>R-1950: one number for where the character is, a duty or a field operation, whose content the game may not tell; 0 for elsewhere.</summary>
+    public static uint Here(uint content, uint territory) => Areas.Operation(territory) is { } field ? FirstField + field.Territories[0] : content;
+
+    /// <summary>The <see cref="AreaRow"/> of such a number, 0 for a duty.</summary>
+    public static uint FieldOf(uint here) => here > FirstField ? here - FirstField : 0;
+
     public static bool IsOwned(LootItem item)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -67,8 +78,6 @@ public static class DutyLoots
         ArgumentNullException.ThrowIfNull(given);
         ArgumentNullException.ThrowIfNull(itemOf);
         var items = given.Concat(groups.SelectMany(g => g.Items)).Distinct().Select(itemOf).OfType<LootItem>().ToDictionary(i => i.Id);
-        static bool Collected(LootItem item) => !item.Equipment && item.State is not null;
-        static IReadOnlyList<LootItem> Sorted(IEnumerable<LootItem> some) => [.. some.OrderBy(i => IsOwned(i) ? 1 : 0).ThenBy(i => i.Equipment ? 0 : 1).ThenBy(i => i.Id)];
         var sections = new List<LootSection>();
         void Add(string title, bool collection, IReadOnlyList<LootItem> some)
         {
@@ -88,6 +97,28 @@ public static class DutyLoots
 
         return sections;
     }
+
+    /// <summary>R-1951: what the collections say of a field operation first, once; then the rest of each part.</summary>
+    /// <param name="collected">The lines of the collections it gives, those that are not followed without a state.</param>
+    public static IReadOnlyList<LootSection> Field(IReadOnlyList<LootItem> collected, IReadOnlyList<LootPart> parts, Func<uint, LootItem?> itemOf, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(collected);
+        ArgumentNullException.ThrowIfNull(parts);
+        ArgumentNullException.ThrowIfNull(itemOf);
+        var items = parts.SelectMany(p => p.Items).Distinct().Select(itemOf).OfType<LootItem>().ToDictionary(i => i.Id);
+        IReadOnlyList<LootItem> first = Sorted(collected.Where(i => i.State is not null).Concat(items.Values.Where(Collected)).DistinctBy(i => i.Page));
+        var told = first.Select(i => i.Page).ToHashSet();
+        var sections = new List<LootSection> { new(Loc.Get(language, Text.LootToCollect), true, first) };
+        sections.AddRange(parts.GroupBy(p => p.Title, StringComparer.Ordinal).Select(same => new LootSection(same.Key, false,
+            Sorted(same.SelectMany(p => p.Items).Distinct().Select(items.GetValueOrDefault).OfType<LootItem>().Where(i => !told.Contains(i.Page))))));
+        told.UnionWith(items.Values.Select(i => i.Page));
+        sections.Add(new LootSection(Loc.Get(language, Text.LootRest), false, Sorted(collected.Where(i => !told.Contains(i.Page)).DistinctBy(i => i.Page))));
+        return [.. sections.Where(s => s.Items.Count > 0)];
+    }
+
+    private static bool Collected(LootItem item) => !item.Equipment && item.State is not null;
+
+    private static IReadOnlyList<LootItem> Sorted(IEnumerable<LootItem> some) => [.. some.OrderBy(i => IsOwned(i) ? 1 : 0).ThenBy(i => i.Equipment ? 0 : 1).ThenBy(i => i.Id)];
 
     /// <summary>A boss by its name, by its number when the game gives none.</summary>
     private static string TitleOf(LootGroup part, DutyRow duty, Func<uint, string?> bossName, Language language) => part.Fight switch

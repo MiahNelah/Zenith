@@ -6,8 +6,9 @@ public sealed record AllowedMember(string Type, string Name, string Signature, b
 /// <summary>
 /// Spec F10: pure evaluation of the read-only rules over decoded IL. <paramref name="allowEventDelegate"/>: the
 /// gateway may build the UI event delegate (R-98), which is otherwise a forbidden "+Delegates" type (R-91).
+/// <paramref name="writable"/>: the only fields it may write (R-1962).
 /// </summary>
-public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<AllowedMember> allowlist, bool allowEventDelegate = false)
+public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<AllowedMember> allowlist, bool allowEventDelegate = false, IReadOnlyCollection<AllowedMember>? writable = null)
 {
     public const string EventDelegate = "FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener+Delegates+ReceiveEvent";
 
@@ -37,6 +38,8 @@ public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<Allow
 
     private readonly HashSet<(string, string, string)> addressAllowed =
         allowlist.Where(a => a.AddressAllowed).Select(a => (a.Type, a.Name, a.Signature)).ToHashSet();
+
+    private readonly HashSet<(string, string, string)> written = (writable ?? []).Select(a => (a.Type, a.Name, a.Signature)).ToHashSet();
 
     public string GatewayType { get; } = gatewayType;
 
@@ -83,6 +86,11 @@ public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<Allow
             }
             else if (target.Kind == TargetKind.Field && FieldWrites.Contains(i.OpCode))
             {
+                if (i.OpCode == "stfld" && written.Contains(key))
+                {
+                    continue;
+                }
+
                 // Checked before the allowlist: a write must be reported as such whatever the allowlist says.
                 violations.Add($"R-95 {where}: '{i.OpCode}' writes game field {target}.");
             }

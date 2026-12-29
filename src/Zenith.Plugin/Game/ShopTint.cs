@@ -1,0 +1,225 @@
+using Dalamud.Game.Addon.Lifecycle;
+using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
+using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Text.ReadOnly;
+using Zenith.Core.Collectibles;
+
+namespace Zenith.Game;
+
+/// <summary>
+/// Spec F206, F209: in the shops, the market and the loot windows of the game, a red star comes before the names of what is to be collected and is missing.
+/// Spec F210: a green star, before what is already unlocked and the packs of cards that have nothing more to give.
+/// Spec F207: in the dreamfitting, the sets have the green star once complete, the red star until then.
+/// Spec F211: a yellow star, before what is wished, instead of the red one.
+/// R-1962: the only class that changes a window of the game, and only by these symbols: names keep their letters and colours, nothing is clicked, bought or sent.
+/// </summary>
+internal sealed unsafe class ShopTint : IDisposable
+{
+    private const ushort FirstComponent = 1000; // NodeType
+    private const int Deepest = 8;
+
+    private const string Fitting = "FittingShop";
+
+    /// <summary>Where something is bought, exchanged or won (R-1980). A name the game does not have is never met.</summary>
+    private static readonly string[] Shops =
+    [
+        "Shop", "ShopExchangeItem", "ShopExchangeCurrency", "ShopExchangeCoin", "InclusionShop", "GrandCompanyExchange", "FreeCompanyExchange",
+        "FreeCompanyCreditShop", "FreeShop", "MerchantShop", Fitting,
+        "TripleTriadCoinExchange", "SkyIslandExchange2", "CollectablesShop", "XBMShop", "XBMContentsItemShop",
+        "ItemSearch", "ItemSearchResult",
+        "NeedGreed", "JournalDetail", "JournalResult", "FateReward", "GoldSaucerReward", "WKSReward", "PVPMKSReward",
+    ];
+
+    private readonly IAddonLifecycle windows;
+    private readonly IPluginLog log;
+    private readonly Func<bool> wanted;
+    private readonly Func<int> version;
+    private readonly Func<uint, bool?> has;
+    private readonly Func<IReadOnlyList<uint>, bool?> complete;
+    private readonly Func<uint, bool> wished;
+    private readonly Lazy<Task<ShopNames>> names;
+    private readonly Lazy<Task<FittingSets>> sets;
+    private readonly HashSet<nint> open = [];
+    private readonly Dictionary<nint, Rewritten> rewritten = [];
+    private readonly Dictionary<(int Text, bool Fitting), NameMark> known = [];
+    private FittingSets? fitting; // in the window being read
+    private int read;
+    private bool failed;
+
+    /// <param name="wanted">The setting.</param>
+    /// <param name="version">Changes with what the character has and wishes.</param>
+    /// <param name="items">Their names in the language of the game; read once, at the first shop.</param>
+    /// <param name="complete">R-1970: whether the character has all these pieces, null when they are not followed.</param>
+    /// <param name="sets">Read once, at the first dreamfitting.</param>
+    /// <param name="wished">R-2010.</param>
+    public ShopTint(IAddonLifecycle windows, IPluginLog log, Func<bool> wanted, Func<int> version, Func<uint, bool?> has, Func<IEnumerable<(uint Id, string Name)>> items,
+        Func<IReadOnlyList<uint>, bool?> complete, Func<IEnumerable<FittingSet>> sets, Func<uint, bool> wished)
+    {
+        (this.windows, this.log, this.wanted, this.version, this.has, this.complete, this.wished) = (windows, log, wanted, version, has, complete, wished);
+        names = new(() => Task.Run(() => new ShopNames(items())));
+        this.sets = new(() => Task.Run(() => new FittingSets(sets())));
+        windows.RegisterListener(AddonEvent.PreDraw, Shops, OnDraw);
+        windows.RegisterListener(AddonEvent.PreFinalize, Shops, OnClose);
+    }
+
+    /// <summary>A name that has a symbol.</summary>
+    private sealed class Rewritten(NameMark mark, byte[] original, byte[] mine, byte[] full)
+    {
+        public NameMark Mark { get; } = mark;
+
+        public byte[] Original { get; } = original;
+
+        public byte[] Mine { get; } = mine;
+
+        /// <summary>Before the game cut it.</summary>
+        public byte[] Full { get; } = full;
+    }
+
+    /// <summary>On the game's thread: the shops that are open have their names back.</summary>
+    public void Dispose()
+    {
+        windows.UnregisterListener(OnDraw);
+        windows.UnregisterListener(OnClose);
+        foreach (var window in open)
+        {
+            Walk(&((AtkUnitBase*)window)->UldManager, null, 0);
+        }
+
+        open.Clear();
+        rewritten.Clear();
+    }
+
+    private void OnClose(AddonEvent type, AddonArgs args)
+    {
+        open.Remove(args.Addon.Address);
+        if (open.Count == 0)
+        {
+            rewritten.Clear(); // the nodes are gone with their window
+        }
+    }
+
+    private void OnDraw(AddonEvent type, AddonArgs args)
+    {
+        var window = args.Addon.Address;
+        if (window == 0 || failed || (!wanted() && rewritten.Count == 0))
+        {
+            return;
+        }
+
+        try
+        {
+            open.Add(window);
+            var now = version();
+            if (now != read)
+            {
+                read = now;
+                known.Clear();
+            }
+
+            var ready = wanted() && names.Value.IsCompletedSuccessfully ? names.Value.Result : null;
+            fitting = null;
+            if (ready is not null && args.AddonName == Fitting)
+            {
+                fitting = sets.Value.IsCompletedSuccessfully ? sets.Value.Result : null;
+                ready = fitting is null ? null : ready; // both or none: a set may have the name of an item
+            }
+
+            Walk(&((AtkUnitBase*)window)->UldManager, ready, 0);
+            if (ready is null && !wanted())
+            {
+                rewritten.Clear();
+            }
+        }
+        catch (Exception e)
+        {
+            failed = true; // not at every frame
+            log.Error(e, "The names of the shops are no longer marked.");
+        }
+    }
+
+    /// <param name="all">Null to give the names back.</param>
+    private void Walk(AtkUldManager* nodes, ShopNames? all, int depth)
+    {
+        if (nodes->NodeList == null || depth > Deepest)
+        {
+            return;
+        }
+
+        for (var i = 0; i < nodes->NodeListCount; i++)
+        {
+            var node = nodes->NodeList[i];
+            if (node == null || (all is not null && !node->IsVisible()))
+            {
+                continue;
+            }
+
+            if ((ushort)node->Type >= FirstComponent)
+            {
+                var component = ((AtkComponentNode*)node)->Component;
+                if (component != null)
+                {
+                    Walk(&component->UldManager, all, depth + 1);
+                }
+            }
+            else if (node->Type == NodeType.Text)
+            {
+                Paint((AtkTextNode*)node, all);
+            }
+        }
+    }
+
+    private void Paint(AtkTextNode* node, ShopNames? all)
+    {
+        var text = node->NodeText.AsSpan();
+        var before = rewritten.GetValueOrDefault((nint)node);
+        var full = before?.Full;
+        if (before is not null && !text.SequenceEqual(before.Mine))
+        {
+            var left = NameMarks.Bare(text);
+            full = left.Length != text.Length && NameMarks.IsCut(left, before.Full) ? before.Full : null;
+            rewritten.Remove((nint)node); // the game wrote another one
+            before = null;
+        }
+
+        var name = before is null ? NameMarks.Bare(text) : before.Original;
+        var mark = all is null ? NameMark.None : Read(full ?? name, all);
+        if (before is null ? mark == NameMark.None && name.Length == text.Length : mark == before.Mark)
+        {
+            return;
+        }
+
+        rewritten.Remove((nint)node);
+        var original = name.ToArray(); // the text of the node is about to change
+        var mine = mark == NameMark.None ? null : NameMarks.Of(original, mark); // R-1990
+        if (!text.SequenceEqual(mine ?? original))
+        {
+            node->SetText(mine ?? original);
+        }
+
+        if (mine is not null)
+        {
+            rewritten[(nint)node] = new Rewritten(mark, original, mine, full ?? original);
+        }
+    }
+
+    private NameMark Read(ReadOnlySpan<byte> text, ShopNames all)
+    {
+        if (text.IsEmpty)
+        {
+            return NameMark.None;
+        }
+
+        var key = (ShopNames.KeyOf(text), fitting is not null);
+        if (!known.TryGetValue(key, out var seen))
+        {
+            known[key] = seen = MarkOf(new ReadOnlySeStringSpan(text).ExtractText(), all);
+        }
+
+        return seen;
+    }
+
+    private NameMark MarkOf(string text, ShopNames all)
+        => fitting?.Names(text) == true ? ShopStates.Mark(fitting.Complete(text, complete), fitting.Wished(text, wished)) // R-1970
+            : ShopStates.Mark(all.Has(text, has), all.Wished(text, wished));
+}
