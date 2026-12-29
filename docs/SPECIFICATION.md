@@ -3532,3 +3532,10 @@ Retour de l'utilisateur du 2026-12-29 : l'heure et la météo d'un point de vue 
 
 - **R-2131** Dans la zone du personnage, la météo du moment est celle que le jeu affiche, lue en mémoire, pour les points de vue et pour les poissons du journal ; la prévision vaut pour les autres zones et pour la suite. La prévision a été comparée à celle du jeu pour toutes les zones (268 cas, aucun écart).
 - **R-2132** Dans le journal, un point de vue qui n'est pas faisable dit ce qui manque : « attend » suivi des heures, de la météo ou des deux. Faisable, il montre ses heures et sa météo. Le survol donne toutes ses conditions.
+
+## F227 — Des images sur toute la carte
+
+Demande de l'utilisateur du 2026-12-29 : l'image d'une carte était parfois cachée par ses vignettes ou ses récompenses.
+
+- **R-2160** L'image du fond couvre toute la largeur de la carte, recadrée en son milieu sans être déformée. Un voile sombre la couvre sous les textes de gauche, puis s'efface. L'emporte sur R-1642 et R-1873 pour la place de l'image, qui était calée à droite.
+- **R-2161** Les réglages des étoiles disent ce que le joueur veut voir (sa liste de souhaits, ce qui manque à sa collection, ce qu'il possède), la couleur de l'étoile entre parenthèses.

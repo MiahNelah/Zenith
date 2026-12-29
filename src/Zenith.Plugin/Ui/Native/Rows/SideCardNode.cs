@@ -29,7 +29,6 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private const float TileGap = 4f;
     private const float TextWidth = 420f;
     private const float PercentWidth = 110f;
-    private const float FadeWidth = 280f;
     private const float Slide = 9f; // no further than the band at the left
     private const float Speed = 5f; // of the movements, per second
     private const int MostOthers = 3;
@@ -59,7 +58,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
 
     public SideCardNode()
     {
-        back = new CardBackdrop(this, FadeWidth);
+        back = new CardBackdrop(this);
         emblem.AttachNode(this);
         title = Write(CardSizes.TitleFont, Labels.White);
         subtitle = Write(12, Soft);
