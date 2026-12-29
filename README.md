@@ -297,6 +297,7 @@ Ensembles de tenues :
 - **Carnet d'artisanat (F215)** : les mêmes étoiles devant les recettes et leurs ingrédients
 - **Barre des contenants (F216)** : la fiche d'un coffre ou d'une pochette montre d'une barre la part déjà obtenue
 - **Infobulle des contenants (F217)** : au survol dans le jeu, une barre avant la description dit la part déjà obtenue ; réglable
+- **Étoile dans l'infobulle (F218)** : l'étoile de l'objet survolé, devant son nom, partout dans le jeu
 - **Déjà obtenu (F210)** : une étoile verte pleine précède ce qui est débloqué et les pochettes de cartes complètes dans ces fenêtres
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.

@@ -14,7 +14,8 @@ namespace Zenith.Ui.Native;
 
 /// <summary>
 /// Spec F217: in the tooltip of the game, the description of a container starts with how much of what it holds is obtained, and a bar.
-/// R-2071: the only class that changes this tooltip: this text, before the game lays it out, and the bar of the plugin next to it.
+/// Spec F218: the name of an item has the star it has in the shops.
+/// R-2071: the only class that changes this tooltip: these two texts, before the game lays it out, and the bar of the plugin next to it.
 /// </summary>
 internal sealed unsafe class ItemTooltip : IDisposable
 {
@@ -33,6 +34,8 @@ internal sealed unsafe class ItemTooltip : IDisposable
     private readonly Func<bool> ready;
     private readonly Func<uint, SideCount?> held;
     private readonly Func<uint, string?> description;
+    private readonly Func<uint, string?> name;
+    private readonly Func<uint, NameMark> mark;
     private ResNode? place;
     private TextNode? label;
     private TextNode? count;
@@ -44,9 +47,12 @@ internal sealed unsafe class ItemTooltip : IDisposable
     /// <param name="ready">The nodes of the plugin can be made.</param>
     /// <param name="held">Null for what is not a container, or holds nothing that is followed.</param>
     /// <param name="description">Of an item, in the language of the game.</param>
-    public ItemTooltip(IAddonLifecycle windows, IGameGui gui, IPluginLog log, Func<bool> wanted, Func<bool> ready, Func<uint, SideCount?> held, Func<uint, string?> description)
+    /// <param name="name">Likewise.</param>
+    /// <param name="mark">R-2080: the star of an item, with the settings.</param>
+    public ItemTooltip(IAddonLifecycle windows, IGameGui gui, IPluginLog log, Func<bool> wanted, Func<bool> ready, Func<uint, SideCount?> held, Func<uint, string?> description,
+        Func<uint, string?> name, Func<uint, NameMark> mark)
     {
-        (this.windows, this.gui, this.log, this.wanted, this.ready, this.held, this.description) = (windows, gui, log, wanted, ready, held, description);
+        (this.windows, this.gui, this.log, this.wanted, this.ready, this.held, this.description, this.name, this.mark) = (windows, gui, log, wanted, ready, held, description, name, mark);
         windows.RegisterListener(AddonEvent.PreRequestedUpdate, Window, OnText);
         windows.RegisterListener(AddonEvent.PostRequestedUpdate, Window, OnPlaced);
         windows.RegisterListener(AddonEvent.PreFinalize, Window, OnClose);
@@ -73,14 +79,14 @@ internal sealed unsafe class ItemTooltip : IDisposable
     {
         failed = true; // not at every item
         shown = null;
-        log.Error(e, "The tooltips no longer have a bar.");
+        log.Error(e, "The tooltips no longer have a star nor a bar.");
         Remove();
     }
 
     private void OnText(AddonEvent type, AddonArgs args)
     {
         shown = null;
-        if (failed || !wanted() || args is not AddonRequestedUpdateArgs { StringArrayData: not 0 } update || gui.HoveredItem is not (> 0 and < 2 * HighQuality and var hovered))
+        if (failed || args is not AddonRequestedUpdateArgs { StringArrayData: not 0 } update || gui.HoveredItem is not (> 0 and < 2 * HighQuality and var hovered))
         {
             return;
         }
@@ -88,34 +94,11 @@ internal sealed unsafe class ItemTooltip : IDisposable
         try
         {
             var item = (uint)(hovered % HighQuality);
-            if (held(item) is not { Total: > 0 } told || description(item) is not { Length: > 0 } words)
-            {
-                return;
-            }
-
             var texts = ((StringArrayData**)update.StringArrayData)[(int)StringArrayType.ItemDetail];
-            for (var i = 0; texts != null && i < texts->Size; i++)
+            if (texts != null)
             {
-                var text = texts->StringArray[i].AsSpan();
-                if (text.IsEmpty)
-                {
-                    continue;
-                }
-
-                var bare = TextCounts.Bare(text);
-                if (!TextCounts.Shows(new ReadOnlySeStringSpan(bare).ExtractText(), words))
-                {
-                    continue;
-                }
-
-                var mine = written ? TextCounts.Of(bare, told.Owned, told.Total) : TextCounts.Room(bare);
-                if (!text.SequenceEqual(mine))
-                {
-                    texts->SetValue(i, [.. mine, 0], false, true, true); // the game keeps its own copy; it is about to read it
-                }
-
-                shown = told;
-                return;
+                Star(texts, item);
+                Describe(texts, item);
             }
         }
         catch (Exception e)
@@ -123,6 +106,64 @@ internal sealed unsafe class ItemTooltip : IDisposable
             Fail(e);
         }
     }
+
+    /// <summary>R-2080: the first text is the name; the one of the item before may still be there.</summary>
+    private void Star(StringArrayData* texts, uint item)
+    {
+        if (texts->Size <= 0)
+        {
+            return;
+        }
+
+        var text = texts->StringArray[0].AsSpan();
+        var bare = NameMarks.Bare(text);
+        if (bare.IsEmpty || !TextCounts.Shows(new ReadOnlySeStringSpan(bare).ExtractText(), name(item)))
+        {
+            return;
+        }
+
+        var mine = NameMarks.Of(bare, mark(item)) ?? bare.ToArray();
+        if (!text.SequenceEqual(mine))
+        {
+            Write(texts, 0, mine);
+        }
+    }
+
+    /// <summary>R-2070.</summary>
+    private void Describe(StringArrayData* texts, uint item)
+    {
+        if (!wanted() || held(item) is not { Total: > 0 } told || description(item) is not { Length: > 0 } words)
+        {
+            return;
+        }
+
+        for (var i = 0; i < texts->Size; i++)
+        {
+            var text = texts->StringArray[i].AsSpan();
+            if (text.IsEmpty)
+            {
+                continue;
+            }
+
+            var bare = TextCounts.Bare(text);
+            if (!TextCounts.Shows(new ReadOnlySeStringSpan(bare).ExtractText(), words))
+            {
+                continue;
+            }
+
+            var mine = written ? TextCounts.Of(bare, told.Owned, told.Total) : TextCounts.Room(bare);
+            if (!text.SequenceEqual(mine))
+            {
+                Write(texts, i, mine);
+            }
+
+            shown = told;
+            return;
+        }
+    }
+
+    /// <summary>The game keeps its own copy, up to the zero; it is about to read it.</summary>
+    private static void Write(StringArrayData* texts, int index, byte[] text) => texts->SetValue(index, [.. text, 0], false, true, true);
 
     /// <summary>As the text of the game around it: without a shadow.</summary>
     private static TextNode Words(ResNode parent, AlignmentType side)

@@ -257,11 +257,13 @@ public sealed class Plugin : IAsyncDalamudPlugin
         IEnumerable<(uint Id, string Name)> DutyNames() // R-2020: the game shows them with a capital
             => data.GetExcelSheet<Lumina.Excel.Sheets.ContentFinderCondition>().Select(c => (c.RowId, Core.Collectibles.Names.Capitalize(c.Name.ExtractText()) ?? string.Empty));
         bool Wished(uint item) => config.ShopColours && wishedItems.Has(item); // R-2030: else it is only missing
+        NameMark StarShown(NameMark mark) => ShopStates.Shown(mark, config.ShopMissing, config.ShopObtained);
         shopTint = new ShopTint(
-            addons, log, () => config.ShopColours || config.ShopMissing || config.ShopObtained, mark => ShopStates.Shown(mark, config.ShopMissing, config.ShopObtained), ShopVersion, parts.Loots.Has,
+            addons, log, () => config.ShopColours || config.ShopMissing || config.ShopObtained, StarShown, ShopVersion, parts.Loots.Has,
             () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets,
             Wished, DutyNames, id => parts.Loots.OfDuty(id, Wished)); // F206, F207, F209, F211 to F213
-        itemTooltip = new ItemTooltip(addons, gameGui, log, () => config.TooltipBar, () => nativeUi.IsReady, parts.Loots.Contents, id => items.GetRowOrDefault(id)?.Description.ExtractText()); // F217
+        itemTooltip = new ItemTooltip(addons, gameGui, log, () => config.TooltipBar, () => nativeUi.IsReady, parts.Loots.Contents, id => items.GetRowOrDefault(id)?.Description.ExtractText(),
+            id => items.GetRowOrDefault(id)?.Name.ExtractText(), id => StarShown(ShopStates.Mark(parts.Loots.Has(id), Wished(id)))); // F217, F218
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {
