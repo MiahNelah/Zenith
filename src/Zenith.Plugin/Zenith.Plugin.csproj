@@ -14,6 +14,9 @@
     <PackageReference Include="KamiToolKit" Version="3.0.73" GeneratePathProperty="true" />
     <!-- R-494: the color picker loads these images from the plugin's folder. -->
     <None Include="$(PkgKamiToolKit)\contentFiles\any\net10.0-windows7.0\Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The licences go with the package. -->
+    <None Include="..\..\LICENSE;..\..\THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Zenith.Core\Zenith.Core.csproj" />
