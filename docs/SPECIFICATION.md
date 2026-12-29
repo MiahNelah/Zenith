@@ -3553,3 +3553,9 @@ Demande de l'utilisateur du 2026-12-29. Le jeu garde ses raccourcis dans une lis
 - **R-2180** *Général* a un champ pour le raccourci. Il se choisit comme dans le jeu : un clic dans le champ, puis les touches, avec Ctrl, Maj et Alt ou sans. Suppr ou Retour arrière l'enlève, Échap annule. Il n'y en a pas au départ.
 - **R-2181** Le raccourci ouvre ou ferme la fenêtre, une fois par appui, si ces touches exactement sont enfoncées. Il ne fait rien pendant la saisie d'un texte, une cinématique ou hors du jeu. Zenith lit le clavier sans rien y changer.
 - **R-2182** Si le jeu se sert des mêmes touches, le champ dit pour quoi, avec le nom que le jeu lui donne : les deux actions auront lieu.
+
+## F230 — Rouvrir la fenêtre où on l'avait laissée
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2190** « Page à l'ouverture » (R-420) propose d'abord « Dernière page visitée » : la fenêtre s'ouvre sur la page affichée en dernier, même après un redémarrage du jeu. Les paramètres ne comptent pas comme une page visitée. Si la page n'existe plus, c'est le récapitulatif. Le choix de départ ne change pas.

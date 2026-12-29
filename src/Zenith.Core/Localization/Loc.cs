@@ -745,6 +745,7 @@ public enum Text
     ChannelLinkshell,
     ChannelCrossLinkshell,
     NativeStartPage,
+    StartPageLast,
     NativeNotifyType,
     NativeNotifyMode,
     NativeNotifySound,
@@ -1731,6 +1732,7 @@ public static class Loc
         [Text.ChannelNovice] = ["novice network", "réseau des novices", "Neulingsnetzwerk", "ビギナーチャンネル"],
         [Text.ChannelLinkshell] = ["linkshell {0}", "linkshell {0}", "Kontaktkreis {0}", "リンクシェル{0}"],
         [Text.ChannelCrossLinkshell] = ["cross-world linkshell {0}", "linkshell inter-mondes {0}", "Weltenübergreifender Kontaktkreis {0}", "クロスワールドリンクシェル{0}"],
+        [Text.StartPageLast] = ["Last page visited", "Dernière page visitée", "Zuletzt besuchte Seite", "最後に開いたページ"], // R-2190
         [Text.NativeStartPage] = ["Page shown when opening", "Page à l'ouverture", "Seite beim Öffnen", "開いたときのページ"],
         [Text.NativeNotifyType] = ["Type", "Type", "Typ", "種類"],
         [Text.NativeNotifyMode] = ["Notification", "Notification", "Benachrichtigung", "通知"],
