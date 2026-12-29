@@ -209,6 +209,22 @@ public static class PluginPolicy
         new($"{Nodes}.AtkTextNode", "SetText", "void(System.ReadOnlySpan`1<byte>)"), // R-1991: the same name after a symbol
     ]);
 
+    public const string TooltipGateway = "Zenith.Ui.Native.ItemTooltip";
+
+    /// <summary>R-2071, R-2072: the count before the description of a container, on the player's own screen (asked for by the user on 2026-12-29), and where this text is, only read. It writes nothing else.</summary>
+    public static ReadOnlyPolicy Tooltip { get; } = new(TooltipGateway,
+    [
+        new($"{Nodes}.StringArrayData", "Size", "int32"),
+        new($"{Nodes}.StringArrayData", "StringArray", "InteropGenerator.Runtime.CStringPointer*"),
+        new($"{Nodes}.StringArrayData", "SetValue", "void(int32,System.ReadOnlySpan`1<byte>,boolean,boolean,boolean)"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.AddonItemDetail", "DescriptionText", $"{Nodes}.AtkTextNode*"),
+        new($"{Nodes}.AtkTextNode", "X", "single"),
+        new($"{Nodes}.AtkTextNode", "Y", "single"),
+        new($"{Nodes}.AtkTextNode", "Width", "uint16"),
+        new($"{Nodes}.AtkTextNode", "NodeText", "FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", AddressAllowed: true),
+        new("FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", "AsSpan", "System.ReadOnlySpan`1<byte>()"),
+    ]);
+
     /// <summary>The read-only policy everywhere but in the item menu and the notifier, their own policy there (R-94, R-98, R-427).</summary>
     public static IReadOnlyList<string> Violations(IEnumerable<IlInstruction> instructions)
     {
@@ -216,11 +232,12 @@ public static class PluginPolicy
         static bool In(IlInstruction i, string gateway) => i.CallerType == gateway || i.CallerType.StartsWith(gateway + "+", StringComparison.Ordinal);
         return
         [
-            .. Instance.Violations(all.Where(i => !In(i, MenuGateway) && !In(i, NotifyGateway) && !In(i, SampleGateway) && !In(i, ShopGateway))),
+            .. Instance.Violations(all.Where(i => !In(i, MenuGateway) && !In(i, NotifyGateway) && !In(i, SampleGateway) && !In(i, ShopGateway) && !In(i, TooltipGateway))),
             .. Menu.Violations(all.Where(i => In(i, MenuGateway))),
             .. Notify.Violations(all.Where(i => In(i, NotifyGateway))),
             .. Sample.Violations(all.Where(i => In(i, SampleGateway))),
             .. Shops.Violations(all.Where(i => In(i, ShopGateway))),
+            .. Tooltip.Violations(all.Where(i => In(i, TooltipGateway))),
         ];
     }
 }

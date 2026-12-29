@@ -1000,6 +1000,7 @@ public enum Text
     ShopColours,
     ShopMissing,
     ShopObtained,
+    TooltipBar,
 }
 
 /// <summary>Translations (spec R-180, R-181, R-184). Game terms follow the client's own wording.</summary>
@@ -1896,6 +1897,7 @@ public static class Loc
         [Text.ShopColours] = ["Add a yellow star for items in the wishlist", "Ajouter une étoile jaune pour les objets en liste de souhaits", "Gelben Stern für Gegenstände auf der Wunschliste hinzufügen", "ほしい物リストにある物に黄色い星を付ける"],
         [Text.ShopMissing] = ["Add a red star before missing items", "Ajouter une étoile rouge devant les objets manquants", "Roten Stern vor fehlenden Gegenständen hinzufügen", "未入手の物に赤い星を付ける"], // R-2030
         [Text.ShopObtained] = ["Show a green star before obtained items", "Afficher une étoile verte devant les objets acquis", "Grünen Stern vor erhaltenen Gegenständen anzeigen", "入手済みの物に緑の星を付ける"],
+        [Text.TooltipBar] = ["Show a progress bar in the tooltips of containers", "Afficher une barre de progression dans l'infobulle des conteneurs", "Fortschrittsbalken im Tooltip von Behältern anzeigen", "容器のツールチップに進捗バーを表示"], // R-2071
         [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166

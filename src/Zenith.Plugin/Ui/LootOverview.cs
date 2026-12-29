@@ -42,6 +42,11 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
         => !outfits.Known || details.Rewards([item]) is not [var known] ? null
             : ShopStates.Of(details.PackCount(item), known.Equipment, outfits.Follows && Pieces().Missing.Contains(item), known.State?.Status, Held()(item));
 
+    /// <summary>R-2070.</summary>
+    public SideCount? Contents(uint item)
+        => !spoilers.HidesItem(item) && details.HeldCount(item) is { } held
+            ? new SideCount(L.T(details.PackCount(item) is null ? Core.Localization.Text.ContentsObtained : Core.Localization.Text.PackCards), held.Owned, held.Total) : null;
+
     /// <summary>R-2020.</summary>
     /// <param name="content">A ContentFinderCondition row.</param>
     public NameMark OfDuty(uint content, Func<uint, bool> wished)

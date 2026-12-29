@@ -225,6 +225,9 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     private NotificationCard? card; // R-1683: a single one, whose content changes
     private bool ready;
 
+    /// <summary>R-2072: nodes can be made.</summary>
+    public bool IsReady => ready;
+
     public async Task InitializeAsync(IDalamudPluginInterface pluginInterface)
     {
         await KamiToolKitLibrary.InitializeAsync(pluginInterface, "Zenith");
