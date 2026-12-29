@@ -32,6 +32,14 @@ public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<Allow
         ("Dalamud.Game.ISigScanner", null),
         ("Dalamud.Hooking.Hook`1", null),
         ("Dalamud.Plugin.Services.ICommandManager", "ProcessCommand"),
+        ("Dalamud.Plugin.Services.ICommandManager", "DispatchCommand"), // R-2170, and those below
+        ("Dalamud.Plugin.Services.ITargetManager", null),
+        ("Dalamud.Plugin.Services.IKeyState", "SetRawValue"),
+        ("Dalamud.Plugin.Services.IKeyState", "set_Item"),
+        ("Dalamud.Plugin.IDalamudPluginInterface", "GetIpcSubscriber"),
+        ("Dalamud.Plugin.IDalamudPluginInterface", "GetIpcProvider"),
+        ("Dalamud.Utility.Util", "OpenLink"),
+        ("System.Diagnostics.Process", "Start"),
     ];
 
     private readonly HashSet<(string, string, string)> allowed = allowlist.Select(a => (a.Type, a.Name, a.Signature)).ToHashSet();
@@ -119,5 +127,5 @@ public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<Allow
     private static bool IsGame(MemberTarget target) => string.Equals(target.Assembly, GameAssembly, StringComparison.OrdinalIgnoreCase);
 
     private static bool IsForbiddenDalamud(MemberTarget target)
-        => ForbiddenDalamud.Any(f => target.Type == f.Type && (f.Member is null || target.Name == f.Member));
+        => target.Type.StartsWith("System.Net.", StringComparison.Ordinal) || ForbiddenDalamud.Any(f => target.Type == f.Type && (f.Member is null || target.Name == f.Member));
 }

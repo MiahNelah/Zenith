@@ -3539,3 +3539,9 @@ Demande de l'utilisateur du 2026-12-29 : l'image d'une carte était parfois cach
 
 - **R-2160** L'image du fond couvre toute la largeur de la carte, recadrée en son milieu sans être déformée. Un voile sombre la couvre sous les textes de gauche, puis s'efface. L'emporte sur R-1642 et R-1873 pour la place de l'image, qui était calée à droite.
 - **R-2161** Les réglages des étoiles disent ce que le joueur veut voir (sa liste de souhaits, ce qui manque à sa collection, ce qu'il possède), la couleur de l'étoile entre parenthèses.
+
+## F228 — Contrôle des appels au serveur avant chaque commit
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2170** `tools/check_server_calls.py` lit le code source et refuse les membres de Dalamud, du jeu et de .NET qui peuvent atteindre un serveur, et tout appel à une structure du jeu qui n'a pas été relu. Il tourne avant chaque commit et chaque fusion, sur ce qui va être enregistré, puis sur GitHub. Les tests de sécurité refusent les mêmes membres de Dalamud dans le plugin compilé.
