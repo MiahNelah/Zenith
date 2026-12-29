@@ -35,7 +35,7 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
         return place.Duty is { } duty ? DutyLoots.Sections(duty, catalog.LootOf(duty), raids.Everything(duty), Of, details.BossName, L.Language) : [];
     }
 
-    private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing)? pieces;
+    private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing, IReadOnlySet<uint> Counted, IReadOnlySet<uint> Left)? pieces;
 
     /// <summary>R-1960: to be collected, or a piece of an outfit that is, and held nowhere.</summary>
     public bool Lacks(uint item)
@@ -45,18 +45,32 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
             return false;
         }
 
-        return known.Equipment ? outfits.Follows && Pieces().Contains(item) : known.State?.Status is RowStatus.Missing or RowStatus.Available;
+        return known.Equipment ? outfits.Follows && Pieces().Missing.Contains(item) : known.State?.Status is RowStatus.Missing or RowStatus.Available;
     }
 
-    private IReadOnlySet<uint> Pieces()
+    /// <summary>R-1970: null when that is not known or not followed.</summary>
+    public bool? Complete(IReadOnlyList<uint> set)
+    {
+        if (!outfits.Known || !outfits.Follows)
+        {
+            return null;
+        }
+
+        var (_, missing, counted, left) = Pieces();
+        return FittingSets.State(set, counted, missing, left, Held());
+    }
+
+    private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing, IReadOnlySet<uint> Counted, IReadOnlySet<uint> Left) Pieces()
     {
         var view = outfits.View;
         if (!ReferenceEquals(pieces?.View, view))
         {
-            pieces = (view, view.Entries.Where(e => !e.Excluded).SelectMany(PieceWishes.Missing).ToHashSet());
+            var followed = view.Entries.Where(e => !e.Excluded).ToList();
+            var all = followed.SelectMany(e => e.Progress.Pieces).ToLookup(p => p.Counting == Core.Outfits.PieceCounting.Counted, p => p.Piece.ItemId);
+            pieces = (view, followed.SelectMany(PieceWishes.Missing).ToHashSet(), all[true].ToHashSet(), all[false].ToHashSet());
         }
 
-        return pieces!.Value.Missing;
+        return pieces!.Value;
     }
 
     private bool Hides(WishLink link)

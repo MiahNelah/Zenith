@@ -221,6 +221,16 @@ public sealed class Plugin : IAsyncDalamudPlugin
             return table;
         }
 
+        IEnumerable<Core.Collectibles.FittingSet> FittingSets() // R-1970
+        {
+            var outfits = catalog.Sets.ToLookup(s => string.Join(',', s.Pieces.Select(p => p.ItemId).Distinct().Order()), s => ItemName(s.SetId));
+            foreach (var set in data.GetExcelSheet<Lumina.Excel.Sheets.FittingShopItemSet>())
+            {
+                uint[] pieces = [.. set.Item.Select(i => i.RowId).Where(i => i != 0).Distinct().Order()];
+                yield return new(set.RowId, pieces, [set.Name.ExtractText(), .. outfits[string.Join(',', pieces)]]);
+            }
+        }
+
         NativeSources InLanguage(Core.Localization.Language language, Task<Core.Localization.NameTable> names, CancellationToken token) // R-1447
         {
             var since = System.Diagnostics.Stopwatch.StartNew();
@@ -245,7 +255,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
         shopTint = new ShopTint(
             addons, log, () => config.ShopColours, () => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion), parts.Loots.Lacks,
-            () => items.Select(i => (i.RowId, i.Name.ExtractText()))); // F206
+            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets); // F206, F207
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {
@@ -308,7 +318,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
     {
         await closing.CancelAsync();
         gameItemMenu.Dispose();
-        await framework.RunOnFrameworkThread(shopTint.Dispose).ConfigureAwait(ConfigureAwaitOptions.ForceYielding); // the rest must not go on in the game's thread, where no window can be closed
+        await framework.RunOnFrameworkThread(shopTint.Dispose);
+        await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding); // leaves the game's thread, where no window can be closed: only a task already done forces it
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read
         foreach (var alias in CommandAliases)

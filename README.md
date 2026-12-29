@@ -287,6 +287,7 @@ Ensembles de tenues :
 - **Cartes condensées (F204)** : une seule hauteur, quatre par fenêtre, les nombres écrits dans les barres
 - **Butin des opérations sur le terrain (F205)** : la fenêtre de butin s'ouvre aussi à Eurêka, à Bozja et à l'île de Lunule
 - **Boutiques du jeu (F206)** : le nom de ce qui manque aux collections est en rouge chez les vendeurs et échangeurs
+- **Essayage onirique (F207)** : les ensembles complets sont en vert, les autres en rouge
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
 - **Mobilier et catégories repliables (F124)** : sous-catégories du mobilier, flèche pour replier, aide de la carte.

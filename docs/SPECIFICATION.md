@@ -3398,3 +3398,10 @@ Demande de l'utilisateur du 2026-12-28 : les fenêtres du jeu, et seulement ce q
 - **R-1960** Chez les vendeurs et échangeurs du jeu, le nom d'un objet est en rouge s'il se collectionne, s'il manque et s'il n'est rangé nulle part (sacs, arsenal, sacoche, servants, commode, armoire). Une pièce d'équipement ne l'est que si elle manque à une tenue suivie. Ce qui n'est pas suivi, est laissé de côté (R-1425) ou n'est pas lu garde sa couleur. L'objet est reconnu à son nom, même coupé ou sur deux lignes ; dans le doute, rien n'est rouge.
 - **R-1961** Réglage *Général*, actif par défaut. Désactivé, les couleurs du jeu reviennent aussitôt, comme à l'arrêt du mod.
 - **R-1962** Exception à R-94 et R-95, confinée à `Zenith.Game.ShopTint` : elle n'écrit que les couleurs des textes de ces fenêtres, sur l'écran du joueur. Elle ne clique, n'achète et n'envoie rien. Les tests de sécurité n'autorisent que ces champs, et dans cette seule classe.
+
+## F207 — Les ensembles du Dreamfitting, en vert ou en rouge
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-1970** Dans la fenêtre du Dreamfitting (`FittingShop`), le nom d'un ensemble est en vert si le personnage en a toutes les pièces, où qu'elles soient rangées (R-1960), en rouge s'il en manque au moins une. Il garde sa couleur si aucune de ses pièces ne compte dans une tenue suivie, ou si ce que le personnage possède n'est pas lu. Une pièce que la tenue ne compte pas ne change rien. L'ensemble est reconnu à son nom ou à celui de la tenue qui a les mêmes pièces ; dans le doute, il garde sa couleur. Les objets seuls suivent R-1960.
+- **R-1971** Même réglage que R-1961 et même exception que R-1962, étendue aux champs de couleur que demande le vert.

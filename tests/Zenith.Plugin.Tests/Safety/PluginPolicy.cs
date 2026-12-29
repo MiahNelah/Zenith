@@ -197,6 +197,8 @@ public static class PluginPolicy
         new($"{Nodes}.AtkTextNode", "TextColor", "FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor"),
         new("FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor", "RGBA", "uint32"),
         new($"{Nodes}.AtkTextNode", "AddRed", "int16"),
+        new($"{Nodes}.AtkTextNode", "AddGreen", "int16"), // F207
+        new($"{Nodes}.AtkTextNode", "MultiplyRed", "byte"),
         new($"{Nodes}.AtkTextNode", "MultiplyGreen", "byte"),
         new($"{Nodes}.AtkTextNode", "MultiplyBlue", "byte"),
     ];
