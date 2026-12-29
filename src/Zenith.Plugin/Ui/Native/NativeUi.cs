@@ -37,6 +37,9 @@ internal sealed record NativeSources(
     /// <summary>R-1930: false on a loading screen.</summary>
     public Func<bool> Settled { get; init; } = () => false;
 
+    /// <summary>F229.</summary>
+    public Services.KeyboardShortcut? Shortcut { get; init; }
+
     /// <summary>F183.</summary>
     public required StandingOverview Standings { get; init; }
 

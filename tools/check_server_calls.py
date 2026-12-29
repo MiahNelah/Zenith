@@ -26,8 +26,8 @@ SOURCES = "src"
 NAMES = {
     "Dalamud: runs a command, of the game or of a plugin": """
         ProcessCommand DispatchCommand""",
-    "Dalamud: simulates a key of the game": """
-        SetRawValue""",
+    "Simulates a key of the game, or changes its shortcuts": """
+        SetRawValue SetKeybind""",
     "Dalamud: opens a web page": """
         OpenLink""",
     "Dalamud: changes the target": """
@@ -104,6 +104,7 @@ REVIEWED = {
         "GetInventoryContainer": (3, READ), "GetInventoryItemCount": (1, READ), "GetInventorySlot": (2, READ), "IsAetheryteUnlocked": (1, READ),
         "IsCabinetLoaded": (1, READ), "IsFishCaught": (1, READ), "IsItemInCabinet": (1, READ), "IsSetSlotUnlocked": (1, READ),
         "IsSpearfishCaught": (1, READ), "IsValidGearset": (1, READ),
+        "GetKeybindSpan": (1, READ), "IsTextInputActive": (1, READ),
     },
     "src/Zenith.Plugin/Game/ShopTint.cs": {"IsVisible": (1, READ), "SetText": (1, SCREEN)},
     "src/Zenith.Plugin/Ui/Native/ItemTooltip.cs": {"SetValue": (1, SCREEN)},

@@ -205,6 +205,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-420: the page opened with the native window; empty for the recap.</summary>
     public string StartPage { get; set; } = string.Empty;
 
+    /// <summary>R-2180: opens the window; null for none.</summary>
+    public Core.Overview.KeyCombo? Shortcut { get; set; }
+
     /// <summary>R-520: section keys in the player's order; empty for the original one.</summary>
     public List<string> TabOrder { get; set; } = [];
 

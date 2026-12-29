@@ -301,6 +301,7 @@ Ensembles de tenues :
 - **Suivi passif (F225)** : l'étoile rouge se choisit type par type (montures, mascottes, cartes…), même pour un onglet non suivi
 - **Météo réelle (F226)** : dans la zone du personnage, les points de vue et les poissons du journal suivent la météo affichée par le jeu ; le journal dit la condition qui manque
 - **Images des cartes (F227)** : l'image couvre toute la carte, assombrie sous les textes
+- **Raccourci clavier (F229)** : une combinaison au choix ouvre ou ferme la fenêtre ; les paramètres préviennent si le jeu s'en sert déjà
 - **Journal de bord (F219)** : le bouton en forme de page montre ce qui reste à faire dans la zone (vents éthérés, points de vue, quêtes, poissons, souhaits en vente) ; c'est la fenêtre du butin (F220), qui peut se masquer seule après un délai ; en haut, des rappels (F221) : servants, escouade, carte au trésor ; il s'ouvre seul quand quelque chose devient possible (F224)
 - **Déjà obtenu (F210)** : une étoile verte pleine précède ce qui est débloqué et les pochettes de cartes complètes dans ces fenêtres
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.

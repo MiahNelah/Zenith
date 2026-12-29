@@ -998,6 +998,11 @@ public enum Text
     LootWindowNever,
     ShopColoursTitle,
     ShopColours,
+    Shortcut,
+    ShortcutNone,
+    ShortcutPress,
+    ShortcutUsed,
+    ShortcutUsedHelp,
     ShopMissing,
     ShopMissingHelp,
     ShopObtained,
@@ -1919,6 +1924,11 @@ public static class Loc
         [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
         [Text.ShopColoursTitle] = ["Spot items in the game", "Repérer les objets dans le jeu", "Gegenstände im Spiel erkennen", "ゲーム内でアイテムを見分ける"], // F206, F208
         [Text.ShopColours] = ["See the items of my wishlist (yellow star)", "Voir les objets de ma liste de souhaits (étoile jaune)", "Gegenstände meiner Wunschliste erkennen (gelber Stern)", "ほしい物リストの物を見分ける（黄色い星）"],
+        [Text.Shortcut] = ["Shortcut to open Zenith", "Raccourci pour ouvrir Zenith", "Tastenkürzel für Zenith", "Zenithを開くキー"], // F229
+        [Text.ShortcutNone] = ["None: click here to choose", "Aucun : clique ici pour choisir", "Keines: zum Wählen hier klicken", "なし：クリックして設定"],
+        [Text.ShortcutPress] = ["Press the keys. Delete: remove. Esc: cancel.", "Appuie sur les touches. Suppr : retirer. Échap : annuler.", "Tasten drücken. Entf: entfernen. Esc: abbrechen.", "キーを押してください（Delete：解除、Esc：中止）"],
+        [Text.ShortcutUsed] = ["Also used by the game: {0}", "Sert aussi dans le jeu : {0}", "Auch im Spiel belegt: {0}", "ゲームでも使用中：{0}"],
+        [Text.ShortcutUsedHelp] = ["These keys will do both. Choose others, or change those of the game.", "Ces touches feront les deux. Choisis-en d'autres, ou change celles du jeu.", "Diese Tasten lösen beides aus. Wähle andere oder ändere die des Spiels.", "両方が実行されます。別のキーを選ぶか、ゲーム側の設定を変更してください。"],
         [Text.ShopMissing] = ["See what is missing from my collection (red star)", "Voir ce qui manque à ma collection (étoile rouge)", "Erkennen, was in meiner Sammlung fehlt (roter Stern)", "コレクションに足りない物を見分ける（赤い星）"], // R-2150
         [Text.ShopMissingHelp] = ["Choose the types to complete, even those whose tab is not followed.", "Choisis les types à compléter, même ceux dont l'onglet n'est pas suivi.", "Wähle die Arten, auch solche, deren Reiter nicht erfasst wird.", "集めたい種類を選択。進捗管理していないタブの種類も選べます。"],
         [Text.ShopObtained] = ["See what I already have (green star)", "Voir ce que je possède déjà (étoile verte)", "Erkennen, was ich schon habe (grüner Stern)", "入手済みの物を見分ける（緑の星）"],
