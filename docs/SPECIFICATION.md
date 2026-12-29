@@ -3372,7 +3372,7 @@ L'emporte sur R-724, R-1250, R-1261, R-1365 et R-1366 pour la fenêtre native.
 ## F203 — Le butin à l'entrée d'une instance
 
 - **R-1930** À l'entrée d'une instance dont le butin est connu, une fenêtre du jeu le montre, une fois le chargement fini et les possessions lues. Elle se ferme à la sortie. Fermée par le joueur, elle ne revient pas avant une autre entrée. Un palier de donjon sans fond ou une version d'un donjon à embranchements montre le butin du donjon entier (R-683). L'instance en cours est seulement lue.
-- **R-1931** Tout est sur une seule page défilante, en sections : « À collectionner » d'abord (ce que le mod suit hors équipement, contenu des sacs compris), puis le reste par boss, coffres, fin d'instance ou monnaies. Un objet à collectionner n'est que dans la première. Un boss est désigné par son nom (demande de l'utilisateur du 2026-12-28), par son numéro si le jeu n'en donne pas ; le nom a toute la largeur que le compteur laisse, en plus petit s'il est long ; au-delà il est coupé, entier dans l'infobulle. L'objet est une icône : infobulle du jeu, clic pour sa fiche, étoile s'il est souhaité. Ce qui est masqué (F92) ou laissé de côté (R-1425) n'y est pas. La hauteur suit le contenu, 12 lignes au plus.
+- **R-1931** Tout est sur une seule page défilante, en sections : « À collectionner » d'abord (ce que le mod suit hors équipement, contenu des sacs compris), puis le reste par boss, coffres, fin d'instance ou monnaies. Un objet à collectionner n'est que dans la première. Un boss est désigné par son nom (demande de l'utilisateur du 2026-12-28), par son numéro si le jeu n'en donne pas ; le nom a toute la largeur que le compteur laisse, entier dans l'infobulle s'il est long. L'objet est une icône : infobulle du jeu, clic pour sa fiche, étoile s'il est souhaité. Ce qui est masqué (F92) ou laissé de côté (R-1425) n'y est pas. La hauteur suit le contenu, jusqu'à une limite ; le reste défile.
 - **R-1932** Ce qui est possédé a un cadre vert et une image atténuée, ce qui manque un cadre doré, ce qui n'est pas suivi un cadre gris ; dans chaque section, ce qui manque vient d'abord et le titre dit « obtenus / suivis ». Un équipement est possédé où qu'il soit : sacs, arsenal, sacoche, servants, commode, armoire. La case « Masquer ce que je possède » le retire, sans changer les nombres ; elle est gardée d'une session à l'autre.
 - **R-1933** Réglage *Général* : ouvrir s'il manque un objet à collectionner (par défaut), toujours, ou jamais. Un état illisible compte comme manquant. Un butin inconnu n'ouvre rien.
 - **R-1934** La fenêtre est toujours contre le bord gauche ou droit de l'écran, à gauche au départ. Lâchée ailleurs, elle rejoint le bord le plus proche à la même hauteur ; le bord et la hauteur sont gardés.
@@ -3476,3 +3476,45 @@ Demande de l'utilisateur du 2026-12-29 ; rien d'autre n'est ajouté aux infobull
 Demande de l'utilisateur du 2026-12-29.
 
 - **R-2080** Dans l'infobulle du jeu, le nom d'un objet est précédé de l'étoile qu'il aurait dans une boutique (R-1960, R-2000, R-2010), avec les réglages de R-2030, où que l'objet soit survolé. Une seule étoile, et aucune ligne de plus.
+
+## F219 — Le journal de bord
+
+Demande de l'utilisateur du 2026-12-29 : savoir quoi faire dans la zone où l'on est, sans ouvrir plusieurs onglets.
+
+- **R-2090** Une petite fenêtre dit ce qui reste à faire dans la zone où est le personnage. Elle s'ouvre à la demande, par le bouton rond de la fenêtre principale (une page, dorée et cerclée d'or tant que le journal est ouvert), ou d'elle-même (R-1933, R-2140). Elle porte le nom de la zone et suit le personnage quand il en change.
+- **R-2091** Dans l'ordre : les vents éthérés, le carnet d'exploration, les quêtes (R-2096), les poissons du carnet, puis les souhaits vendus ou échangés ici, avec le marchand. Seules les quêtes disponibles sont nommées ; le nombre compte toutes celles qui commencent ici, sauf les répétables et celles qui ne sont plus accessibles. Un poisson est dans toutes les zones où il se pêche. Une section terminée n'est pas montrée.
+- **R-2092** Tout est montré, la liste défile (la limite de 8 lignes par section a été retirée à la demande de l'utilisateur). Chaque section comptée a sa barre (R-2060). D'abord ce qui est accessible maintenant (en vert), puis bientôt (en jaune, R-1211), puis sans condition, puis le reste. Un poisson dépend de l'heure et de la météo de la zone, un point de vue de l'heure seulement. Un clic ouvre la fiche, le bouton de carte montre l'endroit.
+- **R-2093** Un onglet non suivi (R-920) n'a pas de section ; les divulgâcheurs (F92) et les règles du suivi (F110) valent ici aussi.
+- **R-2094** En haut, toujours visible, une barre réunit les vents, les points de vue, les quêtes et les poissons de la zone, terminés compris ; les souhaits n'ont pas de total et n'y comptent pas. Un clic sur le titre d'une section la replie ou la déplie ; son nombre reste dans le titre, et le choix est gardé d'une session à l'autre et d'une zone à l'autre.
+- **R-2096** Les quêtes sont en deux sections : « Quêtes importantes » (épopée, chroniques, déblocage, tribus, métiers, compagnies, événements, selon R-583, leur type après le nom sauf pour celles de déblocage, dont l'icône est bleue), puis « Quêtes annexes ».
+- **R-2095** Réglages *Général* : une case par section, toutes actives au départ. Une section masquée ne compte pas dans la barre du haut. L'engrenage de la fenêtre y mène.
+
+## F220 — Une seule fenêtre pour le butin et pour la zone
+
+La fenêtre, appelée d'abord « À faire ici », est devenue le « Journal de bord » à la demande de l'utilisateur.
+
+Demande de l'utilisateur du 2026-12-29 : réunir les fenêtres de F203 et de F219, et pouvoir les masquer après un délai.
+
+- **R-2100** La même fenêtre montre le butin dans une instance, ce qui reste à faire (F219) dans une zone, et les deux, butin d'abord, dans une opération sur le terrain (R-1950). Tout vaut pour les deux : bord de l'écran (R-1934), hauteur selon le contenu, barre du haut (le butin suivi y compte), sections repliables, engrenage. Les sections du butin repliées le restent jusqu'à l'arrêt du plugin. La case « Masquer ce que je possède » n'est là que pour un butin. Ouverte d'elle-même pour un butin (R-1933), elle se ferme à la sortie ; ouverte par le joueur, elle reste et suit le personnage.
+- **R-2101** Réglage *Général*, en tête de la rubrique « Journal de bord » : masquer la fenêtre après 5 s à 5 min, ou jamais (par défaut). Le délai repart de zéro quand la souris est sur la fenêtre, à chaque ouverture et à chaque changement de lieu ; le temps où le jeu la cache ne compte pas. Une fenêtre demandée par le joueur et masquée par le délai revient au changement de zone suivant ; fermée par le joueur, elle ne revient pas.
+
+## F221 — Rappels
+
+Demande de l'utilisateur du 2026-12-29 : la fenêtre rappelle ce qui peut être relancé.
+
+- **R-2110** En haut de la liste, hors des instances, une section repliable « Rappels » : chaque servant sur sa ligne (ceux qui sont revenus d'abord), la mission de l'escouade, la prochaine carte au trésor. En vert ce qui est prêt, sinon le temps restant ; le titre dit combien de lignes sont prêtes. Elle ne compte pas dans la barre du haut.
+- **R-2111** Les dates sont lues dans la mémoire du jeu, jamais demandées au serveur. Les dernières vues sont gardées pour chaque personnage. Ce que le jeu n'a pas encore dit est « pas encore connu » ; l'escouade n'a pas de ligne tant qu'aucune mission n'a été vue. Un servant sans métier ou non disponible n'est pas compté.
+- **R-2113** Une ligne : une icône (métier du servant, grande compagnie, coffre), le nom, l'état à droite et une fine barre de l'attente écoulée : la durée de la tâche du servant (`RetainerTask`), 18 h pour l'escouade et la carte.
+- **R-2112** Réglages *Général* : une case pour tous les rappels et une pour chacun, toutes actives au départ.
+
+## F222 — L'emote d'un point de vue
+
+- **R-2120** Dans la fenêtre de la zone, la ligne d'un point de vue porte l'icône de l'emote demandée par le carnet d'exploration, avant la loupe ; son nom est dans l'infobulle. Un clic l'exécute, comme dans la fenêtre d'emotes du jeu ; rien ne se passe si le jeu la refuserait. Exception de R-98, dans `ItemMenu`, à la demande de l'utilisateur du 2026-12-29 : jamais sans clic.
+
+## F223 — La météo des points de vue
+
+- **R-2130** Les 80 points de vue d'A Realm Reborn demandent aussi une météo, que les fichiers du jeu ne donnent pas (constaté par l'utilisateur sur l'Astalicia, 2026-12-29). Elle vient du Consolegameswiki, dans `VistaWeather.csv` (`AdventureId,Weathers`), chaque ligne contrôlée par le nom et les météos possibles de la zone. Un point est vert quand l'heure et la météo y sont ensemble, jaune quand ce sera le cas dans le délai de R-1211 : fenêtre de la zone, onglet et cartes. La fiche a une ligne « Météo », colorée à part des heures.
+
+## F224 — Le journal s'ouvre quand quelque chose devient possible
+
+- **R-2140** Le journal s'ouvre de lui-même quand un rappel devient prêt, ou quand un point de vue ou un poisson non obtenu de la zone devient faisable (heure et météo) ; déjà ouvert, son délai repart. En arrivant dans une zone, un point de vue déjà faisable compte, pas un poisson : il y en a presque toujours un. Ce qui a déjà été signalé ne l'est plus tant que cela reste possible. Rien pendant un combat, une instance, une cinématique, une quête ou à la sonnette : c'est signalé après. Trois cases dans *Général*, actives au départ ; une section ou un rappel masqué n'ouvre rien. Ouvert ainsi puis masqué par le délai, il ne revient pas au changement de zone.

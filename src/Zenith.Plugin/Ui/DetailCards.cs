@@ -80,11 +80,13 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>R-1334: what the sources give to an event.</summary>
     private IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> Given(EventRow run) => areas.ObtainedFrom(s => s.Event != 0 && catalog.Events.Calendar.SameEvent(s.Event, run.Id));
 
-    private CollectionSheets sheets => field ??= new CollectionSheets(data, catalog) { Single = Single, RecipeFor = RecipeFor, HoursOf = VistaHours };
+    private CollectionSheets sheets => field ??= new CollectionSheets(data, catalog) { Single = Single, RecipeFor = RecipeFor, HoursOf = VistaHours, WeatherOf = VistaWeather };
 
     private readonly Task<SourceLinks> links = client is null ? Task.Run(() => new SourceLinks(data, catalog)) : InAsync(client.links, l => l.In(data, catalog)); // ready before the first page
 
     private HoursState VistaHours(uint vista) => Vistas.StateOf(catalog.Vistas.Sources.For(vista), EorzeaClock.Minute(DateTimeOffset.UtcNow), Notice());
+
+    private HoursState VistaWeather(uint vista) => Vistas.WeatherOf(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Notice()); // R-2130
 
     /// <summary>R-1324, R-1325: a line of a collection; what an item gives is told by the page of this item.</summary>
     private IReadOnlyList<QuestInfoRow> SheetOf(InfoTarget line)
@@ -458,7 +460,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     public int HoursOf(InfoTarget page)
         => page is { Kind: InfoKind.Merchant, Part: (int)MerchantPage.Cards } && PersonOf(page.Id) is { } person
             ? person.Matches.Aggregate(0, (all, m) => (all * 3) + (int)m.At(EorzeaClock.Minute(DateTimeOffset.UtcNow), Notice()))
-            : page is { Kind: InfoKind.Sources, Tab: CollectibleKind.Vista } ? (int)VistaHours(page.Id) // R-1326
+            : page is { Kind: InfoKind.Sources, Tab: CollectibleKind.Vista } ? ((int)VistaHours(page.Id) * 3) + (int)VistaWeather(page.Id) // R-1326, R-2130
             : page.Kind == InfoKind.Fish && uses.GetAwaiter().GetResult().Guides.GetValueOrDefault(page.Id) is { } guide ? SkyOf(page.Id).Key(guide) // R-1212
             : 0;
 
@@ -476,6 +478,31 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         }
 
         return new FishSky(DateTimeOffset.UtcNow, Notice(), sky!.Value.Zones);
+    }
+
+    /// <summary>R-2092: null for a vista that has no hours.</summary>
+    public HoursState? VistaNow(uint vista) => catalog.Vistas.Sources.For(vista).Any(s => s.Facts?.Open is not null) ? Vistas.StateOf(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Notice()) : null; // R-2130
+
+    private readonly Dictionary<uint, IReadOnlyList<WeatherChance>> weathers = [];
+
+    /// <summary>Whether <see cref="FishNow"/> answers without a wait.</summary>
+    public bool KnowsFish => uses.IsCompletedSuccessfully;
+
+    /// <summary>R-2092: the time and the weathers of this zone; null for a fish that is always there, or of which nothing is known.</summary>
+    public HoursState? FishNow(uint item, uint zone)
+    {
+        if (uses.GetAwaiter().GetResult().Guides.GetValueOrDefault(item) is not { } guide)
+        {
+            return null;
+        }
+
+        if (!weathers.TryGetValue(zone, out var chances))
+        {
+            weathers[zone] = chances = WeatherReader.Of(data, zone);
+        }
+
+        var here = new FishSky(DateTimeOffset.UtcNow, Notice(), chances.Count > 0 ? [chances] : []);
+        return LogbookInfo.Every(guide.Hours is null ? null : here.Hours(guide), guide.Weather.Count == 0 ? null : here.Weather(guide.Weather), guide.WeatherBefore.Count == 0 ? null : here.Weather(guide.WeatherBefore, 1));
     }
 
     /// <summary>R-1133: a quest of the game in the tab, null when the quests are not followed.</summary>

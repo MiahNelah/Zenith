@@ -31,6 +31,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly CollectibleTracker collectibles;
     private readonly CompletionNotifier notifier;
     private readonly SideLevelTracker sideLevels; // F175
+    private readonly ReminderTracker reminders; // F221
     private readonly Notifier alerts;
     private readonly UnlockNotifier unlockNotifier;
     private readonly MainWindow mainWindow;
@@ -101,6 +102,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         notifier = new CompletionNotifier(framework, tracker, catalog, config, alerts, player); // F27
         collectibles = new CollectibleTracker(framework, player, unlocks, data, catalog, log, pluginInterface.ConfigDirectory, tracker);
         sideLevels = new SideLevelTracker(framework, player, client, log, pluginInterface.ConfigDirectory);
+        reminders = new ReminderTracker(framework, player, log, pluginInterface.ConfigDirectory);
 
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
@@ -146,7 +148,15 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var ui = new UiContext(config, Save, textures, expansionNames, () => player.IsLoaded ? player.ContentId : 0) { Gender = () => tracker.Character, NamesFor = searched.For };
         var epic = new EpicProgress(catalog, collectibles, ui); // F93
         var craftState = new CraftState(player, unlocks, data) { SideLevels = sideLevels }; // F67
-        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Lazy<Core.Localization.Phrases>? phrases = null) => new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
+        WishedItems? wishedItems = null; // made last
+        LanguageParts Parts(IDataManager sheets, GameDataCatalog from, Core.Sources.SourceMetadata outfits, LanguageParts? client = null, Lazy<Core.Localization.Phrases>? phrases = null)
+        {
+            LanguageParts made = new(sheets, from, outfits, patches, config, ui, tracker, collectibles, epic, craftState, evaluator, log, client, phrases);
+            made.Logbook.Wishes = () => wishedItems is null ? [] : wishedItems.All; // F219
+            made.Logbook.Reminders = () => reminders.Seen; // F221
+            return made;
+        }
+
         var parts = Parts(data, catalog, metadata);
         var (outfitView, spoilers) = (parts.Outfits, parts.Spoilers);
         notifier.Counts = outfitView.Counts; // R-1121
@@ -184,6 +194,10 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Settled = () => player.IsLoaded && !conditions[ConditionFlag.BetweenAreas] && !conditions[ConditionFlag.BetweenAreas51],
             Standings = parts.Peoples, // F183
             Missing = parts.Missing, // F189
+            Logbook = parts.Logbook, // F219
+            ZoneHere = () => client.TerritoryType,
+            Calm = () => duties.ContentFinderCondition.RowId == 0 && !conditions[ConditionFlag.InCombat] && !conditions[ConditionFlag.OccupiedSummoningBell] && !conditions[ConditionFlag.OccupiedInQuestEvent]
+                && !conditions[ConditionFlag.OccupiedInCutSceneEvent] && !conditions[ConditionFlag.WatchingCutscene] && !conditions[ConditionFlag.WatchingCutscene78], // R-2140
             Events = parts.Events, // F192
             Jobs = parts.Jobs, // F193
             Logs = parts.Logs, // F196
@@ -253,7 +267,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         }
 
         int ShopVersion() => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion, ui.WishlistVersion, config.ShopColours);
-        var wishedItems = new WishedItems(catalog, mainWindow.Tabs, outfitView, ui, ShopVersion);
+        wishedItems = new WishedItems(catalog, mainWindow.Tabs, outfitView, ui, ShopVersion);
+        _ = Task.Run(parts.Logbook.Prepare);
         IEnumerable<(uint Id, string Name)> DutyNames() // R-2020: the game shows them with a capital
             => data.GetExcelSheet<Lumina.Excel.Sheets.ContentFinderCondition>().Select(c => (c.RowId, Core.Collectibles.Names.Capitalize(c.Name.ExtractText()) ?? string.Empty));
         bool Wished(uint item) => config.ShopColours && wishedItems.Has(item); // R-2030: else it is only missing
@@ -357,6 +372,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         unlockNotifier.Dispose();
         collectibles.Dispose();
         sideLevels.Dispose();
+        reminders.Dispose();
         tracker.Dispose();
     }
 

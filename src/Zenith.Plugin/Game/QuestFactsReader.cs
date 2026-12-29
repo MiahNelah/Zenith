@@ -39,7 +39,7 @@ internal static class QuestFactsReader
         };
     }
 
-    private static QuestPlace? PlaceOf(Quest quest)
+    internal static QuestPlace? PlaceOf(Quest quest)
     {
         var giver = quest.IssuerStart.TryGetValue<ENpcResident>(out var npc) ? npc.Singular.ExtractText()
             : quest.IssuerStart.TryGetValue<EObjName>(out var thing) ? thing.Singular.ExtractText()

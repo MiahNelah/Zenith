@@ -49,6 +49,9 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
     private readonly List<(IconImageNode Icon, TextNode Text)> cells = []; // R-843, created when needed
     private readonly List<(IconImageNode Icon, TextNode Text, ItemZoneNode Zone)> tags = []; // R-1170, created when needed
     private StyledBar? bar; // R-2060, created when needed
+    private LootSlotsNode? slots; // R-1931, created when needed
+    private ReminderNode? reminder; // R-2113, created when needed
+    private (IconImageNode Icon, ItemZoneNode Zone)? emote; // R-2120, created when needed
     private QuestInfoRow? shown; // ItemData still holds the former line while the new one is set
 
     public QuestInfoRowNode()
@@ -112,7 +115,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
     public static float ItemHeight => 26f;
 
     /// <summary>R-750.</summary>
-    private static bool Leads(QuestInfoRow row) => !row.IsHeader && (row.State is not null || row.Quest != 0 || row.Inside is not null);
+    private static bool Leads(QuestInfoRow row) => row.Fold is not null || (!row.IsHeader && (row.State is not null || row.Quest != 0 || row.Inside is not null));
 
     private void Follow(QuestInfoRow row)
     {
@@ -121,7 +124,11 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
             return;
         }
 
-        if (row.Quest != 0)
+        if (row.Fold is { } section)
+        {
+            actions.Fold?.Invoke(section);
+        }
+        else if (row.Quest != 0)
         {
             actions.Go(row.Quest);
         }
@@ -169,7 +176,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         var leads = Leads(itemData);
         ItemTooltip = itemData.ItemId;
         ActionTooltip = itemData.ActionId;
-        TextTooltip = itemData.Tooltip is { } hint ? hint : !leads || (itemData.ItemId | itemData.ActionId) != 0 ? string.Empty
+        TextTooltip = itemData.Tooltip is { } hint ? hint : !leads || itemData.Fold is not null || (itemData.ItemId | itemData.ActionId) != 0 ? string.Empty
             : L.T(itemData.Quest != 0 ? Text.InfoSeeQuest : itemData.Inside is not null ? Text.InfoInside : Text.OpenInTab);
         shown = itemData;
         var toPage = header && itemData.Inside is not null; // R-1296: the magnifying glass is for the map
@@ -189,6 +196,44 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
 
             bar.Sync();
             bar.Progress = share;
+        }
+
+        if (itemData.Slots is { } items)
+        {
+            if (slots is null)
+            {
+                slots = new LootSlotsNode();
+                slots.AttachNode(this);
+            }
+
+            slots.Show(items, ReferenceData as QuestInfoActions);
+        }
+
+        if (itemData.Reminder is { } due)
+        {
+            if (reminder is null)
+            {
+                reminder = new ReminderNode();
+                reminder.AttachNode(this);
+            }
+
+            reminder.Show(due);
+        }
+
+        if (itemData.Emote is { } asked)
+        {
+            if (emote is null)
+            {
+                var image = new IconImageNode { FitTexture = true };
+                image.AttachNode(this);
+                var zone = new ItemZoneNode();
+                zone.AttachNode(this);
+                emote = (image, zone);
+            }
+
+            emote.Value.Icon.IconId = asked.Icon;
+            emote.Value.Zone.SetTooltip(0, L.F(Text.EmotePerform, asked.Name));
+            emote.Value.Zone.Click = () => (ReferenceData as QuestInfoActions)?.Perform?.Invoke(asked.Id);
         }
 
         EnableSelection = false; // R-778: the list gives its lines another value
@@ -352,6 +397,20 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
             right -= Side + 6f;
         }
 
+        if (emote is { } performed)
+        {
+            if (row?.Emote is not null)
+            {
+                performed.Icon.Size = new Vector2(side, side);
+                performed.Icon.Position = new Vector2(right - side, (Height - side) / 2f);
+                (performed.Zone.Size, performed.Zone.Position) = (performed.Icon.Size, performed.Icon.Position);
+                right -= Side + 6f;
+            }
+
+            Keep(performed.Icon, row?.Emote is not null);
+            Keep(performed.Zone, row?.Emote is not null);
+        }
+
         var starred = row is { Wish: not WishState.None };
         if (starred)
         {
@@ -412,6 +471,20 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
                 bar.Position = new Vector2(x + CountWidth, MathF.Floor((Height - BarHeight) / 2f));
                 bar.Size = new Vector2(room, BarHeight);
             }
+        }
+
+        if (slots is not null)
+        {
+            slots.Position = Vector2.Zero;
+            slots.Size = new Vector2(Width, Height);
+            Keep(slots, row?.Slots is not null);
+        }
+
+        if (reminder is not null)
+        {
+            reminder.Position = Vector2.Zero;
+            reminder.Size = new Vector2(Width, Height);
+            Keep(reminder, row?.Reminder is not null);
         }
 
         Keep(title, parts.Title);

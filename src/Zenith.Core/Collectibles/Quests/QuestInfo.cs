@@ -119,6 +119,12 @@ public sealed record InfoCell(string Text, uint Icon = 0)
 }
 
 /// <summary>R-620: a line of the sheet; a header only has its label. <see cref="Met"/>: null when neutral.</summary>
+/// <summary>R-2120: an emote that a click on its icon performs.</summary>
+public sealed record RowEmote(uint Id, string Name, uint Icon);
+
+/// <summary>R-2113. <see cref="Share"/>: how much of the wait is over, from 0 to 1; null when it is not known.</summary>
+public sealed record RowReminder(uint Icon, string Name, string State, bool Ready, float? Share);
+
 public sealed record QuestInfoRow(string Label, string Value = "")
 {
     /// <summary>R-1343: all that its category says; shown as the descriptions, with <see cref="Wraps"/>.</summary>
@@ -136,6 +142,18 @@ public sealed record QuestInfoRow(string Label, string Value = "")
 
     /// <summary>R-1370: the line chosen among its neighbours.</summary>
     public bool Chosen { get; init; }
+
+    /// <summary>R-2094: a title that opens and closes this section, null for any other line.</summary>
+    public string? Fold { get; init; }
+
+    /// <summary>R-1931: only these icons, null for any other line.</summary>
+    public IReadOnlyList<LootItem>? Slots { get; init; }
+
+    /// <summary>R-2113: only this, null for any other line.</summary>
+    public RowReminder? Reminder { get; init; }
+
+    /// <summary>R-2120: at the end of the line, null for none.</summary>
+    public RowEmote? Emote { get; init; }
 
     /// <summary>R-1463: a star at the end of the line.</summary>
     public WishState Wish { get; init; }

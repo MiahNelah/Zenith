@@ -249,6 +249,7 @@ internal sealed class LanguageParts
         Logs = new LogOverview(data, catalog, details, craftState, Jobs); // F196
         Currents = new CurrentOverview(catalog, spoilers, details, () => ordered); // F197
         Vistas = new VistaOverview(catalog, spoilers, collectibles, () => ordered); // F198
+        Logbook = new LogbookOverview(data, catalog, spoilers, collectibles, details, Loots, () => ordered); // F219
         Missing = new MissingFinder(data, catalog, spoilers, details, LeavesOut, outfitView, () => ordered); // F189
         this.details = details;
         (Outfits, Tabs, Spoilers) = (outfitView, ordered, spoilers);
@@ -261,6 +262,7 @@ internal sealed class LanguageParts
             Loots = Loots, // F203
             Standings = Peoples, // F183
             Missing = Missing, // F189
+            Logbook = Logbook, // F219
             Events = Events, // F192
             Jobs = Jobs, // F193
             Logs = Logs, // F196
@@ -286,6 +288,9 @@ internal sealed class LanguageParts
             UnlockVersion = StateVersion,
         };
     }
+
+    /// <summary>F219.</summary>
+    public LogbookOverview Logbook { get; }
 
     /// <summary>F189.</summary>
     public MissingFinder Missing { get; }

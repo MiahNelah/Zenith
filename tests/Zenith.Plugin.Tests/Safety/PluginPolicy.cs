@@ -27,6 +27,19 @@ public static class PluginPolicy
         new($"{Game}.RetainerManager", "GetActiveRetainer", $"{Game}.RetainerManager+Retainer*()"), // R-414: the open retainer's name
         new($"{Game}.RetainerManager+Retainer", "get_NameString", "string()"),
 
+        // R-2111: the reminders: the dates of the retainers, of the squadron and of the next map (pure reads, for the user's request of 2026-12-29).
+        // Never RequestVenturesTimers, which asks the server.
+        new($"{Game}.RetainerManager", "IsReady", "boolean"),
+        new($"{Game}.RetainerManager", "get_Retainers", $"System.Span`1<{Game}.RetainerManager+Retainer>()"),
+        new($"{Game}.RetainerManager+Retainer", "RetainerId", "uint64"),
+        new($"{Game}.RetainerManager+Retainer", "Available", "boolean"),
+        new($"{Game}.RetainerManager+Retainer", "ClassJob", "byte"),
+        new($"{Game}.RetainerManager+Retainer", "VentureComplete", "uint32"),
+        new($"{Game}.RetainerManager+Retainer", "VentureId", "uint16"), // R-2113: how long it lasts
+        new($"{Game}.UI.PlayerState", "ActiveGcArmyExpedition", "uint16"),
+        new($"{Game}.UI.PlayerState", "SquadronMissionCompletionTimestamp", "int32"),
+        new($"{Game}.UI.UIState", "NextMapAllowanceTimestamp", "int64"),
+
         // Glamour dresser: loaded flag, stored item ids, and the query telling which slots of a stored outfit are filled.
         new($"{Game}.MirageManager", "Instance", $"{Game}.MirageManager*()"),
         new($"{Game}.MirageManager", "PrismBoxLoaded", "boolean"),
@@ -149,6 +162,11 @@ public static class PluginPolicy
         new($"{GameNs}.ActionManager", "Instance", $"{GameNs}.ActionManager*()"),
         new($"{GameNs}.ActionManager", "UseAction",
             $"boolean({GameNs}.ActionType,uint32,uint64,uint32,{GameNs}.ActionManager+UseActionMode,uint32,boolean*)"),
+
+        // R-2120: perform the emote of a vista after a click on its icon, as the game's window of emotes does (asked for by the user on 2026-12-29).
+        new($"{Agent}.AgentEmote", "Instance", $"{Agent}.AgentEmote*()"),
+        new($"{Agent}.AgentEmote", "CanUseEmote", "boolean(uint16)"),
+        new($"{Agent}.AgentEmote", "ExecuteEmote", $"void(uint16,{GameNs}.Control.EmoteController+PlayEmoteOption*,boolean,boolean)"),
 
         // R-361: summon a minion or a mount with the same UseAction; open the game's achievements window.
         new($"{Agent}.AgentAchievement", "Instance", $"{Agent}.AgentAchievement*()"),

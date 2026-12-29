@@ -18,7 +18,7 @@ internal sealed class SideLevelTracker : IDisposable
     private readonly IPlayerState player;
     private readonly IClientState client;
     private readonly IPluginLog log;
-    private readonly DirectoryInfo directory;
+    private readonly CharacterFile file;
     private long next;
     private ulong character;
 
@@ -28,7 +28,7 @@ internal sealed class SideLevelTracker : IDisposable
         this.player = player;
         this.client = client;
         this.log = log;
-        this.directory = directory;
+        file = new CharacterFile(log, directory, "levels", "side content levels");
         framework.Update += OnUpdate;
     }
 
@@ -51,7 +51,7 @@ internal sealed class SideLevelTracker : IDisposable
         if (now != character)
         {
             character = now;
-            Seen = now == 0 ? SideLevelsSeen.Empty : Load();
+            Seen = now == 0 ? SideLevelsSeen.Empty : file.Load(now, SideLevelsSeen.TryRead) ?? SideLevelsSeen.Empty;
             Version++;
         }
 
@@ -77,48 +77,6 @@ internal sealed class SideLevelTracker : IDisposable
         Seen = seen;
         Version++;
         log.Information("Side content levels read: {Level} {Value}, {Jobs} support jobs.", level, value, seen.Jobs.Count);
-        Save();
-    }
-
-    private string PathOf() => Path.Combine(directory.FullName, $"levels-{character:X16}.json");
-
-    private SideLevelsSeen Load()
-    {
-        var file = PathOf();
-        try
-        {
-            if (!File.Exists(file))
-            {
-                return SideLevelsSeen.Empty;
-            }
-
-            if (SideLevelsSeen.TryRead(File.ReadAllText(file)) is { } seen)
-            {
-                return seen;
-            }
-
-            log.Warning("Ignoring unreadable side content levels.");
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            log.Warning(e, "Could not read the side content levels.");
-        }
-
-        return SideLevelsSeen.Empty;
-    }
-
-    private void Save()
-    {
-        try
-        {
-            directory.Create();
-            var file = PathOf();
-            File.WriteAllText(file + ".tmp", Seen.Serialize());
-            File.Move(file + ".tmp", file, overwrite: true);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            log.Warning(e, "Could not write the side content levels.");
-        }
+        file.Save(character, Seen.Serialize());
     }
 }

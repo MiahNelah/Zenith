@@ -10,6 +10,12 @@ public static class InfoHeights
     public const float Compact = 18f;
     public const float Gap = 8f;
 
+    /// <summary>R-1931: a line of icons.</summary>
+    public const float Slots = 38f;
+
+    /// <summary>R-2113.</summary>
+    public const float Reminder = 36f;
+
     /// <summary>R-851: the headings of the columns, under a title.</summary>
     public const float Headings = 18f;
 
@@ -32,7 +38,7 @@ public static class InfoHeights
         {
             y += i > 0 && rows[i].IsHeader && !rows[i - 1].IsHeader ? Gap : 0f;
             tops[i] = y;
-            heights[i] = rows[i].IsHeader ? (rows[i].Cells is null ? Row : rows[i].Label.Length == 0 ? Headings : Row + Headings) : rows[i].Compact ? Compact : Row;
+            heights[i] = rows[i].IsHeader ? (rows[i].Cells is null ? Row : rows[i].Label.Length == 0 ? Headings : Row + Headings) : rows[i].Slots is not null ? Slots : rows[i].Reminder is not null ? Reminder : rows[i].Compact ? Compact : Row;
             y += heights[i];
         }
 

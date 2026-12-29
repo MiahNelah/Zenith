@@ -298,6 +298,7 @@ Ensembles de tenues :
 - **Barre des contenants (F216)** : la fiche d'un coffre ou d'une pochette montre d'une barre la part déjà obtenue
 - **Infobulle des contenants (F217)** : au survol dans le jeu, une barre avant la description dit la part déjà obtenue ; réglable
 - **Étoile dans l'infobulle (F218)** : l'étoile de l'objet survolé, devant son nom, partout dans le jeu
+- **Journal de bord (F219)** : le bouton en forme de page montre ce qui reste à faire dans la zone (vents éthérés, points de vue, quêtes, poissons, souhaits en vente) ; c'est la fenêtre du butin (F220), qui peut se masquer seule après un délai ; en haut, des rappels (F221) : servants, escouade, carte au trésor ; il s'ouvre seul quand quelque chose devient possible (F224)
 - **Déjà obtenu (F210)** : une étoile verte pleine précède ce qui est débloqué et les pochettes de cartes complètes dans ces fenêtres
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
 - **Zenith (F160)** : nouveau nom ; au premier lancement, les réglages, les données de chaque personnage et la place des fenêtres de Collection Tracker sont copiés, sans toucher aux anciens fichiers.
@@ -439,7 +440,8 @@ dotnet run --project tools/Zenith.DataGen
   l'AGPL-3.0) : butin des instances, extrait dans `loot.json` ; coffres, monstres et ALÉAS, extraits
   dans `supplement.json` ; recyclage et éthérolyse, dans `salvage.json` ; objets de la boutique en ligne et patch de chaque objet (datation des tenues).
 - [FFXIV Online Wiki](https://ffxiv.consolegameswiki.com) : lots du Kupo de la fortune et de la Roue de la fortune
-  cosmique, relevés dans `MinigamePrize.csv` et `ItemSupplementExtra.csv` ; dates des événements, dans `FestivalPeriod.csv`.
+  cosmique, relevés dans `MinigamePrize.csv` et `ItemSupplementExtra.csv` ; dates des événements, dans `FestivalPeriod.csv` ;
+  météo des points de vue d'A Realm Reborn, dans `VistaWeather.csv`.
 - [GatherBuddy](https://github.com/Ottermandias/GatherBuddy) (Apache-2.0) : conditions et méthode de pêche de chaque
   poisson, extraites et converties dans `fishing.json`.
 - [FFXIV Collect](https://ffxivcollect.com) (code sous licence MIT, « Copyright (c) 2019 Matt

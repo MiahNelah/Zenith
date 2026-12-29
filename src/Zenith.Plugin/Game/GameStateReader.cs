@@ -141,6 +141,33 @@ internal static unsafe class GameStateReader
         return logs;
     }
 
+    /// <summary>R-2111: when the retainers and the squadron come back and when a map can be gathered again, in Unix seconds, 0 for what is not known; null while the player state is not loaded.</summary>
+    public static RemindersSeen? ReadReminders()
+    {
+        var state = PlayerState.Instance();
+        var ui = UIState.Instance();
+        var manager = RetainerManager.Instance();
+        if (state == null || !state->IsLoaded || ui == null || manager == null)
+        {
+            return null;
+        }
+
+        var retainers = new List<Venture>();
+        if (manager->IsReady)
+        {
+            var all = manager->Retainers;
+            for (var at = 0; at < all.Length; at++)
+            {
+                if (all[at].RetainerId != 0 && all[at].Available && all[at].ClassJob != 0) // without a job, it cannot be sent out
+                {
+                    retainers.Add(new Venture(all[at].NameString, all[at].VentureComplete) { Job = all[at].ClassJob, Task = all[at].VentureId });
+                }
+            }
+        }
+
+        return new RemindersSeen(retainers, state->ActiveGcArmyExpedition == 0 ? 0L : (long)state->SquadronMissionCompletionTimestamp, ui->NextMapAllowanceTimestamp);
+    }
+
     /// <summary>R-1545: the custom deliveries, by their place in the sheet from 0; null while nothing is loaded.</summary>
     public static Dictionary<int, Standing>? ReadDeliveries()
     {

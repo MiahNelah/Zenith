@@ -25,6 +25,11 @@ internal static class EmbeddedSources
 
     private static readonly Lazy<EventCalendar> Calendar = new(() => EventCalendar.Parse(Read("FestivalPeriod.csv")));
 
+    private static readonly Lazy<IReadOnlyDictionary<uint, IReadOnlyList<uint>>> Weathers = new(() => Core.Collectibles.Vistas.ParseWeathers(Read("VistaWeather.csv") ?? string.Empty));
+
+    /// <summary>R-2130: the weathers that the vistas need.</summary>
+    public static IReadOnlyDictionary<uint, IReadOnlyList<uint>> VistaWeathers => Weathers.Value;
+
     /// <summary>R-1160.</summary>
     public static EventCalendar Events => Calendar.Value;
 

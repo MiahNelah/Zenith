@@ -26,6 +26,10 @@ public sealed class F203Tests
 
     private static IReadOnlyList<LootSection> Sections(params LootGroup[] groups) => DutyLoots.Sections(Duty(4), groups, [], ItemOf, id => id == 7 ? "le Béhémoth" : null, Language.French);
 
+    private static readonly HashSet<string> Open = [];
+
+    private static IEnumerable<uint> Ids(QuestInfoRow row) => (row.Slots ?? []).Select(i => i.Id);
+
     [Fact]
     [Trait("Spec", "R-1931")]
     public void What_is_collected_comes_first_and_once()
@@ -57,11 +61,10 @@ public sealed class F203Tests
     public void Hiding_changes_neither_the_counts_nor_what_is_not_followed()
     {
         var sections = Sections(new LootGroup(0, [], [1, 2, 3, 11, 20]));
-        Assert.Equal(["1 / 1", "", "2 / 3", ""], DutyLoots.Lines(sections, false, 8, Language.French).Select(l => l.Count));
-        var left = DutyLoots.Lines(sections, true, 8, Language.French);
-        Assert.Equal(["Autre butin", null], left.Select(l => l.Title));
-        Assert.Equal("2 / 3", left[0].Count);
-        Assert.Equal([2u, 20u], left[1].Items.Select(i => i.Id));
+        Assert.Equal(["- À collectionner (1 / 1)", "", "- Autre butin (2 / 3)", ""], DutyLoots.Rows(sections, false, Open, 8, Language.French).Select(l => l.Label));
+        var left = DutyLoots.Rows(sections, true, Open, 8, Language.French);
+        Assert.Equal(["- Autre butin (2 / 3)", ""], left.Select(l => l.Label));
+        Assert.Equal([2u, 20u], Ids(left[1]));
     }
 
     [Fact]
@@ -69,8 +72,8 @@ public sealed class F203Tests
     [Trait("Category", "Adversarial")]
     public void With_everything_hidden_it_is_said()
     {
-        Assert.Equal("Vous avez tout", Assert.Single(DutyLoots.Lines(Sections(new LootGroup(0, [], [1, 11])), true, 8, Language.French)).Title);
-        Assert.Empty(DutyLoots.Lines([], true, 8, Language.French));
+        Assert.Equal("Vous avez tout", Assert.Single(DutyLoots.Rows(Sections(new LootGroup(0, [], [1, 11])), true, Open, 8, Language.French)).Value);
+        Assert.Empty(DutyLoots.Rows([], true, Open, 8, Language.French));
     }
 
     [Property]
@@ -79,8 +82,8 @@ public sealed class F203Tests
     public bool No_item_is_lost(byte[] ids, bool hide)
     {
         var given = ids.Select(i => (uint)(i % 30) + 1).Distinct().ToList();
-        var lines = DutyLoots.Lines(Sections(new LootGroup(0, [], given)), hide, 3, Language.English);
-        return lines.All(l => l.Items.Count <= 3) && lines.SelectMany(l => l.Items).Select(i => i.Id).Order().SequenceEqual(given.Where(i => !hide || !DutyLoots.IsOwned(ItemOf(i)!)).Order());
+        var lines = DutyLoots.Rows(Sections(new LootGroup(0, [], given)), hide, Open, 3, Language.English);
+        return lines.All(l => Ids(l).Count() <= 3) && lines.SelectMany(Ids).Order().SequenceEqual(given.Where(i => !hide || !DutyLoots.IsOwned(ItemOf(i)!)).Order());
     }
 
     [Theory]

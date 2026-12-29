@@ -103,6 +103,28 @@ internal sealed class SettingsPage(
         Setting(root, L.T(Text.ShopObtained), () => config.ShopObtained, on => config.ShopObtained = on, size.X, ref y);
         Setting(root, L.T(Text.TooltipBar), () => config.TooltipBar, on => config.TooltipBar = on, size.X, ref y); // R-2071
         y += Gap;
+        Heading(root, L.T(Text.LogbookTitle), size.X, ref y); // R-2095
+        BuildHideAfter(root, y); // its list opens over the whole window
+        y += RowHeight + Gap;
+        foreach (var (call, label) in new[] { (LogbookCalls.Reminders, Text.LogbookCallReminders), (LogbookCalls.Vistas, Text.LogbookCallVistas), (LogbookCalls.Fish, Text.LogbookCallFish) }) // R-2140
+        {
+            Setting(root, L.T(label), () => config.LogbookCalls.HasFlag(call), on => config.LogbookCalls = on ? config.LogbookCalls | call : config.LogbookCalls & ~call, size.X, ref y);
+        }
+
+        foreach (var section in LogbookInfo.All)
+        {
+            Setting(root, L.T(LogbookInfo.Label(section)), () => !config.LogbookHidden.HasFlag(section), on => config.LogbookHidden = on ? config.LogbookHidden & ~section : config.LogbookHidden | section, size.X, ref y);
+        }
+
+        y += Gap;
+        Heading(root, L.T(Text.Reminders), size.X, ref y); // R-2112
+        Setting(root, L.T(Text.RemindersShown), () => config.Reminders, on => config.Reminders = on, size.X, ref y);
+        foreach (var kind in Reminders.All)
+        {
+            Setting(root, L.T(Reminders.Label(kind)), () => !config.RemindersHidden.HasFlag(kind), on => config.RemindersHidden = on ? config.RemindersHidden & ~kind : config.RemindersHidden | kind, size.X, ref y);
+        }
+
+        y += Gap;
         Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
         Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);
         var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Labels.Grey);
@@ -535,6 +557,26 @@ internal sealed class SettingsPage(
     /// <summary>R-396: the default category style.</summary>
     private static void Heading(ResNode root, string text, float width, ref float y)
         => y += NativeSeparator.Category(root, text, new Vector2(0f, y), width);
+
+    /// <summary>R-2101.</summary>
+    private void BuildHideAfter(ResNode root, float y)
+    {
+        AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.LogbookHideAfter));
+        var choice = new DropDownNode<int>
+        {
+            Position = new Vector2(LabelWidth + Gap, y),
+            Size = new Vector2(ModeWidth, RowHeight),
+            Options = [0, 5, 10, 15, 30, 60, 120, 300],
+            GetLabelFunction = seconds => seconds == 0 ? L.T(Text.LootWindowNever) : L.F(Text.LogbookSeconds, seconds),
+            OnOptionSelected = seconds =>
+            {
+                sources.Ui.Config.LogbookHideAfter = seconds;
+                sources.Ui.Save();
+            },
+        };
+        choice.AttachNode(root);
+        choice.SetValueSilent(sources.Ui.Config.LogbookHideAfter);
+    }
 
     /// <summary>R-1933.</summary>
     private void BuildLootWindow(ResNode root, float y)

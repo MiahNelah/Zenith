@@ -13,14 +13,22 @@ internal sealed class WishedItems(GameDataCatalog catalog, IReadOnlyList<Collect
     /// <summary>R-2010: the item itself, what makes it, or what contains it (pack of cards, coffer).</summary>
     public bool Has(uint item)
     {
+        var items = All;
+        return items.Count > 0 && (items.Contains(item) || (catalog.Origins.Supplement.Containers.TryGetValue(item, out var contents) && contents.Any(items.Contains)));
+    }
+
+    /// <summary>R-2091: without what contains them.</summary>
+    public IReadOnlySet<uint> All => Known();
+
+    private HashSet<uint> Known()
+    {
         var now = version();
         if (known?.Version != now)
         {
             known = (now, [.. (ui.CurrentWishlist ?? []).Select(Wishlist.Parse).SelectMany(w => w is { } wish ? ItemsOf(wish.Section, wish.Id) : []).Where(i => i != 0)]);
         }
 
-        var items = known!.Value.Items;
-        return items.Count > 0 && (items.Contains(item) || (catalog.Origins.Supplement.Containers.TryGetValue(item, out var contents) && contents.Any(items.Contains)));
+        return known!.Value.Items;
     }
 
     private IEnumerable<uint> ItemsOf(string section, uint id)

@@ -24,7 +24,7 @@ public sealed class ShopPolicyTests
         Assert.NotEmpty(Write(PluginPolicy.ShopGateway, Text, "TextColor", Colour, "ldflda"));
         Assert.NotEmpty(Write(PluginPolicy.Gateway, Text, "TextColor", Colour));
         Assert.NotEmpty(Write(PluginPolicy.MenuGateway, Text, "TextColor", Colour));
-        Assert.NotEmpty(Write("Zenith.Ui.Native.LootAddon", Text, "TextColor", Colour));
+        Assert.NotEmpty(Write("Zenith.Ui.Native.LogbookAddon", Text, "TextColor", Colour));
     }
 
     [Fact]

@@ -100,6 +100,15 @@ public sealed class ItemMenuPolicyAdversarialTests
     }
 
     [Fact]
+    [Trait("Spec", "R-2120")]
+    public void An_emote_is_performed_by_the_menu_only()
+    {
+        var execute = PolicyTestData.Game("FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentEmote", "ExecuteEmote", $"void(uint16,{Game}.Control.EmoteController+PlayEmoteOption*,boolean,boolean)");
+        Assert.Empty(PluginPolicy.Violations([At(PluginPolicy.MenuGateway, "call", execute)]));
+        Assert.Single(PluginPolicy.Violations([At("Zenith.Ui.Native.LogbookAddon", "call", execute)]));
+    }
+
+    [Fact]
     [Trait("Spec", "R-98")]
     public void The_delegate_invoke_is_not_allowed()
         => Assert.Single(PluginPolicy.Violations([At(PluginPolicy.MenuGateway, "callvirt",

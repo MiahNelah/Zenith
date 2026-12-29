@@ -152,6 +152,26 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         if (WindowNode is KamiToolKit.UI.Nodes.Components.WindowNode window) // R-354: a round gear left of the close button
         {
             window.ShowConfigButton = false;
+            logbook = new CircleButtonNode
+            {
+                Size = new Vector2(GearSize, GearSize),
+                Position = new Vector2(Size.X - 33f - (2 * (GearSize + 4f)), 5f),
+                Icon = LogbookIcon,
+                TextTooltip = L.T(Core.Localization.Text.LogbookTitle),
+                OnClick = Logbook,
+            };
+            logbook.AttachNode(window.HeaderContainerNode);
+            ring = new KamiToolKit.UI.Nodes.Simplified.SimpleImageNode // only drawn: the button under it takes the clicks
+            {
+                Size = logbook.Size,
+                Position = logbook.Position,
+                TexturePath = "ui/uld/CircleButtons.tex",
+                TextureCoordinates = new Vector2(84f, 84f), // CircleButtonIcon.ActiveRing
+                TextureSize = new Vector2(28f, 28f),
+                WrapMode = KamiToolKit.Core.Enums.WrapMode.Stretch,
+                IsVisible = LogbookOpen(),
+            };
+            ring.AttachNode(window.HeaderContainerNode);
             var gear = new CircleButtonNode
             {
                 Size = new Vector2(GearSize, GearSize),
@@ -166,6 +186,18 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         Show(current);
     }
 
+    /// <summary>R-2090: the window of the zone.</summary>
+    public Action Logbook { get; init; } = () => { };
+
+    /// <summary>R-2090: whether it is there, however it was opened.</summary>
+    public Func<bool> LogbookOpen { get; init; } = () => false;
+
+    private CircleButtonNode? logbook;
+    private KamiToolKit.UI.Nodes.Simplified.SimpleImageNode? ring; // golden, around the lit page
+
+    /// <summary>The same page, lit.</summary>
+    private CircleButtonIcon LogbookIcon => LogbookOpen() ? CircleButtonIcon.InsetDocument : CircleButtonIcon.Document;
+
     protected override void OnUpdate(AtkUnitBase* addon)
     {
         var at = RootNode.ScreenPosition;
@@ -175,6 +207,12 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
         shownAt = at;
+        if (logbook is not null && logbook.Icon != LogbookIcon)
+        {
+            logbook.Icon = LogbookIcon;
+            ring!.IsVisible = LogbookOpen();
+        }
+
         sources.PruneWishlist(); // R-242, also when the ImGui window is closed
         NativeBars.Use(sources.Ui.Config); // R-388, R-490
         if (shownHideBars is { } hidden && hidden != sources.Ui.Config.HideTabBars)
@@ -226,6 +264,8 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
     protected override void OnFinalize(AtkUnitBase* addon)
     {
+        logbook = null;
+        ring = null;
         base.OnFinalize(addon);
         closeOptions(); // R-772: closed without being hidden first
         rail = null;
