@@ -37,7 +37,8 @@ internal sealed class RaidOverview(IDataManager data, GameDataCatalog catalog, S
     public IReadOnlyList<LootItem> LootOf(RaidVersion version)
         => version.Masked ? [] : [.. RaidCards.Sorted(details.Rewards(ItemsOf(version.Duty))).Where(i => !spoilers.HidesItem(i.Id))];
 
-    private IReadOnlyList<LootItem> Collected(DutyRow duty)
+    /// <summary>What it gives that is not worn.</summary>
+    public IReadOnlyList<LootItem> Collected(DutyRow duty)
     {
         if (!collectables.TryGetValue(duty.Id, out var items))
         {

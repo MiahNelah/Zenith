@@ -42,6 +42,21 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
         => !outfits.Known || details.Rewards([item]) is not [var known] ? null
             : ShopStates.Of(details.PackCount(item), known.Equipment, outfits.Follows && Pieces().Missing.Contains(item), known.State?.Status, Held()(item));
 
+    /// <summary>R-2020.</summary>
+    /// <param name="content">A ContentFinderCondition row.</param>
+    public NameMark OfDuty(uint content, Func<uint, bool> wished)
+    {
+        if (!outfits.Known || Find(content)?.Duty is not { } duty)
+        {
+            return NameMark.None;
+        }
+
+        var held = Held();
+        return ShopStates.Duty(
+            raids.Collected(duty).Where(i => !spoilers.HidesItem(i.Id)).Select(i => (i.State?.Status, held(i.Id))),
+            raids.Everything(duty).Any(i => wished(i) && !spoilers.HidesItem(i)));
+    }
+
     /// <summary>R-1970: null when that is not known or not followed.</summary>
     public bool? Complete(IReadOnlyList<uint> set)
     {

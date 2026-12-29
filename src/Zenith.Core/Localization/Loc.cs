@@ -999,6 +999,8 @@ public enum Text
     LootWindowNever,
     ShopColoursTitle,
     ShopColours,
+    ShopMissing,
+    ShopObtained,
 }
 
 /// <summary>Translations (spec R-180, R-181, R-184). Game terms follow the client's own wording.</summary>
@@ -1893,7 +1895,9 @@ public static class Loc
         [Text.LootWindowAlways] = ["Always", "Toujours", "Immer", "常に表示"],
         [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
         [Text.ShopColoursTitle] = ["Windows of the game", "Fenêtres du jeu", "Fenster des Spiels", "ゲームのウィンドウ"], // F206, F208
-        [Text.ShopColours] = ["Mark what I collect: red star when missing, yellow when wished, green when obtained", "Marquer ce qui se collectionne : étoile rouge si manquant, jaune si souhaité, verte si obtenu", "Sammelbares markieren: roter Stern, wenn es fehlt, gelber, wenn gewünscht, grüner, wenn erhalten", "収集品に星印を付ける（未入手は赤、ほしい物は黄、入手済みは緑）"],
+        [Text.ShopColours] = ["Add a yellow star for items in the wishlist", "Ajouter une étoile jaune pour les objets en liste de souhaits", "Gelben Stern für Gegenstände auf der Wunschliste hinzufügen", "ほしい物リストにある物に黄色い星を付ける"],
+        [Text.ShopMissing] = ["Add a red star before missing items", "Ajouter une étoile rouge devant les objets manquants", "Roten Stern vor fehlenden Gegenständen hinzufügen", "未入手の物に赤い星を付ける"], // R-2030
+        [Text.ShopObtained] = ["Show a green star before obtained items", "Afficher une étoile verte devant les objets acquis", "Grünen Stern vor erhaltenen Gegenständen anzeigen", "入手済みの物に緑の星を付ける"],
         [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166

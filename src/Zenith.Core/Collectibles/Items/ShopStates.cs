@@ -5,6 +5,10 @@ namespace Zenith.Core.Collectibles;
 /// <summary>Spec F206, F210: what the colour of an item says in the windows of the game.</summary>
 public static class ShopStates
 {
+    /// <summary>R-2030: the red and the green stars are only for the player who asks for them.</summary>
+    public static NameMark Shown(NameMark mark, bool missing, bool obtained)
+        => (mark == NameMark.Missing && !missing) || (mark == NameMark.Obtained && !obtained) ? NameMark.None : mark;
+
     /// <summary>R-2010: a wish is said before what is missing, and never of what is obtained.</summary>
     /// <param name="has">See <see cref="Of"/>.</param>
     public static NameMark Mark(bool? has, bool wished) => has switch
@@ -14,6 +18,15 @@ public static class ShopStates
         false => NameMark.Missing,
         null => NameMark.None,
     };
+
+    /// <summary>R-2020: a duty has a star while it still gives something to collect, none once all is obtained; equipment only counts when it is wished.</summary>
+    /// <param name="given">The state of each, and whether it is kept somewhere without being used yet.</param>
+    /// <param name="wished">It gives something that is wished.</param>
+    public static NameMark Duty(IEnumerable<(RowStatus? Status, bool Held)> given, bool wished)
+    {
+        ArgumentNullException.ThrowIfNull(given);
+        return wished ? NameMark.Wished : given.Any(g => g is { Status: RowStatus.Missing or RowStatus.Available, Held: false }) ? NameMark.Missing : NameMark.None;
+    }
 
     /// <summary>R-2000: true for what the character has, false for what is missing, null for what keeps its colour.</summary>
     /// <param name="pack">The cards of a pack of cards, null for any other item.</param>

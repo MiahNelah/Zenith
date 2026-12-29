@@ -253,11 +253,15 @@ public sealed class Plugin : IAsyncDalamudPlugin
             }
         }
 
-        int ShopVersion() => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion, ui.WishlistVersion);
+        int ShopVersion() => HashCode.Combine(native.UnlockVersion(), native.StockVersion(), ui.TrackingVersion, ui.WishlistVersion, config.ShopColours);
+        var wishedItems = new WishedItems(catalog, mainWindow.Tabs, outfitView, ui, ShopVersion);
+        IEnumerable<(uint Id, string Name)> DutyNames() // R-2020: the game shows them with a capital
+            => data.GetExcelSheet<Lumina.Excel.Sheets.ContentFinderCondition>().Select(c => (c.RowId, Core.Collectibles.Names.Capitalize(c.Name.ExtractText()) ?? string.Empty));
+        bool Wished(uint item) => config.ShopColours && wishedItems.Has(item); // R-2030: else it is only missing
         shopTint = new ShopTint(
-            addons, log, () => config.ShopColours, ShopVersion, parts.Loots.Has,
+            addons, log, () => config.ShopColours || config.ShopMissing || config.ShopObtained, mark => ShopStates.Shown(mark, config.ShopMissing, config.ShopObtained), ShopVersion, parts.Loots.Has,
             () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets,
-            new WishedItems(catalog, mainWindow.Tabs, outfitView, ui, ShopVersion).Has); // F206, F207, F209, F211
+            Wished, DutyNames, id => parts.Loots.OfDuty(id, Wished)); // F206, F207, F209, F211 to F213
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {
