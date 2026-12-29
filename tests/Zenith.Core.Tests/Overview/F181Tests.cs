@@ -6,40 +6,46 @@ namespace Zenith.Core.Tests.Overview;
 [Trait("Feature", "F181")]
 public sealed class F181Tests
 {
-    private static List<uint> Run(OutfitTryOn fitting, bool keeps, int updates, long now = 0)
-        => [.. Enumerable.Range(0, updates).Select(_ => fitting.Next(keeps, now)).Where(p => p != 0)];
+    /// <summary>What each update gives: the piece, and whether the window has to keep the others.</summary>
+    private static List<(uint Piece, bool Keeps)> Run(OutfitTryOn fitting, int updates, Func<uint, bool>? taken = null)
+    {
+        var done = new List<(uint, bool)>();
+        for (var i = 0; i < updates; i++)
+        {
+            var keeps = fitting.Keeps;
+            if (fitting.Next() is var piece and not 0)
+            {
+                done.Add((piece, keeps));
+                fitting.Tried(taken?.Invoke(piece) ?? true);
+            }
+        }
+
+        return done;
+    }
 
     private static OutfitTryOn Of(params uint[] pieces)
     {
         var fitting = new OutfitTryOn();
-        fitting.Start(pieces, 0);
+        fitting.Start(pieces);
         return fitting;
     }
 
     [Fact]
-    [Trait("Spec", "R-1710")]
-    public void All_the_pieces_follow_each_other() => Assert.Equal([1u, 2u, 3u], Run(Of(1, 2, 3), true, 5));
-
-    [Fact]
     [Trait("Spec", "R-1711")]
-    public void Without_the_option_only_the_first_is_tried_on_then_the_others_follow_it()
+    public void The_first_piece_clears_the_window_and_the_others_are_kept_with_it()
     {
         var fitting = Of(1, 2, 3);
-        Assert.Equal([1u], Run(fitting, false, 10));
-        Assert.True(fitting.Waits);
-        Assert.Equal([2u, 3u], Run(fitting, true, 10));
+        Assert.Equal([(1u, false), (2u, true), (3u, true)], Run(fitting, 5));
         Assert.False(fitting.Waits);
     }
 
     [Fact]
     [Trait("Spec", "R-1711")]
     [Trait("Category", "Adversarial")]
-    public void They_do_not_wait_for_ever()
+    public void A_refused_first_piece_leaves_its_place_to_the_next_one()
     {
-        var fitting = Of(1, 2);
-        Assert.Equal([1u], Run(fitting, false, 3));
-        Assert.Empty(Run(fitting, true, 3, OutfitTryOn.Patience));
-        Assert.False(fitting.Waits);
+        Assert.Equal([(1u, false), (2u, false), (3u, true)], Run(Of(1, 2, 3), 5, p => p != 1));
+        Assert.Equal([(1u, false), (2u, true), (3u, true)], Run(Of(1, 2, 3), 5, p => p != 2));
     }
 
     [Fact]
@@ -48,30 +54,21 @@ public sealed class F181Tests
     public void Another_outfit_takes_the_place_of_the_one_that_waits()
     {
         var fitting = Of(1, 2, 3);
-        Run(fitting, false, 1);
-        fitting.Start([7, 8], 5);
-        Assert.Equal([7u, 8u], Run(fitting, true, 9, 5));
+        Run(fitting, 2);
+        fitting.Start([7, 8]);
+        Assert.Equal([(7u, false), (8u, true)], Run(fitting, 9));
     }
 
     [Fact]
     [Trait("Spec", "R-1710")]
     [Trait("Category", "Adversarial")]
-    public void Empty_and_repeated_pieces_are_left_out() => Assert.Equal([4u, 5u], Run(Of(0, 4, 4, 0, 5), true, 9));
-
-    [Fact]
-    [Trait("Spec", "R-1710")]
-    [Trait("Category", "Adversarial")]
-    public void Nothing_asked_is_nothing_done() => Assert.Empty(Run(new OutfitTryOn(), true, 3));
+    public void Nothing_asked_is_nothing_done() => Assert.Empty(Run(new OutfitTryOn(), 3));
 
     [Property]
     [Trait("Spec", "R-1710")]
     [Trait("Category", "Adversarial")]
-    public bool Whatever_the_option_does_no_piece_is_lost_or_repeated(ushort[] pieces, bool[] option)
-    {
-        var fitting = Of([.. pieces.Select(p => (uint)p)]);
-        var seen = option.Select(o => fitting.Next(o, 1)).Concat(Enumerable.Range(0, pieces.Length + 1).Select(_ => fitting.Next(true, 1))).Where(p => p != 0);
-        return seen.SequenceEqual(pieces.Select(p => (uint)p).Where(p => p != 0).Distinct());
-    }
+    public bool No_piece_is_lost_or_repeated(ushort[] pieces, bool taken)
+        => Run(Of([.. pieces.Select(p => (uint)p)]), pieces.Length + 1, _ => taken).Select(p => p.Piece).SequenceEqual(pieces.Select(p => (uint)p).Where(p => p != 0).Distinct());
 
     [Fact]
     [Trait("Spec", "R-1710")]

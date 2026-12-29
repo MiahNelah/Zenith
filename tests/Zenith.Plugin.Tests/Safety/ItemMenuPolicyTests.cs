@@ -46,6 +46,15 @@ public sealed class ItemMenuPolicyAdversarialTests
         => Assert.Contains(PluginPolicy.Violations([At(PluginPolicy.MenuGateway, "stfld",
             PolicyTestData.Game($"{Agent}.AgentRecipeNote", "Instance", $"{Agent}.AgentRecipeNote*()", TargetKind.Field))]), v => v.StartsWith("R-95", StringComparison.Ordinal));
 
+    [Theory]
+    [Trait("Spec", "R-1711")]
+    [InlineData(PluginPolicy.MenuGateway, "SaveDeleteOutfit", true)]
+    [InlineData(PluginPolicy.MenuGateway, "DisplayGear", false)]
+    [InlineData(PluginPolicy.Gateway, "SaveDeleteOutfit", false)]
+    [InlineData(PluginPolicy.ShopGateway, "SaveDeleteOutfit", false)]
+    public void Only_the_option_of_the_fitting_window_is_written(string caller, string field, bool passes)
+        => Assert.Equal(passes, PluginPolicy.Violations([At(caller, "stfld", PolicyTestData.Game($"{Agent}.AgentTryon", field, "boolean", TargetKind.Field))]).Count == 0);
+
     [Fact]
     [Trait("Spec", "R-98")]
     public void The_gateway_still_cannot_build_event_delegates()

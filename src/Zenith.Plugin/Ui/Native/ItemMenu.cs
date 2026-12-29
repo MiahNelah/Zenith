@@ -31,28 +31,35 @@ internal static unsafe class ItemMenu
     private static Func<uint, ItemFacts> facts = _ => new ItemFacts(false, false);
 
     private static readonly OutfitTryOn fitting = new(); // F181
-    private static Action askToKeep = () => { };
 
-    /// <param name="keep">R-1711: tells the player which option of the fitting window shows the pieces together.</param>
-    public static void Initialize(Func<uint, ItemFacts> itemFacts, Action keep)
+    public static void Initialize(Func<uint, ItemFacts> itemFacts)
     {
         facts = itemFacts;
-        askToKeep = keep;
         menu ??= new GameMenu();
     }
 
     /// <summary>R-1710: at every update, on the game's thread; does nothing unless the player asked for an outfit.</summary>
     public static void Tick()
     {
-        if (fitting.Waits && AgentTryon.Instance() is var room && room is not null && fitting.Next(room->SaveDeleteOutfit, Environment.TickCount64) is var piece and not 0)
+        if (fitting.Waits && AgentTryon.Instance() is var room && room is not null && fitting.Next() is var piece and not 0)
         {
-            AgentTryon.TryOn(0, piece);
+            // R-1711: the option is on for this call only, and as the player left it right after.
+            var own = room->SaveDeleteOutfit;
+            room->SaveDeleteOutfit = own || fitting.Keeps;
+            try
+            {
+                fitting.Tried(AgentTryon.TryOn(0, piece));
+            }
+            finally
+            {
+                room->SaveDeleteOutfit = own;
+            }
         }
     }
 
     public static void Dispose()
     {
-        fitting.Start([], 0);
+        fitting.Start([]);
         menu?.Dispose();
         menu = null;
     }
@@ -227,12 +234,7 @@ internal static unsafe class ItemMenu
                 AgentTryon.TryOn(0, target.ItemId);
                 break;
             case ItemAction.TryOnAll: // R-1710
-                fitting.Start(facts(target.ItemId).Pieces, Environment.TickCount64);
-                if (AgentTryon.Instance() is var room && (room is null || !room->SaveDeleteOutfit))
-                {
-                    askToKeep();
-                }
-
+                fitting.Start(facts(target.ItemId).Pieces);
                 break;
             case ItemAction.Compare:
                 AgentItemComp.Instance()->CompareItem(0, target.ItemId, 0, 0); // R-630: shows the window

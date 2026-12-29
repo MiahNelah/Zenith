@@ -113,7 +113,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
         var gathered = data.GetExcelSheet<Lumina.Excel.Sheets.GatheringNotebookList>().SelectMany(l => l.GatheringItem).Select(g => g.ValueNullable?.Item.RowId ?? 0).Where(i => i is not 0 and <= ushort.MaxValue).ToHashSet();
         var fished = data.GetExcelSheet<Lumina.Excel.Sheets.FishParameter>().Where(f => f.IsInLog).Select(f => f.Item.RowId).ToHashSet();
         var speared = data.GetExcelSheet<Lumina.Excel.Sheets.SpearfishingItem>().Where(f => f.IsVisible).Select(f => f.Item.RowId).ToHashSet();
-        const uint FittingKeeps = 2419; // Addon
         var outfitPieces = catalog.Sets.ToDictionary(s => s.SetId, s => (IReadOnlyList<uint>)[.. s.Pieces.OrderBy(p => p.Slot).Select(p => p.ItemId)]); // R-1710
         Core.Overview.ItemFacts ItemFacts(uint id) // R-326
             => items.TryGetRow(id, out var item)
@@ -175,7 +174,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
             HidesDescriptions = () => config.HideDescriptions, // R-1344
             StockVersion = () => craftState.Version, // R-711
             ShowOnMap = questMap.Show,
-            KeepsPieces = data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRowOrDefault(FittingKeeps)?.Text.ExtractText() ?? string.Empty, // R-1711
             NoticePlace = new NoticePlace(gameGui).Read, // R-1685
             MapImage = MapPlaces.Images(data, textures), // R-1191
             Spoilers = spoilers, // F92
