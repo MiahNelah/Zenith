@@ -196,14 +196,9 @@ public static class PluginPolicy
     [
         new($"{Nodes}.AtkTextNode", "TextColor", "FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor"),
         new("FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor", "RGBA", "uint32"),
-        new($"{Nodes}.AtkTextNode", "AddRed", "int16"),
-        new($"{Nodes}.AtkTextNode", "AddGreen", "int16"), // F207
-        new($"{Nodes}.AtkTextNode", "MultiplyRed", "byte"),
-        new($"{Nodes}.AtkTextNode", "MultiplyGreen", "byte"),
-        new($"{Nodes}.AtkTextNode", "MultiplyBlue", "byte"),
     ];
 
-    /// <summary>R-1962: the colours of the texts of the shops, on the player's own screen (asked for by the user on 2026-12-28). It writes nothing else.</summary>
+    /// <summary>R-1962, R-1991: the colours of the texts of the shops, on the player's own screen (asked for by the user on 2026-12-28). It writes nothing else.</summary>
     public static ReadOnlyPolicy Shops { get; } = new(ShopGateway,
     [
         new($"{Nodes}.AtkUnitBase", "UldManager", $"{Nodes}.AtkUldManager", AddressAllowed: true),
@@ -215,6 +210,7 @@ public static class PluginPolicy
         new($"{Nodes}.AtkComponentNode", "Component", $"{Nodes}.AtkComponentBase*"),
         new($"{Nodes}.AtkTextNode", "NodeText", "FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", AddressAllowed: true),
         new("FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", "AsSpan", "System.ReadOnlySpan`1<byte>()"),
+        new($"{Nodes}.AtkTextNode", "SetText", "void(System.ReadOnlySpan`1<byte>)"), // R-1991: the same letters, other colour codes
         .. TextColours,
     ], writable: TextColours);
 

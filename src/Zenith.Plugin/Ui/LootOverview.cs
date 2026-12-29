@@ -37,16 +37,10 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
 
     private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing, IReadOnlySet<uint> Counted, IReadOnlySet<uint> Left)? pieces;
 
-    /// <summary>R-1960: to be collected, or a piece of an outfit that is, and held nowhere.</summary>
-    public bool Lacks(uint item)
-    {
-        if (!outfits.Known || details.Rewards([item]) is not [var known] || Held()(item))
-        {
-            return false;
-        }
-
-        return known.Equipment ? outfits.Follows && Pieces().Missing.Contains(item) : known.State?.Status is RowStatus.Missing or RowStatus.Available;
-    }
+    /// <summary>R-1960, R-2000: null for what is not collected, not followed or not read.</summary>
+    public bool? Has(uint item)
+        => !outfits.Known || details.Rewards([item]) is not [var known] ? null
+            : ShopStates.Of(details.PackCount(item), known.Equipment, outfits.Follows && Pieces().Missing.Contains(item), known.State?.Status, Held()(item));
 
     /// <summary>R-1970: null when that is not known or not followed.</summary>
     public bool? Complete(IReadOnlyList<uint> set)

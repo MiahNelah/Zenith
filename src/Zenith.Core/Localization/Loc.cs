@@ -1892,8 +1892,8 @@ public static class Loc
         [Text.LootWindowMissing] = ["If something to collect is missing", "S'il manque un objet à collectionner", "Wenn etwas zum Sammeln fehlt", "未収集の品があるとき"],
         [Text.LootWindowAlways] = ["Always", "Toujours", "Immer", "常に表示"],
         [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
-        [Text.ShopColoursTitle] = ["Shops of the game", "Boutiques du jeu", "Läden im Spiel", "ゲーム内のショップ"], // F206
-        [Text.ShopColours] = ["Show in red what is missing from my collections", "Afficher en rouge ce qui manque à mes collections", "Fehlendes für meine Sammlungen rot anzeigen", "未収集の品を赤で表示"],
+        [Text.ShopColoursTitle] = ["Windows of the game", "Fenêtres du jeu", "Fenster des Spiels", "ゲームのウィンドウ"], // F206, F208
+        [Text.ShopColours] = ["Colour what I collect: red when missing, green when obtained", "Colorer ce qui se collectionne : rouge si manquant, vert si obtenu", "Sammelbares einfärben: rot, wenn es fehlt, grün, wenn erhalten", "収集品を色分け（未入手は赤、入手済みは緑）"],
         [Text.FamilyItems] = ["Items", "Objets", "Items", "アイテム"], // F202
         [Text.TabInstances] = ["Duties", "Instances", "Inhalte", "コンテンツ"], // F167
         [Text.TabJobs] = ["Classes and jobs", "Classes et métiers", "Klassen und Jobs", "クラス・ジョブ"], // F166

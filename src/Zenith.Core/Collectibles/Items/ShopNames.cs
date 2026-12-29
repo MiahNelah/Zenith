@@ -49,11 +49,12 @@ public sealed class ShopNames
         return [.. sorted.Skip(at < 0 ? ~at : at).TakeWhile(n => n.StartsWith(kept, StringComparison.Ordinal)).SelectMany(n => items[n])];
     }
 
-    /// <summary>R-1960: red only when that is true of every item it may be.</summary>
-    public bool Lacks(string? text, Func<uint, bool> lacks)
+    /// <summary>R-1960, R-2000: only what is said of every item it may be.</summary>
+    public bool? Has(string? text, Func<uint, bool?> has)
     {
-        ArgumentNullException.ThrowIfNull(lacks);
-        return Find(text) is { Count: > 0 } found && found.All(lacks);
+        ArgumentNullException.ThrowIfNull(has);
+        bool?[] told = [.. Find(text).Select(has).Distinct()];
+        return told is [var only] ? only : null;
     }
 
     /// <summary>To read each text once.</summary>
@@ -72,6 +73,32 @@ public sealed class ShopNames
         for (var i = 0; i + 1 < raw.Length; i++)
         {
             if (raw[i] == Start && raw[i + 1] is Colour or Foreground)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>R-1990: whether that colour tells a rarity, which another colour would hide. White, that of the common items, tells nothing.</summary>
+    public static bool HasRarity(ReadOnlySpan<byte> raw)
+    {
+        const byte Colour = 0x13;
+        const byte ColourEnds = 0xEC;
+        const byte Foreground = 0x48;
+        const byte ForegroundEnds = 1;
+        const int Head = 3; // start, code, length
+        ReadOnlySpan<byte> white = [0xF2, 0x02, 0x25]; // UIColor 549
+        for (var i = 0; i + Head < raw.Length; i++)
+        {
+            if (raw[i] != Start)
+            {
+                continue;
+            }
+
+            var value = raw[(i + Head)..];
+            if ((raw[i + 1] == Colour && value[0] != ColourEnds) || (raw[i + 1] == Foreground && value[0] != ForegroundEnds && !value.StartsWith(white)))
             {
                 return true;
             }

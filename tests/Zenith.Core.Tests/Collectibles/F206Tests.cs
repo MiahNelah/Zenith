@@ -32,10 +32,12 @@ public sealed class F206Tests
     [Trait("Category", "Adversarial")]
     public void In_doubt_nothing_is_red()
     {
-        Assert.True(Names.Lacks("Rouleau d'orchestrion : Répit", _ => true));
-        Assert.False(Names.Lacks("Rouleau d'orchestrion : Répit", i => i == 2));
-        Assert.False(Names.Lacks("Acheter", _ => true));
-        Assert.False(Names.Lacks("", _ => true));
+        Assert.False(Names.Has("Rouleau d'orchestrion : Répit", _ => false));
+        Assert.True(Names.Has("Rouleau d'orchestrion : Répit", _ => true));
+        Assert.Null(Names.Has("Rouleau d'orchestrion : Répit", i => i == 2));
+        Assert.Null(Names.Has("Rouleau d'orchestrion : Répit", i => i == 2 ? false : null));
+        Assert.Null(Names.Has("Acheter", _ => false));
+        Assert.Null(Names.Has("", _ => false));
     }
 
     [Fact]
