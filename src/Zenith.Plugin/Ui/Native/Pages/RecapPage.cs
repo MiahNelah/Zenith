@@ -16,7 +16,7 @@ using KamiToolKit.UI.Nodes.Layout;
 
 namespace Zenith.Ui.Native;
 
-/// <summary>Spec R-271, R-272, R-274: global progress, by section, by expansion.</summary>
+/// <summary>Spec R-271, R-272, R-274, R-2040: global progress, then by category or by expansion, each behind its tab.</summary>
 internal sealed class RecapPage(NativeSources sources, Action<string?> navigate) : NativePage
 {
     private TextNode? header;
@@ -47,31 +47,53 @@ internal sealed class RecapPage(NativeSources sources, Action<string?> navigate)
 
         NativeSeparator.Below(root, Line + 2f + 14f + 4f, size.X); // R-380
         var y = Line + 2f + 14f + (2 * Gap);
-        var lists = size.Y - y - (2 * (NativeSeparator.CategoryHeight + ColumnHeadings.Height)) - Gap;
-        var sectionsHeight = MathF.Floor(lists * 0.6f);
-        y += NativeSeparator.Category(root, L.T(Text.BySection), new Vector2(0f, y), size.X); // R-395
-        sectionHeadings = sectionSort.Headings(root, new Vector2(0f, y), size.X);
-        y += ColumnHeadings.Height;
+        var config = sources.Ui.Config;
+        var tabs = new TabBarNode { Position = new Vector2(0f, y), Size = new Vector2(size.X, Bar) }; // R-2040
+        tabs.AttachNode(root);
+        y += Bar + Gap;
+        ResNode Pane()
+        {
+            var pane = new ResNode { Position = new Vector2(0f, y), Size = new Vector2(size.X, size.Y - y) };
+            pane.AttachNode(root);
+            return pane;
+        }
+
+        var (bySection, byExpansion) = (Pane(), Pane());
+        void Select(bool expansion)
+        {
+            (bySection.IsVisible, byExpansion.IsVisible) = (!expansion, expansion);
+            if (config.RecapByExpansion != expansion)
+            {
+                config.RecapByExpansion = expansion;
+                sources.Ui.Save();
+            }
+        }
+
+        var kept = config.RecapByExpansion; // the bar tells its first tab as a click
+        tabs.AddTab(L.T(Text.BySection), () => Select(false));
+        tabs.AddTab(L.T(Text.ByExpansion), () => Select(true));
+        tabs.SelectTab(L.T(kept ? Text.ByExpansion : Text.BySection));
+        Select(kept);
+
+        var room = new Vector2(size.X, size.Y - y - ColumnHeadings.Height);
+        sectionHeadings = sectionSort.Headings(bySection, Vector2.Zero, size.X);
         sections = new ListNode<ProgressRow, ProgressRowNode>
         {
-            Position = new Vector2(0f, y),
-            Size = new Vector2(size.X, sectionsHeight),
+            Position = new Vector2(0f, ColumnHeadings.Height),
+            Size = room,
             AllowReselection = true,
             OnOptionSelected = row => navigate(row.Section),
         };
-        sections.AttachNode(root);
-        y += sectionsHeight + Gap;
+        sections.AttachNode(bySection);
 
-        y += NativeSeparator.Category(root, L.T(Text.ByExpansion), new Vector2(0f, y), size.X); // R-395
-        expansionHeadings = expansionSort.Headings(root, new Vector2(0f, y), size.X);
-        y += ColumnHeadings.Height;
+        expansionHeadings = expansionSort.Headings(byExpansion, Vector2.Zero, size.X);
         expansions = new ListNode<ProgressRow, ProgressRowNode>
         {
-            Position = new Vector2(0f, y),
-            Size = new Vector2(size.X, size.Y - y),
+            Position = new Vector2(0f, ColumnHeadings.Height),
+            Size = room,
             EnableSelection = false,
         };
-        expansions.AttachNode(root);
+        expansions.AttachNode(byExpansion);
     }
 
     protected override void ReleaseNodes()

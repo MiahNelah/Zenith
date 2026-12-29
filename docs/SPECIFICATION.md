@@ -949,7 +949,8 @@ manquante(p) ⇔ p.Counting = Counted ∧ p.State = Missing
 - R-394 Paramètres en sous-menus (onglets) : Général (notifications,
   ensembles, contenu 1.0), Apparence (styles de barre), Débogage.
 - R-395 Récapitulatif : les titres « Par section » et « Par extension »
-  prennent le style de catégorie de R-386.
+  prennent le style de catégorie de R-386 (interface native : remplacés par
+  les onglets de R-2040).
 - R-396 Le style de catégorie de R-386 est le style par défaut de tout titre
   de catégorie de l'interface native (`NativeSeparator.Category`) : listes,
   fenêtre des filtres, récapitulatif, paramètres.
@@ -3443,3 +3444,9 @@ Demande de l'utilisateur du 2026-12-29.
 Demande de l'utilisateur du 2026-12-29 : des étoiles rouges partout sont de trop.
 
 - **R-2030** Trois réglages *Général*, un par étoile, valent pour toutes les fenêtres de F206 à F212 : la jaune (souhaits, celui de R-1961), active par défaut, la rouge (ce qui manque) et la verte (ce qui est obtenu), inactives. Ils sont indépendants et s'appliquent aussitôt. Sans l'étoile jaune, un objet souhaité est traité comme les autres. Sans aucune des trois, rien n'est écrit dans ces fenêtres.
+
+## F214 — Le récapitulatif en deux onglets
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2040** Sous l'avancement global, le récapitulatif a deux onglets, « Par catégorie » et « Par extension ». Chacun montre sa liste, avec ses en-têtes et son tri (R-1020), sur toute la hauteur restante. Le premier est montré au départ ; le dernier choisi est enregistré.
