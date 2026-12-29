@@ -1,0 +1,2 @@
+# Git for Windows runs them with sh, which needs these line endings.
+.githooks/* text eol=lf

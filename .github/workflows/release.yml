@@ -15,6 +15,10 @@ jobs:
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v7
+      - name: Test the check of the server calls
+        run: python -m unittest discover -s tools
+      - name: Check the server calls
+        run: python tools/check_server_calls.py
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json

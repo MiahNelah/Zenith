@@ -75,9 +75,10 @@ Requires the .NET 10 SDK and Dalamud (installed by XIVLauncher).
 ```powershell
 dotnet build Zenith.slnx
 dotnet test --solution Zenith.slnx
+git config core.hooksPath .githooks   # once: checks the server calls before each commit
 ```
 
-Details, in French: [features and development notes](docs/FONCTIONNALITES.md), [specification](docs/SPECIFICATION.md), [how to release a version](docs/LIVRAISON.md).
+Details, in French: [features and development notes](docs/FONCTIONNALITES.md), [specification](docs/SPECIFICATION.md), [check of the server calls](docs/APPELS_SERVEUR.md), [how to release a version](docs/LIVRAISON.md).
 
 ## Licence
 
