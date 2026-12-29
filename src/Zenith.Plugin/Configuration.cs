@@ -170,6 +170,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-2030.</summary>
     public bool ShopObtained { get; set; }
 
+    /// <summary>R-2071.</summary>
+    public bool TooltipBar { get; set; } = true;
+
     /// <summary>R-1934.</summary>
     public bool LootOnRight { get; set; } = Core.Overview.ScreenSide.Default.Right;
 

@@ -101,6 +101,7 @@ internal sealed class SettingsPage(
         Setting(root, L.T(Text.ShopColours), () => config.ShopColours, on => config.ShopColours = on, size.X, ref y);
         Setting(root, L.T(Text.ShopMissing), () => config.ShopMissing, on => config.ShopMissing = on, size.X, ref y); // R-2030
         Setting(root, L.T(Text.ShopObtained), () => config.ShopObtained, on => config.ShopObtained = on, size.X, ref y);
+        Setting(root, L.T(Text.TooltipBar), () => config.TooltipBar, on => config.TooltipBar = on, size.X, ref y); // R-2071
         y += Gap;
         Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
         Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);

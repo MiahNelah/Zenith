@@ -28,6 +28,9 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
     private const float Side = 22f;
     private const float BesideAt = 0.54f; // of the width
     private const float BesideLabelWidth = 120f; // R-854
+    private const float CountWidth = 76f; // R-2060: "100 / 100"
+    private const float BarHeight = 12f;
+    private const float ShortestBar = 40f;
 
     private readonly CategoryTextNode title;
     private readonly HorizontalLineNode line;
@@ -45,6 +48,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
     private readonly WishStarNode wish; // R-1463
     private readonly List<(IconImageNode Icon, TextNode Text)> cells = []; // R-843, created when needed
     private readonly List<(IconImageNode Icon, TextNode Text, ItemZoneNode Zone)> tags = []; // R-1170, created when needed
+    private StyledBar? bar; // R-2060, created when needed
     private QuestInfoRow? shown; // ItemData still holds the former line while the new one is set
 
     public QuestInfoRowNode()
@@ -175,6 +179,18 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         wish.TextTooltip = itemData.Wish == WishState.None ? string.Empty : L.T(itemData.Wish == WishState.On ? Text.RemoveFromWishlist : Text.AddToWishlist);
         ShowCells(itemData.Cells ?? [], header ? Labels.Grey : Labels.White);
         ShowTags(itemData);
+        if (itemData.Share is { } share)
+        {
+            if (bar is null)
+            {
+                bar = new StyledBar();
+                bar.AttachNode(this);
+            }
+
+            bar.Sync();
+            bar.Progress = share;
+        }
+
         EnableSelection = false; // R-778: the list gives its lines another value
         EnableHighlight = leads; // R-750
         ShowClickableCursor = leads;
@@ -384,8 +400,20 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         ArrangeCells(row?.Cells ?? [], side, top);
         ArrangeTags(row?.Cells ?? [], side);
         value.Position = new Vector2(x, 0f);
-        value.Size = new Vector2(Math.Max(40f, right - x), Height);
         var parts = InfoParts.Of(row);
+        var room = right - x - CountWidth;
+        var barred = parts.Value && row?.Share is not null && room >= ShortestBar;
+        value.Size = new Vector2(barred ? CountWidth : Math.Max(40f, right - x), Height);
+        if (bar is not null)
+        {
+            Keep(bar, barred);
+            if (barred)
+            {
+                bar.Position = new Vector2(x + CountWidth, MathF.Floor((Height - BarHeight) / 2f));
+                bar.Size = new Vector2(room, BarHeight);
+            }
+        }
+
         Keep(title, parts.Title);
         Keep(line, parts.Title);
         Keep(label, parts.Label);

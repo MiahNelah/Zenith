@@ -213,7 +213,7 @@ internal sealed unsafe class ShopTint : IDisposable
         var mine = mark == NameMark.None ? null : NameMarks.Of(original, mark); // R-1990
         if (!text.SequenceEqual(mine ?? original))
         {
-            node->SetText(mine ?? original);
+            node->SetText([.. mine ?? original, 0]); // the game reads up to the zero
         }
 
         if (mine is not null)

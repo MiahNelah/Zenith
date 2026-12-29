@@ -39,6 +39,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly OtherLanguages languages; // F159
     private readonly NativeUi nativeUi;
     private readonly ShopTint shopTint;
+    private readonly ItemTooltip itemTooltip;
     private readonly GameItemMenu gameItemMenu; // F180
     private readonly IPluginLog log;
     private readonly Action warmUp; // R-1910
@@ -260,6 +261,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             addons, log, () => config.ShopColours || config.ShopMissing || config.ShopObtained, mark => ShopStates.Shown(mark, config.ShopMissing, config.ShopObtained), ShopVersion, parts.Loots.Has,
             () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets,
             Wished, DutyNames, id => parts.Loots.OfDuty(id, Wished)); // F206, F207, F209, F211 to F213
+        itemTooltip = new ItemTooltip(addons, gameGui, log, () => config.TooltipBar, () => nativeUi.IsReady, parts.Loots.Contents, id => items.GetRowOrDefault(id)?.Description.ExtractText()); // F217
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {
@@ -323,6 +325,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         await closing.CancelAsync();
         gameItemMenu.Dispose();
         await framework.RunOnFrameworkThread(shopTint.Dispose);
+        await framework.RunOnFrameworkThread(itemTooltip.Dispose);
         await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding); // leaves the game's thread, where no window can be closed: only a task already done forces it
         framework.Update -= UpdateLanguage;
         languages.Dispose(); // the names and the sheets that are being read

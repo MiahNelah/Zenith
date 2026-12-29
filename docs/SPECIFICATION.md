@@ -3456,3 +3456,17 @@ Demande de l'utilisateur du 2026-12-29.
 Demande de l'utilisateur du 2026-12-29.
 
 - **R-2050** Dans le carnet d'artisanat, le nom d'une recette a la même étoile que l'objet qu'elle donne aurait dans une boutique (R-1960, R-2000, R-2010), dans la liste comme dans le détail ; les ingrédients aussi. Mêmes réglages que R-2030, même exception que R-1962.
+
+## F216 — Une barre pour les contenants
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2060** Dans la fiche d'un contenant (coffre, pochette de cartes, carte au trésor), une barre de progression suit le nombre de R-1201 et R-826, sur la même ligne. Elle a la forme et les couleurs choisies pour toutes les barres, celle d'une barre pleine comprise (R-1611). Sans nombre, pas de barre ; si la place manque, le nombre reste seul.
+
+## F217 — La barre des contenants dans l'infobulle du jeu
+
+Demande de l'utilisateur du 2026-12-29 ; rien d'autre n'est ajouté aux infobulles, déjà chargées.
+
+- **R-2070** Dans l'infobulle du jeu, la description d'un contenant (R-2060) commence par ce qui en est obtenu sur le total (R-1201). Une seule fois, même si un autre plugin ajoute ou déplace du texte. Rien pour les autres objets, ni pour un contenant dont rien n'est suivi ou que les réglages cachent.
+- **R-2071** Un réglage *Général*, actif par défaut. Exception à R-94, confinée à `Zenith.Ui.Native.ItemTooltip` : elle ne change que le texte de la description, avant que le jeu mette l'infobulle en page, et seulement s'il commence comme celle de l'objet survolé.
+- **R-2072** Une ligne sans ombre, le libellé à gauche et le nombre à droite (vert quand tout est obtenu), puis une barre fine sur toute la largeur de la description, avec la forme et les couleurs choisies (R-1611). Essayés et écartés : des carrés, une barre à côté du nombre, le texte écrit dans la barre. Si un autre plugin écrit avant elle, sa place n'est pas connue : le nombre est écrit à la place, rouge à zéro, jaune ensuite, vert quand tout est obtenu. La barre est retirée avec la fenêtre du jeu et à l'arrêt du plugin.

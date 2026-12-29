@@ -416,11 +416,17 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>The cards of a pack, null for any other item or when the cards are not followed.</summary>
     public (int Owned, int Total)? PackCount(uint id) => Cards.Count(Packs.GetValueOrDefault(id), OwnedCards());
 
+    /// <summary>R-1201, R-1364.</summary>
+    private (int Owned, int Total)? OpenedCount(uint id) => IsHunt(id) ? HuntCount(id) : states.OpenedOf(id);
+
+    /// <summary>R-2070: how much of what an item holds is obtained, null for what is not a container or holds nothing that is followed.</summary>
+    public (int Owned, int Total)? HeldCount(uint id) => PackCount(id) ?? OpenedCount(id);
+
     private IReadOnlyList<QuestInfoRow> PackOf(uint id)
         => PackCount(id) is { } count
-            ? [new QuestInfoRow(L.T(Text.PackCards), $"{count.Owned} / {count.Total}") { Met = count.Owned == count.Total ? true : null }]
-            : (IsHunt(id) ? HuntCount(id) : states.OpenedOf(id)) is { } opened // R-1201, R-1364
-                ? [new QuestInfoRow(L.T(Text.ContentsObtained), $"{opened.Owned} / {opened.Total}") { Met = opened.Owned == opened.Total ? true : null }]
+            ? [QuestInfo.Held(L.T(Text.PackCards), count.Owned, count.Total)]
+            : OpenedCount(id) is { } opened
+                ? [QuestInfo.Held(L.T(Text.ContentsObtained), opened.Owned, opened.Total)]
                 : [];
 
     private readonly Lazy<ILookup<uint, Core.Outfits.OutfitSet>> outfitsOf = client?.outfitsOf ?? new(() => catalog.Sets.SelectMany(s => s.Pieces.Select(p => (p.ItemId, Set: s))).Distinct().ToLookup(p => p.ItemId, p => p.Set));

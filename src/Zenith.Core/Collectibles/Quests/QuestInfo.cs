@@ -151,6 +151,9 @@ public sealed record QuestInfoRow(string Label, string Value = "")
     /// <summary>R-843: what the cursor shows on the line.</summary>
     public string? Tooltip { get; init; }
 
+    /// <summary>R-2060: a bar after <see cref="Value"/>, filled from 0 to 1; null for none.</summary>
+    public float? Share { get; init; }
+
     /// <summary>R-820: a label and a value in a second column, null for none.</summary>
     public QuestInfoRow? Beside { get; init; }
 
@@ -240,6 +243,10 @@ public static class QuestInfo
 
     /// <summary>R-834: the seals of a Grand Company (GrandCompany row), 0 for none.</summary>
     public static uint SealsIcon(uint company) => company is >= 1 and <= 3 ? 65003 + company : 0;
+
+    /// <summary>R-1201, R-2060: how much of what it holds is obtained, with its bar.</summary>
+    public static QuestInfoRow Held(string label, int owned, int total)
+        => new(label, $"{owned} / {total}") { Met = owned == total ? true : null, Share = total > 0 ? Math.Clamp((float)owned / total, 0f, 1f) : null };
 
     /// <summary>R-820: the second in the second column of the first; alone, each has its own line.</summary>
     public static IEnumerable<QuestInfoRow> Pair(QuestInfoRow? first, QuestInfoRow? second)
