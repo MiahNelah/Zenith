@@ -3450,3 +3450,9 @@ Demande de l'utilisateur du 2026-12-29 : des étoiles rouges partout sont de tro
 Demande de l'utilisateur du 2026-12-29.
 
 - **R-2040** Sous l'avancement global, le récapitulatif a deux onglets, « Par catégorie » et « Par extension ». Chacun montre sa liste, avec ses en-têtes et son tri (R-1020), sur toute la hauteur restante. Le premier est montré au départ ; le dernier choisi est enregistré.
+
+## F215 — Les étoiles dans le carnet d'artisanat
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2050** Dans le carnet d'artisanat, le nom d'une recette a la même étoile que l'objet qu'elle donne aurait dans une boutique (R-1960, R-2000, R-2010), dans la liste comme dans le détail ; les ingrédients aussi. Mêmes réglages que R-2030, même exception que R-1962.
