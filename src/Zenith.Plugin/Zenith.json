@@ -2,7 +2,16 @@
   "Author": "Zenith contributors",
   "Name": "Zenith",
   "Punchline": "Every step to the top: track your collections and your progress, and find where to get everything you are missing.",
-  "Description": "Liste tous les ensembles de tenues de la coiffeuse mirage, l'état de chaque pièce (enregistrée, au bahut, dans l'inventaire, chez un servant...) et la progression globale ; mascottes, montures, cartes Triple Triad, emotes, coiffures, rouleaux d'orchestrion (avec les partitions abîmées détenues) cadres de portrait, accessoires de mode, lunettes, magies bleues et bêtes obtenus ou manquants, avec leurs sources. Interface en japonais, anglais, allemand et français, selon la langue du client. Lecture seule : le plugin ne modifie jamais l'état du jeu.\n\nSources : FFXIV Collect (ffxivcollect.com) et FFXIV Teamcraft.",
-  "Tags": [ "collection", "glamour", "outfit", "mirage" ],
-  "CategoryTags": [ "utility" ]
+  "Description": "Track everything there is to collect: outfits, armour, mounts, minions, cards, emotes, hairstyles, orchestrion rolls, portraits, achievements, fish, vistas and more. For each item: whether you have it, and where to get it.\n- Cards for raids, dungeons, tribes, jobs and events, with your progress.\n- A wishlist per character.\n- A logbook of what is left to do in the zone, with reminders.\n- Optional stars in the windows of the game: wished, missing or already obtained.\nInterface in English, French, German and Japanese.\n\nSuis tout ce qui se collectionne : tenues, armures, montures, mascottes, cartes, emotes, coiffures, partitions, portraits, hauts faits, poissons, points de vue... Pour chaque objet : si tu l'as, et où l'obtenir.\n\nSources: FFXIV Collect, LuminaSupplemental, GatherBuddy, FFXIV Online Wiki.",
+  "Tags": [
+    "collection",
+    "glamour",
+    "outfit",
+    "mount",
+    "minion",
+    "wishlist"
+  ],
+  "CategoryTags": [
+    "utility"
+  ]
 }
