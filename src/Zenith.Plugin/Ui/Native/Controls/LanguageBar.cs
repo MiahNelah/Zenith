@@ -26,7 +26,7 @@ internal sealed class LanguageBar
     private LanguageBar(SheetLanguage<NativeSources> language)
     {
         this.language = language;
-        loading = new TextNode { Size = new Vector2(Loading, Height), AlignmentType = AlignmentType.Right, TextColor = Labels.Grey, String = L.T(Text.LanguageLoading), IsVisible = false };
+        loading = new TextNode { Size = new Vector2(Loading, Height), AlignmentType = AlignmentType.Right, TextColor = Inks.Grey, String = L.T(Text.LanguageLoading), IsVisible = false };
     }
 
     /// <param name="frame">The node of the window's border.</param>
@@ -83,7 +83,7 @@ internal sealed class LanguageBar
         {
             button.IsVisible = language.Enabled; // R-1492
             button.IsEnabled = language.CanChoose;
-            button.TextColor = choice == language.Chosen ? Labels.Yellow : Labels.White;
+            button.TextColor = choice == language.Chosen ? Labels.Yellow : Labels.White; // on a button, dark in every theme
         }
     }
 }

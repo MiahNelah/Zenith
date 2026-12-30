@@ -36,8 +36,6 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private const float SmallLine = 13f;
     private const float TilesWidth = 570f;
 
-    private static readonly Vector4 Soft = new(0.78f, 0.80f, 0.86f, 1f);
-
     private readonly CardBackdrop back;
     private readonly IconImageNode emblem = new() { FitTexture = true };
     private readonly TextNode title;
@@ -60,21 +58,21 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     {
         back = new CardBackdrop(this);
         emblem.AttachNode(this);
-        title = Write(CardSizes.TitleFont, Labels.White);
-        subtitle = Write(12, Soft);
-        percent = Write(CardSizes.TitleFont, Labels.White);
+        title = Write(CardSizes.TitleFont, Inks.White);
+        subtitle = Write(12, CardColours.Soft);
+        percent = Write(CardSizes.TitleFont, Inks.White);
         percent.AlignmentType = AlignmentType.Right;
         percent.FontType = FontType.TrumpGothic;
         main = new SideBar(this, true);
         rewards = new SideBar(this, true);
         for (var i = 0; i < MostOthers; i++)
         {
-            others.Add(Write(12, Soft));
+            others.Add(Write(12, CardColours.Soft));
         }
 
         for (var i = 0; i < MostRanks; i++)
         {
-            var rank = Write(12, Soft);
+            var rank = Write(12, CardColours.Soft);
             rank.ShowClickableCursor = true;
             rank.AddEvent(AtkEventType.MouseClick, OpenZone); // its tooltip takes the mouse from the card
             rank.AddEvent(AtkEventType.MouseOver, () => overRank = true);
@@ -89,7 +87,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             tiles.Add(tile);
         }
 
-        next = Write(13, Labels.Yellow);
+        next = Write(13, Inks.Yellow);
         next.AddEvent(AtkEventType.MouseClick, () =>
         {
             if (ItemData?.Next is { Quest: not 0 } quest)
@@ -195,24 +193,24 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? CardSizes.TitleFont : CardSizes.TitleFontJapanese;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
+        title.TextColor = itemData.Done ? Inks.Green : Inks.White;
         subtitle.String = string.Join("  ·  ", new[] { itemData.Expansion is { } expansion ? Links?.Expansion(expansion) : null, itemData.Level > 0 ? $"{L.T(Text.InfoLevel)} {itemData.Level.ToString(CultureInfo.CurrentCulture)}" : null }.Where(t => !string.IsNullOrEmpty(t)));
         percent.String = itemData.Known ? $"{MathF.Floor(itemData.Main.Ratio * 100f).ToString(CultureInfo.CurrentCulture)} %" : string.Empty;
-        percent.TextColor = itemData.Main.Done ? Labels.Green : Accent(content);
+        percent.TextColor = itemData.Main.Done ? Inks.Green : CardColours.Accent(Accent(content));
         main.Show(itemData.Main, itemData.Known);
         rewards.Show(itemData.Rewards, itemData.Known);
         for (var i = 0; i < others.Count; i++)
         {
             var count = itemData.Others.ElementAtOrDefault(i);
             others[i].String = count is null ? string.Empty : $"{count.Label}  {(itemData.Known ? count.Owned.ToString(CultureInfo.CurrentCulture) : "?")} / {count.Total.ToString(CultureInfo.CurrentCulture)}";
-            others[i].TextColor = count?.Done == true ? Labels.Green : Soft;
+            others[i].TextColor = count?.Done == true ? Inks.Green : CardColours.Soft;
         }
 
         for (var i = 0; i < ranks.Count; i++)
         {
             var rank = itemData.Ranks.ElementAtOrDefault(i);
             ranks[i].String = rank?.Shown ?? string.Empty;
-            ranks[i].TextColor = rank?.Done == true ? Labels.Green : Soft;
+            ranks[i].TextColor = rank?.Done == true ? Inks.Green : CardColours.Soft;
             ranks[i].TextTooltip = rank is null ? string.Empty : rank.Tooltip.Length > 0 ? rank.Tooltip : rank.Shown;
             ranks[i].IsVisible = rank is not null;
         }
@@ -245,14 +243,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
 
     private TextNode Write(uint size, Vector4 color)
     {
-        var node = new TextNode
-        {
-            FontSize = size,
-            TextColor = color,
-            TextOutlineColor = new Vector4(0f, 0f, 0f, 1f),
-            TextFlags = TextFlags.Ellipsis | TextFlags.Edge,
-            AlignmentType = AlignmentType.Left,
-        };
+        var node = CardColours.Write(size, color);
         node.AttachNode(this);
         return node;
     }
@@ -263,7 +254,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
         next.TextColor = ColorOfNext();
     }
 
-    private Vector4 ColorOfNext() => overNext ? Labels.White : Labels.Yellow;
+    private Vector4 ColorOfNext() => overNext ? Inks.White : Inks.Yellow;
 
     private static void Place(NodeBase node, float x, float y, float width, float height) => CardBackdrop.Place(node, x, y, width, height);
 
@@ -287,7 +278,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     private void Move()
     {
         const float Emblem = CardSizes.Emblem;
-        var accent = ItemData?.Done == true ? Labels.Green : Accent(content);
+        var accent = ItemData?.Done == true ? Inks.Green : Accent(content);
         var away = (1f - entered) * Slide;
         back.Paint(accent, entered, lit);
         var x = Pad - away;
@@ -353,17 +344,19 @@ internal sealed class SideBar
             bar.AttachNode(parent); // under the words
         }
 
-        label = Text(parent, AlignmentType.Left);
-        count = Text(parent, AlignmentType.Right);
+        label = Text(parent, AlignmentType.Left, within);
+        count = Text(parent, AlignmentType.Right, within);
         if (!within)
         {
             bar.AttachNode(parent);
         }
     }
 
-    private static TextNode Text(NodeBase parent, AlignmentType side)
+    /// <param name="onBar">R-2242: a bar is dark in every theme.</param>
+    private static TextNode Text(NodeBase parent, AlignmentType side, bool onBar)
     {
-        var node = new TextNode { FontSize = 13, TextColor = Labels.White, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f), TextFlags = TextFlags.Edge, AlignmentType = side };
+        var node = CardColours.Write(13, onBar ? Labels.White : Inks.White, onBar);
+        (node.TextFlags, node.AlignmentType) = (TextFlags.Edge, side);
         node.AttachNode(parent);
         return node;
     }
@@ -376,7 +369,7 @@ internal sealed class SideBar
         label.String = value?.Label ?? string.Empty; // the game may ignore that it is hidden (R-870)
         count.String = value is null ? string.Empty : $"{(known ? value.Owned.ToString("N0", culture) : "?")} / {value.Total.ToString("N0", culture)}";
         countWidth = value is { Total: >= 100_000 } ? LongCount : CountWidth;
-        count.TextColor = !within && known && value?.Done == true ? Labels.Green : Labels.White;
+        count.TextColor = within ? Labels.White : known && value?.Done == true ? Inks.Green : Inks.White;
         target = known ? value?.Ratio ?? 0f : 0f;
         bar.Sync();
     }

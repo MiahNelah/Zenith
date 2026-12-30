@@ -37,7 +37,7 @@ internal sealed class FooterLine
                 Size = new Vector2(length, Height - 8f),
                 AlignmentType = alignment,
                 TextFlags = TextFlags.Ellipsis,
-                TextColor = Labels.Grey,
+                TextColor = Inks.Grey,
             };
             text.AttachNode(parent);
             return text;
@@ -50,7 +50,7 @@ internal sealed class FooterLine
     }
 
     /// <summary>R-963: follows the chosen colour.</summary>
-    public void Sync() => filter.TextColor = NativeBars.Current.Filter;
+    public void Sync() => filter.TextColor = Inks.Chosen(NativeBars.Current.Filter);
 
     public void Show(ListFooter footer)
     {

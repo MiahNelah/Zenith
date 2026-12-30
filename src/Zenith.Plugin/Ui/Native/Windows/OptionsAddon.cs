@@ -674,9 +674,9 @@ internal sealed class FilterChoiceNode : DropDownNode<FilterChoice>
 
     public static Vector4 ColorOf(FilterChoice? choice) => choice switch
     {
-        FilterChoice.Include => Labels.Green,
-        FilterChoice.Exclude => Labels.Red,
-        _ => Labels.White,
+        FilterChoice.Include => Inks.Green,
+        FilterChoice.Exclude => Inks.Red,
+        _ => Inks.White,
     };
 }
 

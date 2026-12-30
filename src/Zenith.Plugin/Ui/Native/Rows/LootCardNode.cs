@@ -67,13 +67,13 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
     {
         back = new CardBackdrop(this);
         emblem.AttachNode(this);
-        title = Write(CardSizes.TitleFont, Labels.White);
+        title = Write(CardSizes.TitleFont, Inks.White);
         subtitle = Write(12, CardColours.Soft);
-        corner = Write(CardSizes.TitleFont, Labels.White);
+        corner = Write(CardSizes.TitleFont, Inks.White);
         corner.AlignmentType = AlignmentType.Right;
         corner.FontType = FontType.TrumpGothic;
         foot = Write(13, CardColours.Soft);
-        more = Write(14, Labels.White);
+        more = Write(14, Labels.White, true);
         more.AlignmentType = AlignmentType.Center;
         for (var i = 0; i < 3; i++)
         {
@@ -148,10 +148,10 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? CardSizes.TitleFont : CardSizes.TitleFontJapanese;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
+        title.TextColor = itemData.Done ? Inks.Green : Inks.White;
         subtitle.String = itemData.Subtitle;
         corner.String = itemData.Corner;
-        corner.TextColor = itemData.CornerDone ? Labels.Green : itemData.Accent;
+        corner.TextColor = itemData.CornerDone ? Inks.Green : CardColours.Accent(itemData.Accent);
         foot.String = itemData.Foot;
         foot.TextColor = itemData.FootColour;
         var left = CardSizes.Icons(itemData.Loot.Count, itemData.More, EventCards.MostLoot).Left;
@@ -174,16 +174,9 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         Arrange();
     }
 
-    private TextNode Write(uint size, Vector4 color)
+    private TextNode Write(uint size, Vector4 color, bool onPicture = false)
     {
-        var node = new TextNode
-        {
-            FontSize = size,
-            TextColor = color,
-            TextOutlineColor = new Vector4(0f, 0f, 0f, 1f),
-            TextFlags = TextFlags.Ellipsis | TextFlags.Edge,
-            AlignmentType = AlignmentType.Left,
-        };
+        var node = CardColours.Write(size, color, onPicture);
         node.AttachNode(this);
         return node;
     }
@@ -211,7 +204,7 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
     /// <summary>The places and the colours of what moves.</summary>
     private void Move()
     {
-        back.Paint(shown is null || shown.Done ? Labels.Green : shown.Accent, entered, lit);
+        back.Paint(shown is null || shown.Done ? Inks.Green : shown.Accent, entered, lit);
         var x = Pad - ((1f - entered) * Slide);
         var beside = emblem.IsVisible ? Emblem + 10f : 0f;
         var shape = GameEvents.Shape(shown?.Icon ?? 0);

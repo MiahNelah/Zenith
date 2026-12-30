@@ -44,7 +44,7 @@ internal sealed class EventPage(NativeSources sources, PreviewLinks preview, Act
             Corner = Percent(owned, total),
             CornerDone = card.Done,
             Foot = Joined(card.Dated ? GameEvents.Dates(card.Run.Period, L.Language) : null, card.State is { } state ? L.T(state) : null),
-            FootColour = card.State switch { Text.EventNow or Text.EventLasting => Labels.Green, Text.EventComing => Labels.Yellow, _ => CardColours.Soft },
+            FootColour = card.State switch { Text.EventNow or Text.EventLasting => Inks.Green, Text.EventComing => Inks.Yellow, _ => CardColours.Soft },
             Done = card.Done,
             Image = card.Image,
             Icon = card.Masked ? 0 : card.Run.Icon,

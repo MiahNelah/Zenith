@@ -86,12 +86,12 @@ internal sealed class SetRowNode : ListItemNode<SetRow>, IListItemNode
         ItemTooltip = itemData.Masked ? 0 : itemData.SetId; // R-302, R-345: the set is an item
         name.String = itemData.Name;
         nameColor ??= name.TextColor;
-        name.TextColor = itemData is { Coloured: true, Followed: true, Masked: false } ? Labels.ColorOf(itemData.Completion) : nameColor.Value; // R-1210
+        name.TextColor = itemData is { Coloured: true, Followed: true, Masked: false } ? Inks.ColorOf(itemData.Completion) : nameColor.Value; // R-1210
         TextTooltip = itemData is { Coloured: true, Followed: true, Masked: false } ? Labels.Of(itemData.Completion) : string.Empty;
         pieces.String = itemData.Pieces; // R-921: only their number when not followed
-        pieces.TextColor = itemData.ToStore > 0 ? Labels.Yellow : Labels.Grey;
+        pieces.TextColor = itemData.ToStore > 0 ? Inks.Yellow : Inks.Grey;
         status.String = itemData.Followed && !itemData.Coloured ? Labels.Of(itemData.Completion) : string.Empty; // R-921
-        status.TextColor = Labels.ColorOf(itemData.Completion);
+        status.TextColor = Inks.ColorOf(itemData.Completion);
         IsSelected = itemData.Selected; // R-330
         Arrange();
         ShowCells(itemData);
@@ -166,7 +166,7 @@ internal sealed class SetRowNode : ListItemNode<SetRow>, IListItemNode
             var text = row.Cells.ElementAtOrDefault(column.Cell) ?? string.Empty;
             var node = cells[used++];
             node.String = !column.Answer || text.Length == 0 ? text : L.T(text == ItemFilters.Yes ? Text.AnswerYes : Text.AnswerNo);
-            node.TextColor = column.Answer && text == ItemFilters.Yes ? Labels.Green : Labels.Grey;
+            node.TextColor = column.Answer && text == ItemFilters.Yes ? Inks.Green : Inks.Grey;
         }
     }
 

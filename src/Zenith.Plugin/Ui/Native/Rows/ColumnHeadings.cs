@@ -32,7 +32,7 @@ internal sealed class ColumnHeadings
 
     private readonly ResNode panel;
     private readonly List<TextNode> texts = [];
-    private static readonly Vector4 Title = new(0.78f, 0.78f, 0.78f, 1f);
+    private static readonly Vector4 Soft = new(0.78f, 0.78f, 0.78f, 1f);
 
     private IReadOnlyList<PlacedColumn> shown = [];
     private HeadingSort? shownSort;
@@ -105,7 +105,7 @@ internal sealed class ColumnHeadings
             texts[i].Size = new Vector2(width, Height - Under);
             texts[i].String = HeadingSorts.Title(column.Title(L.Language), column.Id, sortable[i] ? sort : null);
             texts[i].TextTooltip = column.Title(L.Language); // R-1010
-            texts[i].TextColor = sortable[i] && sort?.Column == column.Id ? Labels.White : Title;
+            texts[i].TextColor = sortable[i] && sort?.Column == column.Id ? Inks.White : Inks.Light ? Inks.Grey : Soft;
             if (Sorts is not null)
             {
                 texts[i].ShowClickableCursor = sortable[i];

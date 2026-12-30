@@ -87,7 +87,7 @@ internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<Nati
             AlignmentType = AlignmentType.Left,
             FontSize = 16,
             TextFlags = TextFlags.WordWrap | TextFlags.MultiLine,
-            TextColor = Labels.White,
+            TextColor = Inks.White,
         };
         name.AttachNode(this);
         id = new IdNode();

@@ -61,16 +61,16 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             String = Dalamud.Game.Text.SeIconCharExtensions.ToIconString(Dalamud.Game.Text.SeIconChar.Buff),
             AlignmentType = AlignmentType.Center,
             FontSize = 16,
-            TextColor = Labels.Green,
+            TextColor = Inks.Green,
             TextTooltip = L.T(Text.AdviceAdvances),
             IsVisible = false,
         };
         marker.AttachNode(this);
         icon = new IconImageNode { FitTexture = true };
         icon.AttachNode(this);
-        number = AddText(Labels.Grey);
+        number = AddText(Inks.Grey);
         number.AlignmentType = AlignmentType.Right; // R-350: the stars touch the name
-        section = AddText(Labels.Grey); // R-916
+        section = AddText(Inks.Grey); // R-916
         name = AddText(null);
         points = AddText(null);
         points.AlignmentType = AlignmentType.Right;
@@ -157,9 +157,9 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             headerColor ??= category.TextColor;
             category.TextColor = itemData.Status switch // R-584
             {
-                RowStatus.Owned => Labels.Green,
-                RowStatus.Available => Labels.Yellow,
-                RowStatus.Missing => Labels.Red,
+                RowStatus.Owned => Inks.Green,
+                RowStatus.Available => Inks.Yellow,
+                RowStatus.Missing => Inks.Red,
                 _ => headerColor.Value,
             };
             ItemTooltip = 0;
@@ -195,15 +195,15 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
         points.String = Layout?.Points == true ? itemData.Points ?? string.Empty : string.Empty;
         (status.String, status.TextColor) = itemData.Status switch
         {
-            RowStatus.Owned => (itemData.StatusText ?? L.T(Text.Owned), Labels.Green), // R-477
-            RowStatus.Missing => (itemData.StatusText ?? L.T(Text.Missing), Labels.Red),
-            RowStatus.Available => (itemData.StatusText ?? L.T(Text.StatusUnlocked), Labels.Yellow),
-            _ => (itemData.StatusText ?? "?", Labels.Grey), // R-652
+            RowStatus.Owned => (itemData.StatusText ?? L.T(Text.Owned), Inks.Green), // R-477
+            RowStatus.Missing => (itemData.StatusText ?? L.T(Text.Missing), Inks.Red),
+            RowStatus.Available => (itemData.StatusText ?? L.T(Text.StatusUnlocked), Inks.Yellow),
+            _ => (itemData.StatusText ?? "?", Inks.Grey), // R-652
         };
         (restoration.String, restoration.TextColor) = (Layout?.Restoration == true ? itemData.Restoration : RestorationState.None) switch
         {
-            RestorationState.None => (string.Empty, Labels.White),
-            var state => (Labels.Of(state), state == RestorationState.Complete ? Labels.Green : Labels.Yellow),
+            RestorationState.None => (string.Empty, Inks.White),
+            var state => (Labels.Of(state), state == RestorationState.Complete ? Inks.Green : Inks.Yellow),
         };
         foreach (var (node, cell) in cells)
         {
@@ -230,9 +230,9 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
     }
 
     private void TintName(ItemRow row)
-        => name.TextColor = row is { Holds: { } held, Masked: false } ? Labels.OfState(held) // R-1364, R-1430
-            : Layout?.Coloured == true && !row.Masked && row.Status != RowStatus.Unknown ? Labels.OfState(row.Status) // R-1172
-            : nameColor ?? Labels.White;
+        => name.TextColor = row is { Holds: { } held, Masked: false } ? Inks.OfState(held) // R-1364, R-1430
+            : Layout?.Coloured == true && !row.Masked && row.Status != RowStatus.Unknown ? Inks.OfState(row.Status) // R-1172
+            : nameColor ?? Inks.White;
 
     /// <summary>R-1000: also called when the time changes; every cell, as a text may have been that column before.</summary>
     public void TintHours()
@@ -241,7 +241,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
         var now = hours >= 0 && ItemData is { IsHeader: false, Masked: false } row ? Layout!.OpenNow!(row) : HoursState.Closed;
         foreach (var (node, cell) in cells)
         {
-            node.TextColor = cell != hours ? Labels.Grey : now switch { HoursState.Open => Labels.Green, HoursState.Soon => Labels.Yellow, _ => Labels.Grey };
+            node.TextColor = cell != hours ? Inks.Grey : now switch { HoursState.Open => Inks.Green, HoursState.Soon => Inks.Yellow, _ => Inks.Grey };
         }
     }
 
@@ -319,7 +319,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
         categoryLine.IsVisible = false;
         name.IsVisible = true;
 
-        name.TextColor = Labels.White;
+        name.TextColor = Inks.White;
         wish.IsVisible = true;
         wish.Size = new Vector2(22f, Height);
         wish.Position = new Vector2(1f, 0f);
@@ -496,7 +496,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
     {
         if (index == cells.Count)
         {
-            cells.Add((AddText(Labels.Grey), -1));
+            cells.Add((AddText(Inks.Grey), -1));
         }
 
         var node = cells[index].Node;

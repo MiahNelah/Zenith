@@ -19,8 +19,36 @@ internal sealed record RaidLinks(Action<RaidSeries, int> Open, Func<int?, string
 /// <summary>The colours of the cards.</summary>
 internal static class CardColours
 {
-    public static readonly Vector4 Gold = new(1f, 0.82f, 0.38f, 1f);
-    public static readonly Vector4 Soft = new(0.78f, 0.80f, 0.86f, 1f);
+    /// <summary>R-2242: on a picture or a dark part, in every theme.</summary>
+    public static readonly Vector4 Bright = new(0.78f, 0.80f, 0.86f, 1f);
+
+    private static readonly Vector4 Night = new(0.055f, 0.060f, 0.085f, 1f);
+    private static readonly Vector4 Black = new(0f, 0f, 0f, 1f);
+
+    /// <summary>R-2240: the ground of a card, and what veils its picture.</summary>
+    public static Vector4 Panel => Inks.Light ? Inks.Paper : Night;
+
+    /// <summary>R-2240: around the texts written on it.</summary>
+    public static Vector4 Outline => Inks.Light ? Inks.Paper : Black;
+
+    /// <summary>R-2241: a dark picture still shows through a light veil.</summary>
+    public static float Veil => Inks.Light ? 0.84f : 0.62f;
+
+    public static Vector4 Gold => Inks.Light ? Inks.Yellow : new(1f, 0.82f, 0.38f, 1f);
+
+    public static Vector4 Soft => Inks.Light ? Inks.Grey : Bright;
+
+    /// <summary>The colour of a card, as a frame and as a large text.</summary>
+    public static Vector4 Accent(Vector4 color) => Inks.Vivid(color);
+
+    public static TextNode Write(uint size, Vector4 color, bool onPicture = false) => new()
+    {
+        FontSize = size,
+        TextColor = color,
+        TextOutlineColor = onPicture ? Black : Outline,
+        TextFlags = TextFlags.Ellipsis | TextFlags.Edge,
+        AlignmentType = AlignmentType.Left,
+    };
 
     public static Vector4 Of(RowStatus? status) => status switch
     {
@@ -104,9 +132,9 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
     {
         back = new CardBackdrop(this);
         emblem.AttachNode(this);
-        title = Write(34, Labels.White);
+        title = Write(34, Inks.White);
         subtitle = Write(12, CardColours.Soft);
-        percent = Write(34, Labels.White);
+        percent = Write(34, Inks.White);
         percent.AlignmentType = AlignmentType.Right;
         percent.FontType = FontType.TrumpGothic;
         for (var i = 0; i < RaidCards.MostCounts; i++)
@@ -116,7 +144,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
 
         for (var i = 0; i < RaidCards.MostTiers; i++)
         {
-            tiers.Add(Write(12, CardColours.Soft));
+            tiers.Add(Write(12, CardColours.Bright, true));
         }
 
         for (var i = 0; i < RaidCards.MostTiles; i++) // all from the start (R-594)
@@ -217,7 +245,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? 34u : 20u;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
+        title.TextColor = itemData.Done ? Inks.Green : Inks.White;
         var culture = CultureInfo.CurrentCulture;
         subtitle.String = string.Join("  ·  ", new[]
         {
@@ -226,7 +254,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         }.Where(t => !string.IsNullOrEmpty(t)));
         var (done, total) = itemData.Progress;
         percent.String = itemData.Known && total > 0 ? $"{(done * 100 / total).ToString(culture)} %" : string.Empty;
-        percent.TextColor = done == total ? Labels.Green : RaidLooks.Accent(itemData.Series);
+        percent.TextColor = done == total ? Inks.Green : CardColours.Accent(RaidLooks.Accent(itemData.Series));
         for (var i = 0; i < bars.Count; i++)
         {
             bars[i].Show(itemData.Counts.ElementAtOrDefault(i), itemData.Known || (i == itemData.Counts.Count - 1 && itemData.Counts.Count > 1)); // the loot has states of its own
@@ -255,16 +283,9 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
         Arrange();
     }
 
-    private TextNode Write(uint size, Vector4 color)
+    private TextNode Write(uint size, Vector4 color, bool onPicture = false)
     {
-        var node = new TextNode
-        {
-            FontSize = size,
-            TextColor = color,
-            TextOutlineColor = new Vector4(0f, 0f, 0f, 1f),
-            TextFlags = TextFlags.Ellipsis | TextFlags.Edge,
-            AlignmentType = AlignmentType.Left,
-        };
+        var node = CardColours.Write(size, color, onPicture);
         node.AttachNode(this);
         return node;
     }
@@ -332,7 +353,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
     private void Move()
     {
         const float Emblem = 40f;
-        back.Paint(shown?.Done == true ? Labels.Green : RaidLooks.Accent(shown?.Series), entered, lit);
+        back.Paint(shown?.Done == true ? Inks.Green : RaidLooks.Accent(shown?.Series), entered, lit);
         var x = Pad - ((1f - entered) * Slide);
         CardBackdrop.Place(emblem, x, 10f, Emblem, Emblem);
         CardBackdrop.Place(title, x + Emblem + 10f, 6f, TextWidth - Emblem - 10f - PercentWidth, 34f);

@@ -40,7 +40,7 @@ internal sealed class WarningPanel
             TextFlags = TextFlags.WordWrap | TextFlags.MultiLine,
             FontSize = 16,
             LineSpacing = 22,
-            TextColor = Labels.Yellow,
+            TextColor = Inks.Yellow,
         };
         text.AttachNode(panel);
         if (window is { } open)

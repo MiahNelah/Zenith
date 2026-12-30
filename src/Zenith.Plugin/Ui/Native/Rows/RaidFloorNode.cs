@@ -27,7 +27,7 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
     private const float MoreWidth = 40f;
     private const int MostIcons = 12; // on a line
 
-    private readonly ColorImageNode panel = new() { DisplayedColor = new Vector4(0.055f, 0.060f, 0.085f, 0.85f) };
+    private readonly ColorImageNode panel = new() { DisplayedColor = CardColours.Panel with { W = 0.85f } };
     private readonly ColorImageNode band = new();
     private readonly PictureTileNode picture;
     private readonly TextNode title;
@@ -42,10 +42,10 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
         band.AttachNode(this);
         picture = new PictureTileNode { Open = () => Go(shown?.Floor.Versions.FirstOrDefault(v => !v.Masked)?.Duty.Id ?? 0) };
         picture.AttachNode(this);
-        title = Write(16, Labels.White, AlignmentType.Left);
+        title = Write(16, Inks.White, AlignmentType.Left);
         heads = [.. Enumerable.Range(0, Lines).Select(i =>
         {
-            var head = (Mode: Write(14, Labels.White, AlignmentType.Left), State: Write(12, Labels.Grey, AlignmentType.Left), More: Write(14, Labels.Grey, AlignmentType.Center));
+            var head = (Mode: Write(14, Inks.White, AlignmentType.Left), State: Write(12, Inks.Grey, AlignmentType.Left), More: Write(14, Inks.Grey, AlignmentType.Center));
             foreach (var node in (TextNode[])[head.Mode, head.State, head.More])
             {
                 node.ShowClickableCursor = true;
@@ -86,7 +86,7 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
         EnableHighlight = false;
         shown = itemData;
         var floor = itemData.Floor;
-        band.DisplayedColor = floor.Done ? Labels.Green : RaidLooks.Accent(itemData.Series);
+        band.DisplayedColor = floor.Done ? Inks.Green : CardColours.Accent(RaidLooks.Accent(itemData.Series));
         picture.Show(RaidLooks.Tile(itemData.Series, floor));
         title.String = floor.Masked ? floor.Name : Names.Capitalize(floor.Versions[0].Duty.Name) ?? floor.Name;
         var single = floor.Versions.Count == 1; // its loot takes both lines
@@ -96,9 +96,9 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
             var (mode, state, more) = heads[line];
             var told = version is { Masked: false } known ? RaidLooks.State(known) : null;
             mode.String = version is null ? string.Empty : version.Masked ? Spoilers.Mask : !itemData.Series.Versioned ? told ?? string.Empty : RaidLooks.Mode(itemData.Series, version.Duty);
-            mode.TextColor = !itemData.Series.Versioned ? CardColours.Of(version?.State?.Status) : Labels.White;
+            mode.TextColor = !itemData.Series.Versioned ? Inks.OfState(version?.State?.Status ?? RowStatus.Unknown) : Inks.White;
             state.String = !itemData.Series.Versioned ? string.Empty : told ?? string.Empty;
-            state.TextColor = CardColours.Of(version?.State?.Status);
+            state.TextColor = Inks.OfState(version?.State?.Status ?? RowStatus.Unknown);
             duties[line] = version is { Masked: false } ? version.Duty.Id : single && !floor.Masked ? floor.Versions[0].Duty.Id : 0;
             var loot = itemData.Loot[single ? 0 : line];
             var skipped = single ? line * MostIcons : 0;
@@ -147,7 +147,8 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
 
     private TextNode Write(uint size, Vector4 color, AlignmentType side)
     {
-        var node = new TextNode { FontSize = size, TextColor = color, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f), TextFlags = TextFlags.Ellipsis | TextFlags.Edge, AlignmentType = side };
+        var node = CardColours.Write(size, color);
+        node.AlignmentType = side;
         node.AttachNode(this);
         return node;
     }

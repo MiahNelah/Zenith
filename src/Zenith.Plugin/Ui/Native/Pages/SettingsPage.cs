@@ -133,7 +133,7 @@ internal sealed class SettingsPage(
         y += Gap;
         Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
         Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);
-        var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Labels.Grey);
+        var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Inks.Grey);
         about.AlignmentType = AlignmentType.TopLeft;
         about.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
         y += 3 * Line;
@@ -226,7 +226,7 @@ internal sealed class SettingsPage(
     {
         AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.SimulateStory));
         var helpX = LabelWidth + ModeWidth + (2 * Gap);
-        AddText(root, new Vector2(helpX, y), new Vector2(width - helpX, RowHeight), L.T(Text.SimulateStoryHelp), Labels.Grey);
+        AddText(root, new Vector2(helpX, y), new Vector2(width - helpX, RowHeight), L.T(Text.SimulateStoryHelp), Inks.Grey);
         var stages = sources.Epic.Stages;
         string[] labels =
         [
@@ -250,7 +250,7 @@ internal sealed class SettingsPage(
     {
         const int Columns = 3;
         Heading(root, L.T(Text.ShopMissing), width, ref y);
-        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.ShopMissingHelp), Labels.Grey);
+        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.ShopMissingHelp), Inks.Grey);
         y += Line + 4f;
         var rows = (StarTypes.All.Count + Columns - 1) / Columns;
         var column = (width - ((Columns - 1) * Gap)) / Columns;
@@ -271,7 +271,7 @@ internal sealed class SettingsPage(
         var y = 0f;
         Heading(root, L.T(Text.NativeTracking), width, ref y);
         Setting(root, L.T(Text.TrackingAll), () => !sources.Ui.Config.TrackingOff, sources.Ui.SetTracking, width, ref y);
-        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.TrackingAllHelp), Labels.Grey);
+        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.TrackingAllHelp), Inks.Grey);
         y += Line + Gap;
         Setting(root, L.T(Text.EpicShow), () => !sources.Ui.Config.HideEpic, sources.Ui.SetEpic, width, ref y); // R-944
         y += Gap;
@@ -390,13 +390,13 @@ internal sealed class SettingsPage(
         Color(L.T(Text.BarCustomFilter), Configuration.DefaultBarFilterColor, () => config.BarFilterColor, c => config.BarFilterColor = c); // R-963
 
         y += Gap;
-        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.BarPreview), Labels.Grey);
+        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.BarPreview), Inks.Grey);
         y += Line + 2f;
         Fill(new Vector2(0f, y), new Vector2(width, FrameHeight), new Vector4(0f, 0f, 0f, 0.35f));
-        Fill(new Vector2(0f, y), new Vector2(width, Edge), Labels.Grey);
-        Fill(new Vector2(0f, y + FrameHeight - Edge), new Vector2(width, Edge), Labels.Grey);
-        Fill(new Vector2(0f, y), new Vector2(Edge, FrameHeight), Labels.Grey);
-        Fill(new Vector2(width - Edge, y), new Vector2(Edge, FrameHeight), Labels.Grey);
+        Fill(new Vector2(0f, y), new Vector2(width, Edge), Inks.Grey);
+        Fill(new Vector2(0f, y + FrameHeight - Edge), new Vector2(width, Edge), Inks.Grey);
+        Fill(new Vector2(0f, y), new Vector2(Edge, FrameHeight), Inks.Grey);
+        Fill(new Vector2(width - Edge, y), new Vector2(Edge, FrameHeight), Inks.Grey);
         preview = new StyledBar { Position = new Vector2(20f, y + 12f), Size = new Vector2(width - 40f, 16f), Progress = 0.62f, Filter = new FilterShare(0.12f, 0.08f, string.Empty) };
         preview.AttachNode(root);
         previewDone = new StyledBar { Position = new Vector2(20f, y + FrameHeight - 28f), Size = new Vector2(width - 40f, 16f), Progress = 1f };
@@ -626,7 +626,7 @@ internal sealed class SettingsPage(
 
         AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.Shortcut));
         const float NoteLeft = LabelWidth + ModeWidth + (3 * Gap);
-        keysNote = AddText(root, new Vector2(NoteLeft, y), new Vector2(width - NoteLeft, RowHeight), string.Empty, Labels.Grey);
+        keysNote = AddText(root, new Vector2(NoteLeft, y), new Vector2(width - NoteLeft, RowHeight), string.Empty, Inks.Grey);
         keysField = new TextInputNode // the game gives it the keyboard: the keys pressed there do nothing else
         {
             Position = new Vector2(LabelWidth + Gap, y),
@@ -653,7 +653,7 @@ internal sealed class SettingsPage(
 
         var used = on ? [] : shortcut.UsedBy();
         keysNote.String = on ? L.T(Text.ShortcutPress) : used.Count > 0 ? L.F(Text.ShortcutUsed, string.Join(", ", used)) : string.Empty; // R-2182
-        keysNote.TextColor = used.Count > 0 ? Labels.Yellow : Labels.Grey;
+        keysNote.TextColor = used.Count > 0 ? Inks.Yellow : Inks.Grey;
         keysNote.TextTooltip = used.Count > 0 ? L.T(Text.ShortcutUsedHelp) : string.Empty;
     }
 

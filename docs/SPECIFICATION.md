@@ -3573,3 +3573,20 @@ Demande de l'utilisateur du 2026-12-29.
 - **R-2210** Les donjons où mènent les cartes aux trésors quittent « Donjons » pour leur onglet, « Donjons aux trésors », sur la ligne des donjons à embranchements, sans fond, des défis et des raids. « Donjons » garde les donjons et les exercices des novices. L'emporte sur R-1060 et R-1780.
 - **R-2211** Il s'ouvre en cartes, une par donjon, comme R-1781. Le jeu ne dit pas s'ils sont terminés (R-1061) : le pourcentage et le filtre « À faire » / « Terminés » suivent donc le butin de collection obtenu. Sans butin connu, la carte reste visible. L'onglet n'est pas dans le récapitulatif, comme R-1783.
 - **R-2212** À la première ouverture, l'onglet reprend les choix faits pour « Donjons », comme R-1782, et les souhaits y passent.
+
+## F233 — Lisible dans tous les thèmes du jeu
+
+Retour du premier utilisateur, transmis le 2026-12-30 : textes blancs et jaunes illisibles dans le thème clair.
+
+- **R-2220** Un thème est clair si le texte principal du jeu (`UIColor`, ligne 1, dans le thème actif) y est sombre. Dans un thème sombre, aucune couleur de Zenith ne change.
+- **R-2221** Dans un thème clair, les textes posés sur la fenêtre prennent les couleurs du jeu pour ce thème : principal (1), secondaire (2), étoile non cochée (4) ; les états ont les leurs (R-2223). Le compte écrit dans l'infobulle du jeu, qui suit aussi le thème, fait de même. Les images, les barres, les onglets et les boutons sont sombres dans tous les thèmes : leurs textes restent clairs. Les cartes : F235.
+- **R-2222** Un texte a un contraste d'au moins 4,5 sur une fenêtre claire (crème, grise ou rose selon le thème, teintes mesurées sur une capture ou dans les textures du jeu) : une couleur du jeu trop pâle est assombrie. Une couleur choisie par l'utilisateur (le filtre, R-963) y est assombrie autant qu'il le faut, dans le texte seulement ; le réglage et les barres ne changent pas.
+- **R-2223** Retour de l'utilisateur du 2026-12-30 : le vert, le jaune et le rouge du jeu, trop foncés, se confondaient avec le brun du texte. Dans un thème clair, les états sont donc en vert franc, en orange (à la place du jaune) et en rouge vif, sans contour. Leur contraste est d'au moins 3, pour garder la teinte.
+
+## F235 — Les cartes dans les thèmes clairs
+
+Demande de l'utilisateur du 2026-12-30. Rien ne change dans un thème sombre.
+
+- **R-2240** Dans un thème clair (R-2220), le fond des cartes, celui des lignes de combats et de rangs et le voile posé sur l'image sont de la couleur de la fenêtre (R-2222), éclaircie de 35 % : le blanc, essayé d'abord, éblouissait (retour de l'utilisateur) ; les textes y sont foncés, avec un contour de cette couleur.
+- **R-2241** Le voile clair est plus épais (84 % au lieu de 62 %), car une image sombre s'y voit davantage. La couleur d'une carte (cadre, lueur, pourcentage) est assombrie jusqu'à un contraste de 3.
+- **R-2242** Les textes posés sur une image ou une barre (vignettes, paliers, objets demandés, « +N ») restent clairs, avec un contour noir.

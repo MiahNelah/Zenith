@@ -28,7 +28,7 @@ internal sealed class EpicPage(NativeSources sources) : NativePage
 
     protected override void Build(ResNode root, Vector2 size)
     {
-        message = AddText(root, Vector2.Zero, new Vector2(size.X, Line), L.T(Text.EpicNoCharacter), Labels.Grey);
+        message = AddText(root, Vector2.Zero, new Vector2(size.X, Line), L.T(Text.EpicNoCharacter), Inks.Grey);
         body = new ResNode { Size = size, IsVisible = false };
         body.AttachNode(root);
         rank = AddText(body, Vector2.Zero, new Vector2(size.X / 2f, Bar));
@@ -140,7 +140,7 @@ internal sealed class EpicPage(NativeSources sources) : NativePage
             name.Position = new Vector2(x, BarHeight + 2f);
             name.Size = new Vector2(MathF.Floor(width), Line);
             name.String = secret ? Spoilers.Mask : sources.ExpansionName(chapter.Expansion);
-            name.TextColor = chapter.State switch { ChapterState.Done => Labels.Green, ChapterState.Current => Labels.White, _ => Labels.Grey };
+            name.TextColor = chapter.State switch { ChapterState.Done => Inks.Green, ChapterState.Current => Inks.White, _ => Inks.Grey };
             bar.TextTooltip = secret ? Spoilers.Mask : $"{name.String}\n{L.F(Text.EpicSummary, chapter.Done, chapter.Total)}";
         }
     }

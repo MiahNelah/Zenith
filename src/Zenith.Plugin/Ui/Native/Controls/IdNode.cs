@@ -15,7 +15,7 @@ internal sealed class IdNode : TextNode
     {
         FontSize = 11;
         TextFlags = TextFlags.None;
-        TextColor = Labels.Grey;
+        TextColor = Inks.Grey;
         AlignmentType = AlignmentType.Left;
         IsVisible = false;
         Position = QuestInfoRowNode.Away;
