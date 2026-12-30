@@ -305,7 +305,7 @@ Ensembles de tenues :
 - **Thèmes clairs (F233)** : les textes prennent les couleurs du thème du jeu, pour rester lisibles sur un fond clair ; les cartes ont aussi une version claire (F235)
 - **Dernière page visitée (F230)** : au choix dans « Page à l'ouverture », la fenêtre se rouvre où on l'avait laissée
 - **Onglets rangés (F231)** : coffres et cartes aux trésors au premier rang des objets ; jardinage, aéronefs et sous-marins avec le mobilier
-- **Donjons aux trésors (F232)** : leur propre onglet parmi les instances, une carte par donjon avec le butin obtenu
+- **Donjons aux trésors (F232)** : leur propre onglet parmi les instances, une carte par donjon avec le butin obtenu, sur l'écran de chargement de sa zone
 - **Journal de bord (F219)** : le bouton en forme de page montre ce qui reste à faire dans la zone (vents éthérés, points de vue, quêtes, poissons, souhaits en vente) ; c'est la fenêtre du butin (F220), qui peut se masquer seule après un délai ; en haut, des rappels (F221) : servants, escouade, carte au trésor ; il s'ouvre seul quand quelque chose devient possible (F224) ; désactivé au départ, il s'active dans *Général*, partout ou hors des instances seulement (F234)
 - **Déjà obtenu (F210)** : une étoile verte pleine précède ce qui est débloqué et les pochettes de cartes complètes dans ces fenêtres
 - **Chargement visible (F163)** : « Chargement… » et boutons de langue inactifs pendant une lecture.
