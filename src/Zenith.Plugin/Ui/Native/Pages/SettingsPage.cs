@@ -80,9 +80,9 @@ internal sealed class SettingsPage(
         }
 
         tabs.AddTab(L.T(Text.NativeGeneral), () => Select(general));
-        tabs.AddTab(L.T(Text.LogbookTitle), () => Select(logbook)); // R-2280
-        tabs.AddTab(L.T(Text.NativeTabs), () => Select(order)); // R-522
         tabs.AddTab(L.T(Text.NativeInterface), () => Select(appearance)); // R-2292
+        tabs.AddTab(L.T(Text.NativeTabs), () => Select(order)); // R-522
+        tabs.AddTab(L.T(Text.LogbookTitle), () => Select(logbook)); // R-2280
         tabs.AddTab(L.T(Text.NativeDebug), () => Select(debug));
         Select(general);
         showLogbook = () => tabs.SelectTab(L.T(Text.LogbookTitle));
@@ -92,7 +92,14 @@ internal sealed class SettingsPage(
         root = scroll.ContentNode;
         var y = 0f;
         var startY = y; // R-420: the drop-down is attached last, so that its list is drawn above the boxes
-        y += 2 * (RowHeight + Gap);
+        y += RowHeight + (2 * Gap);
+        if (sources.Shortcut is not null)
+        {
+            Heading(root, L.T(Text.ShortcutsTitle), size.X - ScrollRoom, ref y); // R-2294
+            BuildShortcut(root, y, size.X - ScrollRoom);
+            y += RowHeight + (2 * Gap);
+        }
+
         BuildTracking(root, size.X - ScrollRoom, ref y); // R-2291
         Heading(root, L.T(Text.OutfitSettings), size.X, ref y); // R-445
         Setting(root, L.T(Text.NativeArmoireCounts), () => config.Armoire == ArmoirePolicy.CountAsAcquired,
@@ -116,7 +123,6 @@ internal sealed class SettingsPage(
         scroll.Tall = y;
         scroll.Size = general.Size;
         areas.Add(scroll);
-        BuildShortcut(root, startY + RowHeight + Gap, size.X - ScrollRoom);
         AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
         var start = new DropDownNode<int>
         {

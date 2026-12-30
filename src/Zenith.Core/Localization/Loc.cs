@@ -1005,6 +1005,7 @@ public enum Text
     LootWindowNever,
     ShopColoursTitle,
     ShopColours,
+    ShortcutsTitle,
     Shortcut,
     ShortcutNone,
     ShortcutPress,
@@ -1496,7 +1497,7 @@ public static class Loc
         [Text.MenuShowSet] = ["Show its outfit", "Voir la tenue", "Zugehöriges Outfit anzeigen", "装備一式を表示"],
         [Text.TabWeapons] = ["Weapons", "Armes", "Waffen", "武器"],
         [Text.WeaponRelics] = ["Relics", "Reliques", "Reliktwaffen", "レリック"],
-        [Text.NativeTabs] = ["Tabs", "Onglets", "Reiter", "タブ"],
+        [Text.NativeTabs] = ["Categories", "Catégories", "Kategorien", "カテゴリ"],
         [Text.TabsMain] = ["Main tabs", "Onglets principaux", "Hauptreiter", "メインタブ"], // F239
         [Text.TabsHelp] = ["A hidden tab is still tracked, and a link can still open it.", "Un onglet masqué reste suivi, et un lien peut encore l'ouvrir.", "Ein ausgeblendeter Reiter wird weiter erfasst, und ein Link kann ihn noch öffnen.", "非表示のタブも進捗は管理され、リンクから開くことができます。"],
         [Text.TabHide] = ["Hide", "Masquer", "Ausblenden", "非表示にする"],
@@ -1939,7 +1940,8 @@ public static class Loc
         [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
         [Text.ShopColoursTitle] = ["Visual markers", "Marqueurs visuels", "Visuelle Markierungen", "マーカー表示"], // F206, F208
         [Text.ShopColours] = ["Wished items", "Objets souhaités", "Gewünschte Gegenstände", "ほしい物"],
-        [Text.Shortcut] = ["Shortcut to open Zenith", "Raccourci pour ouvrir Zenith", "Tastenkürzel für Zenith", "Zenithを開くキー"], // F229
+        [Text.ShortcutsTitle] = ["Shortcuts", "Raccourcis", "Tastenkürzel", "ショートカット"], // R-2294
+        [Text.Shortcut] = ["Open Zenith", "Ouvrir Zenith", "Zenith öffnen", "Zenithを開く"],
         [Text.ShortcutNone] = ["None: click here to choose", "Aucun : clique ici pour choisir", "Keines: zum Wählen hier klicken", "なし：クリックして設定"],
         [Text.ShortcutPress] = ["Press the keys. Delete: remove. Esc: cancel.", "Appuie sur les touches. Suppr : retirer. Échap : annuler.", "Tasten drücken. Entf: entfernen. Esc: abbrechen.", "キーを押してください（Delete：解除、Esc：中止）"],
         [Text.ShortcutUsed] = ["Also used by the game: {0}", "Sert aussi dans le jeu : {0}", "Auch im Spiel belegt: {0}", "ゲームでも使用中：{0}"],
