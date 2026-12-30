@@ -19,6 +19,50 @@ internal static class MapPlaces
     public static Func<uint, Task<IDalamudTextureWrap>?> Images(IDataManager data, ITextureProvider textures)
         => map => TreasureMaps.Image(data.GetExcelSheet<Map>().GetRowOrDefault(map)?.Id.ExtractText()) is { } path && data.FileExists(path) ? textures.GetFromGame(path).RentAsync() : null;
 
+    /// <summary>R-2340: the aetherytes the game draws on a map; the small ones of the cities are not there.</summary>
+    public static Func<uint, IReadOnlyList<MapAetheryte>> Aetherytes(IDataManager data)
+    {
+        const byte Aetheryte = 3; // MapMarker.DataType
+        var known = new Dictionary<uint, IReadOnlyList<MapAetheryte>>();
+        var aetherytes = data.GetExcelSheet<Aetheryte>();
+        return id =>
+        {
+            if (known.TryGetValue(id, out var ready))
+            {
+                return ready;
+            }
+
+            var found = new List<MapAetheryte>();
+            if (data.GetExcelSheet<Map>().GetRowOrDefault(id) is { } map && data.GetSubrowExcelSheet<MapMarker>().GetRowOrDefault(map.MapMarkerRange) is { } markers)
+            {
+                foreach (var marker in markers)
+                {
+                    if (marker.DataType == Aetheryte && aetherytes.GetRowOrDefault(marker.DataKey.RowId) is { IsAetheryte: true } aetheryte && aetheryte.PlaceName.ValueNullable?.Name.ExtractText() is { Length: > 0 } name)
+                    {
+                        found.Add(new MapAetheryte(aetheryte.RowId, name, At(map, aetheryte.Territory.RowId, QuestPlace.WorldOfPixel(marker.X, map.OffsetX, map.SizeFactor), QuestPlace.WorldOfPixel(marker.Y, map.OffsetY, map.SizeFactor))));
+                    }
+                }
+            }
+
+            return known[id] = found;
+        };
+    }
+
+    /// <summary>R-2341: what each aetheryte of the player costs from here; an estate is not one of a map.</summary>
+    public static IReadOnlyDictionary<uint, uint> Fares(IAetheryteList aetherytes)
+    {
+        var fares = new Dictionary<uint, uint>();
+        foreach (var entry in aetherytes)
+        {
+            if (entry is { SubIndex: 0, Ward: 0, Plot: 0 })
+            {
+                fares.TryAdd(entry.AetheryteId, entry.GilCost);
+            }
+        }
+
+        return fares;
+    }
+
     /// <summary>R-704: a position of the Level sheet.</summary>
     public static QuestPlace? AtLevel(Level? level) => level is { } at && at.Map.RowId != 0 && at.Map.ValueNullable is { } map ? At(map, at.Territory.RowId, at.X, at.Z) : null;
 

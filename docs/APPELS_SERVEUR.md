@@ -27,7 +27,7 @@ git config core.hooksPath .githooks
 
 ## Ce qui est permis
 
-Les appels relus sont dans `REVIEWED`, avec leur fichier, leur nombre et leur raison. Quatre seulement atteignent le serveur, tous dans `ItemMenu.cs` et après un clic : équiper un accessoire, appeler une mascotte, appeler une monture, jouer une emote.
+Les appels relus sont dans `REVIEWED`, avec leur fichier, leur nombre et leur raison. Cinq seulement atteignent le serveur, tous dans `ItemMenu.cs` et après un clic : équiper un accessoire, appeler une mascotte, appeler une monture, jouer une emote, se téléporter à une éthérite.
 Des fenêtres du jeu que Zenith ouvre, comme celles des hauts faits et des titres, demandent elles-mêmes leurs données au serveur, comme quand le joueur les ouvre.
 
 En ajouter un est un choix à faire relire : vérifier ce que la méthode fait dans le jeu, l'ajouter à `REVIEWED`, puis à `PluginPolicy.cs` pour le plugin compilé.

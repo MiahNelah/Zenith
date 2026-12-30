@@ -59,6 +59,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         IToastGui toasts,
         INotificationManager notifications,
         IGameGui gameGui,
+        IAetheryteList aetherytes,
         IContextMenu gameMenus,
         IFramework framework,
         ISeStringEvaluator evaluator,
@@ -196,6 +197,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             ShowOnMap = questMap.Show,
             NoticePlace = new NoticePlace(gameGui).Read, // R-1685
             MapImage = MapPlaces.Images(data, textures), // R-1191
+            AetherytesOf = MapPlaces.Aetherytes(data), // R-2340
+            Fares = () => MapPlaces.Fares(aetherytes),
+            Territory = () => client.TerritoryType,
             Spoilers = spoilers, // F92
             Raids = parts.Raids, // F182
             Loots = parts.Loots, // F203

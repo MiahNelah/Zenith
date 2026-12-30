@@ -109,7 +109,8 @@ REVIEWED = {
     "src/Zenith.Plugin/Game/ShopTint.cs": {"IsVisible": (1, READ), "SetText": (1, SCREEN)},
     "src/Zenith.Plugin/Ui/Native/ItemTooltip.cs": {"SetValue": (1, SCREEN)},
     "src/Zenith.Plugin/Ui/Native/ItemMenu.cs": {
-        "UseAction": (3, SERVER), "ExecuteEmote": (1, SERVER),
+        "UseAction": (3, SERVER), "ExecuteEmote": (1, SERVER), "Teleport": (1, SERVER),
+        "GetActionStatus": (1, READ),
         "CanUseEmote": (1, READ), "GetAgentByInternalId": (1, READ),
         "SaveDeleteOutfit": (2, SCREEN), "LinkItem": (1, SCREEN),
         "SetFlagMapMarker": (1, SCREEN), "InsertTextCommandParam": (1, SCREEN),
@@ -119,8 +120,11 @@ REVIEWED = {
     },
 }
 
-# These two are looked for everywhere, in case they are not called through a pointer.
-WATCHED = {"UseAction", "ExecuteEmote"}
+# These are looked for everywhere, in case they are not called through a pointer.
+WATCHED = {"UseAction", "ExecuteEmote", "Teleport"}
+
+# A class of TYPES that a file may name only because this member of it was reviewed there.
+TYPE_FOR = {"Telepo": "Teleport"}
 
 CHAR = re.compile(r"'(?:\\[^\n][^'\n]*|[^'\\\n])'")
 STRING = re.compile(r'([$@]*)("+)')
@@ -249,6 +253,8 @@ def check(files):
             word = found[0]
             if word in NAME_OF:
                 tell(found.start(), "NAME", f"{word}: {NAME_OF[word]}")
+            elif word in TYPE_OF and TYPE_FOR.get(word) in reviewed:
+                pass
             elif word in TYPE_OF:
                 tell(found.start(), "TYPE", f"{word}: {TYPE_OF[word]}")
             elif start := next((s for s in TYPE_STARTS if word.startswith(s)), None):

@@ -216,6 +216,18 @@ internal static unsafe class ItemMenu
         }
     }
 
+    /// <summary>R-2341: after a click on an aetheryte of a map only: the teleport of the game, with its cast and its price. Nothing when the game would refuse it.</summary>
+    public static void TravelTo(uint aetheryte)
+    {
+        const uint Spell = 5; // Action
+        var actions = ActionManager.Instance();
+        var travel = FFXIVClientStructs.FFXIV.Client.Game.UI.Telepo.Instance();
+        if (aetheryte != 0 && actions is not null && travel is not null && actions->GetActionStatus(ActionType.Action, Spell) == 0)
+        {
+            travel->Teleport(aetheryte, 0);
+        }
+    }
+
     private static void Open(NodeBase node, MenuTarget target, Action? open)
     {
         var entries = ItemMenus.Entries(target.ItemId, target.ItemId == 0 ? new ItemFacts(false, false) : facts(target.ItemId), open is not null, target.Ornament != 0, target.Preview is not null, target.Actions);

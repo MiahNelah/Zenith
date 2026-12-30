@@ -11,6 +11,9 @@ public sealed record MapSpot(QuestPlace? Place, string Name, uint Icon = 0)
     public uint Quest { get; init; }
 }
 
+/// <summary>R-2340: an aetheryte of a map.</summary>
+public sealed record MapAetheryte(uint Id, string Name, QuestPlace Place);
+
 /// <summary>A mark: one spot, or several that are close.</summary>
 public sealed record SpotMark(QuestPlace Place, IReadOnlyList<string> Names, uint Icon);
 
@@ -27,6 +30,8 @@ public static class SpotMap
     public const uint Fate = 60501;
     public const uint Quest = 71221;
     public const uint Current = 60033;
+
+    public const uint Aetheryte = 60453; // R-2340
 
     /// <summary>R-1406: what is there is obtained.</summary>
     public const uint Done = 60081;
@@ -98,6 +103,20 @@ public static class SpotMap
         }
 
         return kept;
+    }
+
+    /// <summary>R-2341, R-2342: what an aetheryte says.</summary>
+    /// <param name="fare">null when the player cannot go there.</param>
+    public static string Describe(MapAetheryte aetheryte, uint? fare, Language language)
+    {
+        ArgumentNullException.ThrowIfNull(aetheryte);
+        var way = fare switch
+        {
+            null => Loc.Get(language, Text.AetheryteClosed),
+            0 => Loc.Get(language, Text.AetheryteFree),
+            { } gil => string.Format(System.Globalization.CultureInfo.InvariantCulture, Loc.Get(language, Text.AetheryteClick), QuestInfo.Number((int)gil, language)),
+        };
+        return $"{aetheryte.Name}\n{way}\n{Loc.Get(language, Text.SpotShare)}";
     }
 
     /// <summary>What the mark says: its names, then where it is.</summary>
