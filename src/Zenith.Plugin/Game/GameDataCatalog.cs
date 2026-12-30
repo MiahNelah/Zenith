@@ -601,7 +601,7 @@ internal sealed class GameDataCatalog
             var duties = quest.InstanceContent.Where(i => i.RowId != 0).ToList();
             var tribe = quest.BeastTribe.RowId == 0 ? null : quest.BeastTribe.ValueNullable?.Name.ExtractText().Trim();
             var rank = quest.BeastReputationRank.RowId == 0 ? null : quest.BeastReputationRank.ValueNullable?.Name.ExtractText().Trim();
-            rows.Add(new QuestRow(quest.RowId, name, (uint)(genre?.Icon ?? 0), quest.SortKey, quest.ClassJobLevel[0], (int)quest.Expansion.RowId)
+            rows.Add(new QuestRow(quest.RowId, name, QuestIconReader.Of(quest), quest.SortKey, quest.ClassJobLevel[0], (int)quest.Expansion.RowId)
             {
                 Previous = [.. quest.PreviousQuest.Select(p => p.RowId).Where(p => p != 0)],
                 AnyPrevious = quest.PreviousQuestJoin == One,

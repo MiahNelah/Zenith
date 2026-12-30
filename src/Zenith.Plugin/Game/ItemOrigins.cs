@@ -562,7 +562,7 @@ internal sealed class ItemOrigins
             Seller = SellerOf(CompanyShops + way.B),
         },
         OriginKind.Quest => data.GetExcelSheet<Quest>().GetRowOrDefault(way.A) is { } quest
-            ? new Origin(way.Kind, quest.Name.ExtractText().TrimStart('\uE0BE', '\uE0BF', ' ')) { Icon = quest.JournalGenre.ValueNullable is { Icon: > 0 } genre ? (uint)genre.Icon : 0, Quest = way.A, Second = Level(quest.ClassJobLevel[0] + quest.QuestLevelOffset) } // R-881
+            ? new Origin(way.Kind, quest.Name.ExtractText().TrimStart('\uE0BE', '\uE0BF', ' ')) { Icon = QuestIconReader.Of(quest), Quest = way.A, Second = Level(quest.ClassJobLevel[0] + quest.QuestLevelOffset) } // R-881
             : null,
         OriginKind.Leve => data.GetExcelSheet<Leve>().GetRowOrDefault(way.A) is { } leve
             ? new Origin(way.Kind, leve.Name.ExtractText()) { Second = Level(leve.ClassJobLevel), Icon = (uint)Math.Max(0, leve.LeveAssignmentType.ValueNullable?.Icon ?? 0), Inside = new InfoTarget(InfoKind.Leve, way.A) }

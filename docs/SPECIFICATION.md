@@ -3613,3 +3613,9 @@ Demande de l'utilisateur du 2026-12-30 : le jeu ne décrit que le défi irréel 
 
 - **R-2260** À chaque chargement, le défi irréel du moment est ajouté à `unreal-trials.json`, dans le dossier de configuration : instance, mission, zone, illustration, niveau, extension, nom dans les quatre langues, jour et version du jeu où il a été vu. Un défi est reconnu à son instance et à son nom anglais, car le jeu pourrait reprendre le même numéro pour un autre. Rien n'en est jamais retiré, et le fichier ne dit rien du joueur. Un fichier illisible est mis de côté, pas écrasé.
 - **R-2261** Pour chaque personnage, `unreal-<personnage>.json` retient, de la même façon, les défis irréels terminés pendant qu'ils étaient en place : simple lecture de la mémoire du jeu, toutes les dix secondes.
+
+## F238 — L'icône des quêtes bleues
+
+Retour de l'utilisateur du 2026-12-30.
+
+- **R-2270** Une quête a l'icône de son genre dans le journal. Le jeu y donne celle des quêtes annexes (61411, jaune) à 913 quêtes bleues (`EventIconType` 8 ou 10) : elles prennent la même en bleu (61419), dans les listes, les fiches, les sources d'un objet et celles des PNJ. Une quête bleue d'un job ou d'une Grande Compagnie garde l'icône de celui-ci.
