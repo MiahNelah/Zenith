@@ -57,11 +57,16 @@ internal sealed class CompletionNotifier : IDisposable
         // R-263: observed even when the option is off, so that turning it on does not notify in bursts.
         var character = player.IsLoaded && tracker.Character is not null ? player.ContentId : 0;
         var notified = watcher.Observe(new CompletionObservation(character, options, CompletionWatcher.IsReadable(snapshot, config.Armoire), complete));
-        foreach (var setId in notified.Where(id => Counts(id) && Core.Overview.Tracking.Follows(Core.Overview.Sections.Outfit, config.TrackingOff, config.UntrackedTabs))) // R-922
+        foreach (var setId in notified.Where(id => Counts(id) && Core.Overview.Tracking.Follows(Core.Overview.Sections.Outfit, false, config.UntrackedTabs))) // R-922, R-2403
         {
             var set = catalog.Sets.FirstOrDefault(s => s.SetId == setId);
-            var icon = set?.Pieces.Select(p => catalog.Icons.GetValueOrDefault(p.ItemId)).FirstOrDefault(i => i != 0) ?? 0;
-            notifier.Send(Core.Overview.Sections.Outfit, Core.Notifications.Announcement.Completed(set?.Name ?? $"#{setId}", icon, L.Language, setId)); // R-264, R-424
+            if (set is null || !(tracker.Arrivals.All.Contains(setId) || set.Pieces.Any(p => tracker.Arrivals.Latest.Contains(p.ItemId))))
+            {
+                continue; // R-2410: only found in a storage
+            }
+
+            var icon = set.Pieces.Select(p => catalog.Icons.GetValueOrDefault(p.ItemId)).FirstOrDefault(i => i != 0);
+            notifier.Send(Core.Overview.Sections.Outfit, Core.Notifications.Announcement.Completed(set.Name, icon, L.Language, setId)); // R-264, R-424
         }
     }
 }

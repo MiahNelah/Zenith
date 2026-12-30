@@ -170,7 +170,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         mainWindow = new MainWindow(ui, outfitView, parts.Tabs);
         configWindow = new ConfigWindow(config, Save);
         Core.Overview.WarmUp? steps = null;
-        unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player, character => steps?.Ready(character) == true); // R-424
+        unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player, character => steps?.Ready(character) == true, tracker.Arrivals.All.Contains); // R-424
         var questMap = new QuestMap(gameGui); // R-626
         var native = parts.Fill(new NativeSources(
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,
@@ -224,7 +224,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
         const long AfterLogin = 3000;
-        Action[] ahead = [() => _ = outfitView.View, .. mainWindow.Tabs.Select(t => (Action)(() => _ = t.View)), () => _ = mainWindow.Recap.Current, () => _ = native.Advice?.Current, () => _ = epic.Current];
+        Action[] ahead = [() => _ = outfitView.View, .. mainWindow.Tabs.Select(t => (Action)(() => _ = (t.View, t.Held))), () => _ = mainWindow.Recap.Current, () => _ = native.Advice?.Current, () => _ = epic.Current];
         steps = new Core.Overview.WarmUp(ahead.Length, AfterLogin);
         warmUp = () =>
         {
@@ -292,7 +292,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         NameMark StarShown(NameMark mark) => ShopStates.Shown(mark, config.StarTypes.Count > 0, config.ShopObtained);
         shopTint = new ShopTint(
             addons, log, () => config.ShopColours || config.StarTypes.Count > 0 || config.ShopObtained, StarShown, ShopVersion, parts.Loots.Has,
-            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets,
+            () => items.Select(i => (i.RowId, i.Name.ExtractText())), parts.Loots.Complete, FittingSets, parts.Loots.Holds, wishedItems.Has,
             Wished, DutyNames, id => parts.Loots.OfDuty(id, Wished)); // F206, F207, F209, F211 to F213
         itemTooltip = new ItemTooltip(addons, gameGui, log, () => config.TooltipBar, () => nativeUi.IsReady, parts.Loots.Contents, id => items.GetRowOrDefault(id)?.Description.ExtractText(),
             id => items.GetRowOrDefault(id)?.Name.ExtractText(), id => StarShown(ShopStates.Mark(parts.Loots.Has(id), Wished(id)))); // F217, F218

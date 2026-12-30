@@ -129,7 +129,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
     /// <summary>R-923, R-944: the pages above the line.</summary>
     private IReadOnlyList<string> Pinned()
-        => sources.Ui.Config.TrackingOff ? [MainWindow.WishlistId] : sources.Epic.Shown ? [RecapId, EpicId, MainWindow.WishlistId, AdviceId] : [RecapId, MainWindow.WishlistId, AdviceId];
+        => sources.Ui.Config.TrackingOff ? [MainWindow.WishlistId, AdviceId] /* R-2403 */ : sources.Epic.Shown ? [RecapId, EpicId, MainWindow.WishlistId, AdviceId] : [RecapId, MainWindow.WishlistId, AdviceId];
 
     /// <summary>R-923: the page to open without another choice.</summary>
     private string UsualPage => sources.Ui.Config.TrackingOff ? Listed(null).Select(t => t.Id).FirstOrDefault() ?? MainWindow.WishlistId : RecapId;

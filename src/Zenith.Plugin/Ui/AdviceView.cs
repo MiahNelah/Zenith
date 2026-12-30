@@ -45,7 +45,7 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
         {
             var view = outfits.View;
             var now = tabs.Aggregate(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(view),
-                (hash, tab) => HashCode.Combine(hash, System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(tab.View), tab.ListLoaded));
+                (hash, tab) => HashCode.Combine(hash, System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(tab.Held), tab.ListLoaded));
             now = Enum.GetValues<AdviceSource>().Aggregate(HashCode.Combine(HashCode.Combine(now, QuestVersion(), Offers.IsCompletedSuccessfully), outfits.TrackingVersion, config.AdviceSkipGearsets, config.AdviceSkipRetainerGear), (hash, source) => HashCode.Combine(hash, config.Examines(source)));
             if (now != key)
             {
@@ -72,17 +72,17 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
     {
         var wishes = ui.CurrentWishlist!.Select(Wishlist.Parse).OfType<(string Section, uint Id)>().ToList();
         var items = new List<WishedItem>();
-        if (outfits.Follows)
+        if (outfits.Watches)
         {
             var pieces = wishes.Where(w => w.Section == Sections.OutfitPiece).Select(w => w.Id).ToHashSet();
             var sets = pieces.Count == 0 ? [] : view.Entries.SelectMany(e => e.Progress.Pieces.Where(p => pieces.Contains(p.Piece.ItemId) && p.State == PieceState.Missing).Select(p => (Id: p.Piece.ItemId, e.Progress))).DistinctBy(p => p.Id).ToList();
             items.AddRange(sets.Select(p => new WishedItem(p.Id, null, new AdviceSet(p.Progress.Set.SetId, p.Progress.Set.Name, p.Progress.Pieces.Count(x => x.Counting == PieceCounting.Counted && x.State != PieceState.Missing), p.Progress.Total))));
         }
 
-        foreach (var tab in tabs.Where(t => t.Follows))
+        foreach (var tab in tabs.Where(t => t.Watches))
         {
             var ids = wishes.Where(w => w.Section != Sections.OutfitPiece && w.Section == tab.WishSection(w.Id)).Select(w => w.Id).ToHashSet();
-            items.AddRange(ids.Count == 0 ? [] : tab.View.Entries.Where(e => ids.Contains(e.Item.Id) && !e.Owned).Select(e => new WishedItem(tab.ItemOf(e.Item.Id), new UnlockTarget(tab.Kind, e.Item.Id, tab.NameOf(e.Item), false), null)));
+            items.AddRange(ids.Count == 0 ? [] : tab.Held.Entries.Where(e => ids.Contains(e.Item.Id) && !e.Owned).Select(e => new WishedItem(tab.ItemOf(e.Item.Id), new UnlockTarget(tab.Kind, e.Item.Id, tab.NameOf(e.Item), false), null)));
         }
 
         var kept = outfits.Holdings;
@@ -91,7 +91,7 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
             item => offersOf.TryGetValue(item, out var known) ? known : offersOf[item] = catalog.Origins.OffersOf(item),
             character.Held,
             offer => offer.Quests.All(q => character.HasDone(q) == true)
-                     && (offer.Achievement == 0 || tabs.Any(t => t.Kind == CollectibleKind.Achievement && t.IsObtained(offer.Achievement)))
+                     && (offer.Achievement == 0 || tabs.Any(t => t.Kind == CollectibleKind.Achievement && t.HasNow(offer.Achievement)))
                      && (offer.Company.Company == 0 || character.CompanyRank(offer.Company.Company) >= offer.Company.Rank), // R-1771
             new HashSet<uint>([.. kept.Bags, .. kept.Armory, .. kept.Equipped, .. kept.Saddlebag, .. kept.Retainers]));
     }
@@ -101,7 +101,7 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
         var unlocks = new Dictionary<uint, List<UnlockTarget>>();
         foreach (var tab in tabs)
         {
-            var tabView = tab.View;
+            var tabView = tab.Held;
             var known = tabView.Known && tab.ListLoaded != false; // R-401: unknown state, no advice
             foreach (var entry in tabView.Entries)
             {
@@ -117,13 +117,13 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
             }
         }
 
-        var quests = outfits.Follows && Offers.IsCompletedSuccessfully && AvailableQuests() is { } available
+        var quests = outfits.Watches && Offers.IsCompletedSuccessfully && AvailableQuests() is { } available
             ? Advisor.Quests(Offers.Result, [.. view.Entries.Where(e => !e.Excluded && !HidesSet(e)).Select(e => e.Progress)], q => available(q) && !HidesQuest(q))
             : [];
         return [.. quests, .. Advisor.Build(new AdviceInput(
             outfits.Holdings,
             item => unlocks.TryGetValue(item, out var list) ? list : [],
-            outfits.Follows ? [.. view.Entries.Select(e => e.Progress)] : [], // R-922
+            outfits.Watches ? [.. view.Entries.Select(e => e.Progress)] : [], // R-922
             armoire,
             facts) { Included = Included, SkipGearsetItems = config.AdviceSkipGearsets, SkipRetainerGear = config.AdviceSkipRetainerGear })];
     }

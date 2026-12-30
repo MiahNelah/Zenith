@@ -389,6 +389,45 @@ internal sealed class CollectibleTab
     /// <summary>R-921: something to follow, that the player does not want to.</summary>
     private bool Ignored => !Follows && Fates.HasState(Kind);
 
+    /// <summary>R-2403.</summary>
+    public bool Watches => ui.Watches(Section);
+
+    private CollectibleView? held;
+    private (int Version, int Holdings, ContentExclusion Exclusion, (TrackingRule Rules, bool Spares, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? Rules)? heldFor;
+
+    /// <summary>R-2403: with what is owned, even when the main switch is off and <see cref="View"/> says nothing of it. Never displayed.</summary>
+    public CollectibleView Held
+    {
+        get
+        {
+            if (!Ignored || !Watches)
+            {
+                (held, heldFor) = (null, null);
+                return View;
+            }
+
+            var now = (tracker.Version, restorable ? holdings.Version : 0, ui.Exclusion, Global?.Key);
+            if (held is null || heldFor != now)
+            {
+                held = Make(false, now.Exclusion);
+                heldFor = now;
+            }
+
+            return held;
+        }
+    }
+
+    /// <summary>R-2403.</summary>
+    public bool HasNow(uint id) => Held is { Known: true } current && current.Entries.Any(e => e.Owned && e.Item.Id == id);
+
+    private CollectibleView Make(bool ignored, ContentExclusion exclusion)
+    {
+        // Held items are only known once a character is loaded (R-153).
+        var kept = restorable && !ignored && holdings.Character is not null ? holdings.Snapshot : null;
+        return CollectibleViewBuilder.Build(catalog, ignored ? null : tracker.UnlockTest(Kind), metadata, kept, exclusion, ignored ? null : tracker.AvailableTest(Kind), Tracked,
+            id => Global?.NatureOf(Kind, id, ItemOf(id)), ignored ? null : Global?.Of(Kind, ItemOf, ExpansionOf));
+    }
+
     private bool viewIgnored;
     private (TrackingRule Rules, bool Spares, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? viewRules;
 
@@ -404,10 +443,7 @@ internal sealed class CollectibleTab
             viewIgnored = Ignored;
             viewRules = rules;
             lastExclusion = exclusion;
-            // Held items are only known once a character is loaded (R-153).
-            var held = restorable && !viewIgnored && holdings.Character is not null ? holdings.Snapshot : null;
-            view = CollectibleViewBuilder.Build(catalog, viewIgnored ? null : tracker.UnlockTest(Kind), metadata, held, exclusion, viewIgnored ? null : tracker.AvailableTest(Kind), Tracked,
-                id => Global?.NatureOf(Kind, id, ItemOf(id)), viewIgnored ? null : Global?.Of(Kind, ItemOf, ExpansionOf));
+            view = Make(viewIgnored, exclusion);
             viewVersion = tracker.Version;
             holdingsVersion = holdings.Version;
             filterDirty = true;

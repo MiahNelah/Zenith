@@ -281,15 +281,12 @@ internal sealed class SettingsPage(
     private void BuildTracking(ResNode root, float width, ref float y)
     {
         Heading(root, L.T(Text.NativeTracking), width, ref y);
-        Setting(root, L.T(Text.TrackingAll), () => !sources.Ui.Config.TrackingOff, sources.Ui.SetTracking, width, ref y);
-        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.TrackingAllHelp), Inks.Grey);
-        y += Line + Gap;
         Setting(root, L.T(Text.EpicShow), () => !sources.Ui.Config.HideEpic, sources.Ui.SetEpic, width, ref y); // R-944
-        y += Gap;
-        Heading(root, L.T(Text.TrackingRulesTitle), width, ref y);
+        var tracking = Setting(root, L.T(Text.TrackingAll), () => !sources.Ui.Config.TrackingOff, sources.Ui.SetTracking, width, ref y);
+        Help(root, tracking, L.T(Text.TrackingAllHelp)); // R-2402
         foreach (var rule in TrackingRules.OfAll) // R-1120
         {
-            Setting(root, L.T(TrackingRules.Label(rule)), () => sources.Ui.Applies(rule), on => sources.Ui.SetRule(rule, on), width, ref y);
+            Setting(root, L.T(TrackingRules.Setting(rule)), () => sources.Ui.Applies(rule), on => sources.Ui.SetRule(rule, on), width, ref y);
         }
 
         y += Gap;
@@ -685,7 +682,7 @@ internal sealed class SettingsPage(
         choice.SetValueSilent(sources.Ui.Config.ScheduleNotice);
     }
 
-    private void Setting(ResNode root, string label, Func<bool> read, Action<bool> write, float width, ref float y, float x = 0f)
+    private CheckboxNode Setting(ResNode root, string label, Func<bool> read, Action<bool> write, float width, ref float y, float x = 0f)
     {
         var box = new CheckboxNode
         {
@@ -702,5 +699,16 @@ internal sealed class SettingsPage(
         box.SetValueSilent(read());
         boxes.Add((box, read));
         y += Line + 4f;
+        return box;
+    }
+
+    /// <summary>R-2402: a "?" after a box, only for its tooltip. It looks disabled but is not: the tooltip would be lost.</summary>
+    private static void Help(ResNode root, CheckboxNode box, string text)
+    {
+        const float Side = 24f;
+        var holder = new ResNode { Position = new Vector2(box.X + box.Width + Gap, box.Y + ((box.Height - Side) / 2f)), Size = new Vector2(Side, Side), Alpha = 0.6f };
+        holder.AttachNode(root);
+        var help = new CircleButtonNode { Size = new Vector2(Side, Side), Icon = CircleButtonIcon.QuestionMark, TextTooltip = text };
+        help.AttachNode(holder);
     }
 }

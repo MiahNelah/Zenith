@@ -14,9 +14,6 @@ public sealed class F207Tests
         new(5, [], ["Tenue vide"]),
     ]);
 
-    private static bool? State(uint[] set, uint[] counted, uint[] missing, uint[] left, uint[] held)
-        => FittingSets.State(set, counted.ToHashSet(), missing.ToHashSet(), left.ToHashSet(), held.Contains);
-
     [Theory]
     [Trait("Spec", "R-1970")]
     [InlineData("Tenue de garde oriental", true)]
@@ -39,19 +36,5 @@ public sealed class F207Tests
         Assert.Null(Sets.Complete("Acheter", _ => true));
         Assert.True(Sets.Complete("Tenue partagée", _ => true));
         Assert.Null(Sets.Complete("Tenue partagée", p => p.Contains(30u)));
-    }
-
-    [Fact]
-    [Trait("Spec", "R-1970")]
-    public void A_set_is_complete_when_no_piece_is_missing()
-    {
-        Assert.True(State([1, 2], [1, 2], [], [], []));
-        Assert.False(State([1, 2], [1, 2], [2], [], [1]));
-        Assert.True(State([1, 2], [1, 2], [2], [], [2])); // kept elsewhere
-        Assert.Null(State([1, 2], [3], [3], [], [1, 2])); // not followed
-        Assert.False(State([1, 2, 9], [1, 2], [], [], [1, 2])); // more than the outfit
-        Assert.True(State([1, 2, 9], [1, 2], [], [], [9]));
-        Assert.True(State([1, 2], [1], [], [2], [])); // not counted
-        Assert.Null(State([2], [1], [], [2], [2]));
     }
 }

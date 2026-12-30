@@ -3711,3 +3711,18 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 ## F250 — L'icône de Zenith
 
 - **R-2390** Dans le rail (R-1920), le récapitulatif porte l'icône de Zenith, embarquée en 96 pixels ; celle du jeu la remplace tant qu'elle n'est pas lue.
+
+## F251 — Les règles de suivi, en toutes lettres
+
+- **R-2400** Dans *Général*, les règles sur les classes et les extensions suivent directement les autres cases, sans titre ; chacune se lit seule : « Ne pas suivre le contenu des… ». L'emporte sur R-2291 pour leur présentation. Les pieds de liste gardent les noms courts (R-1125).
+- **R-2401** « Afficher la page Épopée » est la première case de sa catégorie, avant le suivi général.
+- **R-2402** Ce que coupe le suivi général est dans l'infobulle d'un « ? » grisé et sans action, après sa case ; elle dit aussi que la liste de souhaits est gardée (R-923).
+- **R-2403** Couper le suivi général ne coupe ni les notifications (R-424, R-264) ni les recommandations (F39) : la page des recommandations reste dans le rail, et les règles du suivi (F110) valent toujours pour les notifications. Un onglet dont le suivi est coupé (R-924) n'a toujours ni l'un ni l'autre. L'emporte sur R-922 et R-923.
+
+## F252 — Ouvrir un rangement n'annonce rien
+
+- **R-2410** Une arme, un outil, une pièce ou une tenue n'est annoncé que si le personnage vient de recevoir l'objet : il est dans ses sacs, son arsenal ou sur lui, et n'avait encore été vu nulle part. Ce qui n'apparaît que dans un rangement (bahut, coiffeuse mirage, sacoche, servant) y était déjà, quel que soit le temps que met le jeu à le donner ; ce qu'on en sort n'est pas nouveau non plus. Une tenue reçue entière compte pour ses pièces. L'emporte sur R-262 et R-645.
+
+## F253 — Le Dreamfitting montre toujours tout
+
+- **R-2420** Dans la fenêtre du Dreamfitting, les trois marqueurs (possédé, souhaité, manquant) sont toujours là, quels que soient les réglages : marqueurs (R-2030, R-2150), suivi général, onglets et règles de suivi, filtres globaux, options des tenues. Un ensemble est possédé si le personnage a toutes ses pièces, où qu'elles soient rangées ; une pièce d'équipement seule est possédée de même, ce qui l'emporte ici sur R-2000. Un souhait passe avant le manque, jamais avant la possession. Rien n'est dit tant que la possession n'est pas lue. Les autres fenêtres suivent toujours les réglages. L'emporte sur R-1970 et R-1971.
