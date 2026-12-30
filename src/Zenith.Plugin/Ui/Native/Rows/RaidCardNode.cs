@@ -162,6 +162,7 @@ internal sealed class RaidCardNode : ListItemNode<RaidCard>, IListItemNode
                 Open(RaidCards.TierToShow(card));
             }
         });
+        SheetHover.Watch(this, () => shown is { } card && !card.Tiles.All(t => t.Masked) ? () => Open(RaidCards.TierToShow(card)) : null);
         AddEvent(AtkEventType.MouseOver, () => overCard = true);
         AddEvent(AtkEventType.MouseOut, () => overCard = false);
     }

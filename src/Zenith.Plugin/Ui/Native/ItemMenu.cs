@@ -24,7 +24,7 @@ internal sealed record MenuTarget(
 /// Spec R-326, R-98: the item menu of the native lists, opened by a right click on an icon or a name.
 /// The only class allowed to use game members besides the read-only gateway, and only those listed in R-98:
 /// the event delegate (to tell a right click), "try on", "compare", "search the recipe", "equip" a fashion accessory and the entries of R-1070.
-/// Nothing runs without a click.
+/// Nothing runs without a click, or a press of the shortcut (R-2453).
 /// </summary>
 internal static unsafe class ItemMenu
 {
@@ -213,6 +213,16 @@ internal static unsafe class ItemMenu
         {
             map->SetFlagMapMarker(place.Territory, place.Map, new System.Numerics.Vector3(place.X, place.Y, place.Z));
             chat->InsertTextCommandParam(Flag, false);
+        }
+    }
+
+    /// <summary>R-2453: the game's window about another player, as its own menu does; after a press of the shortcut only. One request to the server.</summary>
+    public static void Examine(uint entity)
+    {
+        var room = AgentInspect.Instance();
+        if (room is not null)
+        {
+            room->ExamineCharacter(entity, false);
         }
     }
 

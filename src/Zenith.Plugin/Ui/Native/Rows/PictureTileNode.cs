@@ -53,6 +53,7 @@ internal sealed class PictureTileNode : ResNode
                 Open?.Invoke();
             }
         });
+        SheetHover.Watch(image, () => shown is { Masked: false } ? Open : null);
         image.AddEvent(AtkEventType.MouseOver, () => Under = true);
         image.AddEvent(AtkEventType.MouseOut, () => Under = false);
     }

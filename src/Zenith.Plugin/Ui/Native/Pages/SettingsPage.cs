@@ -109,7 +109,8 @@ internal sealed class SettingsPage(
         {
             Heading(root, L.T(Text.ShortcutsTitle), size.X - ScrollRoom, ref y); // R-2294
             BuildShortcut(root, y, size.X - ScrollRoom);
-            y += RowHeight + (2 * Gap);
+            y += RowHeight + Gap;
+            BuildHover(root, size.X - ScrollRoom, ref y);
         }
 
         scroll.Tall = y;
@@ -233,6 +234,58 @@ internal sealed class SettingsPage(
         y = at;
     }
 
+    /// <summary>R-2460: what the shortcut opens under the mouse, on two columns.</summary>
+    private void BuildHover(ResNode root, float width, ref float y)
+    {
+        const int Columns = 2;
+        const float HelpRoom = 24f + Gap;
+        Heading(root, L.T(Text.HoverTitle), width, ref y);
+        AddText(root, new Vector2(0f, y), new Vector2(width, RowHeight), L.T(Text.HoverHelp), Inks.Grey);
+        y += RowHeight;
+        var off = sources.Ui.Config.HoverOff;
+        var column = (width - Gap) / Columns;
+        var next = y;
+        foreach (var (index, kind) in HoverKinds.All.Index())
+        {
+            var at = y;
+            var box = Setting(root, HoverLabel(kind), () => HoverKinds.Has(off, kind), on => _ = on ? off.Remove(kind.ToString()) : off.Add(kind.ToString()), column - HelpRoom, ref at, index % Columns * (column + Gap));
+            if (HoverNote(kind) is { } note)
+            {
+                Help(root, box, L.T(note));
+            }
+
+            next = at;
+            if (index % Columns == Columns - 1)
+            {
+                y = at;
+            }
+        }
+
+        y = next + Gap;
+    }
+
+    private static string HoverLabel(HoverKind kind) => L.T(kind switch
+    {
+        HoverKind.Item => Text.InfoItems,
+        HoverKind.Collection => Text.HoverCollection,
+        HoverKind.Line => Text.HoverLine,
+        HoverKind.Person => Text.TabNpcs,
+        HoverKind.Monster => Text.TabMonsters,
+        HoverKind.Beast => Text.TabBeasts,
+        HoverKind.Player => Text.HoverPlayer,
+        HoverKind.Node => Text.HoverNode,
+        _ => Text.HoverCoffer,
+    });
+
+    private static Text? HoverNote(HoverKind kind) => kind switch
+    {
+        HoverKind.Collection => Text.HoverCollectionHelp,
+        HoverKind.Beast => Text.HoverBeastHelp,
+        HoverKind.Player => Text.HoverPlayerHelp,
+        HoverKind.Coffer => Text.HoverCofferHelp,
+        _ => null,
+    };
+
     /// <summary>R-946: the first choice is the real story.</summary>
     private void BuildSimulation(ResNode root, float y, float width)
     {
@@ -285,6 +338,8 @@ internal sealed class SettingsPage(
         var config = sources.Ui.Config;
         var languages = Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, width, ref y); // R-1490
         Help(root, languages, L.T(Text.OtherLanguagesHelp)); // R-2430
+        var combat = Setting(root, L.T(Text.CombatLock), () => config.CombatLock, on => config.CombatLock = on, width, ref y); // R-2456
+        Help(root, combat, L.T(Text.CombatLockHelp));
         foreach (var rule in TrackingRules.OfAll) // R-1120
         {
             Setting(root, L.T(TrackingRules.Setting(rule)), () => sources.Ui.Applies(rule), on => sources.Ui.SetRule(rule, on), width, ref y);

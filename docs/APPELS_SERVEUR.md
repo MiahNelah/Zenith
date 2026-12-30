@@ -1,6 +1,6 @@
 # Contrôle des appels au serveur
 
-Zenith ne doit jamais envoyer quelque chose au serveur sans un clic du joueur. Trois contrôles le vérifient :
+Zenith ne doit jamais envoyer quelque chose au serveur sans un clic ou un appui de touche du joueur. Trois contrôles le vérifient :
 
 | Contrôle | Quand | Sur quoi |
 |---|---|---|
@@ -27,10 +27,12 @@ git config core.hooksPath .githooks
 
 ## Ce qui est permis
 
-Les appels relus sont dans `REVIEWED`, avec leur fichier, leur nombre et leur raison. Cinq seulement atteignent le serveur, tous dans `ItemMenu.cs` et après un clic : équiper un accessoire, appeler une mascotte, appeler une monture, jouer une emote, se téléporter à une éthérite.
+Les appels relus sont dans `REVIEWED`, avec leur fichier, leur nombre et leur raison. Six seulement atteignent le serveur, tous dans `ItemMenu.cs`. Cinq après un clic : équiper un accessoire, appeler une mascotte, appeler une monture, jouer une emote, se téléporter à une éthérite. Un après un appui sur le raccourci au survol d'un joueur : examiner ce joueur, une demande par appui, jamais en combat ni en JcJ.
 Des fenêtres du jeu que Zenith ouvre, comme celles des hauts faits et des titres, demandent elles-mêmes leurs données au serveur, comme quand le joueur les ouvre.
 
 En ajouter un est un choix à faire relire : vérifier ce que la méthode fait dans le jeu, l'ajouter à `REVIEWED`, puis à `PluginPolicy.cs` pour le plugin compilé.
+
+Du service de ciblage de Dalamud, une seule lecture est permise, dans `WorldHover.cs` : ce qui est sous la souris. La cible du joueur n'est ni lue ni changée.
 
 ## Limites
 

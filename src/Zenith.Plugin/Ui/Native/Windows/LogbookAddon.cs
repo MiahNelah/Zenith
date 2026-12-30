@@ -229,6 +229,7 @@ internal sealed unsafe class LogbookAddon(NativeSources sources, Action<InfoTarg
 
     protected override void OnFinalize(AtkUnitBase* addon)
     {
+        SheetHover.Forget();
         base.OnFinalize(addon);
         head = null;
         list = null;

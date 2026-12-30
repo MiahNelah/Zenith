@@ -77,6 +77,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         besideIcon.AttachNode(this);
         besideValue = Add(AlignmentType.Left);
         ItemMenu.Attach(this, () => shown is { Name: { } name } row ? new MenuTarget(row.ItemId, name, Actions: row.ItemId == 0 ? [ItemAction.CopyName] : null) : null, null, () => shown is { } row && Leads(row) ? () => Follow(row) : null); // R-630, R-750
+        SheetHover.Watch(this, () => shown is { IsHeader: false, Fold: null } row && (row.Quest != 0 || row.Inside is not null || (row.State is not null && row.ItemId == 0)) ? () => Follow(row) : null); // R-2442: else its item
         open = new CircleButtonNode
         {
             Icon = CircleButtonIcon.MagnifyingGlass, // R-750

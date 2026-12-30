@@ -327,6 +327,9 @@ internal sealed class LanguageParts
 
     public StandingOverview Peoples { get; }
 
+    /// <summary>R-693.</summary>
+    public DetailCards Details => details;
+
     /// <summary>R-1472: waits until the first page has all it needs. Not on the game's thread.</summary>
     public void Prepare() => details.Prepare();
 

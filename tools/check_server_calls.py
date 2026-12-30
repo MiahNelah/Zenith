@@ -97,7 +97,7 @@ GATEWAYS = {
 }
 
 # What was reviewed: file, member, number of uses, reason. A use more, or less, is an error: the change must be looked at.
-READ, SCREEN, WINDOW, SERVER = "only reads", "changes the player's screen", "opens a window of the game", "REACHES THE SERVER, after a click"
+READ, SCREEN, WINDOW, SERVER = "only reads", "changes the player's screen", "opens a window of the game", "REACHES THE SERVER, after a click or a key"
 REVIEWED = {
     "src/Zenith.Plugin/Game/GameStateReader.cs": {
         "GetActiveRetainer": (1, READ), "GetContentValue": (1, READ), "GetCurrentWeather": (1, READ), "GetGearset": (1, READ),
@@ -109,7 +109,7 @@ REVIEWED = {
     "src/Zenith.Plugin/Game/ShopTint.cs": {"IsVisible": (1, READ), "SetText": (1, SCREEN)},
     "src/Zenith.Plugin/Ui/Native/ItemTooltip.cs": {"SetValue": (1, SCREEN)},
     "src/Zenith.Plugin/Ui/Native/ItemMenu.cs": {
-        "UseAction": (3, SERVER), "ExecuteEmote": (1, SERVER), "Teleport": (1, SERVER),
+        "UseAction": (3, SERVER), "ExecuteEmote": (1, SERVER), "Teleport": (1, SERVER), "ExamineCharacter": (1, SERVER),
         "GetActionStatus": (1, READ),
         "CanUseEmote": (1, READ), "GetAgentByInternalId": (1, READ),
         "SaveDeleteOutfit": (2, SCREEN), "LinkItem": (1, SCREEN),
@@ -121,10 +121,16 @@ REVIEWED = {
 }
 
 # These are looked for everywhere, in case they are not called through a pointer.
-WATCHED = {"UseAction", "ExecuteEmote", "Teleport"}
+WATCHED = {"UseAction", "ExecuteEmote", "Teleport", "ExamineCharacter"}
 
 # A class of TYPES that a file may name only because this member of it was reviewed there.
 TYPE_FOR = {"Telepo": "Teleport"}
+
+# R-2451: words refused everywhere else, with their number of uses in one file, and what may surround the member: a reading, never "= value".
+TARGETS = "src/Zenith.Plugin/Services/WorldHover.cs"
+ONLY_READ = re.compile(r"\btargets\s*\.\s*MouseOverTarget\s+is\s+not\s*\{")
+# Handing the service over names its class, and nothing else.
+HANDED = {TARGETS: 1, "src/Zenith.Plugin/Plugin.cs": 1}
 
 CHAR = re.compile(r"'(?:\\[^\n][^'\n]*|[^'\\\n])'")
 STRING = re.compile(r'([$@]*)("+)')
@@ -251,7 +257,11 @@ def check(files):
 
         for found in WORD.finditer(code):
             word = found[0]
-            if word in NAME_OF:
+            if word == "MouseOverTarget" and path == TARGETS and any(m.start() <= found.start() < m.end() for m in ONLY_READ.finditer(code)):
+                pass
+            elif word == "ITargetManager" and path in HANDED and sum(1 for w in WORD.finditer(code) if w[0] == word) == HANDED[path]:
+                pass
+            elif word in NAME_OF:
                 tell(found.start(), "NAME", f"{word}: {NAME_OF[word]}")
             elif word in TYPE_OF and TYPE_FOR.get(word) in reviewed:
                 pass

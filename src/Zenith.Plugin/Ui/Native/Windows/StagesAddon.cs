@@ -73,6 +73,7 @@ internal sealed unsafe class StagesAddon(NativeSources sources, Action<WishLink>
 
     protected override void OnFinalize(AtkUnitBase* addon)
     {
+        SheetHover.Forget();
         base.OnFinalize(addon);
         list = null;
         back = null;

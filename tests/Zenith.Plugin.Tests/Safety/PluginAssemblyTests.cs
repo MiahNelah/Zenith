@@ -71,6 +71,7 @@ public sealed class MapAssemblyTests
             ("Zenith.Services.GameItemMenu", "get_HoveredItem"), // R-1701
             ("Zenith.Services.NoticePlace", "GetAddonByName"), // R-1685: where the player put the notices, only read
             ("Zenith.Services.QuestMap", "OpenMapWithMapLink"),
+            ("Zenith.Ui.Native.ItemTooltip", "get_HoveredAction"), // R-2443: only read
             ("Zenith.Ui.Native.ItemTooltip", "get_HoveredItem"), // R-2071
         ], uses.Select(i => (i.CallerType, i.Target!.Name)).Order());
     }

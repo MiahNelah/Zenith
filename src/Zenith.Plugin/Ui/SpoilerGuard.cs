@@ -225,6 +225,7 @@ internal sealed class SpoilerGuard(IDataManager data, GameDataCatalog catalog, C
             InfoKind.Recipe => Line(CollectibleKind.Craft, page.Id),
             InfoKind.Leve => Line(CollectibleKind.Leve, page.Id),
             InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(page.Id, out var line) && Line(CollectibleKind.Monster, line),
+            InfoKind.Node => false, // R-2454: it is under the eyes of the player
             InfoKind.Workshop => HidesItem(data.GetExcelSheet<CompanyCraftSequence>().GetRowOrDefault(page.Id)?.ResultItem.RowId ?? 0),
             InfoKind.Prizes => catalog.Origins.Games.TryGetValue(page.Id, out var game) && Hides(new InfoTarget(InfoKind.Merchant, game.Npc)),
             InfoKind.Merchant => catalog.Npcs.Lines.TryGetValue(page.Id, out var person) && Line(CollectibleKind.Npc, person), // R-1102; his place too (R-1031)

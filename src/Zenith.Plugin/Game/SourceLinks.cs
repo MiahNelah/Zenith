@@ -37,6 +37,7 @@ internal sealed class SourceLinks
     private readonly Dictionary<CollectibleKind, SourceMetadata> originals;
     private readonly SourceMetadata outfits; // R-1383
     private readonly Dictionary<string, uint> monsters;
+    private ILookup<uint, uint>? beasts; // by line of the monsters
     private readonly Dictionary<string, uint> quests;
     private readonly Dictionary<string, uint> fates;
     private readonly Dictionary<string, uint> achievements;
@@ -280,6 +281,13 @@ internal sealed class SourceLinks
 
         return null;
     }
+
+    /// <summary>R-2452: the beasts that are caught from this line of the monsters.</summary>
+    public IEnumerable<uint> BeastsOf(uint line) => (beasts ??= originals[CollectibleKind.Beast].Sets
+        .SelectMany(b => b.Value.SelectMany(s => CommunityTexts.Read(s.Label).Cuts).Select(c => c.Before).Where(n => n.Length > 0)
+            .Select(n => monsters.TryGetValue(CommunityTexts.Key(CommunityTexts.WithoutNote(n)), out var known) ? catalog.Monsters.Lines.GetValueOrDefault(known) : 0)
+            .Where(l => l != 0).Distinct().Select(l => (Line: l, Beast: b.Key)))
+        .ToLookup(b => b.Line, b => b.Beast))[line];
 
     /// <summary>A monster in the language of the game, as it is written when it is not found.</summary>
     private string? NameOf(string? english)

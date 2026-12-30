@@ -197,11 +197,22 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
 
     private readonly PageHistory<SidePage> history = new();
 
+    /// <summary>R-2456: asked before a window opens; tells the player why it does not.</summary>
+    public Func<bool> Refuses { get; init; } = () => false;
+
+    /// <summary>What is open already stays, and is still used.</summary>
+    private bool Refused() => addon?.IsOpen != true && SideWindow() is null && Refuses();
+
     private Navigation Back => new(() => history.CanGoBack, GoBack);
 
     /// <summary>From a list: the way back starts again.</summary>
     private void Open(SidePage page)
     {
+        if (Refused())
+        {
+            return;
+        }
+
         history.Restart(page);
         Present(page, true);
     }
@@ -421,14 +432,20 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     /// <summary>R-451: "/zenith" opens or closes the window. Ignored until the toolkit is initialized.</summary>
     public void Toggle()
     {
-        if (Window() is { } window)
+        if (!Refused() && Window() is { } window)
         {
             window.Toggle();
         }
     }
 
     /// <summary>R-451, R-452: "/zenith config" and Dalamud's settings button open the settings.</summary>
-    public void OpenSettings() => Window()?.ShowSettings();
+    public void OpenSettings()
+    {
+        if (!Refused())
+        {
+            Window()?.ShowSettings();
+        }
+    }
 
     private CollectionAddon? Window()
     {
@@ -499,6 +516,9 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     /// <summary>R-1692: next to the main window; without it, where the sheet it takes the place of is, else in the middle.</summary>
     private System.Numerics.Vector2 PlaceOfSheet(System.Numerics.Vector2 size)
         => Docked(size) ?? details?.Frame?.Position ?? chain?.Place ?? stages?.Place ?? WindowDock.Centre(size, Dalamud.Bindings.ImGui.ImGui.GetMainViewport().Size);
+
+    /// <summary>R-2443: the page of a line of a tab.</summary>
+    public void OpenSheet(Core.Collectibles.InfoTarget page) => Open(new DetailsSide(sources.PageOf(page)));
 
     /// <summary>R-1690: the sheet of an item, of an outfit or of a quest, without opening the main window. Main thread only.</summary>
     /// <returns>False when nothing has this number.</returns>

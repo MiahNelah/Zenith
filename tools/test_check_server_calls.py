@@ -73,6 +73,19 @@ class Refused(unittest.TestCase):
             self.assertEqual(1, len(checker.check({})))
 
 
+class Targets(unittest.TestCase):
+    READ = "class A(ITargetManager targets) { object B() => targets.MouseOverTarget is not { } u ? null : u; }"
+
+    def test_the_one_reading_from_its_file(self):
+        self.assertEqual(set(), rules(self.READ, checker.TARGETS))
+        self.assertEqual({"NAME", "TYPE"}, rules(self.READ))
+
+    def test_nothing_else_there(self):
+        for more in ("targets.MouseOverTarget = x;", "targets.FocusTarget = x;", "var t = targets.SoftTarget;"):
+            self.assertIn("NAME", rules(self.READ + more, checker.TARGETS), more)
+        self.assertIn("TYPE", rules(self.READ + "ITargetManager other;", checker.TARGETS))
+
+
 class Accepted(unittest.TestCase):
     def test_comments_strings_and_ordinary_code(self):
         for code in (

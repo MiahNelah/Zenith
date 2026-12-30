@@ -99,6 +99,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             RowTarget,
             () => ItemData is { IsHeader: false, Masked: false } row && Layout?.Open is { } go ? () => go(row) : null,
             () => ItemData is { } row ? ClickOf(row) : null);
+        SheetHover.Watch(this, SheetOfRow);
         AddEvent(AtkEventType.MouseOver, () =>
         {
             if (ItemData is { IsHeader: false } row && Layout is { HoverPreview: { } hover } && IconOf(row) is var image and not 0)
@@ -107,6 +108,10 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             }
         });
     }
+
+    /// <summary>R-2442: the page of the line, even when a click unfolds it.</summary>
+    private Action? SheetOfRow()
+        => ItemData is not { IsHeader: false, Masked: false } row ? null : Layout?.Open is { } go ? () => go(row) : Layout?.Chain?.Invoke(row);
 
     private MenuTarget? RowTarget()
         => ItemData is { IsHeader: false, Masked: false } row
@@ -455,6 +460,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             var symbol = new CardSymbolNode(); // R-1357
             symbol.AttachNode(this);
             var zone = new ItemZoneNode { Target = RowTarget, Click = () => (ItemData is { } row ? ClickOf(row) : null)?.Invoke(), Position = QuestInfoRowNode.Away }; // over the line, which it stands for
+            SheetHover.Watch(zone, SheetOfRow);
             zone.AttachNode(this);
             pictures.Add((image, glyph, symbol, zone, column, x, width));
         }
