@@ -2,6 +2,13 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.5.0
+
+- Recherche globale : un champ dans la barre de titre cherche dans tous les onglets, par nom, par ID d'objet ou par provenance (instance, vendeur, zone, monnaie) ; Échap annule la recherche / Global search: a field in the title bar searches every tab, by name, item ID or origin (duty, vendor, zone, currency); Escape cancels the search
+- La recherche fonctionne dans toutes les langues du jeu quand leur option est active / The search works in every language of the game when that option is on
+- Paramètres > Catégories : une loupe à côté de l'œil choisit les catégories et les onglets que la recherche consulte / Settings > Categories: a magnifying glass next to the eye chooses the categories and tabs that are searched
+- Les filtres par couleur d'équipement ne touchent plus les tenues ni leurs pièces, qui sont donc de nouveau suivies ; une case permet de revenir au comportement précédent (Paramètres > Catégories > Équipement) / The gear colour filters no longer affect outfits and their pieces, which are tracked again; a box brings the previous behaviour back (Settings > Categories > Gear)
+
 ## 0.4.0
 
 - Paramètres réorganisés en cinq pages : Général, Interface, Catégories, Journal de bord et Débogage / Settings rearranged in five pages: General, Interface, Categories, Logbook and Debug
