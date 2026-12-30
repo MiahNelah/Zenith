@@ -48,6 +48,9 @@ public static class TrackingRules
     /// <summary>R-2287: those of every tab.</summary>
     public static IReadOnlyList<TrackingRule> OfAll { get; } = [.. All.Except(OfGear)];
 
+    /// <summary>R-2320: the rules left for an outfit or one of its pieces when the colours spare them.</summary>
+    public static TrackingRule Sparing(TrackingRule active, bool spared) => spared ? OfGear.Aggregate(active, (rules, colour) => rules & ~colour) : active;
+
     /// <summary>R-1128: only gear has a colour that says something; nearly all the items that unlock a collection are white.</summary>
     public static int ColourOf(ItemProperties item) => item.Jobs == 0 ? 0 : item.Rarity;
 
@@ -61,6 +64,17 @@ public static class TrackingRules
         TrackingRule.LockedClass => Text.RuleClass,
         TrackingRule.NewExpansion => Text.RuleNewExpansion,
         _ => Text.RuleOpenExpansion,
+    };
+
+    /// <summary>R-2321: what the box of a rule says; <see cref="Label"/> only names what it leaves out.</summary>
+    public static Text Setting(TrackingRule rule) => rule switch
+    {
+        TrackingRule.White => Text.RuleNoWhite,
+        TrackingRule.Pink => Text.RuleNoPink,
+        TrackingRule.Green => Text.RuleNoGreen,
+        TrackingRule.Blue => Text.RuleNoBlue,
+        TrackingRule.Purple => Text.RuleNoPurple,
+        _ => Label(rule),
     };
 
     /// <summary>R-1122: every rule of <paramref name="active"/> that applies.</summary>

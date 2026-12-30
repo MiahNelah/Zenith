@@ -66,6 +66,15 @@ public sealed class F239Tests
         Assert.False(TabVisibility.Shows(Hidden("SideContent"), "Eureka")); // R-1646
     }
 
+    [Theory]
+    [InlineData("OtherMisc", "Misc / OtherMisc")]
+    [InlineData("Eureka", "SideContent / Eureka")]
+    [InlineData("Misc", "Misc")]
+    [InlineData("Mount", "Mount")]
+    [InlineData("Dungeon", "Dungeon")] // on the first line of its family
+    [Trait("Spec", "R-2323")]
+    public void The_name_of_a_tab_with_the_one_above(string section, string expected) => Assert.Equal(expected, TabFamilies.PathOf(section, s => s));
+
     [Fact]
     [Trait("Spec", "R-2284")]
     public void The_tab_displayed_is_listed()

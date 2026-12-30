@@ -47,6 +47,21 @@ public sealed class F241Tests
         Assert.Equal(enough, GlobalSearch.Find([Tab(CollectibleKind.Mount, (1, "abc 馬", 0, null))], text, OtherNames.None, null, TestContext.Current.CancellationToken).Count > 0 );
     }
 
+    [Theory]
+    [InlineData("102", 2u)]
+    [InlineData(" #102 ", 2u)]
+    [InlineData("10", 0u)] // the whole number
+    [InlineData("-102", 0u)]
+    [InlineData("99999999999", 0u)]
+    [Trait("Spec", "R-2324")]
+    public void An_item_is_found_by_its_number(string text, uint expected)
+        => Assert.Equal(expected == 0 ? [] : [expected], Ids(Find(text), CollectibleKind.Mount));
+
+    [Fact]
+    [Trait("Spec", "R-2324")]
+    public void The_number_of_an_item_comes_before_the_names_that_have_it()
+        => Assert.Equal([8u, 7], Ids(GlobalSearch.Find([Tab(CollectibleKind.Mount, (7, "24", 1, null), (8, "Zu", 24, null), (24, "Autre", 0, null))], "24", OtherNames.None, null, TestContext.Current.CancellationToken), CollectibleKind.Mount));
+
     [Fact]
     [Trait("Spec", "R-2312")]
     public void The_very_name_comes_first_then_the_start_then_a_word()

@@ -91,6 +91,13 @@ public static class TabFamilies
     /// <summary>R-1925: the tabs of the first line of each family.</summary>
     public static bool IsFirstLevel(string section) => Of(section)?.OneGroup == true || SubTabs.LeaderOf(section) == section;
 
+    /// <summary>R-2323: the tab with the one it is under, as the window shows them.</summary>
+    public static string PathOf(string section, Func<string, string> titleOf)
+    {
+        ArgumentNullException.ThrowIfNull(titleOf);
+        return IsFirstLevel(section) ? titleOf(section) : $"{titleOf(SubTabs.LeaderOf(section))} / {titleOf(section)}";
+    }
+
     /// <summary>R-1925: the tabs under the one shown, itself first; none when it is alone.</summary>
     /// <param name="tabs">Those that can be shown, in order.</param>
     public static IReadOnlyList<string> Under(IEnumerable<string> tabs, string current)

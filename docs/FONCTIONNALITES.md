@@ -299,6 +299,8 @@ Ensembles de tenues :
 - **Infobulle des contenants (F217)** : au survol dans le jeu, une barre avant la description dit la part déjà obtenue ; réglable
 - **Étoile dans l'infobulle (F218)** : l'étoile de l'objet survolé, devant son nom, partout dans le jeu
 - **Recherche globale (F241)** : un champ dans la barre de titre cherche dans tous les onglets, par nom et par provenance (instance, vendeur, zone, monnaie)
+- **Tenues épargnées par les couleurs (F242)** : ne pas suivre une couleur d'équipement laisse suivies les tenues et leurs pièces ; une case pour changer cela
+- **Onglets de la recherche (F243)** : une loupe à côté de l'œil choisit les catégories et les onglets que la recherche globale consulte
 - **Marqueurs visuels (F240)** : Paramètres, « Interface » : chaque marqueur a son exemple sur sa ligne, sur un vrai objet, avec son prix et son infobulle
 - **Suivi passif (F225)** : l'étoile rouge se choisit type par type (montures, mascottes, cartes…), même pour un onglet non suivi
 - **Météo réelle (F226)** : dans la zone du personnage, les points de vue et les poissons du journal suivent la météo affichée par le jeu ; le journal dit la condition qui manque

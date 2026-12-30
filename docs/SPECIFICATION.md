@@ -3662,3 +3662,14 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 - **R-2316** Ce que l'anti-spoil (F92) masque n'est ni montré ni compté, provenances comprises. Les contenus exclus par les filtres généraux non plus.
 - **R-2317** Un clic ouvre la fiche, la flèche ouvre la ligne dans son onglet. Une instance déjà dans son propre onglet n'est pas répétée par l'onglet qui les réunit.
 - **R-2318** Pendant une recherche, Échap l'annule au lieu de fermer la fenêtre, où que soit le curseur ; sans recherche, elle la ferme. (Rendre le clavier au champ, essayé, a été retiré à la demande de l'utilisateur.) Le bouton de fermeture ferme toujours. Pendant qu'on écrit ailleurs (discussion), Échap ne touche pas à la recherche.
+
+## F242 — Les couleurs épargnent les tenues
+
+- **R-2320** Une case, « Sauf pour les tenues et leurs pièces associées », est en retrait sous « Ne pas suivre les équipements blancs » (R-2287) ; elle vaut pour les cinq couleurs. Cochée au départ, y compris à la mise à jour : une tenue, et un équipement qui fait partie d'une tenue, sont suivis quelle que soit leur couleur. Les règles sur les classes et les extensions valent toujours pour eux. Décochée, R-1123 et R-2290 s'appliquent comme avant.
+- **R-2321** La section des couleurs se nomme « Filtres de l'onglet », et chaque case dit « Ne pas suivre les équipements blancs », etc. Les bilans gardent le nom court.
+
+## F243 — Les onglets de la recherche globale
+
+- **R-2322** Dans la page *Catégories*, une loupe à côté de l'œil inclut ou exclut une famille ou un onglet de la recherche globale (F241). Exclure une famille exclut ses onglets, exclure un onglet exclut ceux qui sont sous lui, et chacun retrouve son réglage ensuite. La loupe est estompée quand l'onglet n'est pas cherché, et son infobulle dit pourquoi si cela vient d'au-dessus. Tout est cherché au départ ; masquer un onglet ne l'exclut pas. Les cartes des contenus annexes suivent leur onglet.
+- **R-2323** Dans les résultats, un onglet placé sous un autre est nommé avec lui : « Autres objets / Autre ».
+- **R-2324** Un nombre entier, précédé ou non de « # », trouve l'objet qui a cet ID, et ce qu'il débloque, avant tout nom qui contient ce nombre. L'ID doit être complet, d'au moins deux chiffres ; ceux des quêtes, PNJ ou instances ne sont pas cherchés.

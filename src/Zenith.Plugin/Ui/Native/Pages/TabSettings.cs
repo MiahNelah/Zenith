@@ -20,7 +20,7 @@ internal sealed class TabSettings(NativeSources sources)
     private const float Pitch = RowHeight + 4f; // fourteen lines at most
     private const float Side = 24f;
     private const float ButtonStep = Side + 2f;
-    private const float ButtonsWidth = (3 * ButtonStep) + Gap;
+    private const float ButtonsWidth = (4 * ButtonStep) + Gap;
     private const float LeftWidth = 290f;
     private const float FollowWidth = 80f;
     private const float ModeWidth = 230f;
@@ -32,7 +32,7 @@ internal sealed class TabSettings(NativeSources sources)
     private readonly Dictionary<string, ResNode> panes = new(StringComparer.Ordinal);
     private readonly List<(CheckboxNode Box, Func<bool> Read)> boxes = [];
     private string chosen = TabFamilies.Equipment; // kept while the window is closed
-    private int shown = -1;
+    private (int Order, int Search)? shown;
 
     private UiContext Ui => sources.Ui;
 
@@ -94,7 +94,7 @@ internal sealed class TabSettings(NativeSources sources)
         }
 
         Choose(chosen);
-        shown = -1;
+        shown = null;
         Sync();
     }
 
@@ -104,7 +104,7 @@ internal sealed class TabSettings(NativeSources sources)
         tabs.Clear();
         panes.Clear();
         boxes.Clear();
-        shown = -1;
+        shown = null;
     }
 
     /// <summary>At every update: the places and the eyes follow the settings.</summary>
@@ -118,12 +118,13 @@ internal sealed class TabSettings(NativeSources sources)
             }
         }
 
-        if (families.Count == 0 || shown == Ui.TabOrderVersion)
+        var now = (Ui.TabOrderVersion, Ui.SearchVersion);
+        if (families.Count == 0 || shown == now)
         {
             return;
         }
 
-        shown = Ui.TabOrderVersion;
+        shown = now;
         var order = Ui.Families.Select(f => f.Id).ToList();
         foreach (var line in families)
         {
@@ -155,6 +156,11 @@ internal sealed class TabSettings(NativeSources sources)
         buttons.Down.IsVisible = movable && siblings.IndexOf(line.Id) < siblings.Count - 1;
         buttons.Holder.Alpha = hidden ? Dim : 1f;
         buttons.Eye.TextTooltip = L.T(hidden ? Text.TabShow : Text.TabHide);
+        var skipped = Ui.Config.UnsearchedTabs.Contains(line.Id);
+        var searched = line.Choice is null ? Ui.Searches(line.Id) : !skipped; // a family has nothing above it
+        buttons.SearchHolder.IsVisible = movable; // the cards are searched with their tab
+        buttons.SearchHolder.Alpha = searched ? 1f : Dim;
+        buttons.Search.TextTooltip = L.T(skipped ? Text.TabSearch : searched ? Text.TabNoSearch : Text.TabNoSearchAbove);
     }
 
     private void Choose(string family)
@@ -213,11 +219,17 @@ internal sealed class TabSettings(NativeSources sources)
     /// <summary>R-2287: under the tabs of the gear.</summary>
     private void AddGearRules(ResNode pane, float y, float width)
     {
-        y += NativeSeparator.Category(pane, L.T(Text.TrackingRulesTitle), new Vector2(0f, y), width);
+        y += NativeSeparator.Category(pane, L.T(Text.TabFilters), new Vector2(0f, y), width);
         foreach (var rule in TrackingRules.OfGear)
         {
-            AddBox(pane, new Vector2(0f, y), width, new Toggle(L.T(TrackingRules.Label(rule)), () => Ui.Applies(rule), on => Ui.SetRule(rule, on)));
+            AddBox(pane, new Vector2(0f, y), width, new Toggle(L.T(TrackingRules.Setting(rule)), () => Ui.Applies(rule), on => Ui.SetRule(rule, on)));
             y += 26f;
+            if (rule == TrackingRule.White) // R-2320: its place, it holds for every colour
+            {
+                const float Indent = 24f;
+                AddBox(pane, new Vector2(Indent, y), width - Indent, new Toggle(L.T(Text.RuleSparesOutfits), () => Ui.Config.ColoursSpareOutfits, Ui.SetColoursSpareOutfits));
+                y += 26f;
+            }
         }
     }
 
@@ -288,11 +300,15 @@ internal sealed class TabSettings(NativeSources sources)
     {
         var holder = new ResNode { Position = new Vector2(2 * ButtonStep, 0f), Size = new Vector2(Side, Side) }; // dimmed instead of the button, which has its own animations
         holder.AttachNode(row);
+        var searchHolder = new ResNode { Position = new Vector2(3 * ButtonStep, 0f), Size = new Vector2(Side, Side) };
+        searchHolder.AttachNode(row);
         return new Buttons(
             Button(row, 0f, CircleButtonIcon.UpArrow, Text.NativeMoveUp, () => move(-1)),
             Button(row, ButtonStep, CircleButtonIcon.ArrowDown, Text.NativeMoveDown, () => move(1)),
             Button(holder, 0f, CircleButtonIcon.Eye, Text.TabHide, () => Ui.SetHidden(id, !Ui.Config.HiddenTabs.Contains(id))),
-            holder);
+            holder,
+            Button(searchHolder, 0f, CircleButtonIcon.MagnifyingGlass, Text.TabNoSearch, () => Ui.SetSearched(id, Ui.Config.UnsearchedTabs.Contains(id))), // R-2322
+            searchHolder);
     }
 
     private static CircleButtonNode Button(ResNode parent, float x, CircleButtonIcon icon, Text tooltip, Action click)
@@ -339,7 +355,8 @@ internal sealed class TabSettings(NativeSources sources)
     private sealed class FamilyChoice : SelectableNode;
 
     /// <param name="Holder">Around the eye.</param>
-    private sealed record Buttons(CircleButtonNode Up, CircleButtonNode Down, CircleButtonNode Eye, ResNode Holder);
+    /// <param name="SearchHolder">Around the magnifying glass.</param>
+    private sealed record Buttons(CircleButtonNode Up, CircleButtonNode Down, CircleButtonNode Eye, ResNode Holder, CircleButtonNode Search, ResNode SearchHolder);
 
     private sealed record Entry(string Family, string Id, ResNode Row, TextNode Label, Buttons Buttons, FamilyChoice? Choice);
 }

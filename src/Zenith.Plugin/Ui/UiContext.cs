@@ -50,6 +50,19 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
         Save();
     }
 
+    /// <summary>R-2322: incremented when what is searched changes.</summary>
+    public int SearchVersion { get; private set; }
+
+    /// <summary>R-2322: like the eye, by the tab, the one it is under and its family.</summary>
+    public bool Searches(string section) => TabVisibility.Shows(Config.UnsearchedTabs, section);
+
+    public void SetSearched(string id, bool searched)
+    {
+        _ = searched ? Config.UnsearchedTabs.Remove(id) : Config.UnsearchedTabs.Add(id);
+        SearchVersion++;
+        Save();
+    }
+
     /// <summary>R-920: incremented when what is followed changes.</summary>
     public int TrackingVersion { get; private set; }
 
@@ -133,6 +146,13 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
     public void SetRule(TrackingRule rule, bool on)
     {
         Config.UntrackedRules = on ? Config.UntrackedRules | rule : Config.UntrackedRules & ~rule;
+        TrackingVersion++;
+    }
+
+    /// <summary>R-2320.</summary>
+    public void SetColoursSpareOutfits(bool on)
+    {
+        Config.ColoursSpareOutfits = on;
         TrackingVersion++;
     }
 
