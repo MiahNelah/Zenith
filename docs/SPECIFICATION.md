@@ -3598,3 +3598,11 @@ Demande de l'utilisateur du 2026-12-30. Rien ne change dans un thème sombre.
 - **R-2240** Dans un thème clair (R-2220), le fond des cartes, celui des lignes de combats et de rangs et le voile posé sur l'image sont de la couleur de la fenêtre (R-2222), éclaircie de 35 % : le blanc, essayé d'abord, éblouissait (retour de l'utilisateur) ; les textes y sont foncés, avec un contour de cette couleur.
 - **R-2241** Le voile clair est plus épais (84 % au lieu de 62 %), car une image sombre s'y voit davantage. La couleur d'une carte (cadre, lueur, pourcentage) est assombrie jusqu'à un contraste de 3.
 - **R-2242** Les textes posés sur une image ou une barre (vignettes, paliers, objets demandés, « +N ») restent clairs, avec un contour noir.
+
+## F236 — L'illustration d'un combat sur toute sa carte
+
+Demande de l'utilisateur du 2026-12-30 : sur la page d'une extension de défis, l'illustration n'était qu'une vignette à gauche.
+
+- **R-2250** Dans la page d'une série ou d'une extension (raids, raids en alliance, donjons, défis), l'illustration d'un combat couvre toute sa carte, comme R-2160 : nom et état de chaque version à gauche, sous le voile, butin contre le bord droit, quel que soit le nombre d'objets. Un clic sur la carte ouvre la fiche du combat, un clic sur une version la sienne. La carte d'un combat terminé est verte. L'emporte sur R-1725 pour la place de l'illustration.
+- **R-2251** Dans les défis, les raids et les raids en alliance, la carte d'un combat ne montre pas l'équipement qu'il donne, à la demande de l'utilisateur du 2026-12-30 : il est sur la fiche. Les coffres et les matériaux restent. Les donjons gardent tout. L'emporte sur R-1725.
+- **R-2252** Trois combats remplissent la fenêtre dans la page d'une série ou d'une extension, pour mieux voir les illustrations (demande de l'utilisateur du 2026-12-30). Un palier de quatre combats se fait défiler : l'emporte sur R-1944.

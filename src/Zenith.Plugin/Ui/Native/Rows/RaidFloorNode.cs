@@ -16,36 +16,34 @@ namespace Zenith.Ui.Native;
 /// <summary>A floor in the page of its series, and the loot of each of its versions.</summary>
 internal sealed record RaidFloorLine(RaidSeries Series, RaidTile Floor, IReadOnlyList<IReadOnlyList<LootItem>> Loot);
 
-/// <summary>Spec R-1724, R-1725: a floor: its picture, and for each version its state and its loot, dimmed once obtained.</summary>
+/// <summary>Spec R-1724, R-1725: a floor on its picture (R-2250): for each version its state at the left and its loot at the right, dimmed once obtained.</summary>
 internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
 {
     private const int Lines = 2;
-    private const float Pad = 10f;
-    private const float PictureHeight = 88f;
-    private const float Title = 24f;
-    private const float LabelWidth = 78f;
+    private const float Pad = 14f;
+    private const float Title = CardSizes.TitleHeight;
+    private const float LineStep = 38f;
+    private const float Speed = 10f;
     private const float MoreWidth = 40f;
     private const int MostIcons = 12; // on a line
 
-    private readonly ColorImageNode panel = new() { DisplayedColor = CardColours.Panel with { W = 0.85f } };
-    private readonly ColorImageNode band = new();
-    private readonly PictureTileNode picture;
+    private readonly CardBackdrop back;
     private readonly TextNode title;
     private readonly (TextNode Mode, TextNode State, TextNode More)[] heads;
     private readonly List<ItemSlot> slots = [];
     private readonly uint[] duties = new uint[Lines]; // of the lines, 0 for none
+    private readonly IReadOnlyList<LootItem>[] loots = [[], []]; // the icons of the lines
     private RaidFloorLine? shown;
+    private float lit;
+    private bool overCard;
 
     public RaidFloorNode()
     {
-        panel.AttachNode(this);
-        band.AttachNode(this);
-        picture = new PictureTileNode { Open = () => Go(shown?.Floor.Versions.FirstOrDefault(v => !v.Masked)?.Duty.Id ?? 0) };
-        picture.AttachNode(this);
-        title = Write(16, Inks.White, AlignmentType.Left);
+        back = new CardBackdrop(this);
+        title = Write(CardSizes.TitleFont, Inks.White, AlignmentType.Left);
         heads = [.. Enumerable.Range(0, Lines).Select(i =>
         {
-            var head = (Mode: Write(14, Inks.White, AlignmentType.Left), State: Write(12, Inks.Grey, AlignmentType.Left), More: Write(14, Inks.Grey, AlignmentType.Center));
+            var head = (Mode: Write(14, Inks.White, AlignmentType.Left), State: Write(12, Inks.Grey, AlignmentType.Left), More: Write(14, Labels.White, AlignmentType.Center, true));
             foreach (var node in (TextNode[])[head.Mode, head.State, head.More])
             {
                 node.ShowClickableCursor = true;
@@ -54,6 +52,9 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
 
             return head;
         })];
+        AddEvent(AtkEventType.MouseClick, () => Go(shown?.Floor.Versions.FirstOrDefault(v => !v.Masked)?.Duty.Id ?? 0));
+        AddEvent(AtkEventType.MouseOver, () => overCard = true);
+        AddEvent(AtkEventType.MouseOut, () => overCard = false);
         for (var i = 0; i < Lines * MostIcons; i++) // all from the start (R-594)
         {
             slots.Add(new ItemSlot(this));
@@ -62,7 +63,7 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
 
     public const float Least = 112f;
 
-    /// <summary>R-1944: chosen by the page, so that the four fights of a tier are whole.</summary>
+    /// <summary>R-2252: chosen by the page, for three fights in the window.</summary>
     public static float Room { get; set; } = Least;
 
     public static float ItemHeight => Room;
@@ -76,18 +77,34 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
     }
 
     /// <summary>At every update while the page is shown.</summary>
-    public void Tick(float seconds) => picture.Tick(seconds, 10f);
+    public void Tick(float seconds)
+    {
+        var before = lit;
+        lit = SideContents.Ease(lit, overCard ? 1f : 0f, seconds, Speed);
+        if (back.Step(shown?.Floor.Image ?? 0, seconds) || lit != before)
+        {
+            Paint();
+        }
+    }
 
-    public void Leave() => picture.Leave();
+    public void Leave() => overCard = false;
 
     protected override void SetNodeData(RaidFloorLine itemData)
     {
         EnableSelection = false;
         EnableHighlight = false;
-        shown = itemData;
         var floor = itemData.Floor;
-        band.DisplayedColor = floor.Done ? Inks.Green : CardColours.Accent(RaidLooks.Accent(itemData.Series));
-        picture.Show(RaidLooks.Tile(itemData.Series, floor));
+        if (shown?.Floor.Versions[0].Duty.Id != floor.Versions[0].Duty.Id || shown.Floor.Image != floor.Image)
+        {
+            back.Reset(floor.Image);
+        }
+
+        shown = itemData;
+        ShowClickableCursor = !floor.Masked;
+        var latin = L.Language != Language.Japanese; // the narrow font has no Japanese
+        title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
+        title.FontSize = latin ? CardSizes.TitleFont : CardSizes.TitleFontJapanese;
+        title.TextColor = floor.Done ? Inks.Green : Inks.White;
         title.String = floor.Masked ? floor.Name : Names.Capitalize(floor.Versions[0].Duty.Name) ?? floor.Name;
         var single = floor.Versions.Count == 1; // its loot takes both lines
         for (var line = 0; line < Lines; line++)
@@ -109,10 +126,7 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
             more.TextTooltip = beyond > 0 ? L.F(Text.RaidMore, beyond) : string.Empty;
             more.IsVisible = beyond > 0;
             mode.IsVisible = state.IsVisible = version is not null;
-            for (var i = 0; i < MostIcons; i++)
-            {
-                slots[(line * MostIcons) + i].Show(here.ElementAtOrDefault(i), SlotAt((line * MostIcons) + i), ReferenceData as Action<InfoTarget>);
-            }
+            loots[line] = here;
         }
 
         Arrange();
@@ -124,30 +138,37 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
         Arrange();
     }
 
-    private static float Beside => Pad + MathF.Floor(PictureHeight * SideContents.PictureRatio) + 14f;
+    /// <summary>The furthest that the loot goes to the left.</summary>
+    private float LootAt => Width - Pad - MoreWidth - (MostIcons * ItemSlot.Pitch);
 
-    private static float LineAt(int line) => Title + 10f + (line * 42f);
-
-    private static Vector2 SlotAt(int index) => new(Beside + LabelWidth + (index % MostIcons * ItemSlot.Pitch), LineAt(index / MostIcons) + 2f);
+    private float LineAt(int line) => MathF.Floor((Height - Least) / 2f) + Title + 7f + (line * LineStep);
 
     private void Arrange()
     {
-        CardBackdrop.Place(panel, 0f, 0f, Width, Height);
-        CardBackdrop.Place(band, 0f, 0f, 3f, Height);
-        CardBackdrop.Place(picture, Pad, (Height - PictureHeight) / 2f, MathF.Floor(PictureHeight * SideContents.PictureRatio), PictureHeight);
-        CardBackdrop.Place(title, Beside, 5f, Width - Beside - Pad, Title);
+        back.Arrange();
+        var wide = LootAt - Pad - 10f;
+        CardBackdrop.Place(title, Pad, LineAt(0) - Title - 2f, wide, Title);
         for (var line = 0; line < Lines; line++)
         {
             var y = LineAt(line);
-            CardBackdrop.Place(heads[line].Mode, Beside, y, LabelWidth - 4f, 18f);
-            CardBackdrop.Place(heads[line].State, Beside, y + 18f, LabelWidth - 4f, 16f);
-            CardBackdrop.Place(heads[line].More, Beside + LabelWidth + (MostIcons * ItemSlot.Pitch), y + 6f, MoreWidth, 22f);
+            CardBackdrop.Place(heads[line].Mode, Pad, y, wide, 18f);
+            CardBackdrop.Place(heads[line].State, Pad, y + 17f, wide, 16f);
+            CardBackdrop.Place(heads[line].More, Width - Pad - MoreWidth, y + 5f, MoreWidth, 22f);
+            var end = Width - Pad - (heads[line].More.IsVisible ? MoreWidth : 0f) + ItemSlot.Pitch - ItemSlot.Side; // R-2250: against the right side
+            for (var i = 0; i < MostIcons; i++)
+            {
+                slots[(line * MostIcons) + i].Show(loots[line].ElementAtOrDefault(i), new Vector2(end - ((loots[line].Count - i) * ItemSlot.Pitch), y), ReferenceData as Action<InfoTarget>);
+            }
         }
+
+        Paint();
     }
 
-    private TextNode Write(uint size, Vector4 color, AlignmentType side)
+    private void Paint() => back.Paint(shown?.Floor.Done == true ? Inks.Green : RaidLooks.Accent(shown?.Series), 1f, lit);
+
+    private TextNode Write(uint size, Vector4 color, AlignmentType side, bool onPicture = false)
     {
-        var node = CardColours.Write(size, color);
+        var node = CardColours.Write(size, color, onPicture);
         node.AlignmentType = side;
         node.AttachNode(this);
         return node;
