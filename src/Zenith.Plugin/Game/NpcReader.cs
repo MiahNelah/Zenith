@@ -103,7 +103,7 @@ internal static class NpcReader
     }
 
     internal static NpcQuest QuestOf(Quest quest)
-        => new(quest.RowId, quest.Name.ExtractText().TrimStart('\uE0BE', '\uE0BF', ' '), quest.ClassJobLevel[0] + quest.QuestLevelOffset, (uint)Math.Max(0, quest.JournalGenre.ValueNullable?.Icon ?? 0));
+        => new(quest.RowId, quest.Name.ExtractText().TrimStart('\uE0BE', '\uE0BF', ' '), quest.ClassJobLevel[0] + quest.QuestLevelOffset, QuestIconReader.Of(quest));
 
     /// <summary>R-1135.</summary>
     private static CardMatch MatchOf(TripleTriad match)

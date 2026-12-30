@@ -194,7 +194,7 @@ internal sealed class SourceLinks
         {
             case "QUEST":
                 return quests.TryGetValue(CommunityTexts.Key(original.Label), out var number) && data.GetExcelSheet<Quest>().GetRowOrDefault(number) is { } quest
-                    ? new Origin(OriginKind.Quest, quest.Name.ExtractText().TrimStart('\uE0BE', '\uE0BF', ' ')) { Icon = quest.JournalGenre.ValueNullable is { Icon: > 0 } genre ? (uint)genre.Icon : 0, Quest = number, Second = quest.ClassJobLevel[0] is > 0 and var asked ? asked.ToString(CultureInfo.InvariantCulture) : null }
+                    ? new Origin(OriginKind.Quest, quest.Name.ExtractText().TrimStart('\uE0BE', '\uE0BF', ' ')) { Icon = QuestIconReader.Of(quest), Quest = number, Second = quest.ClassJobLevel[0] is > 0 and var asked ? asked.ToString(CultureInfo.InvariantCulture) : null }
                     : null;
             case "DUNGEON" or "TRIAL" or "RAID" or "CHAOTIC RAID" or "V&C DUNGEON":
                 foreach (var (before, after) in text.Cuts)
