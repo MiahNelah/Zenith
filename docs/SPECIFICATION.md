@@ -2081,7 +2081,8 @@ ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, i
   `AgentRecipeMaterialList.OpenByRecipeId`, `AgentGatheringNote.OpenGatherableByItemId`,
   `AgentFishGuide.OpenForItemId`, `ItemFinderModule.SearchForItem` et
   `AgentChatLog.LinkItem` (R-1070), `AgentMap.SetFlagMapMarker` et
-  `AgentChatLog.InsertTextCommandParam` (R-2330), avec leur `Instance`. Ces appels ouvrent des
+  `AgentChatLog.InsertTextCommandParam` (R-2330), `ActionManager.GetActionStatus`
+  et `Telepo.Teleport` (R-2341, atteint le serveur), avec leur `Instance`. Ces appels ouvrent des
   fenêtres du jeu ou, pour « Équiper », font ce que fait le jeu quand le
   joueur utilise l'accessoire ; ils ne partent que d'un clic du joueur dans le
   menu. Limite : l'analyse ne vérifie pas l'argument `ActionType` ; seul
@@ -3678,3 +3679,9 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 ## F244 — Partager un point d'une carte
 
 - **R-2330** Sur la carte d'une fiche, un clic droit sur un repère propose « Partager » : le drapeau du joueur est posé à cet endroit sans ouvrir la carte, et `<flag>` s'ajoute à sa ligne de discussion. Rien n'est envoyé : le joueur choisit le canal et valide. Le drapeau précédent est remplacé, le jeu n'en garde qu'un. Le clic gauche ne change pas (R-1192).
+
+## F245 — Les éthérites sur les cartes
+
+- **R-2340** Les cartes des fiches montrent les éthérites que le jeu y dessine, sous les repères ; les petites éthérites des villes n'y sont pas. Une carte sans repère n'est toujours pas montrée.
+- **R-2341** Un clic téléporte le personnage, avec l'incantation et le prix du jeu ; l'infobulle donne ce prix, relu quand le joueur change de zone. Rien ne se passe si le jeu refuse la téléportation (combat, instance). Jamais sans clic. Le clic droit partage l'éthérite (R-2330).
+- **R-2342** Une éthérite qui n'est pas activée, ou où l'on ne peut pas aller, est estompée et ne réagit pas au clic gauche.

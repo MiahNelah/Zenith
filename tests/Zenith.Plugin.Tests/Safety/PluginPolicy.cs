@@ -181,6 +181,11 @@ public static class PluginPolicy
         new($"{GameNs}.ActionManager", "UseAction",
             $"boolean({GameNs}.ActionType,uint32,uint64,uint32,{GameNs}.ActionManager+UseActionMode,uint32,boolean*)"),
 
+        // R-2341: teleport after a click on an aetheryte of a map (asked for by the user on 2026-12-30). REACHES THE SERVER, and costs gil.
+        new($"{GameNs}.ActionManager", "GetActionStatus", $"uint32({GameNs}.ActionType,uint32,uint64,boolean,boolean,uint32*)"),
+        new($"{GameNs}.UI.Telepo", "Instance", $"{GameNs}.UI.Telepo*()"),
+        new($"{GameNs}.UI.Telepo", "Teleport", "boolean(uint32,byte)"),
+
         // R-2120: perform the emote of a vista after a click on its icon, as the game's window of emotes does (asked for by the user on 2026-12-29).
         new($"{Agent}.AgentEmote", "Instance", $"{Agent}.AgentEmote*()"),
         new($"{Agent}.AgentEmote", "CanUseEmote", "boolean(uint16)"),

@@ -146,6 +146,15 @@ internal sealed record NativeSources(
     /// <summary>R-626.</summary>
     public Action<Core.Collectibles.QuestPlace> ShowOnMap { get; init; } = _ => { };
 
+    /// <summary>R-2340: those of a Map row.</summary>
+    public Func<uint, IReadOnlyList<Core.Collectibles.MapAetheryte>> AetherytesOf { get; init; } = _ => [];
+
+    /// <summary>R-2341: by aetheryte, from where the player is; the game counts them at each call.</summary>
+    public Func<IReadOnlyDictionary<uint, uint>> Fares { get; init; } = () => new Dictionary<uint, uint>();
+
+    /// <summary>The zone of the player.</summary>
+    public Func<uint> Territory { get; init; } = () => 0;
+
     /// <summary>R-1191: the image of a Map row, to be disposed of.</summary>
     public Func<uint, Task<Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap>?> MapImage { get; init; } = _ => null;
 

@@ -23,6 +23,10 @@ internal sealed class SpotMapNode : ResNode
     private readonly TextNode only;
     private readonly ImGuiImageNode image;
     private readonly List<(IconImageNode Icon, ItemZoneNode Zone)> marks = [];
+    private const int MostAetherytes = 8; // of a map
+    private readonly List<(IconImageNode Icon, ItemZoneNode Zone)> aetherytes = []; // R-2340: under the marks
+    private IReadOnlyDictionary<uint, uint> fares = new Dictionary<uint, uint>();
+    private uint from; // where the fares were read
     private IReadOnlyList<SpotZone> zones = [];
     private Task<IDalamudTextureWrap>? loading;
     private uint shownMap;
@@ -48,14 +52,14 @@ internal sealed class SpotMapNode : ResNode
         ItemMenu.OnWheel(ground, Wheel);
         drag = new ItemMenu.Drag(ground);
         ground.AttachNode(this);
+        for (var i = 0; i < MostAetherytes; i++)
+        {
+            aetherytes.Add(MakeMark(SpotMap.Aetheryte));
+        }
+
         for (var i = 0; i < Marks; i++)
         {
-            var icon = new IconImageNode { Size = new Vector2(Mark, Mark), FitTexture = true, IconId = CofferIcon, Position = QuestInfoRowNode.Away };
-            icon.AttachNode(this);
-            var zone = new ItemZoneNode { Size = new Vector2(Mark, Mark), Position = QuestInfoRowNode.Away };
-            ItemMenu.OnWheel(zone, Wheel);
-            zone.AttachNode(this);
-            marks.Add((icon, zone));
+            marks.Add(MakeMark(CofferIcon));
         }
 
         choice = new DropDownNode<int> { Size = new Vector2(200f, Bar), MaxListOptions = 12, Options = [], GetLabelFunction = i => i >= 0 && i < zones.Count ? $"{zones[i].Name} ({zones[i].Spots.Count})" : string.Empty, OnOptionSelected = Choose };
@@ -64,6 +68,23 @@ internal sealed class SpotMapNode : ResNode
         help = new CircleButtonNode { Size = new Vector2(Bar, Bar), Icon = CircleButtonIcon.QuestionMark, TextTooltip = L.T(Text.MapZoom) };
         help.AttachNode(this);
         choice.AttachNode(this); // last: its list is over the map
+    }
+
+    private (IconImageNode Icon, ItemZoneNode Zone) MakeMark(uint iconId)
+    {
+        var icon = new IconImageNode { Size = new Vector2(Mark, Mark), FitTexture = true, IconId = iconId, Position = QuestInfoRowNode.Away };
+        icon.AttachNode(this);
+        var zone = new ItemZoneNode { Size = new Vector2(Mark, Mark), Position = QuestInfoRowNode.Away };
+        ItemMenu.OnWheel(zone, Wheel);
+        zone.AttachNode(this);
+        return (icon, zone);
+    }
+
+    /// <summary>R-2341: not at every drawing, the game counts them again each time.</summary>
+    private void ReadFares()
+    {
+        from = sources.Territory();
+        fares = sources.Fares();
     }
 
     /// <param name="another">Another page: its first zone.</param>
@@ -90,6 +111,7 @@ internal sealed class SpotMapNode : ResNode
         only.Position = single ? Vector2.Zero : QuestInfoRowNode.Away;
         only.String = single ? $"{zones[0].Name} ({zones[0].Spots.Count})" : string.Empty;
 
+        ReadFares();
         Draw();
     }
 
@@ -97,6 +119,7 @@ internal sealed class SpotMapNode : ResNode
     {
         chosen = zone;
         view = MapView.Whole;
+        ReadFares();
         Draw();
     }
 
@@ -186,6 +209,7 @@ internal sealed class SpotMapNode : ResNode
             area.RightClick = () => ItemMenu.Choose(area, [(L.T(Text.MenuShare), () => ItemMenu.Share(spot.Place))]); // R-2330
         }
 
+        DrawAetherytes(zone, side, origin);
         if (zone is null || zone.Map == shownMap)
         {
             image.IsVisible = zone is not null && loadedMap == zone.Map;
@@ -198,10 +222,40 @@ internal sealed class SpotMapNode : ResNode
         loading = sources.MapImage(zone.Map);
     }
 
+    /// <summary>R-2340 to R-2342.</summary>
+    private void DrawAetherytes(SpotZone? zone, float side, Vector2 origin)
+    {
+        const float Dim = 0.5f;
+        var there = zone is null ? [] : sources.AetherytesOf(zone.Map);
+        for (var i = 0; i < aetherytes.Count; i++)
+        {
+            var (icon, area) = aetherytes[i];
+            if (there.ElementAtOrDefault(i) is not { } aetheryte || side <= 0f || view.Mark(aetheryte.Place, side, Mark) is not { } place)
+            {
+                icon.Position = area.Position = QuestInfoRowNode.Away; // R-870
+                area.Click = area.RightClick = null;
+                continue;
+            }
+
+            uint? fare = fares.TryGetValue(aetheryte.Id, out var gil) ? gil : null;
+            icon.Alpha = fare is null ? Dim : 1f;
+            icon.Position = area.Position = origin + new Vector2(place.X, place.Y);
+            area.SetTooltip(0, SpotMap.Describe(aetheryte, fare, L.Language));
+            area.Click = fare is null ? null : () => ItemMenu.TravelTo(aetheryte.Id);
+            area.RightClick = () => ItemMenu.Choose(area, [(L.T(Text.MenuShare), () => ItemMenu.Share(aetheryte.Place))]); // R-2330
+        }
+    }
+
     /// <summary>At every update: the image is read apart from the game's thread.</summary>
     public void Tick()
     {
         Move();
+        if (zones.Count > 0 && sources.Territory() != from)
+        {
+            ReadFares(); // the prices are from where the player is
+            Draw();
+        }
+
         if (loading is not { IsCompleted: true } done)
         {
             return;
