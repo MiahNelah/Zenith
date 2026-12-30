@@ -15,7 +15,7 @@ internal sealed class QuestCards(IDataManager data, GameDataCatalog catalog, IRe
     [
         CollectibleKind.Minion, CollectibleKind.Mount, CollectibleKind.TripleTriadCard, CollectibleKind.Emote, CollectibleKind.Hairstyle, CollectibleKind.Orchestrion,
         CollectibleKind.FashionAccessory, CollectibleKind.Facewear, CollectibleKind.Barding, CollectibleKind.Weapon, CollectibleKind.Tool, CollectibleKind.Armour,
-        CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid, CollectibleKind.Quest, // R-1133
+        CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.TreasureDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid, CollectibleKind.Quest, // R-1133
     ];
 
     private readonly Lazy<Dictionary<(CollectibleKind Kind, uint Id), (CollectibleTab Tab, Collectible Item)>> followed = new(() =>

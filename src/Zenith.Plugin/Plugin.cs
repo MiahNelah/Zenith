@@ -88,6 +88,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             moved |= Core.Overview.Wishlist.Move(wishes, nameof(CollectibleKind.Raid), nameof(CollectibleKind.AllianceRaid), catalog.AllianceRaids.Details.ContainsKey); // R-1741
             moved |= Core.Overview.Wishlist.Move(wishes, nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.VariantDungeon), catalog.VariantDungeons.Details.ContainsKey); // R-1782
             moved |= Core.Overview.Wishlist.Move(wishes, nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.DeepDungeon), catalog.DeepDungeons.Details.ContainsKey);
+            moved |= Core.Overview.Wishlist.Move(wishes, nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.TreasureDungeon), catalog.TreasureDungeons.Details.ContainsKey); // R-2212
         }
 
         if (moved)

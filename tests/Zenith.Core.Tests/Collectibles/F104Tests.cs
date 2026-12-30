@@ -12,10 +12,10 @@ public sealed class F104Tests
 
     [Fact]
     [Trait("Spec", "R-1060")]
-    public void They_are_dungeons_with_their_own_source()
+    public void They_have_their_own_tab_and_source()
     {
-        var catalog = Duties.Build(CollectibleKind.Dungeon, [Aquapole, new DutyRow(4, 1, "Sastasha", 5, 15, 2, null, 1, 0)], Language.French);
-        Assert.Equal([4u, 179u], catalog.Rows.Select(r => r.Id).Order());
+        var catalog = Duties.Build(CollectibleKind.TreasureDungeon, [Aquapole, new DutyRow(4, 1, "Sastasha", 5, 15, 2, null, 1, 0)], Language.French);
+        Assert.Equal([179u], catalog.Rows.Select(r => r.Id)); // R-2210
         Assert.Equal(Duties.TreasureDungeon, Assert.Single(catalog.Sources.For(179)).Category);
         Assert.Contains(catalog.Facets.Single(f => f.Id == FacetBuilder.TypeFacet).Options, o => o.Label == "Chasse aux trésors");
     }
@@ -23,6 +23,7 @@ public sealed class F104Tests
     [Theory]
     [Trait("Spec", "R-1060")]
     [Trait("Category", "Adversarial")]
+    [InlineData(CollectibleKind.Dungeon)] // R-2210
     [InlineData(CollectibleKind.Trial)]
     [InlineData(CollectibleKind.Raid)]
     public void They_are_in_no_other_tab(CollectibleKind kind) => Assert.Empty(Duties.Build(kind, [Aquapole], Language.French).Rows);

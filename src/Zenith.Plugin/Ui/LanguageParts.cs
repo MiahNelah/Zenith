@@ -128,6 +128,7 @@ internal sealed class LanguageParts
                     CollectibleKind.Dungeon => catalog.Dungeons.Details,
                     CollectibleKind.VariantDungeon => catalog.VariantDungeons.Details, // F188
                     CollectibleKind.DeepDungeon => catalog.DeepDungeons.Details,
+                    CollectibleKind.TreasureDungeon => catalog.TreasureDungeons.Details, // F232
                     CollectibleKind.Raid => catalog.Raids.Details,
                     CollectibleKind.AllianceRaid => catalog.AllianceRaids.Details, // F184
                     CollectibleKind.Trial => catalog.Trials.Details,
@@ -144,7 +145,7 @@ internal sealed class LanguageParts
                     CollectibleKind.Quest => collectibles.QuestCounted, // R-564
                     CollectibleKind.Emote => id => !baseEmotes.Contains(id), // R-1358
                     CollectibleKind.Job => collectibles.CountsJob, // R-1563
-                    CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.DeepDungeon => id => catalog.AllDuties.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
+                    CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.DeepDungeon or CollectibleKind.TreasureDungeon => id => catalog.AllDuties.Details.GetValueOrDefault(id) is not { } duty || Core.Collectibles.Duties.Counted(duty), // R-571
                     _ => null,
                 },
                 QuestLine = id => spoilers.HidesQuest(id) ? null : catalog.Quests.LineOf(id), // R-612, R-934
@@ -213,6 +214,7 @@ internal sealed class LanguageParts
             Tab(CollectibleKind.Dungeon, catalog.Dungeons.Sources, catalog.Dungeons.Patches, null, catalog.Dungeons.Facets), // F45
             Tab(CollectibleKind.VariantDungeon, catalog.VariantDungeons.Sources, catalog.VariantDungeons.Patches, null, catalog.VariantDungeons.Facets), // F188
             Tab(CollectibleKind.DeepDungeon, catalog.DeepDungeons.Sources, catalog.DeepDungeons.Patches, null, catalog.DeepDungeons.Facets),
+            Tab(CollectibleKind.TreasureDungeon, catalog.TreasureDungeons.Sources, catalog.TreasureDungeons.Patches, null, catalog.TreasureDungeons.Facets), // F232
             Tab(CollectibleKind.Trial, catalog.Trials.Sources, catalog.Trials.Patches, null, catalog.Trials.Facets), // F50
             Tab(CollectibleKind.Raid, catalog.Raids.Sources, catalog.Raids.Patches, null, catalog.Raids.Facets),
             Tab(CollectibleKind.AllianceRaid, catalog.AllianceRaids.Sources, catalog.AllianceRaids.Patches, null, catalog.AllianceRaids.Facets), // F184

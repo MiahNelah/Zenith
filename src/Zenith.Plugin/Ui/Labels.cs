@@ -114,6 +114,7 @@ internal static class Labels
         CollectibleKind.Dungeon => Text.TabDungeons,
         CollectibleKind.VariantDungeon => Text.TabVariantDungeons, // F188
         CollectibleKind.DeepDungeon => Text.TabDeepDungeons,
+        CollectibleKind.TreasureDungeon => Text.TabTreasureDungeons, // F232
         CollectibleKind.Trial => Text.TabTrials,
         CollectibleKind.Raid => Text.TabRaids,
         CollectibleKind.AllianceRaid => Text.TabAllianceRaids, // F184

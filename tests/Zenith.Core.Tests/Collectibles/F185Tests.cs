@@ -29,11 +29,11 @@ public sealed class F185Tests
 
     [Fact]
     [Trait("Spec", "R-1750")]
-    public void What_has_no_end_is_shown_but_not_counted()
+    public void A_treasure_dungeon_is_not_among_them()
     {
         var card = Card([Row(1), Row(2), Row(3, Treasure)], 1);
         Assert.Equal((1, 2), card.Progress);
-        Assert.Equal(3, card.Tiles.Count);
+        Assert.Equal(2, card.Tiles.Count); // R-2210
     }
 
     [Fact]

@@ -128,6 +128,9 @@ public enum CollectibleKind : byte
     /// <summary>F188: apart from the other dungeons.</summary>
     VariantDungeon,
     DeepDungeon,
+
+    /// <summary>F232: the dungeons where a treasure map leads.</summary>
+    TreasureDungeon,
 }
 
 /// <summary>A raw sheet row (Companion, Mount, TripleTriadCard + Resident).</summary>

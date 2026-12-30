@@ -68,6 +68,7 @@ public static class RowCells
         [CollectibleKind.Dungeon] = Dungeons,
         [CollectibleKind.VariantDungeon] = Alone, // R-1780
         [CollectibleKind.DeepDungeon] = Alone,
+        [CollectibleKind.TreasureDungeon] = Numbered(Level), // R-2210
         [CollectibleKind.Raid] = Raids,
         [CollectibleKind.AllianceRaid] = Trials, // R-1740
         [CollectibleKind.Quest] = Numbered(

@@ -3559,3 +3559,17 @@ Demande de l'utilisateur du 2026-12-29. Le jeu garde ses raccourcis dans une lis
 Demande de l'utilisateur du 2026-12-29.
 
 - **R-2190** « Page à l'ouverture » (R-420) propose d'abord « Dernière page visitée » : la fenêtre s'ouvre sur la page affichée en dernier, même après un redémarrage du jeu. Les paramètres ne comptent pas comme une page visitée. Si la page n'existe plus, c'est le récapitulatif. Le choix de départ ne change pas.
+
+## F231 — Des onglets rangés où on les cherche
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2200** « Coffres et contenants » et « Cartes aux trésors » ne sont plus sous « Autres objets » : ce sont des onglets de la première ligne de la famille « Objets », après les teintures. « Jardinage » et « Aéronefs et sous-marins » passent de cette famille à la famille « Mobilier », à la fin de sa première ligne. L'emporte sur R-1221, R-1250 et R-1920 pour leur place.
+
+## F232 — Les donjons aux trésors à part
+
+Demande de l'utilisateur du 2026-12-29.
+
+- **R-2210** Les donjons où mènent les cartes aux trésors quittent « Donjons » pour leur onglet, « Donjons aux trésors », sur la ligne des donjons à embranchements, sans fond, des défis et des raids. « Donjons » garde les donjons et les exercices des novices. L'emporte sur R-1060 et R-1780.
+- **R-2211** Il s'ouvre en cartes, une par donjon, comme R-1781. Le jeu ne dit pas s'ils sont terminés (R-1061) : le pourcentage et le filtre « À faire » / « Terminés » suivent donc le butin de collection obtenu. Sans butin connu, la carte reste visible. L'onglet n'est pas dans le récapitulatif, comme R-1783.
+- **R-2212** À la première ouverture, l'onglet reprend les choix faits pour « Donjons », comme R-1782, et les souhaits y passent.

@@ -164,6 +164,7 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Dungeon] = ReadCompleted(catalog.Dungeons, cache.For(CollectibleKind.Quest)), // R-482
             [CollectibleKind.VariantDungeon] = ReadCompleted(catalog.VariantDungeons, cache.For(CollectibleKind.Quest)), // F188
             [CollectibleKind.DeepDungeon] = ReadCompleted(catalog.DeepDungeons, cache.For(CollectibleKind.Quest)),
+            [CollectibleKind.TreasureDungeon] = ReadCompleted(catalog.TreasureDungeons, cache.For(CollectibleKind.Quest)), // F232
             [CollectibleKind.Trial] = ReadCompleted(catalog.Trials, cache.For(CollectibleKind.Quest)), // R-540
             [CollectibleKind.Raid] = ReadCompleted(catalog.Raids, cache.For(CollectibleKind.Quest)),
             [CollectibleKind.AllianceRaid] = ReadCompleted(catalog.AllianceRaids, cache.For(CollectibleKind.Quest)), // F184
@@ -178,6 +179,7 @@ internal sealed class CollectibleTracker : IDisposable
             [CollectibleKind.Dungeon] = ReadUnlocked(catalog.Dungeons),
             [CollectibleKind.VariantDungeon] = ReadUnlocked(catalog.VariantDungeons),
             [CollectibleKind.DeepDungeon] = ReadUnlocked(catalog.DeepDungeons),
+            [CollectibleKind.TreasureDungeon] = ReadUnlocked(catalog.TreasureDungeons),
             [CollectibleKind.Trial] = ReadUnlocked(catalog.Trials),
             [CollectibleKind.Raid] = ReadUnlocked(catalog.Raids),
             [CollectibleKind.AllianceRaid] = ReadUnlocked(catalog.AllianceRaids),

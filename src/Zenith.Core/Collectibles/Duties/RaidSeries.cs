@@ -41,7 +41,7 @@ public sealed record RaidSeries(int Expansion, bool Alliance, IReadOnlyList<Raid
     public bool ByType => Kind is CollectibleKind.Dungeon or CollectibleKind.Trial;
 
     /// <summary>R-1781: a single dungeon, whose card leads to its sheet.</summary>
-    public bool Alone => Kind is CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon;
+    public bool Alone => Kind is CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon or CollectibleKind.TreasureDungeon;
 
     /// <summary>What tells a card from another one.</summary>
     public (CollectibleKind Kind, int Expansion, uint Duty) Key => (Kind, Expansion, Alone ? Tiers[0].Floors[0].Normal.Id : 0);
@@ -285,7 +285,7 @@ public static partial class RaidCards
             Furthest() ?? tiles.Find(t => !t.Masked) ?? tiles[0])
         {
             Level = all.Max(v => v.Duty.Level),
-            Progress = inside.Count > 0 ? (inside.Sum(s => s.Owned), inside.Sum(s => s.Total)) : (ended.Count(v => v.Done), ended.Count),
+            Progress = series.Kind == CollectibleKind.TreasureDungeon ? (items.Count(i => i.State!.Status == RowStatus.Owned), items.Count) /* R-2211 */ : inside.Count > 0 ? (inside.Sum(s => s.Owned), inside.Sum(s => s.Total)) : (ended.Count(v => v.Done), ended.Count),
             Loot = series.Alone && !all[0].Masked ? Varied(items) : [],
         };
 
