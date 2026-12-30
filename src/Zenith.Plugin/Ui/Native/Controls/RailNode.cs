@@ -1,4 +1,5 @@
 using System.Numerics;
+using Dalamud.Interface.Textures.TextureWraps;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.Core.Primitives;
@@ -10,7 +11,8 @@ namespace Zenith.Ui.Native;
 
 /// <summary>R-1920: an entry of the rail, a page or a family.</summary>
 /// <param name="Finished">R-1924: written on the icon.</param>
-internal sealed record RailEntry(string Id, string Title, uint Icon, bool Current, bool Finished = false);
+/// <param name="Own">R-2390: with the icon of the plugin, once it is read.</param>
+internal sealed record RailEntry(string Id, string Title, uint Icon, bool Current, bool Finished = false, bool Own = false);
 
 /// <summary>R-1920: the column of icons.</summary>
 internal sealed class RailNode : ResNode
@@ -25,17 +27,24 @@ internal sealed class RailNode : ResNode
     private readonly SimpleImageNode chosen = Glow();
     private readonly SimpleImageNode hover = Glow();
     private readonly Action<string> pick;
+    private readonly ImGuiImageNode own = new() { FitTexture = true, IsVisible = false };
+    private Task<IDalamudTextureWrap>? loading;
+    private bool loaded;
+    private int pages;
     private IReadOnlyList<RailEntry> shown = [];
 
     /// <param name="most">How many entries there can be.</param>
-    public RailNode(int most, Action<string> pick)
+    /// <param name="ownIcon">Null without one.</param>
+    public RailNode(int most, Task<IDalamudTextureWrap>? ownIcon, Action<string> pick)
     {
         this.pick = pick;
+        loading = ownIcon;
         for (var i = 0; i < most; i++)
         {
             Add(i);
         }
 
+        own.AttachNode(this);
         foreach (var node in (NodeBase[])[hover, chosen]) // over every slot
         {
             node.AttachNode(this);
@@ -48,7 +57,8 @@ internal sealed class RailNode : ResNode
     public void Show(IReadOnlyList<RailEntry> above, IReadOnlyList<RailEntry> below)
     {
         shown = [.. above, .. below];
-        hover.IsVisible = chosen.IsVisible = false;
+        pages = above.Count;
+        hover.IsVisible = chosen.IsVisible = own.IsVisible = false;
         var step = MathF.Floor(Math.Min(MostStep, (Height - Apart) / Math.Max(1, shown.Count)));
         var left = MathF.Floor((Width - Side) / 2f);
         for (var i = 0; i < slots.Count; i++)
@@ -66,6 +76,14 @@ internal sealed class RailNode : ResNode
             icon.IconId = entry.Icon;
             icon.TextTooltip = entry.Title;
             CardBackdrop.Place(icon, left, top, Side, Side);
+            icon.Alpha = 1f;
+            if (entry.Own && loaded)
+            {
+                CardBackdrop.Place(own, left, top, Side, Side);
+                own.IsVisible = true;
+                icon.Alpha = 0f; // it keeps the mouse; its corners would be seen
+            }
+
             var wide = MathF.Min(Side - 4f, MathF.Ceiling(mark.GetTextDrawSize(Done, false).X) + 6f);
             CardBackdrop.Place(back, left + Side - 2f - wide, top + Side - 2f - MarkHeight, wide, MarkHeight);
             CardBackdrop.Place(mark, left + Side - 2f - wide, top + Side - 2f - MarkHeight, wide, MarkHeight);
@@ -74,6 +92,36 @@ internal sealed class RailNode : ResNode
                 Around(chosen, i);
             }
         }
+    }
+
+    /// <summary>At every update: the image is read apart from the game's thread.</summary>
+    public void Tick()
+    {
+        if (loading is not { IsCompleted: true } done)
+        {
+            return;
+        }
+
+        loading = null;
+        if (done.IsCompletedSuccessfully)
+        {
+            var texture = done.Result;
+            own.LoadTexture(texture); // the node disposes of it
+            own.TextureSize = texture.Size;
+            loaded = true;
+            Show([.. shown.Take(pages)], [.. shown.Skip(pages)]);
+        }
+    }
+
+    protected override void Dispose(bool isNativeDestructor)
+    {
+        if (!IsDisposed)
+        {
+            _ = loading?.ContinueWith(t => t.Result.Dispose(), CancellationToken.None, TaskContinuationOptions.OnlyOnRanToCompletion, TaskScheduler.Default); // too late
+            loading = null;
+        }
+
+        base.Dispose(isNativeDestructor);
     }
 
     private void Add(int index)

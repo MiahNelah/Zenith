@@ -24,6 +24,7 @@
   <ItemGroup>
     <!-- WithCulture=false: "x.fr.json" is a translation, not a satellite-assembly resource. -->
     <EmbeddedResource Include="Resources\*.csv" LogicalName="Zenith.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Resources\icon.png" LogicalName="Zenith.icon.png" />
     <EmbeddedResource Include="Resources\*.json" LogicalName="Zenith.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
 </Project>

@@ -154,7 +154,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     {
         current = OpenAt ?? Tracking.StartPage(sources.Ui.Config.StartPage is { } chosen ? SubTabs.PageOf(chosen) /* R-1646 */ : null, SubTabs.PageOf(sources.Ui.Config.LastPage), [.. StartPageChoices().Select(p => p.Id)], UsualPage); // R-420, R-923
         OpenAt = null;
-        rail = new RailNode(PinnedMost + TabFamilies.All.Count, id =>
+        rail = new RailNode(PinnedMost + TabFamilies.All.Count, sources.OwnIcon?.Invoke(), id =>
         {
             if (TabFamilies.All.Any(f => f.Id == id))
             {
@@ -297,6 +297,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
         shownAt = at;
         WatchEscape();
+        rail?.Tick();
         if (logbook is not null && logbook.IsVisible != sources.Ui.Config.Logbook)
         {
             logbook.IsVisible = sources.Ui.Config.Logbook; // R-2230
@@ -600,7 +601,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         rail.Show(
             [.. Pinned().Select(id => id switch // R-923: none, the families take their place
             {
-                RecapId => new RailEntry(id, RecapView.Title, 61810, id == current),
+                RecapId => new RailEntry(id, RecapView.Title, 61810 /* until its own is read */, id == current, Own: true),
                 EpicId => new RailEntry(id, L.T(Core.Localization.Text.Epic), 61757, id == current),
                 AdviceId => new RailEntry(id, AdviceRows.TabTitle(shownAdvice, L.Language), 61845, id == current), // R-405
                 _ => new RailEntry(id, wished == 0 ? WishlistView.Title : $"{WishlistView.Title} ({wished})", 61817, id == current),

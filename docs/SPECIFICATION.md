@@ -3707,3 +3707,7 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 - **R-2381** Les prix des éthérites (R-2341) sont relus une fois la nouvelle zone chargée, jamais pendant l'écran de chargement, où le jeu ne donne aucune liste.
 - **R-2382** La recherche de nouveautés (R-424) attend que les vues du personnage soient préparées (R-1910) : c'est elle qui les calculait, d'un coup, au chargement. Ce qui est obtenu avant n'est pas annoncé. Les rappels du journal de bord (R-2140) attendent de même.
 - **R-2383** Le fichier des collections d'un personnage est lu en arrière-plan ; en attendant, tout se passe comme sans personnage.
+
+## F250 — L'icône de Zenith
+
+- **R-2390** Dans le rail (R-1920), le récapitulatif porte l'icône de Zenith, embarquée en 96 pixels ; celle du jeu la remplace tant qu'elle n'est pas lue.
