@@ -46,10 +46,13 @@ internal sealed class SpotMapNode : ResNode
     private MapView view = MapView.Whole;
     private Vector2 textureSize;
 
+    private readonly Action<SpotPage> open; // R-2370
+
     /// <param name="scale">The scale of the window.</param>
-    public SpotMapNode(NativeSources sources, Func<float> scale)
+    public SpotMapNode(NativeSources sources, Func<float> scale, Action<SpotPage> open)
     {
         this.sources = sources;
+        this.open = open;
         this.scale = scale;
         image = new ImGuiImageNode { WrapMode = WrapMode.Stretch, IsVisible = false };
         image.AttachNode(this);
@@ -221,9 +224,9 @@ internal sealed class SpotMapNode : ResNode
             var (x, y) = place;
             icon.Size = area.Size = new Vector2(mark, mark);
             icon.Position = area.Position = origin + new Vector2(x, y);
-            area.SetTooltip(0, $"{SpotMap.Describe(spot, L.Language)}\n{L.T(Text.SpotOpenMap)}\n{L.T(Text.SpotShare)}");
+            area.SetTooltip(0, $"{SpotMap.Describe(spot, L.Language)}\n{L.T(Text.SpotOpenMap)}\n{L.T(spot.Pages.Count > 0 ? Text.SpotShareOrOpen : Text.SpotShare)}");
             area.Click = () => sources.ShowOnMap(spot.Place);
-            area.RightClick = () => ItemMenu.Choose(area, [(L.T(Text.MenuShare), () => ItemMenu.Share(spot.Place))]); // R-2330
+            area.RightClick = () => ItemMenu.Choose(area, [(L.T(Text.MenuShare), () => ItemMenu.Share(spot.Place)), .. PagesOf(spot)]); // R-2330
         }
 
         DrawAreas(zone, side, origin);
@@ -238,6 +241,13 @@ internal sealed class SpotMapNode : ResNode
         shownMap = zone.Map;
         image.IsVisible = false; // not the map of the zone before
         loading = sources.MapImage(zone.Map);
+    }
+
+    /// <summary>R-2370: named when there are several.</summary>
+    private IEnumerable<(string Label, Action Run)> PagesOf(SpotMark spot)
+    {
+        const int Most = 12; // from closer, the marks come apart
+        return spot.Pages.Take(Most).Select(p => (spot.Pages.Count == 1 || p.Name.Length == 0 ? L.T(Text.MenuSheet) : L.F(Text.MenuSheetOf, p.Name), (Action)(() => open(p))));
     }
 
     /// <summary>R-2350: under everything else, and nothing of them reacts to the mouse.</summary>

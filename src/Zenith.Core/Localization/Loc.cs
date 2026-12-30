@@ -907,6 +907,8 @@ public enum Text
     HuntPortal,
     SpotOpenMap,
     SpotShare,
+    SpotShareOrOpen,
+    MenuSheetOf,
     AetheryteClick,
     AetheryteFree,
     AetheryteClosed,
@@ -2073,6 +2075,8 @@ public static class Loc
         [Text.AetheryteClick] = ["Click to teleport there ({0} gil)", "Cliquer pour s'y téléporter ({0} gils)", "Klicken, um dorthin zu teleportieren ({0} Gil)", "クリックでテレポ（{0}ギル）"], // R-2341
         [Text.AetheryteFree] = ["Click to teleport there (free)", "Cliquer pour s'y téléporter (gratuit)", "Klicken, um dorthin zu teleportieren (kostenlos)", "クリックでテレポ（無料）"], // R-2341
         [Text.AetheryteClosed] = ["Not attuned, or no teleport for now", "Éthérite non activée, ou téléportation impossible pour le moment", "Nicht registriert oder Teleport derzeit nicht möglich", "未交感、または現在テレポできません"], // R-2342
+        [Text.SpotShareOrOpen] = ["Right-click to share it or open its sheet", "Clic droit pour le partager ou ouvrir sa fiche", "Rechtsklick zum Teilen oder zum Öffnen des Blatts", "右クリックで共有または詳細を開く"], // R-2370
+        [Text.MenuSheetOf] = ["Sheet: {0}", "Fiche : {0}", "Blatt: {0}", "詳細：{0}"], // R-2370
         [Text.SpotShare] = ["Right-click to share it", "Clic droit pour le partager", "Rechtsklick zum Teilen", "右クリックで共有"], // R-2330
         [Text.MenuShare] = ["Share", "Partager", "Teilen", "共有"], // R-2330
         [Text.SpotOpenMap] = ["Click to open the game's map here", "Cliquer pour ouvrir la carte du jeu ici", "Klicken, um die Spielkarte hier zu öffnen", "クリックでゲームの地図を開く"], // R-1192

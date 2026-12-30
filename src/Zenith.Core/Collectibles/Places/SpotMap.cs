@@ -18,7 +18,14 @@ public sealed record MapAetheryte(uint Id, string Name, QuestPlace Place);
 public sealed record SpotArea(QuestPlace Place, uint Icon);
 
 /// <summary>A mark: one spot, or several that are close.</summary>
-public sealed record SpotMark(QuestPlace Place, IReadOnlyList<string> Names, uint Icon);
+public sealed record SpotMark(QuestPlace Place, IReadOnlyList<string> Names, uint Icon)
+{
+    /// <summary>R-2370: those of its spots, each once.</summary>
+    public IReadOnlyList<SpotPage> Pages { get; init; } = [];
+}
+
+/// <summary>R-2370: where a spot leads: to a quest, 0 for none, else to a page.</summary>
+public sealed record SpotPage(string Name, InfoTarget? Inside, uint Quest);
 
 /// <summary>Spec F121: the maps of the pages.</summary>
 public static class SpotMap
@@ -62,7 +69,7 @@ public static class SpotMap
         return
         [
             .. rows.Where(r => !r.IsHeader && r.Place is { Map: not 0 }).GroupBy(r => r.Place!.Map)
-                .Select(g => (g.First().Place!.Zone, Map: g.Key, All: Together([.. g.Select(r => new SpotMark(r.Place!, r.Label.Trim() is { Length: > 0 } name ? [name] : [], r.Icon))], 0)))
+                .Select(g => (g.First().Place!.Zone, Map: g.Key, All: Together([.. g.Select(r => new SpotMark(r.Place!, r.Label.Trim() is { Length: > 0 } name ? [name] : [], r.Icon) { Pages = r.Quest != 0 || r.Inside is not null ? [new SpotPage(r.Label.Trim(), r.Inside, r.Quest)] : [] })], 0)))
                 .Select(z => new SpotZone(z.Zone?.Trim() ?? string.Empty, z.Map, Marks(z.All)) { All = z.All }),
         ];
     }
@@ -135,9 +142,17 @@ public static class SpotMap
             {
                 kept.Add(spot);
             }
-            else if (spot.Names.Except(kept[same].Names, StringComparer.Ordinal).Any())
+            else
             {
-                kept[same] = kept[same] with { Names = [.. kept[same].Names.Union(spot.Names, StringComparer.Ordinal)] };
+                if (spot.Names.Except(kept[same].Names, StringComparer.Ordinal).Any())
+                {
+                    kept[same] = kept[same] with { Names = [.. kept[same].Names.Union(spot.Names, StringComparer.Ordinal)] };
+                }
+
+                if (spot.Pages.Count > 0)
+                {
+                    kept[same] = kept[same] with { Pages = [.. kept[same].Pages.Concat(spot.Pages).DistinctBy(p => (p.Quest, p.Quest != 0 ? null : p.Inside))] };
+                }
             }
         }
 

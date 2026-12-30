@@ -305,6 +305,7 @@ Ensembles de tenues :
 - **Éthérites sur les cartes (F245)** : les cartes des fiches montrent les éthérites, avec leur prix ; un clic pour s'y téléporter
 - **Zones sur les cartes (F246)** : l'étendue des lieux de pêche, des ALÉA et des groupes de monstres, en couleur sur les cartes des fiches
 - **Taille des repères (F247)** : les icônes des cartes sont grandes sur la carte entière et rétrécissent quand on zoome
+- **Fiche d'un repère (F248)** : le clic droit sur un repère d'une carte ouvre aussi la fiche du monstre, du marchand, de l'ALÉA ou de la quête
 - **Marqueurs visuels (F240)** : Paramètres, « Interface » : chaque marqueur a son exemple sur sa ligne, sur un vrai objet, avec son prix et son infobulle
 - **Suivi passif (F225)** : l'étoile rouge se choisit type par type (montures, mascottes, cartes…), même pour un onglet non suivi
 - **Météo réelle (F226)** : dans la zone du personnage, les points de vue et les poissons du journal suivent la météo affichée par le jeu ; le journal dit la condition qui manque
