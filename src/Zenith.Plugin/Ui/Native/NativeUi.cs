@@ -31,6 +31,9 @@ internal sealed record NativeSources(
     /// <summary>F203.</summary>
     public required LootOverview Loots { get; init; }
 
+    /// <summary>R-2301: who sells an item, and for what; null while the merchants are being read.</summary>
+    public Func<uint, IReadOnlyList<ShopOffer>?> Offers { get; init; } = _ => null;
+
     /// <summary>R-1930: the ContentFinderCondition row of the duty the character is in, 0 for none.</summary>
     public Func<uint> DutyHere { get; init; } = () => 0;
 
@@ -355,7 +358,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         }
     }
 
-    private LogbookAddon Logbook() => logbook ??= new LogbookAddon(sources, page => Open(new DetailsSide(sources.PageOf(page))), quest => Open(new QuestSide(quest)), OpenSettings)
+    private LogbookAddon Logbook() => logbook ??= new LogbookAddon(sources, page => Open(new DetailsSide(sources.PageOf(page))), quest => Open(new QuestSide(quest)), () => Window()?.ShowSettings(logbook: true))
     {
         InternalName = "ZenithNativeLogbook",
         Title = L.T(Core.Localization.Text.LogbookTitle),

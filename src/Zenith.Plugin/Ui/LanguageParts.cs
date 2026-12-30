@@ -262,6 +262,7 @@ internal sealed class LanguageParts
             Spoilers = spoilers, // F92
             Raids = Raids, // F182
             Loots = Loots, // F203
+            Offers = item => catalog.Origins.KnowsSellers ? catalog.Origins.OffersOf(item) : null, // R-2301
             Standings = Peoples, // F183
             Missing = Missing, // F189
             Logbook = Logbook, // F219

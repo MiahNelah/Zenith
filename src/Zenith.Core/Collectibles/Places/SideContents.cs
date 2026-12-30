@@ -103,6 +103,19 @@ public static class SideContents
     /// <summary>R-1646: whether a tab is replaced by the cards.</summary>
     public static bool Replaced(string? section) => Areas.Kinds.Any(k => k != CollectibleKind.SideContent && k.ToString() == section);
 
+    /// <summary>R-2286: what the settings call a card: the tab it replaces, else a name of its own.</summary>
+    public static string IdOf(SideContent content)
+        => Areas.All.First(a => All.Single(s => s.Id == content).Groups.Contains(a.Group)).Tab is var tab && tab != CollectibleKind.SideContent ? tab.ToString() : $"Side{content}";
+
+    /// <summary>R-2286: the cards that are not hidden; all of them when none is left, the page is then only reached by a link.</summary>
+    public static IReadOnlyList<SideContent> Listed(IReadOnlySet<string> hidden)
+    {
+        ArgumentNullException.ThrowIfNull(hidden);
+        var all = All.Select(s => s.Id).ToList();
+        List<SideContent> left = [.. all.Where(c => !hidden.Contains(IdOf(c)))];
+        return left.Count > 0 ? left : all;
+    }
+
     /// <param name="zones">In the order they are opened.</param>
     /// <param name="chain">The quests of a chain.</param>
     /// <param name="done">Null without character.</param>

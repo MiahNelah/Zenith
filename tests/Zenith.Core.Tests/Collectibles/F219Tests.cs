@@ -14,7 +14,7 @@ public sealed class F219Tests
     public void A_finished_section_is_not_shown()
     {
         var rows = LogbookInfo.Rows([new(LogbookSections.Vistas, (3, 3), []), new(LogbookSections.Wishes, null, [Spot("one")])], LogbookSections.None, Language.French);
-        Assert.Equal("- Souhaits en vente ici (1)", Assert.Single(rows, r => r.IsHeader).Label);
+        Assert.Equal("- Souhaits achetables à proximité (1)", Assert.Single(rows, r => r.IsHeader).Label);
         Assert.Equal("Il ne reste rien à faire ici.", Assert.Single(LogbookInfo.Rows([new(LogbookSections.Vistas, (3, 3), [])], LogbookSections.None, Language.French)).Value);
         Assert.Equal(2, LogbookInfo.Rows([new(LogbookSections.Quests, (1, 3), [])], LogbookSections.None, Language.French).Count); // locked for now
     }

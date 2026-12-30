@@ -224,6 +224,6 @@ public sealed class NotificationCardTests
     public void Banner_and_card_have_their_own_labels()
     {
         Assert.Equal("Bandeau à l'écran", NotifyChoices.ModeLabel(NotifyMode.Toast, ChatChannel.SystemMessage, Language.French));
-        Assert.Equal("Vignette d'objet à l'écran (comme les atmas)", NotifyChoices.ModeLabel(NotifyMode.Card, ChatChannel.SystemMessage, Language.French));
+        Assert.Equal("Vignette d'objet", NotifyChoices.ModeLabel(NotifyMode.Card, ChatChannel.SystemMessage, Language.French));
     }
 }

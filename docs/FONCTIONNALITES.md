@@ -143,8 +143,8 @@ Ensembles de tenues :
 - **Donjons et raids (F45)** : verrouillé, débloqué, fait ; l'en-tête donne le nombre de contenus débloqués.
 - **Barre de progression (F46)** : forme (plate par défaut, arrondie, biseautée, segmentée, fine), couleur
   de la barre et du fond, avec un aperçu encadré dans l'apparence. Les anciens styles sont retirés.
-- **Ordre des onglets (F48)** : Paramètres, « Onglets » : monter ou descendre chaque onglet ; le
-  récapitulatif suit le même ordre.
+- **Réglages des onglets (F48, F239)** : Paramètres, « Onglets » : les familles à gauche, leurs onglets à droite ;
+  ordre, visibilité (œil), suivi et notification de chacun. Le récapitulatif suit le même ordre.
 - **Artisanat (F60)** : toutes les recettes, avec le métier, le type d'objet et le niveau. « Fabriqué » ou « À
   fabriquer » pour le carnet classique ; « Non suivi » pour les autres (livres de maître, exploration cosmique,
   objets collectionnables…), dont le jeu ne retient pas la réalisation : elles ne comptent dans aucun total.
@@ -298,6 +298,7 @@ Ensembles de tenues :
 - **Barre des contenants (F216)** : la fiche d'un coffre ou d'une pochette montre d'une barre la part déjà obtenue
 - **Infobulle des contenants (F217)** : au survol dans le jeu, une barre avant la description dit la part déjà obtenue ; réglable
 - **Étoile dans l'infobulle (F218)** : l'étoile de l'objet survolé, devant son nom, partout dans le jeu
+- **Marqueurs visuels (F240)** : Paramètres, « Interface » : chaque marqueur a son exemple sur sa ligne, sur un vrai objet, avec son prix et son infobulle
 - **Suivi passif (F225)** : l'étoile rouge se choisit type par type (montures, mascottes, cartes…), même pour un onglet non suivi
 - **Météo réelle (F226)** : dans la zone du personnage, les points de vue et les poissons du journal suivent la météo affichée par le jeu ; le journal dit la condition qui manque
 - **Images des cartes (F227)** : l'image couvre toute la carte, assombrie sous les textes
