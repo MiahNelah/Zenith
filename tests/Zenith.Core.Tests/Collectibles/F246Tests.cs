@@ -24,6 +24,15 @@ public sealed class F246Tests
     }
 
     [Fact]
+    [Trait("Spec", "R-2360")]
+    public void The_marks_get_smaller_as_the_map_is_zoomed_in()
+    {
+        var sides = Enumerable.Range(0, 10).Select(i => MapView.Whole.ZoomAt(Math.Pow(1.25, i), 0.5, 0.5).MarkSide).ToList();
+        Assert.Equal((38f, 20f), (sides[0], sides[^1]));
+        Assert.Equal(sides.OrderDescending(), sides);
+    }
+
+    [Fact]
     [Trait("Spec", "R-2351")]
     [Trait("Spec", "R-2352")]
     public void What_has_an_extent_has_its_circle()

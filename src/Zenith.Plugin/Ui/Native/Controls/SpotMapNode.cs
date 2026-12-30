@@ -14,7 +14,7 @@ internal sealed class SpotMapNode : ResNode
 {
     private const float Bar = 28f;
     private const float Gap = 6f;
-    private const float Mark = 28f;
+    private const float Mark = 28f; // until the first drawing, then R-2360
     private const int Marks = SpotMap.Most; // made at once: the window looks only once for what can be clicked
     private const uint CofferIcon = 60354;
 
@@ -205,11 +205,12 @@ internal sealed class SpotMapNode : ResNode
         ground.Position = zone is null ? QuestInfoRowNode.Away : origin;
         ground.Size = image.Size;
         Crop();
+        var mark = view.MarkSide; // R-2360
         var seen = zone is null ? [] : SpotMap.Seen(zone, view);
         for (var i = 0; i < marks.Count; i++)
         {
             var (icon, area) = marks[i];
-            if (seen.ElementAtOrDefault(i) is not { } spot || side <= 0f || view.Mark(spot.Place, side, Mark) is not { } place)
+            if (seen.ElementAtOrDefault(i) is not { } spot || side <= 0f || view.Mark(spot.Place, side, mark) is not { } place)
             {
                 icon.Position = area.Position = QuestInfoRowNode.Away; // R-870
                 area.Click = area.RightClick = null;
@@ -218,6 +219,7 @@ internal sealed class SpotMapNode : ResNode
 
             icon.IconId = spot.Icon == 0 ? CofferIcon : spot.Icon;
             var (x, y) = place;
+            icon.Size = area.Size = new Vector2(mark, mark);
             icon.Position = area.Position = origin + new Vector2(x, y);
             area.SetTooltip(0, $"{SpotMap.Describe(spot, L.Language)}\n{L.T(Text.SpotOpenMap)}\n{L.T(Text.SpotShare)}");
             area.Click = () => sources.ShowOnMap(spot.Place);
@@ -274,11 +276,12 @@ internal sealed class SpotMapNode : ResNode
     private void DrawAetherytes(SpotZone? zone, float side, Vector2 origin)
     {
         const float Dim = 0.5f;
+        var mark = view.MarkSide; // R-2360
         var there = zone is null ? [] : sources.AetherytesOf(zone.Map);
         for (var i = 0; i < aetherytes.Count; i++)
         {
             var (icon, area) = aetherytes[i];
-            if (there.ElementAtOrDefault(i) is not { } aetheryte || side <= 0f || view.Mark(aetheryte.Place, side, Mark) is not { } place)
+            if (there.ElementAtOrDefault(i) is not { } aetheryte || side <= 0f || view.Mark(aetheryte.Place, side, mark) is not { } place)
             {
                 icon.Position = area.Position = QuestInfoRowNode.Away; // R-870
                 area.Click = area.RightClick = null;
@@ -287,6 +290,7 @@ internal sealed class SpotMapNode : ResNode
 
             uint? fare = fares.TryGetValue(aetheryte.Id, out var gil) ? gil : null;
             icon.Alpha = fare is null ? Dim : 1f;
+            icon.Size = area.Size = new Vector2(mark, mark);
             icon.Position = area.Position = origin + new Vector2(place.X, place.Y);
             area.SetTooltip(0, SpotMap.Describe(aetheryte, fare, L.Language));
             area.Click = fare is null ? null : () => ItemMenu.TravelTo(aetheryte.Id);
