@@ -9,6 +9,7 @@ using KamiToolKit.UI.Nodes;
 using Lumina.Text.ReadOnly;
 using Zenith.Core.Collectibles;
 using Zenith.Core.Overview;
+using DetailKind = FFXIVClientStructs.FFXIV.Client.Enums.DetailKind;
 
 namespace Zenith.Ui.Native;
 
@@ -20,6 +21,7 @@ namespace Zenith.Ui.Native;
 internal sealed unsafe class ItemTooltip : IDisposable
 {
     private const string Window = "ItemDetail";
+    private const string Actions = "ActionDetail";
     private const uint HighQuality = 1_000_000;
     private const float WordsHeight = 16f;
     private const float BarTop = 18f;
@@ -43,6 +45,10 @@ internal sealed unsafe class ItemTooltip : IDisposable
     private SideCount? shown; // null for no bar
     private bool written; // the bar has no room: the count is written
     private bool failed;
+    private Dalamud.Game.NativeWrapper.AtkUnitBasePtr window; // the tooltip of the game
+    private Dalamud.Game.NativeWrapper.AtkUnitBasePtr actions; // the one of the actions
+    private bool actionsThere;
+    private bool there; // it has been shown, and still exists
 
     /// <param name="ready">The nodes of the plugin can be made.</param>
     /// <param name="held">Null for what is not a container, or holds nothing that is followed.</param>
@@ -56,7 +62,27 @@ internal sealed unsafe class ItemTooltip : IDisposable
         windows.RegisterListener(AddonEvent.PreRequestedUpdate, Window, OnText);
         windows.RegisterListener(AddonEvent.PostRequestedUpdate, Window, OnPlaced);
         windows.RegisterListener(AddonEvent.PreFinalize, Window, OnClose);
+        windows.RegisterListener(AddonEvent.PreRequestedUpdate, Actions, OnAction);
+        windows.RegisterListener(AddonEvent.PreFinalize, Actions, OnActionClose);
     }
+
+    /// <summary>R-2440: the tooltip of an item is on the screen.</summary>
+    public bool Shown => there && window.IsVisible;
+
+    /// <summary>R-2443: what the game's tooltip of actions is about, with the number of the pair for glasses and of the action for a spell; 0 for the rest, or when it is not on the screen.</summary>
+    public (Core.Collectibles.CollectibleKind Kind, uint Id) Action
+        => !actionsThere || !actions.IsVisible || gui.HoveredAction is not { ActionId: not 0 } action ? (default, 0) : (DetailKind)(int)action.DetailKind switch
+        {
+            DetailKind.Mount => (Core.Collectibles.CollectibleKind.Mount, action.ActionId),
+            DetailKind.Companion => (Core.Collectibles.CollectibleKind.Minion, action.ActionId),
+            DetailKind.Ornament => (Core.Collectibles.CollectibleKind.FashionAccessory, action.ActionId),
+            DetailKind.Glasses => (Core.Collectibles.CollectibleKind.Facewear, action.ActionId),
+            DetailKind.Action => (Core.Collectibles.CollectibleKind.BlueMagic, action.ActionId),
+            _ => (default, 0),
+        };
+
+    /// <summary>R-2440: as the game gives it; the last one may stay once the mouse has left it.</summary>
+    public ulong Hovered => gui.HoveredItem;
 
     /// <summary>On the game's thread. The game writes the text again at the next item.</summary>
     public void Dispose()
@@ -64,10 +90,20 @@ internal sealed unsafe class ItemTooltip : IDisposable
         windows.UnregisterListener(OnText);
         windows.UnregisterListener(OnPlaced);
         windows.UnregisterListener(OnClose);
+        windows.UnregisterListener(OnAction);
+        windows.UnregisterListener(OnActionClose);
         Remove();
     }
 
-    private void OnClose(AddonEvent type, AddonArgs args) => Remove(); // before the nodes it hangs on
+    private void OnAction(AddonEvent type, AddonArgs args) => (actions, actionsThere) = (args.Addon, true);
+
+    private void OnActionClose(AddonEvent type, AddonArgs args) => actionsThere = false;
+
+    private void OnClose(AddonEvent type, AddonArgs args)
+    {
+        there = false;
+        Remove(); // before the nodes it hangs on
+    }
 
     private void Remove()
     {
@@ -86,7 +122,8 @@ internal sealed unsafe class ItemTooltip : IDisposable
     private void OnText(AddonEvent type, AddonArgs args)
     {
         shown = null;
-        if (failed || args is not AddonRequestedUpdateArgs { StringArrayData: not 0 } update || gui.HoveredItem is not (> 0 and < 2 * HighQuality and var hovered))
+        (window, there) = (args.Addon, true);
+        if (failed || args is not AddonRequestedUpdateArgs { StringArrayData: not 0 } update || Hovered is not (> 0 and < 2 * HighQuality and var hovered))
         {
             return;
         }

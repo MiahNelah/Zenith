@@ -360,6 +360,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
     protected override void OnFinalize(AtkUnitBase* addon)
     {
+        SheetHover.Forget();
         logbook = null;
         ring = null;
         searchInput = null;

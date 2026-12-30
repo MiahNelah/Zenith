@@ -146,6 +146,7 @@ internal sealed unsafe class ChainAddon(NativeSources client, SheetLanguage<Nati
 
     protected override void OnFinalize(AtkUnitBase* addon)
     {
+        SheetHover.Forget();
         base.OnFinalize(addon);
         list = null;
         icon = null;

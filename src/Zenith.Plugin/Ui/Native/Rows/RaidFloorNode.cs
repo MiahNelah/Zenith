@@ -48,11 +48,13 @@ internal sealed class RaidFloorNode : ListItemNode<RaidFloorLine>, IListItemNode
             {
                 node.ShowClickableCursor = true;
                 node.AddEvent(AtkEventType.MouseClick, () => Go(duties[i]));
+                SheetHover.Watch(node, () => duties[i] != 0 ? () => Go(duties[i]) : null);
             }
 
             return head;
         })];
         AddEvent(AtkEventType.MouseClick, () => Go(shown?.Floor.Versions.FirstOrDefault(v => !v.Masked)?.Duty.Id ?? 0));
+        SheetHover.Watch(this, () => shown?.Floor.Versions.FirstOrDefault(v => !v.Masked)?.Duty.Id is { } duty and not 0 ? () => Go(duty) : null);
         AddEvent(AtkEventType.MouseOver, () => overCard = true);
         AddEvent(AtkEventType.MouseOut, () => overCard = false);
         for (var i = 0; i < Lines * MostIcons; i++) // all from the start (R-594)

@@ -74,6 +74,15 @@ if (args.Contains("--epic"))
     return 0;
 }
 
+// "--coffers": only where each coffer of a duty stands in its loot (R-2455).
+if (args.Contains("--coffers"))
+{
+    var coffers = Coffers.FromSupplemental(await Csv("DungeonBoss"), await Csv("DungeonChest"));
+    File.WriteAllText(Path.GetFullPath(Path.Combine(resources, "DungeonCoffer.csv")), coffers);
+    Console.WriteLine($"Wrote {Coffers.Parse(coffers).Count} coffers to DungeonCoffer.csv");
+    return 0;
+}
+
 // "--loot": only the loot of the duties (R-682) and the origins of the items (R-690).
 if (args.Contains("--loot"))
 {

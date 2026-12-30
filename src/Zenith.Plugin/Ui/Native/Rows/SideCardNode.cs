@@ -75,6 +75,7 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
             var rank = Write(12, CardColours.Soft);
             rank.ShowClickableCursor = true;
             rank.AddEvent(AtkEventType.MouseClick, OpenZone); // its tooltip takes the mouse from the card
+            SheetHover.Watch(rank, SheetOfZone);
             rank.AddEvent(AtkEventType.MouseOver, () => overRank = true);
             rank.AddEvent(AtkEventType.MouseOut, () => overRank = false);
             ranks.Add(rank);
@@ -99,9 +100,11 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
                 OpenZone();
             }
         });
+        SheetHover.Watch(next, () => ItemData?.Next is { Quest: not 0 } quest && Links is { } links ? () => links.Quest(quest.Quest) : SheetOfZone());
         next.AddEvent(AtkEventType.MouseOver, () => OverNext(true));
         next.AddEvent(AtkEventType.MouseOut, () => OverNext(false));
         AddEvent(AtkEventType.MouseClick, OpenZone);
+        SheetHover.Watch(this, SheetOfZone);
         AddEvent(AtkEventType.MouseOver, () => overCard = true);
         AddEvent(AtkEventType.MouseOut, () => overCard = false);
     }
@@ -112,6 +115,8 @@ internal sealed class SideCardNode : ListItemNode<SideCard>, IListItemNode
     public static float ItemHeight => Room;
 
     private SideLinks? Links => ReferenceData as SideLinks;
+
+    private Action? SheetOfZone() => ItemData is { Shown.Masked: false } ? OpenZone : null; // R-2442
 
     private void OpenZone()
     {
@@ -459,6 +464,7 @@ internal sealed class SideTileNode : ResNode
                 Open?.Invoke(known);
             }
         });
+        SheetHover.Watch(image, () => zone is { Masked: false } at && Open is { } go ? () => go(at) : null);
         image.AddEvent(AtkEventType.MouseOver, () => Under = true);
         image.AddEvent(AtkEventType.MouseOut, () => Under = false);
     }

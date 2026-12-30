@@ -311,6 +311,10 @@ Ensembles de tenues :
 - **Météo réelle (F226)** : dans la zone du personnage, les points de vue et les poissons du journal suivent la météo affichée par le jeu ; le journal dit la condition qui manque
 - **Images des cartes (F227)** : l'image couvre toute la carte, assombrie sous les textes
 - **Raccourci clavier (F229)** : une combinaison au choix ouvre ou ferme la fenêtre ; les paramètres préviennent si le jeu s'en sert déjà
+- **Fiche de l'élément survolé (F255)** : le même raccourci, pressé sur un objet, une monture, une mascotte, un accessoire, des lunettes ou un sort de mage bleu dans le jeu, ou sur une ligne de Zenith, ouvre sa fiche
+- **Survol du monde (F256)** : hors combat, le raccourci ouvre aussi la fiche d'un PNJ, d'une mascotte, d'un monstre (avec sa bête du dresseur), d'un point de récolte ou d'un coffre d'instance, et la fenêtre « Examiner » d'un joueur
+- **Choix du survol (F257)** : une case par type (objets, collection, listes de Zenith, PNJ, monstres, bêtes, joueurs, récolte, coffres) dans une section sous les raccourcis
+- **Pas de Zenith en combat (F256)** : réglage actif par défaut, aucune fenêtre ne s'ouvre pendant un combat
 - **Thèmes clairs (F233)** : les textes prennent les couleurs du thème du jeu, pour rester lisibles sur un fond clair ; les cartes ont aussi une version claire (F235)
 - **Dernière page visitée (F230)** : au choix dans « Page à l'ouverture », la fenêtre se rouvre où on l'avait laissée
 - **Onglets rangés (F231)** : coffres et cartes aux trésors au premier rang des objets ; jardinage, aéronefs et sous-marins avec le mobilier

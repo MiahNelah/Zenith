@@ -97,6 +97,8 @@ internal static class EmbeddedSources
     public static IReadOnlyDictionary<uint, IReadOnlyList<Core.Collectibles.LootGroup>> LoadLoot() => Core.Collectibles.Loot.Parse(Read("loot.json"));
 
     /// <summary>R-1150.</summary>
+    public static Core.Collectibles.Coffers LoadCoffers() => Core.Collectibles.Coffers.Parse(Read("DungeonCoffer.csv")); // R-2455
+
     public static IReadOnlyList<Core.Collectibles.PrizeGame> LoadPrizes() => Core.Collectibles.Prizes.Parse(Read("MinigamePrize.csv"), Read("FieldOpCoffer.csv"));
 
     /// <summary>R-1330.</summary>

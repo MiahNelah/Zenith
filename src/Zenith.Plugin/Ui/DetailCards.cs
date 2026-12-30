@@ -1,3 +1,4 @@
+using System.Globalization;
 using Zenith.Core.Collectibles;
 using Zenith.Core.Localization;
 using Zenith.Core.Overview;
@@ -67,6 +68,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Desynthesis or InfoKind.Reduction => SalvageOf(target.Id, target.Kind == InfoKind.Desynthesis), // R-740
         InfoKind.Monster => MonsterOf(target), // R-763
         InfoKind.Workshop => WorkshopOf(target.Id), // R-780
+        InfoKind.Node => NodeOf(target.Id), // R-2454
         InfoKind.Sources => SheetOf(target), // R-706, R-1324
         InfoKind.Merchant => MerchantOf(target), // R-1030
         InfoKind.Area => AreaOf(target) is { } area ? areas.Rows(area, (AreaPage)(target.Part ?? 0)) : [], // R-1183
@@ -233,7 +235,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         uint IconOf(CollectibleKind kind) => catalog.Collectibles[kind].FirstOrDefault(c => c.Id == target.Id || c.Variants.Contains(target.Id))?.Icon ?? (kind == CollectibleKind.PortraitFrame ? sheets.PortraitImage(target.Id) : 0);
         var item = target.Kind switch
         {
-            InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job or InfoKind.Route => 0u,
+            InfoKind.Node or InfoKind.Duty or InfoKind.Fate or InfoKind.Leve or InfoKind.Monster or InfoKind.Sources or InfoKind.Merchant or InfoKind.Prizes or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job or InfoKind.Route => 0u,
             InfoKind.Recipe => data.GetExcelSheet<Recipe>().GetRowOrDefault(target.Id)?.ItemResult.RowId ?? 0,
             InfoKind.Workshop => data.GetExcelSheet<CompanyCraftSequence>().GetRowOrDefault(target.Id)?.ResultItem.RowId ?? 0,
             _ => target.Id,
@@ -243,6 +245,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
             InfoKind.Duty => DutyOf(target)?.Icon ?? 0,
             InfoKind.Fate => catalog.Fates.Details.GetValueOrDefault(target.Id)?.Icon ?? 0,
             InfoKind.Leve => IconOf(CollectibleKind.Leve),
+            InfoKind.Node => (uint)Math.Max(0, data.GetExcelSheet<GatheringPoint>().GetRowOrDefault(target.Id)?.GatheringPointBase.ValueNullable?.GatheringType.ValueNullable?.IconMain ?? 0),
             InfoKind.Route => (uint)Math.Max(0, RouteOf(target.Id)?.Icon ?? 0),
             InfoKind.Sources or InfoKind.Area or InfoKind.Voyage or InfoKind.Event or InfoKind.AetherCurrent or InfoKind.HuntingLog or InfoKind.Standing or InfoKind.Job => IconOf(target.Tab),
             _ => 0u,
@@ -265,7 +268,7 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
         InfoKind.Fish => [.. FishOf(target.Id).Skip(1)],
         _ when InfoPages.Leads(target.Kind) => InfoPages.Lead([.. For(target).Skip(1)]).Lead, // R-1672
         InfoKind.Outfit => EntryOf(target.Id) is { } outfit ? OutfitSheet.Fixed(outfit, Outfits is { Known: true, Follows: true }, Labels.Of, L.Language) : [], // R-1461
-        InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Fixed(catalog.Monsters.Details[line], L.Language) : [],
+        InfoKind.Monster => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? [.. Monsters.Fixed(catalog.Monsters.Details[line], L.Language), .. BeastsOf(line)] : [],
         InfoKind.Item => [.. Jobs.OfCrystal(catalog.Jobs, target.Id, L.Language), .. sheets.PortraitOf(target.Id), .. OutfitsOf(target.Id), .. GearOf(target.Id), .. VesselOf(target.Id), .. PackOf(target.Id)],
         InfoKind.Leve => LeveOf(target.Id) is { } leve ? LeveInfo.Fixed(leve, L.Language) : [], // R-790
         InfoKind.Duty => DutyOf(target) is { } duty ? Duties.Fixed(duty, L.Language) : [], // R-1400
@@ -680,6 +683,41 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     }
 
     /// <summary>R-763: the page of a name.</summary>
+    /// <summary>R-2452: the beasts of the beastmaster that this monster is, each leading to its sheet.</summary>
+    private IEnumerable<QuestInfoRow> BeastsOf(uint monster)
+        => links.GetAwaiter().GetResult().BeastsOf(monster).Select(b => catalog.Collectibles[CollectibleKind.Beast].FirstOrDefault(c => c.Id == b)).OfType<Collectible>().Select((beast, i) =>
+            new QuestInfoRow(i == 0 ? L.T(Text.TabBeasts) : " ", beast.Name) { Icon = beast.Icon, State = states.State((CollectibleKind.Beast, beast.Id)), Inside = new InfoTarget(InfoKind.Sources, beast.Id, CollectibleKind.Beast) });
+
+    /// <summary>R-2461: the sheet of the beast that this monster is, of one not obtained first; null for none.</summary>
+    public InfoTarget? BeastPage(uint monster)
+        => catalog.Monsters.Lines.TryGetValue(monster, out var line) ? BeastsOf(line).OrderBy(b => b.State?.Status == RowStatus.Owned).FirstOrDefault()?.Inside : null;
+
+    /// <summary>R-2454: its kind, its level, its place, then all it may give.</summary>
+    private IReadOnlyList<QuestInfoRow> NodeOf(uint id)
+    {
+        if (data.GetExcelSheet<GatheringPoint>().GetRowOrDefault(id) is not { } point || point.GatheringPointBase.ValueNullable is not { } content || content.GatheringType.ValueNullable?.Name.ExtractText() is not { Length: > 0 } kind)
+        {
+            return [];
+        }
+
+        var (picked, speared) = (data.GetExcelSheet<GatheringItem>(), data.GetExcelSheet<SpearfishingItem>());
+        var items = content.Item.Select(s => s.RowId).Where(s => s != 0).Select(s => picked.GetRowOrDefault(s)?.Item.RowId ?? speared.GetRowOrDefault(s)?.Item.RowId ?? 0).Where(i => i != 0).Distinct().Select(Single).OfType<LootItem>().ToList();
+        if (items.Count == 0)
+        {
+            return [];
+        }
+
+        var place = string.Join(", ", new[] { point.PlaceName.ValueNullable?.Name.ExtractText(), point.TerritoryType.ValueNullable?.PlaceName.ValueNullable?.Name.ExtractText() }.Where(n => !string.IsNullOrWhiteSpace(n)).Distinct());
+        return
+        [
+            new QuestInfoRow(Names.Capitalize(kind)!) { IsHeader = true },
+            new QuestInfoRow(L.T(Text.InfoLevel), content.GatheringLevel.ToString(CultureInfo.InvariantCulture)),
+            .. place.Length == 0 ? Array.Empty<QuestInfoRow>() : [new QuestInfoRow(L.T(Text.InfoPlace), place)],
+            new QuestInfoRow(L.T(Text.InfoItems)) { IsHeader = true },
+            .. items.Select(Loot.Line),
+        ];
+    }
+
     private IReadOnlyList<QuestInfoRow> MonsterOf(InfoTarget target)
         => catalog.Monsters.Lines.TryGetValue(target.Id, out var line) ? Monsters.Rows(catalog.Monsters.Details[line], Given, duty => states.State((duty.Tab, duty.Id)), L.Language) : [];
 

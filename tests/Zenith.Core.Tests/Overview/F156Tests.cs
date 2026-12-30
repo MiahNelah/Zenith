@@ -99,7 +99,8 @@ public sealed class F156Tests
     [Trait("Category", "Adversarial")]
     public void The_new_kind_of_page_moves_no_other_one()
     {
-        Assert.Equal(InfoKind.Outfit, Enum.GetValues<InfoKind>().Max()); // the map pages keep a kind as a number
+        Assert.Equal(25, (int)InfoKind.Outfit); // the map pages keep a kind as a number: a new one goes last
+        Assert.Equal(InfoKind.Node, Enum.GetValues<InfoKind>().Max()); // R-2454
         Assert.Equal("4242", InfoIds.Of(new InfoTarget(InfoKind.Outfit, 4242), 4242));
     }
 

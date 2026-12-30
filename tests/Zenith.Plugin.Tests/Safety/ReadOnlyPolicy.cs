@@ -72,7 +72,7 @@ public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<Allow
                 continue;
             }
 
-            if (IsForbiddenDalamud(target))
+            if (IsForbiddenDalamud(target) && !IsWorldHover(i.CallerType, target))
             {
                 violations.Add($"R-92 {where}: forbidden Dalamud API {target}.");
             }
@@ -125,6 +125,12 @@ public sealed class ReadOnlyPolicy(string gatewayType, IReadOnlyCollection<Allow
 
     /// <summary>Assembly names are case-insensitive in .NET; a look-alike name is not the game.</summary>
     private static bool IsGame(MemberTarget target) => string.Equals(target.Assembly, GameAssembly, StringComparison.OrdinalIgnoreCase);
+
+    public const string WorldGateway = "Zenith.Services.WorldHover";
+
+    /// <summary>R-2451: one reading of the targets, from one class (asked for by the user on 2026-12-30). A type token does nothing.</summary>
+    private static bool IsWorldHover(string caller, MemberTarget target)
+        => caller == WorldGateway && target.Type == "Dalamud.Plugin.Services.ITargetManager" && target.Name == "get_MouseOverTarget";
 
     private static bool IsForbiddenDalamud(MemberTarget target)
         => target.Type.StartsWith("System.Net.", StringComparison.Ordinal) || ForbiddenDalamud.Any(f => target.Type == f.Type && (f.Member is null || target.Name == f.Member));

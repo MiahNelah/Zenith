@@ -84,6 +84,7 @@ internal sealed class LootCardNode : ListItemNode<LootCard>, IListItemNode
         {
             shown?.Open?.Invoke();
         });
+        SheetHover.Watch(this, () => shown?.Open);
         AddEvent(AtkEventType.MouseOver, () => overCard = true);
         AddEvent(AtkEventType.MouseOut, () => overCard = false);
         for (var i = 0; i < EventCards.MostLoot; i++) // all from the start (R-594)

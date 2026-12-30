@@ -252,6 +252,12 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-2180: opens the window; null for none.</summary>
     public Core.Overview.KeyCombo? Shortcut { get; set; }
 
+    /// <summary>R-2456: nothing opens during a fight.</summary>
+    public bool CombatLock { get; set; } = true;
+
+    /// <summary>R-2460: what the shortcut does not open under the mouse, by <see cref="Core.Overview.HoverKind"/>.</summary>
+    public HashSet<string> HoverOff { get; set; } = [];
+
     /// <summary>R-520: section keys in the player's order; empty for the original one.</summary>
     public List<string> TabOrder { get; set; } = [];
 

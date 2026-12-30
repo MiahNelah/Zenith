@@ -1036,6 +1036,21 @@ public enum Text
     ShortcutPress,
     ShortcutUsed,
     ShortcutUsedHelp,
+    HoverTitle,
+    HoverHelp,
+    HoverCollection,
+    HoverCollectionHelp,
+    HoverLine,
+    HoverBeastHelp,
+    HoverPlayer,
+    HoverPlayerHelp,
+    HoverNode,
+    HoverCoffer,
+    HoverCofferHelp,
+    CombatLock,
+    CombatLockHelp,
+    CombatRefused,
+    InfoItems,
     ShopMissing,
     ShopObtained,
     TooltipBar,
@@ -1994,6 +2009,29 @@ public static class Loc
         [Text.ShortcutNone] = ["None: click here to choose", "Aucun : clique ici pour choisir", "Keines: zum Wählen hier klicken", "なし：クリックして設定"],
         [Text.ShortcutPress] = ["Press the keys. Delete: remove. Esc: cancel.", "Appuie sur les touches. Suppr : retirer. Échap : annuler.", "Tasten drücken. Entf: entfernen. Esc: abbrechen.", "キーを押してください（Delete：解除、Esc：中止）"],
         [Text.ShortcutUsed] = ["Also used by the game: {0}", "Sert aussi dans le jeu : {0}", "Auch im Spiel belegt: {0}", "ゲームでも使用中：{0}"],
+        [Text.InfoItems] = ["Items", "Objets", "Gegenstände", "アイテム"],
+        [Text.CombatLock] = ["Do not use Zenith in combat", "Empêcher l'utilisation de Zenith en combat", "Zenith im Kampf nicht verwenden", "戦闘中はZenithを使用しない"], // R-2456
+        [Text.CombatLockHelp] =
+        [
+            "In combat, the shortcut does nothing and no window opens.\nWhat is already open stays open.", "En combat, le raccourci ne fait rien et aucune fenêtre ne s'ouvre.\nCe qui est déjà ouvert le reste.",
+            "Im Kampf bewirkt das Kürzel nichts, und kein Fenster öffnet sich.\nBereits Geöffnetes bleibt offen.", "戦闘中はショートカットが無効になり、ウィンドウは開きません。\n開いているウィンドウはそのまま残ります。",
+        ],
+        [Text.CombatRefused] =
+        [
+            "Zenith does not open in combat (Settings > General).", "Zenith ne s'ouvre pas en combat (Paramètres > Général).",
+            "Zenith öffnet sich im Kampf nicht (Einstellungen > Allgemein).", "戦闘中はZenithを開けません（設定 > 全般）。",
+        ],
+        [Text.HoverTitle] = ["Shortcut on hover", "Raccourci au survol", "Kürzel beim Überfahren", "カーソルを合わせた時のショートカット"], // R-2460
+        [Text.HoverHelp] = ["Pressed over one of these, the shortcut opens its details.", "Pressé au survol de l'un de ces éléments, le raccourci ouvre ses détails.", "Über einem dieser Elemente öffnet das Kürzel dessen Details.", "次の対象にカーソルを合わせて押すと、詳細を開きます。"], // R-2460
+        [Text.HoverCollection] = ["Collection elements", "Éléments de collection", "Sammelobjekte", "コレクション"], // R-2460
+        [Text.HoverCollectionHelp] = ["Mounts, minions, fashion accessories, facewear and blue magic spells\nin the windows of the game, and minions in the world.", "Montures, mascottes, accessoires de mode, lunettes et sorts de mage bleu\ndans les fenêtres du jeu, et mascottes dans le monde.", "Reittiere, Begleiter, Modeaccessoires, Brillen und blaue Magie\nin den Fenstern des Spiels sowie Begleiter in der Welt.", "ゲームのウィンドウ内のマウント、ミニオン、ファッションアクセサリー、\nフェイスアクセサリー、青魔法と、フィールド上のミニオン。"], // R-2460
+        [Text.HoverLine] = ["Lists and cards of Zenith", "Listes et cartes de Zenith", "Listen und Karten von Zenith", "Zenithのリストとカード"], // R-2460
+        [Text.HoverBeastHelp] = ["With \"Monsters\", the sheet of the monster opens and leads to the beast.\nWithout it, the sheet of the beast opens directly.", "Avec « Monstres », la fiche du monstre s'ouvre et mène à la bête.\nSans, la fiche de la bête s'ouvre directement.", "Mit „Monster“ öffnet sich die Seite des Monsters, die zur Bestie führt.\nOhne öffnet sich direkt die Seite der Bestie.", "「モンスター図鑑」が有効ならモンスターの詳細を開き、そこから魔獣へ移動できます。\n無効なら魔獣の詳細を直接開きます。"], // R-2460
+        [Text.HoverPlayer] = ["Players", "Joueurs", "Spieler", "プレイヤー"], // R-2460
+        [Text.HoverPlayerHelp] = ["Opens the game's \"Examine\" window.", "Ouvre la fenêtre « Examiner » du jeu.", "Öffnet das Fenster „Untersuchen“ des Spiels.", "ゲームの「調べる」ウィンドウを開きます。"], // R-2460
+        [Text.HoverNode] = ["Gathering points", "Points de récolte", "Sammelstellen", "採集場所"], // R-2460
+        [Text.HoverCoffer] = ["Coffers", "Coffres", "Schatztruhen", "宝箱"], // R-2460
+        [Text.HoverCofferHelp] = ["In duties and field operations: what may be found there.", "En instance et en zone d'exploration : le butin possible.", "In Inhalten und Feldeinsätzen: die mögliche Beute.", "コンテンツと特殊フィールドで、入手できる可能性のある物を表示します。"], // R-2460
         [Text.ShortcutUsedHelp] = ["These keys will do both. Choose others, or change those of the game.", "Ces touches feront les deux. Choisis-en d'autres, ou change celles du jeu.", "Diese Tasten lösen beides aus. Wähle andere oder ändere die des Spiels.", "両方が実行されます。別のキーを選ぶか、ゲーム側の設定を変更してください。"],
         [Text.ShopMissing] = ["Missing items", "Objets manquants", "Fehlende Gegenstände", "足りない物"], // R-2150
         [Text.ShopObtained] = ["Items already obtained", "Objets déjà obtenus", "Bereits erhaltene Gegenstände", "入手済みの物"],

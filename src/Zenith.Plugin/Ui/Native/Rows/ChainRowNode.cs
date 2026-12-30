@@ -40,6 +40,7 @@ internal sealed class ChainRowNode : ListItemNode<ChainRow>, IListItemNode
             () => ItemData is { Masked: false } row ? new MenuTarget(0, row.Name, Actions: [ItemAction.CopyName]) : null,
             null,
             () => ItemData is { Masked: false } row && ReferenceData is ChainActions actions ? () => actions.Go(row.Id) : null);
+        SheetHover.Watch(this, () => ItemData is { Masked: false } row && ReferenceData is ChainActions actions ? () => actions.Go(row.Id) : null);
     }
 
     public static float ItemHeight => 44f;

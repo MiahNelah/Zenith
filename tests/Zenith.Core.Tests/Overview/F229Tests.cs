@@ -1,3 +1,4 @@
+using Zenith.Core.Collectibles;
 using Zenith.Core.Overview;
 
 namespace Zenith.Core.Tests.Overview;
@@ -67,5 +68,31 @@ public sealed class F229Tests
         watch.Pressed(combo, false, false);
         Assert.False(watch.Pressed(combo, true, true));
         Assert.False(watch.Pressed(combo, true, false));
+    }
+
+    [Theory]
+    [Trait("Feature", "F255")]
+    [Trait("Spec", "R-2440")]
+    [InlineData(true, 42UL, 42u)]
+    [InlineData(true, 1_000_042UL, 42u)] // high quality
+    [InlineData(false, 42UL, 0u)] // the mouse has left it
+    [InlineData(true, 0UL, 0u)]
+    [InlineData(true, 43UL, 0u)] // no sheet
+    [InlineData(true, 2_000_042UL, 0u)] // a quest item
+    [InlineData(true, ulong.MaxValue, 0u)]
+    public void Over_an_item_it_opens_its_sheet(bool shown, ulong hovered, uint sheet)
+        => Assert.Equal(sheet, Shortcuts.SheetOf(shown, hovered, id => id == 42));
+
+    [Theory]
+    [Trait("Feature", "F255")]
+    [Trait("Spec", "R-2443")]
+    [InlineData(7u, 7u)]
+    [InlineData(9u, 7u)] // one of its variants
+    [InlineData(8u, null)]
+    [InlineData(0u, null)]
+    public void What_the_game_shows_leads_to_its_line(uint shown, uint? line)
+    {
+        Collectible[] lines = [new(CollectibleKind.Minion, 7, "Mascotte", 0, 0, 0, [7, 9]), new(CollectibleKind.Minion, 0, "Vide", 0, 1, 0, [])];
+        Assert.Equal(line, Shortcuts.LineOf(lines, shown));
     }
 }

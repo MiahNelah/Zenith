@@ -206,6 +206,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
 
     protected override void OnFinalize(AtkUnitBase* addon)
     {
+        SheetHover.Forget();
         base.OnFinalize(addon);
         sample.Stop(); // closed without being hidden first
         play = null;

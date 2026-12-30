@@ -46,6 +46,19 @@ public sealed class ReadOnlyPolicyTests
         Assert.Contains("RestorePrismBoxItem", violation, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [Trait("Spec", "R-2451")]
+    [Trait("Category", "Adversarial")]
+    [InlineData("Zenith.Services.WorldHover", "get_MouseOverTarget", 0)]
+    [InlineData("Zenith.Services.WorldHover", "set_MouseOverTarget", 1)]
+    [InlineData("Zenith.Services.WorldHover", "get_Target", 1)]
+    [InlineData("Zenith.Services.WorldHover", "set_Target", 1)]
+    [InlineData("Zenith.Services.WorldHover", "set_FocusTarget", 1)]
+    [InlineData("Zenith.Plugin", "get_MouseOverTarget", 1)]
+    public void Of_the_targets_only_the_one_under_the_mouse_is_read_and_from_one_class(string caller, string member, int refused)
+        => Assert.Equal(refused, PolicyTestData.Check(
+            PolicyTestData.At("callvirt", new MemberTarget("Dalamud", "Dalamud.Plugin.Services.ITargetManager", member, "x()", TargetKind.Method), caller)).Count);
+
     [Fact]
     [Trait("Spec", "R-92")]
     public void Hooks_signatures_and_command_execution_are_violations()

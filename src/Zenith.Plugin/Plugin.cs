@@ -1,3 +1,4 @@
+using Zenith.Core.Overview;
 using Dalamud.Game.ClientState.Conditions;
 using Zenith.Core.Collectibles;
 using Zenith.Game;
@@ -44,6 +45,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly ShopTint shopTint;
     private readonly ItemTooltip itemTooltip;
     private readonly GameItemMenu gameItemMenu; // F180
+    private readonly Func<Action?>? hoveredSheet; // R-2440: null until the sheets are ready
     private readonly IPluginLog log;
     private readonly Action warmUp; // R-1910
     private readonly CancellationTokenSource closing = new();
@@ -67,6 +69,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         IKeyState keys,
         IDutyState duties,
         ICondition conditions,
+        ITargetManager targets,
         IAddonLifecycle addons,
         IPluginLog log)
     {
@@ -109,7 +112,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         reminders = new ReminderTracker(framework, player, log, pluginInterface.ConfigDirectory);
         unreal = new UnrealTracker(framework, player, data, log, pluginInterface.ConfigDirectory); // F237
         var gameShortcuts = data.GetExcelSheet<Lumina.Excel.Sheets.ConfigKey>().Select(k => (Label: k.Label.ExtractText(), Name: k.Text.ExtractText().Trim())).Where(k => k.Label.Length > 0 && k.Name.Length > 0).DistinctBy(k => k.Label).ToDictionary(k => k.Label, k => k.Name);
-        shortcut = new KeyboardShortcut(framework, keys, config, Save, () => nativeUi?.IsReady != true /* still loading */ || !player.IsLoaded || conditions[ConditionFlag.OccupiedInCutSceneEvent] || conditions[ConditionFlag.WatchingCutscene] || conditions[ConditionFlag.WatchingCutscene78], OpenMain, gameShortcuts); // F229
+        shortcut = new KeyboardShortcut(framework, keys, config, Save, () => nativeUi?.IsReady != true /* still loading */ || (config.CombatLock && conditions[ConditionFlag.InCombat]) /* R-2456 */ || !player.IsLoaded || conditions[ConditionFlag.OccupiedInCutSceneEvent] || conditions[ConditionFlag.WatchingCutscene] || conditions[ConditionFlag.WatchingCutscene78], OnShortcut, gameShortcuts); // F229
 
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
@@ -222,7 +225,19 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Vistas = parts.Vistas, // F198
         });
         languages = new OtherLanguages(() => config.OtherLanguages, searched, ReadNames, InLanguage, new MemoryCleanup(data, log));
-        nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
+        nativeUi = new NativeUi(native, languages.In(L.Language, native)) // F28
+        {
+            Refuses = () =>
+            {
+                var refused = config.CombatLock && conditions[ConditionFlag.InCombat];
+                if (refused)
+                {
+                    alerts.Tell(L.T(Core.Localization.Text.CombatRefused)); // R-2456
+                }
+
+                return refused;
+            },
+        };
         const long AfterLogin = 3000;
         Action[] ahead = [() => _ = outfitView.View, .. mainWindow.Tabs.Select(t => (Action)(() => _ = (t.View, t.Held))), () => _ = mainWindow.Recap.Current, () => _ = native.Advice?.Current, () => _ = epic.Current];
         steps = new Core.Overview.WarmUp(ahead.Length, AfterLogin);
@@ -296,6 +311,83 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Wished, DutyNames, id => parts.Loots.OfDuty(id, Wished)); // F206, F207, F209, F211 to F213
         itemTooltip = new ItemTooltip(addons, gameGui, log, () => config.TooltipBar, () => nativeUi.IsReady, parts.Loots.Contents, id => items.GetRowOrDefault(id)?.Description.ExtractText(),
             id => items.GetRowOrDefault(id)?.Name.ExtractText(), id => StarShown(ShopStates.Mark(parts.Loots.Has(id), Wished(id)))); // F217, F218
+        var glasses = data.GetExcelSheet<Lumina.Excel.Sheets.Glasses>();
+        (Core.Collectibles.CollectibleKind Kind, uint Id) Hovered() // R-2443
+            => itemTooltip.Action switch
+            {
+                (Core.Collectibles.CollectibleKind.Facewear, var pair) => (Core.Collectibles.CollectibleKind.Facewear, glasses.GetRowOrDefault(pair)?.Style.RowId ?? 0),
+                (Core.Collectibles.CollectibleKind.BlueMagic, var action) => (Core.Collectibles.CollectibleKind.BlueMagic, spells.FirstOrDefault(s => s.Action.RowId == action).RowId),
+                var other => other,
+            };
+        var world = new WorldHover(targets);
+        var coffers = new Lazy<Core.Collectibles.Coffers>(EmbeddedSources.LoadCoffers);
+        bool On(HoverKind kind) => HoverKinds.Has(config.HoverOff, kind); // R-2460
+        Action? InWorld()
+        {
+            var under = world.Read();
+            if (On(HoverKind.Player) && Core.Overview.WorldTargets.CanExamine(under, player.EntityId, client.IsPvP))
+            {
+                return () => Ui.Native.ItemMenu.Examine(under.Entity); // R-2453
+            }
+
+            var page = under.Kind switch
+            {
+                Core.Overview.WorldKind.Person when On(HoverKind.Person) && catalog.Npcs.Lines.ContainsKey(under.Id) => new InfoTarget(InfoKind.Merchant, under.Id),
+                Core.Overview.WorldKind.Monster when catalog.Monsters.Lines.ContainsKey(under.Id) => MonsterPage(under.Id),
+                Core.Overview.WorldKind.Node when On(HoverKind.Node) && parts.Details.For(new InfoTarget(InfoKind.Node, under.Id)).Count > 0 => new InfoTarget(InfoKind.Node, under.Id),
+                Core.Overview.WorldKind.Coffer when On(HoverKind.Coffer) => CofferPage(under.Id),
+                Core.Overview.WorldKind.Minion when On(HoverKind.Collection) => LinePage(CollectibleKind.Minion, under.Id),
+                _ => null,
+            };
+            return page is null ? null : () => nativeUi.OpenSheet(page);
+        }
+
+        InfoTarget? MonsterPage(uint monster) // R-2452, R-2461
+        {
+            var beast = On(HoverKind.Monster) ? null : parts.Details.BeastPage(monster);
+            return HoverKinds.OfMonster(config.HoverOff, beast is not null) switch
+            {
+                HoverKind.Monster => new InfoTarget(InfoKind.Monster, monster),
+                HoverKind.Beast => beast,
+                _ => null,
+            };
+        }
+
+        InfoTarget? LinePage(CollectibleKind kind, uint thing) // R-2443
+            => mainWindow.Tabs.FirstOrDefault(t => t.Kind == kind) is { } tab && Core.Overview.Shortcuts.LineOf(catalog.Collectibles[kind], thing) is { } id ? Ui.Native.SectionPage.PageOf(tab, id) : null;
+
+        InfoTarget? CofferPage(uint treasure) // R-2455
+        {
+            var place = parts.Loots.Find(DutyLoots.Here(duties.ContentFinderCondition.RowId, client.TerritoryType));
+            if (place?.Duty is { } duty && Duties.KindOf(duty) is { } kind)
+            {
+                var whole = new InfoTarget(InfoKind.Duty, duty.Id, kind);
+                return coffers.Value.PartOf(treasure, duty.Id) is { } part && parts.Details.ButtonsOf(whole).Any(b => b.Key == part && b.Enabled) ? whole with { Part = part } : whole;
+            }
+
+            return place?.Area is { } area ? catalog.Areas.Where(a => a.Value.Details.ContainsKey(area.Id)).Select(a => new InfoTarget(InfoKind.Area, area.Id, a.Key)).FirstOrDefault() : null;
+        }
+
+        hoveredSheet = () =>
+        {
+            var line = Ui.Native.SheetHover.Now;
+            if (line is not null && On(HoverKind.Line))
+            {
+                return line; // R-2442
+            }
+
+            if (Core.Overview.Shortcuts.SheetOf(itemTooltip.Shown, itemTooltip.Hovered, id => ItemFacts(id).Known) is var item and not 0)
+            {
+                return On(HoverKind.Item) ? () => OpenSheet(item) : null; // R-2440
+            }
+
+            if (Hovered() is { Id: not 0 } thing)
+            {
+                return On(HoverKind.Collection) && LinePage(thing.Kind, thing.Id) is { } page ? () => nativeUi.OpenSheet(page) : null;
+            }
+
+            return line is not null || conditions[ConditionFlag.InCombat] ? null : InWorld(); // R-2450: the mouse is often on a monster
+        };
         alerts.Card = nativeUi.ShowCard; // R-429
         if (ImGuiWindows.Enabled)
         {
@@ -404,6 +496,19 @@ public sealed class Plugin : IAsyncDalamudPlugin
         else if (Core.Overview.Commands.Sheet(arguments) is { } id) // R-1690
         {
             OpenSheet(id);
+        }
+        else
+        {
+            OpenMain();
+        }
+    }
+
+    /// <summary>R-2181, R-2440.</summary>
+    private void OnShortcut()
+    {
+        if (hoveredSheet?.Invoke() is { } sheet)
+        {
+            sheet();
         }
         else
         {

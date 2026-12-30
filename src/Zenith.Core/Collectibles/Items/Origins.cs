@@ -84,6 +84,9 @@ public enum InfoKind
 
     /// <summary>F156.</summary>
     Outfit,
+
+    /// <summary>R-2454: a gathering point (GatheringPoint row).</summary>
+    Node,
 }
 
 /// <summary>R-691: in the order of the filter.</summary>

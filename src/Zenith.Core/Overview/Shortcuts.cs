@@ -49,6 +49,23 @@ public static class Shortcuts
         return (KeyAnswer.None, null);
     }
 
+    /// <summary>R-2440: the item whose sheet the shortcut opens, 0 when it opens or closes the window.</summary>
+    /// <param name="shown">The game shows the tooltip of an item: the last one may still be told once the mouse has left it.</param>
+    /// <param name="hovered">As the game gives it, with its quality; 0 for none.</param>
+    /// <param name="known">It has a sheet.</param>
+    public static uint SheetOf(bool shown, ulong hovered, Func<uint, bool> known)
+    {
+        ArgumentNullException.ThrowIfNull(known);
+        return shown && MenuItems.Of(null, hovered) is var item and not 0 && known(item) ? item : 0;
+    }
+
+    /// <summary>R-2443: the line of a tab for what the game shows, which may be one of its variants; null for none.</summary>
+    public static uint? LineOf(IEnumerable<Collectibles.Collectible> lines, uint id)
+    {
+        ArgumentNullException.ThrowIfNull(lines);
+        return id == 0 ? null : lines.FirstOrDefault(l => l.Id == id || l.Variants.Contains(id))?.Id;
+    }
+
     public static string Name(KeyCombo? combo, Func<int, string> nameOf)
         => combo is null ? string.Empty : $"{(combo.Ctrl ? "Ctrl + " : string.Empty)}{(combo.Alt ? "Alt + " : string.Empty)}{(combo.Shift ? "Shift + " : string.Empty)}{nameOf(combo.Key)}";
 }

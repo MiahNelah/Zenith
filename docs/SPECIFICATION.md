@@ -3732,3 +3732,29 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 - **R-2430** Dans *Général*, « Activer le support multilingue » (R-1490, toujours inactif par défaut) vient juste après « Suivre ma progression », sans section à lui. Ce qu'il apporte et ce qu'il coûte est dans l'infobulle d'un « ? » grisé et sans action, après sa case, comme R-2402 : une phrase courte par ligne, et « jusqu'à environ 150 Mo de RAM en plus » pour le coût. L'emporte sur R-1490 pour la place du texte.
 - **R-2431** « Page à l'ouverture » (R-420) est en tête de la page *Interface*. L'emporte sur R-420 pour sa place.
 - **R-2432** La section « Raccourcis » (R-2294) est la dernière de *Général*.
+
+## F255 — Le raccourci ouvre la fiche de l'élément survolé
+
+- **R-2440** Si le raccourci (R-2180) est pressé alors que le jeu montre l'infobulle d'un objet, dans une fenêtre du jeu ou de Zenith, il ouvre la fiche de cet objet, comme R-1700, au lieu d'ouvrir ou de fermer la fenêtre. Sa qualité ne compte pas. Un objet de quête ou inconnu, ou aucun objet : le raccourci agit comme R-2181, dont les autres conditions valent toujours. Simples lectures.
+- **R-2441** Remplacée par R-2460.
+- **R-2442** Dans les fenêtres de Zenith, toute ligne ou carte qui ouvre une fiche l'ouvre aussi au raccourci, même si un clic la déplie. Elle passe avant l'objet de R-2440. Une ligne masquée ou un titre n'ouvre rien. Quand une fenêtre se ferme, ce qui était survolé est oublié.
+- **R-2443** Dans les fenêtres du jeu, une monture, une mascotte, un accessoire de mode, des lunettes ou un sort de mage bleu dont l'infobulle est affichée ouvre sa fiche de même. Toute autre action n'ouvre rien : le raccourci agit comme R-2181. Simple lecture de ce que Dalamud dit survolé.
+
+## F256 — Le raccourci au survol du monde
+
+Demande de l'utilisateur du 2026-12-30.
+
+- **R-2450** Le raccourci agit aussi sur ce qui est sous la souris dans le monde, si rien ne l'est dans une fenêtre (R-2440 à R-2443). Un PNJ ouvre sa fiche. Une mascotte, la sienne ou celle d'un autre, ouvre la fiche de la mascotte, qui dit où la trouver. Un familier, un chocobo, un compagnon de mission, un servant, une éthérite, un meuble et tout le reste n'ouvrent rien : le raccourci agit comme R-2181. En combat, le monde ne compte jamais, quel que soit le réglage de R-2456.
+- **R-2451** Une seule classe (`WorldHover`) utilise le service de ciblage de Dalamud, pour une seule lecture : ce qui est sous la souris, au moment de l'appui. La cible du joueur n'est ni lue ni changée. Les deux contrôles le vérifient.
+- **R-2452** Un monstre ouvre toujours sa fiche de monstre. S'il est aussi une bête du dresseur, le haut de cette fiche nomme la bête, avec son état, et mène à la sienne : une seule réponse au raccourci, l'autre à un clic. Le lien vient des provenances des bêtes et vaut pour toute fiche de monstre, d'où qu'on l'ouvre.
+- **R-2453** Un autre joueur ouvre la fenêtre « Examiner » du jeu, par la même fonction que son menu. C'est une demande au serveur : une par appui, jamais en JcJ ni en combat, jamais sur soi.
+- **R-2454** Un point de récolte ouvre une fiche : son type, son niveau, son lieu et les objets qu'il peut donner. Ce qu'il cache ou ne donne que sous condition n'est pas distingué.
+- **R-2455** Dans une instance, un coffre ouvre le butin de l'instance, à la partie du combat ou des coffres dont il dépend quand elle est connue (`DungeonCoffer.csv`, de LuminaSupplemental) ; dans une zone d'exploration, la fiche de la zone. Ailleurs, rien : son contenu n'est pas connu.
+- **R-2456** Réglage *Général*, actif par défaut : en combat, le raccourci ne fait rien et aucune fenêtre de Zenith ne s'ouvre, d'où que vienne la demande ; une commande ou un clic le dit dans le journal de discussion. Ce qui est déjà ouvert le reste et s'utilise encore. Le journal de bord, les notifications et les marqueurs ne changent pas.
+
+## F257 — Choisir ce que le raccourci ouvre au survol
+
+Demande de l'utilisateur du 2026-12-30.
+
+- **R-2460** *Général* a une section sous les raccourcis, avec une case par type : objets, éléments de collection (R-2443, et les mascottes du monde), listes et cartes de Zenith (R-2442), PNJ, monstres, bêtes, joueurs, points de récolte, coffres. Toutes sont cochées par défaut, et un type ajouté plus tard le sera aussi. Au survol d'un type décoché, le raccourci agit comme R-2181. Un objet montré par une ligne de Zenith suit la case des objets quand celle des listes est décochée.
+- **R-2461** Un monstre qui est aussi une bête ouvre la fiche du monstre, qui mène à la bête (R-2452). Si *Monstres* est décoché et *Bêtes* coché, il ouvre directement la fiche de la bête, une bête non obtenue d'abord ; les autres monstres n'ouvrent rien.

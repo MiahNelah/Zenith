@@ -83,6 +83,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
                 (ReferenceData as StandingLinks)?.Open(card);
             }
         });
+        SheetHover.Watch(this, () => shown is { Masked: false } card && ReferenceData is StandingLinks links ? () => links.Open(card) : null);
         AddEvent(AtkEventType.MouseOver, () => overCard = true);
         AddEvent(AtkEventType.MouseOut, () => overCard = false);
         purse = new ItemZoneNode { Position = QuestInfoRowNode.Away };
