@@ -15,6 +15,7 @@ internal sealed class RaidOverview(IDataManager data, GameDataCatalog catalog, S
         .. RaidCards.BuildByType(CollectibleKind.Dungeon, catalog.Dungeons.Details.Values, L.Language), // F185
         .. RaidCards.BuildAlone(CollectibleKind.VariantDungeon, catalog.VariantDungeons.Details.Values), // F188
         .. RaidCards.BuildAlone(CollectibleKind.DeepDungeon, catalog.DeepDungeons.Details.Values),
+        .. RaidCards.BuildAlone(CollectibleKind.TreasureDungeon, catalog.TreasureDungeons.Details.Values), // F232
         .. RaidCards.BuildByType(CollectibleKind.Trial, catalog.Trials.Details.Values, L.Language),
     ]);
     private readonly Dictionary<uint, IReadOnlyList<uint>> collectables = []; // of a duty, the items that are not worn; they never change

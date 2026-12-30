@@ -30,17 +30,17 @@ public static class TabFamilies
             CollectibleKind.Mount, CollectibleKind.Minion, CollectibleKind.Barding, CollectibleKind.FashionAccessory, CollectibleKind.Facewear, CollectibleKind.Hairstyle, CollectibleKind.Emote,
             CollectibleKind.Orchestrion, CollectibleKind.FadedRoll, CollectibleKind.TripleTriadCard, CollectibleKind.PortraitFrame, CollectibleKind.PortraitKit)),
         new(Duties, Text.TabInstances, 61801, Of(
-            CollectibleKind.Instance, CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid)),
+            CollectibleKind.Instance, CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.TreasureDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid)),
         new(Adventure, Text.FamilyAdventure, 61825, Of(
             [CollectibleKind.Quest, CollectibleKind.Leve, CollectibleKind.Tribe, CollectibleKind.Delivery, CollectibleKind.SideContent, .. Areas.Kinds.Where(k => k != CollectibleKind.SideContent),
             CollectibleKind.Event, CollectibleKind.Achievement, CollectibleKind.Title])),
         new(Exploration, Text.FamilyExploration, 61821, Of(
             CollectibleKind.Vista, CollectibleKind.AetherCurrent, CollectibleKind.HuntingLog, CollectibleKind.Voyage, CollectibleKind.Fate, CollectibleKind.Monster, CollectibleKind.Npc)),
         new(Jobs, Text.FamilyJobs, 61816, Of(CollectibleKind.Job, CollectibleKind.Craft, CollectibleKind.Fish, CollectibleKind.Tackle, CollectibleKind.BlueMagic, CollectibleKind.Beast)),
-        new(Housing, Text.TabFurnishing, 61761, Of([.. MiscItems.Furnishings])),
+        new(Housing, Text.TabFurnishing, 61761, Of([.. MiscItems.Furnishings, CollectibleKind.Gardening, CollectibleKind.Vessel])),
         new(Items, Text.FamilyItems, 61758, Of(
-            CollectibleKind.Material, CollectibleKind.Consumable, CollectibleKind.Materia, CollectibleKind.Dye, CollectibleKind.Gardening, CollectibleKind.Vessel, CollectibleKind.Memento,
-            CollectibleKind.Misc, CollectibleKind.OtherMisc, CollectibleKind.Currency, CollectibleKind.Coffer, CollectibleKind.TreasureMap)),
+            CollectibleKind.Material, CollectibleKind.Consumable, CollectibleKind.Materia, CollectibleKind.Dye, CollectibleKind.Coffer, CollectibleKind.TreasureMap, CollectibleKind.Memento,
+            CollectibleKind.Misc, CollectibleKind.OtherMisc, CollectibleKind.Currency)),
     ];
 
     /// <summary>Null for what is not a tab.</summary>

@@ -13,13 +13,13 @@ public static class SubTabs
 {
     public static IReadOnlyList<TabGroup> Groups { get; } =
     [
-        Group(CollectibleKind.Instance, CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid), // R-1570, R-1740, R-1780
+        Group(CollectibleKind.Instance, CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.TreasureDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid), // R-1570, R-1740, R-1780
         Group(CollectibleKind.Fish, CollectibleKind.Tackle),
         Group(CollectibleKind.Orchestrion, CollectibleKind.FadedRoll),
         Group(CollectibleKind.PortraitFrame, CollectibleKind.PortraitKit), // R-1632
         Group([.. Areas.Kinds]),
-        Group([.. MiscItems.Furnishings]),
-        Group(CollectibleKind.Misc, CollectibleKind.OtherMisc, CollectibleKind.Currency, CollectibleKind.Coffer, CollectibleKind.TreasureMap),
+        Group([.. MiscItems.Furnishings, CollectibleKind.Gardening, CollectibleKind.Vessel]), // R-2200
+        Group(CollectibleKind.Misc, CollectibleKind.OtherMisc, CollectibleKind.Currency),
     ];
 
     /// <summary>null for a tab that is alone.</summary>

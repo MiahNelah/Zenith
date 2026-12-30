@@ -59,6 +59,7 @@ public sealed class F189Tests
     [InlineData(CollectibleKind.Tribe, true)]
     [InlineData(CollectibleKind.AllianceRaid, true)]
     [InlineData(CollectibleKind.DeepDungeon, true)]
+    [InlineData(CollectibleKind.TreasureDungeon, true)]
     [InlineData(CollectibleKind.Mount, false)]
     public void Some_tabs_give_and_others_collect(CollectibleKind kind, bool gives) => Assert.Equal(gives, BulkWishes.Gives(kind));
 }

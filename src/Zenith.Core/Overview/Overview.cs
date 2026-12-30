@@ -24,6 +24,7 @@ public static class Sections
         nameof(CollectibleKind.Dungeon),
         nameof(CollectibleKind.VariantDungeon), // R-1780
         nameof(CollectibleKind.DeepDungeon),
+        nameof(CollectibleKind.TreasureDungeon), // R-2210
         nameof(CollectibleKind.Trial),
         nameof(CollectibleKind.Raid),
         nameof(CollectibleKind.AllianceRaid), // R-1740
@@ -73,15 +74,15 @@ public static class Sections
         nameof(CollectibleKind.Tabletop),
         nameof(CollectibleKind.WallMounted),
         nameof(CollectibleKind.Painting),
-        nameof(CollectibleKind.Materia),
-        nameof(CollectibleKind.Dye),
         nameof(CollectibleKind.Gardening),
         nameof(CollectibleKind.Vessel),
+        nameof(CollectibleKind.Materia),
+        nameof(CollectibleKind.Dye),
+        nameof(CollectibleKind.Coffer),
+        nameof(CollectibleKind.TreasureMap),
         nameof(CollectibleKind.Misc),
         nameof(CollectibleKind.OtherMisc), // R-1221
         nameof(CollectibleKind.Currency),
-        nameof(CollectibleKind.Coffer),
-        nameof(CollectibleKind.TreasureMap),
     ];
 
     /// <summary>R-724: a tab that informs, without anything to follow.</summary>

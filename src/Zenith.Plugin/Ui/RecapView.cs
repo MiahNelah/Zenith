@@ -99,7 +99,7 @@ internal sealed class RecapView(OutfitView outfits, IReadOnlyList<CollectibleTab
             var sets = ui.Follows(Sections.Outfit);
             known.UnionWith(followed.Where(t => t.View.Known).Select(t => t.Section));
             recap = RecapBuilder.Build(
-                ui.Ordered([.. sets ? (string[])[Sections.Outfit] : [], .. followed.Where(t => t.Kind != Core.Collectibles.CollectibleKind.DeepDungeon /* R-1783 */).Select(t => t.Section)]), // R-520
+                ui.Ordered([.. sets ? (string[])[Sections.Outfit] : [], .. followed.Where(t => t.Kind is not (Core.Collectibles.CollectibleKind.DeepDungeon or Core.Collectibles.CollectibleKind.TreasureDungeon) /* R-1783, R-2211 */).Select(t => t.Section)]), // R-520
                 outfits.ProgressItems().Concat(followed.SelectMany(t => t.ProgressItems())),
                 known);
             lastViews = views;

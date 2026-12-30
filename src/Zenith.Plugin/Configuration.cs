@@ -7,7 +7,7 @@ namespace Zenith;
 [Serializable]
 public sealed class Configuration : IPluginConfiguration
 {
-    public const int CurrentVersion = 5;
+    public const int CurrentVersion = 6;
 
     /// <summary>A file without it is of version 1.</summary>
     public int Version { get; set; } = 1;
@@ -37,9 +37,15 @@ public sealed class Configuration : IPluginConfiguration
             Raids.IncludeCategories.ExceptWith([Duties.AllianceRaid, Duties.ChaoticRaid]); // else the list would be empty
         }
 
-        Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.VariantDungeon)); // R-1782
-        Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.DeepDungeon));
-        Dungeons.IncludeCategories.ExceptWith([Duties.VariantDungeon, Duties.DeepDungeon]);
+        if (Version < 5)
+        {
+            Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.VariantDungeon)); // R-1782
+            Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.DeepDungeon));
+            Dungeons.IncludeCategories.ExceptWith([Duties.VariantDungeon, Duties.DeepDungeon]);
+        }
+
+        Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.TreasureDungeon)); // R-2212
+        Dungeons.IncludeCategories.Remove(Duties.TreasureDungeon);
         Version = CurrentVersion;
         return true;
     }
@@ -391,7 +397,7 @@ public sealed class Configuration : IPluginConfiguration
         CollectibleKind.Armour => Armours,
         CollectibleKind.Craft => Crafts,
         CollectibleKind.Fate => Fates,
-        _ when Standings.IsRanked(kind) || kind is CollectibleKind.Instance or CollectibleKind.AllianceRaid or CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon or CollectibleKind.HuntingLog or CollectibleKind.AetherCurrent or CollectibleKind.Memento or CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SideContent || Areas.Kinds.Contains(kind) || MiscItems.Kinds.Contains(kind) => ItemsOf(kind),
+        _ when Standings.IsRanked(kind) || kind is CollectibleKind.Instance or CollectibleKind.AllianceRaid or CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon or CollectibleKind.TreasureDungeon or CollectibleKind.HuntingLog or CollectibleKind.AetherCurrent or CollectibleKind.Memento or CollectibleKind.Voyage or CollectibleKind.Event or CollectibleKind.Monster or CollectibleKind.Npc or CollectibleKind.FieldOperation or CollectibleKind.SideContent || Areas.Kinds.Contains(kind) || MiscItems.Kinds.Contains(kind) => ItemsOf(kind),
         _ => Cards,
     };
 }

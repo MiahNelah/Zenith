@@ -92,7 +92,7 @@ public static partial class Duties
     public const string UnrealTrial = "Unreal Trial";
 
     /// <summary>R-541: unlocked, then done.</summary>
-    public static bool IsDuty(CollectibleKind kind) => kind is CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid or CollectibleKind.AllianceRaid or CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon;
+    public static bool IsDuty(CollectibleKind kind) => kind is CollectibleKind.Instance or CollectibleKind.Dungeon or CollectibleKind.Trial or CollectibleKind.Raid or CollectibleKind.AllianceRaid or CollectibleKind.VariantDungeon or CollectibleKind.DeepDungeon or CollectibleKind.TreasureDungeon;
 
     /// <summary>R-1571: the tab that shows again the lines of others; what gathers the lines of all tabs leaves it out.</summary>
     public static bool Repeats(CollectibleKind kind) => kind == CollectibleKind.Instance;
@@ -106,7 +106,8 @@ public static partial class Duties
     /// <summary>R-480: null for the other content types.</summary>
     public static CollectibleKind? KindOf(uint contentType, string? uiCategory = null) => contentType switch
     {
-        2 or TreasureType or NoviceType => CollectibleKind.Dungeon, // R-1060
+        2 or NoviceType => CollectibleKind.Dungeon,
+        TreasureType => CollectibleKind.TreasureDungeon, // R-2210
         VariantType => CollectibleKind.VariantDungeon, // R-1780
         DeepType => CollectibleKind.DeepDungeon,
         4 or 28 => CollectibleKind.Trial, // R-540

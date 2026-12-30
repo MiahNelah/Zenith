@@ -5,7 +5,7 @@ using Zenith.Core.Overview;
 
 namespace Zenith.Ui.Native;
 
-/// <summary>Spec F188, F194: a card for each variant or deep dungeon, as high as what it shows; a click opens its sheet.</summary>
+/// <summary>Spec F188, F194, F232: a card for each variant, deep or treasure dungeon, as high as what it shows; a click opens its sheet.</summary>
 /// <param name="toList">Shows the usual list instead.</param>
 internal sealed class DungeonPage(CollectibleKind kind, NativeSources sources, PreviewLinks preview, Action toList) : StandingListPage<RaidCard>(kind, sources, preview, toList)
 {

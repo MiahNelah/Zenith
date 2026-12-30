@@ -261,6 +261,7 @@ public enum Text
     EventEditions,
     TabVariantDungeons,
     TabDeepDungeons,
+    TabTreasureDungeons,
     StepRoutes,
     RouteFound,
     RouteLeft,
@@ -1460,6 +1461,7 @@ public static class Loc
         [Text.EventEdition] = ["{0} edition", "Édition {0}", "Ausgabe {0}", "{0}年"], // F192
         [Text.EventEditions] = ["All editions", "Toutes les éditions", "Alle Ausgaben", "全開催分"],
         [Text.TabVariantDungeons] = ["Variant dungeons", "Donjons à embranchements", "Variantendungeons", "ヴァリアントダンジョン"], // F188
+        [Text.TabTreasureDungeons] = ["Treasure dungeons", "Donjons aux trésors", "Schatzdungeons", "宝物庫"], // F232
         [Text.TabDeepDungeons] = ["Deep dungeons", "Donjons sans fond", "Tiefe Gewölbe", "ディープダンジョン"],
         [Text.RouteFound] = ["Found", "Trouvée", "Gefunden", "発見済み"], // R-1900
         [Text.RouteLeft] = ["To find", "À trouver", "Zu finden", "未発見"],

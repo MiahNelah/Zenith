@@ -8,7 +8,7 @@ namespace Zenith.Core.Tests.Collectibles;
 [Trait("Feature", "F167")]
 public sealed class F167Tests
 {
-    private static readonly CollectibleKind[] Own = [CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid];
+    private static readonly CollectibleKind[] Own = [CollectibleKind.Dungeon, CollectibleKind.VariantDungeon, CollectibleKind.DeepDungeon, CollectibleKind.TreasureDungeon, CollectibleKind.Trial, CollectibleKind.Raid, CollectibleKind.AllianceRaid];
 
     private static IEnumerable<uint> Ids(CollectibleKind kind, params DutyRow[] rows) => Duties.Build(kind, rows, Language.French).Rows.Select(r => r.Id);
 
@@ -38,7 +38,7 @@ public sealed class F167Tests
     public void An_order_saved_before_keeps_them_together()
     {
         var order = TabFamilies.Order(["Raid", "Mount", "Dungeon", "Trial"], Sections.DefaultOrder);
-        Assert.Equal(Own.Select(k => k.ToString()).Append("Instance").Order(), order.SkipWhile(s => TabFamilies.Of(s)!.Id != TabFamilies.Duties).Take(7).Order());
+        Assert.Equal(Own.Select(k => k.ToString()).Append("Instance").Order(), order.SkipWhile(s => TabFamilies.Of(s)!.Id != TabFamilies.Duties).Take(8).Order());
     }
 
     [Fact]

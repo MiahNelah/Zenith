@@ -85,7 +85,9 @@ public sealed class F202Tests
     [Trait("Spec", "R-1925")]
     [InlineData("PortraitKit", new[] { "PortraitFrame", "PortraitKit" })]
     [InlineData("PortraitFrame", new[] { "PortraitFrame", "PortraitKit" })]
-    [InlineData("Currency", new[] { "Misc", "OtherMisc", "Currency", "Coffer", "TreasureMap" })]
+    [InlineData("Currency", new[] { "Misc", "OtherMisc", "Currency" })]
+    [InlineData("Coffer", new string[0])] // R-2200
+    [InlineData("Gardening", new string[0])]
     [InlineData("Mount", new string[0])]
     [InlineData("Raid", new string[0])] // the duties are a family
     [InlineData("SideContent", new string[0])] // R-1646
@@ -97,9 +99,17 @@ public sealed class F202Tests
     [Trait("Spec", "R-1925")]
     public void The_first_line_leaves_them_out()
     {
-        Assert.All(["PortraitFrame", "Misc", "Mount", "Raid", "Painting", "Outfit"], s => Assert.True(TabFamilies.IsFirstLevel(s)));
-        Assert.All(["PortraitKit", "Coffer", "FadedRoll", "Tackle"], s => Assert.False(TabFamilies.IsFirstLevel(s)));
+        Assert.All(["PortraitFrame", "Misc", "Coffer", "TreasureMap", "Gardening", "Vessel", "Mount", "Raid", "Painting", "Outfit"], s => Assert.True(TabFamilies.IsFirstLevel(s)));
+        Assert.All(["PortraitKit", "Currency", "FadedRoll", "Tackle"], s => Assert.False(TabFamilies.IsFirstLevel(s)));
     }
+
+    [Theory]
+    [Trait("Spec", "R-2200")]
+    [InlineData("Gardening", TabFamilies.Housing)]
+    [InlineData("Vessel", TabFamilies.Housing)]
+    [InlineData("Coffer", TabFamilies.Items)]
+    [InlineData("TreasureMap", TabFamilies.Items)]
+    public void Where_the_player_looks_for_them(string tab, string family) => Assert.Equal(family, TabFamilies.Of(tab)!.Id);
 
     [Property]
     [Trait("Spec", "R-1925")]
