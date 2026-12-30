@@ -302,6 +302,7 @@ Ensembles de tenues :
 - **Météo réelle (F226)** : dans la zone du personnage, les points de vue et les poissons du journal suivent la météo affichée par le jeu ; le journal dit la condition qui manque
 - **Images des cartes (F227)** : l'image couvre toute la carte, assombrie sous les textes
 - **Raccourci clavier (F229)** : une combinaison au choix ouvre ou ferme la fenêtre ; les paramètres préviennent si le jeu s'en sert déjà
+- **Thèmes clairs (F233)** : les textes prennent les couleurs du thème du jeu, pour rester lisibles sur un fond clair ; les cartes ont aussi une version claire (F235)
 - **Dernière page visitée (F230)** : au choix dans « Page à l'ouverture », la fenêtre se rouvre où on l'avait laissée
 - **Onglets rangés (F231)** : coffres et cartes aux trésors au premier rang des objets ; jardinage, aéronefs et sous-marins avec le mobilier
 - **Donjons aux trésors (F232)** : leur propre onglet parmi les instances, une carte par donjon avec le butin obtenu

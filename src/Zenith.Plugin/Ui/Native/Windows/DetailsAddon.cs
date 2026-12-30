@@ -141,7 +141,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
             AlignmentType = AlignmentType.Left, // centred in height
             FontSize = 16,
             TextFlags = TextFlags.WordWrap | TextFlags.MultiLine,
-            TextColor = Labels.White,
+            TextColor = Inks.White,
         };
         name.AttachNode(this);
         id = new IdNode();

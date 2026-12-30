@@ -25,7 +25,7 @@ internal sealed class InsetNode : ResNode
     {
         back = Background(new Vector2(Side, Line));
         back.AttachNode(this);
-        title = new TextNode { AlignmentType = AlignmentType.Left, TextColor = Labels.Grey, Position = new Vector2(Before, 0f), Size = new Vector2(200f, Title) };
+        title = new TextNode { AlignmentType = AlignmentType.Left, TextColor = Inks.Grey, Position = new Vector2(Before, 0f), Size = new Vector2(200f, Title) };
         title.AttachNode(this);
         text = new ScrollingText();
         text.AttachNode(this);
@@ -97,7 +97,7 @@ internal sealed class InsetNode : ResNode
         {
             AutoHideScrollBar = true;
             ScrollSpeed = (int)Line;
-            text = new TextNode { TextFlags = TextFlags.MultiLine, AlignmentType = AlignmentType.TopLeft, LineSpacing = (uint)Line, TextColor = Labels.White };
+            text = new TextNode { TextFlags = TextFlags.MultiLine, AlignmentType = AlignmentType.TopLeft, LineSpacing = (uint)Line, TextColor = Inks.White };
             text.AttachNode(ContentNode);
         }
 

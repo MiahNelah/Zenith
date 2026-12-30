@@ -63,6 +63,6 @@ internal static class NativeBars
     {
         text.FontType = FontType.TrumpGothic;
         text.FontSize = 20;
-        text.TextColor = Labels.White;
+        text.TextColor = Inks.White;
     }
 }

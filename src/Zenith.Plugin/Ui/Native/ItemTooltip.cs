@@ -168,7 +168,7 @@ internal sealed unsafe class ItemTooltip : IDisposable
     /// <summary>As the text of the game around it: without a shadow.</summary>
     private static TextNode Words(ResNode parent, AlignmentType side)
     {
-        var node = new TextNode { FontSize = 12, TextColor = Labels.White, TextFlags = TextFlags.None, AlignmentType = side };
+        var node = new TextNode { FontSize = 12, TextColor = Inks.White, TextFlags = TextFlags.None, AlignmentType = side };
         node.AttachNode(parent);
         return node;
     }
@@ -217,7 +217,7 @@ internal sealed unsafe class ItemTooltip : IDisposable
             count.Position = new Vector2(width - CountWidth, 0f);
             count.Size = new Vector2(CountWidth, WordsHeight);
             count.String = $"{shown.Owned} / {shown.Total}";
-            count.TextColor = shown.Done ? Labels.Green : Labels.White;
+            count.TextColor = shown.Done ? Inks.Green : Inks.White; // R-2221
             bar.Position = new Vector2(0f, BarTop);
             bar.Size = new Vector2(width, BarHeight);
             bar.Sync();

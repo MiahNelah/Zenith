@@ -53,7 +53,7 @@ internal sealed class ProgressBanner
             Size = new Vector2(Math.Max(40f, width - noticesX - CountWidth - 8f), ToolbarHeight), // R-431: stop before the total
             AlignmentType = AlignmentType.Left,
             TextFlags = TextFlags.Ellipsis,
-            TextColor = Labels.Grey,
+            TextColor = Inks.Grey,
         };
         notices.AttachNode(parent);
     }
@@ -87,7 +87,7 @@ internal sealed class ProgressBanner
     {
         var ordered = DisplayRows.BannerNotices(notes);
         notices.String = string.Join("; ", ordered.Select(n => n.Text));
-        notices.TextColor = ordered.Any(n => n.Warning) ? Labels.Yellow : Labels.Grey;
+        notices.TextColor = ordered.Any(n => n.Warning) ? Inks.Yellow : Inks.Grey;
         notices.TextTooltip = notices.String;
     }
 }

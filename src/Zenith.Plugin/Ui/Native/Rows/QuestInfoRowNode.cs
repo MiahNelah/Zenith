@@ -61,7 +61,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         line = new HorizontalLineNode { IsVisible = false };
         line.AttachNode(this);
         label = Add(AlignmentType.Left);
-        label.TextColor = Labels.Grey;
+        label.TextColor = Inks.Grey;
         icon = new IconImageNode { FitTexture = true, IsVisible = false };
         icon.AttachNode(this);
         glyph = new GlyphNode { IsVisible = false };
@@ -72,7 +72,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         value = Add(AlignmentType.Left);
         state = Add(AlignmentType.Right);
         besideLabel = Add(AlignmentType.Left);
-        besideLabel.TextColor = Labels.Grey;
+        besideLabel.TextColor = Inks.Grey;
         besideIcon = new IconImageNode { FitTexture = true, IsVisible = false };
         besideIcon.AttachNode(this);
         besideValue = Add(AlignmentType.Left);
@@ -163,10 +163,10 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
 
         state.TextColor = itemData.Status switch
         {
-            RowStatus.Owned => Labels.Green,
-            RowStatus.Available => Labels.Yellow,
-            RowStatus.Missing => Labels.Red,
-            _ => Labels.Grey,
+            RowStatus.Owned => Inks.Green,
+            RowStatus.Available => Inks.Yellow,
+            RowStatus.Missing => Inks.Red,
+            _ => Inks.Grey,
         };
         if (shown is { } former && (former.ItemId, former.ActionId) != (itemData.ItemId, itemData.ActionId) && (former.ItemId | former.ActionId) != 0)
         {
@@ -184,7 +184,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         open.TextTooltip = L.T(toPage ? Text.InfoInside : Text.InfoMap);
         wish.SetValueSilent(itemData.Wish == WishState.On);
         wish.TextTooltip = itemData.Wish == WishState.None ? string.Empty : L.T(itemData.Wish == WishState.On ? Text.RemoveFromWishlist : Text.AddToWishlist);
-        ShowCells(itemData.Cells ?? [], header ? Labels.Grey : Labels.White);
+        ShowCells(itemData.Cells ?? [], header ? Inks.Grey : Inks.White);
         ShowTags(itemData);
         if (itemData.Share is { } share)
         {
@@ -299,7 +299,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
             image.AttachNode(this);
             var text = Add(AlignmentType.Left);
             text.TextFlags = TextFlags.None;
-            text.TextColor = Labels.White;
+            text.TextColor = Inks.White;
             var zone = new ItemZoneNode { IsVisible = false };
             zone.AttachNode(this);
             tags.Add((image, text, zone));
@@ -518,7 +518,7 @@ internal sealed class QuestInfoRowNode : ListItemNode<QuestInfoRow>, IListItemNo
         }
     }
 
-    private static Vector4 Colour(QuestInfoRow? row) => row switch { { Tint: { } state } => Labels.OfState(state), { Met: true } => Labels.Green, { Met: false } => Labels.Red, { Near: true } => Labels.Yellow, _ => Labels.White };
+    private static Vector4 Colour(QuestInfoRow? row) => row switch { { Tint: { } state } => Inks.OfState(state), { Met: true } => Inks.Green, { Met: false } => Inks.Red, { Near: true } => Inks.Yellow, _ => Inks.White };
 
     /// <summary>R-866: cut to the room of its node, which has its size.</summary>
     private void Write(TextNode node, string? text) => Put(node, Cut(node, text ?? string.Empty));

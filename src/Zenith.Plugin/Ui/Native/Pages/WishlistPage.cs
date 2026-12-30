@@ -165,7 +165,7 @@ internal sealed class WishlistPage(NativeSources sources, Action<string, Func<Se
         resetButton = NativeToolbar.ResetButton(root, x, Reset);
         x += Bar + Gap;
         var buttonsX = size.X - ButtonWidth;
-        message = AddText(root, new Vector2(x, 0f), new Vector2(Math.Max(40f, buttonsX - ButtonWidth - (2 * Gap) - x), Bar), color: Labels.Grey);
+        message = AddText(root, new Vector2(x, 0f), new Vector2(Math.Max(40f, buttonsX - ButtonWidth - (2 * Gap) - x), Bar), color: Inks.Grey);
         clearButton = Button(root, buttonsX, L.T(Text.WishlistClear), () => confirming = true); // R-440: asks first
         cancelButton = Button(root, buttonsX, L.T(Text.NativeCancel), () => confirming = false);
         confirmButton = Button(root, buttonsX - ButtonWidth - Gap, L.T(Text.NativeConfirm), () =>
@@ -317,8 +317,8 @@ internal sealed class WishlistPage(NativeSources sources, Action<string, Func<Se
         IReadOnlyList<WishColumn> columns = [.. offered.Where(c => c != by && ColumnChoices.Shown(c.Column, SavedColumns))]; // R-903
         var narrowed = filters.Count > 0 || TextSearch.Clean(search).Length > 0;
         (message.String, message.TextColor) = confirming
-            ? (L.F(Text.WishlistClearConfirm, wishlist?.Count ?? 0), Labels.Yellow) // R-440
-            : (DisplayRows.WishlistMessage(wishlist is not null, wishes.Count, 0, L.Language) ?? L.T(kept.Count == 0 ? Text.WishlistMatches : Text.WishlistHelp), Labels.Grey);
+            ? (L.F(Text.WishlistClearConfirm, wishlist?.Count ?? 0), Inks.Yellow) // R-440
+            : (DisplayRows.WishlistMessage(wishlist is not null, wishes.Count, 0, L.Language) ?? L.T(kept.Count == 0 ? Text.WishlistMatches : Text.WishlistHelp), Inks.Grey);
         message.TextTooltip = message.String;
         NativeToolbar.Enable(resetButton, narrowed); // R-973
         filtersButton?.Icon = filters.Count > 0 ? CircleButtonIcon.ActiveFilter : CircleButtonIcon.Filter;

@@ -54,7 +54,7 @@ internal sealed class ProgressRowNode : ListItemNode<ProgressRow>, IListItemNode
     protected override void SetNodeData(ProgressRow itemData)
     {
         label.String = itemData.Label;
-        label.TextColor = itemData is { Done: true, Section: not null } ? Labels.Green : Labels.White; // R-1610
+        label.TextColor = itemData is { Done: true, Section: not null } ? Inks.Green : Inks.White; // R-1610
         bar.Sync(); // R-388
         bar.Progress = itemData.Ratio;
         percent.String = itemData.Percent;

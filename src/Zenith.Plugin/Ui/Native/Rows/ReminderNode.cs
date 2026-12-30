@@ -27,7 +27,7 @@ internal sealed class ReminderNode : ResNode
         name.AttachNode(this);
         state.AttachNode(this);
         bar.AttachNode(this);
-        name.TextColor = Labels.White;
+        name.TextColor = Inks.White;
     }
 
     private static TextNode Text(AlignmentType side) => new() { FontSize = 13, AlignmentType = side, TextFlags = TextFlags.Ellipsis };
@@ -37,7 +37,7 @@ internal sealed class ReminderNode : ResNode
         icon.IconId = shown.Icon;
         name.String = shown.Name;
         state.String = shown.State;
-        state.TextColor = shown.Ready ? Labels.Green : Labels.Grey;
+        state.TextColor = shown.Ready ? Inks.Green : Inks.Grey;
         bar.IsVisible = shown.Share is not null;
         bar.Sync();
         bar.Progress = shown.Share ?? 0f;

@@ -43,8 +43,8 @@ internal sealed class ItemSlot
         var status = item?.State?.Status;
         around.DisplayedColor = status switch
         {
-            RowStatus.Owned => Labels.Green with { W = 0.7f },
-            RowStatus.Missing when item!.Missed => Labels.Red,
+            RowStatus.Owned => Inks.Green with { W = 0.7f },
+            RowStatus.Missing when item!.Missed => Inks.Red,
             RowStatus.Missing or RowStatus.Available => CardColours.Gold,
             _ => new Vector4(0.35f, 0.35f, 0.40f, 0.6f),
         };

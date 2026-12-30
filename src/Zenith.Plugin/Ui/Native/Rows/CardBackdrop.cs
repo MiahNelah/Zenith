@@ -9,7 +9,7 @@ using Zenith.Core.Collectibles;
 
 namespace Zenith.Ui.Native;
 
-/// <summary>R-1642, R-1647, R-1720, R-2160: what is behind the texts of a card: its picture on the whole card, darkened under the texts, a glow and a frame of its colour.</summary>
+/// <summary>R-1642, R-1647, R-1720, R-2160: what is behind the texts of a card: its picture on the whole card, veiled under the texts, a glow and a frame of its colour.</summary>
 internal sealed class CardBackdrop
 {
     public const float Edge = 2f;
@@ -17,15 +17,12 @@ internal sealed class CardBackdrop
     private const float FadeStep = 7f;
     private const float VeilWidth = 322f; // even under the texts, then lighter until nothing
     private const float VeilEnd = 560f;
-    private const float Veil = 0.62f;
     private const float GlowWidth = 90f;
     private const float Dim = 0.78f; // the picture away from the mouse
     private const float Turn = 0.25f; // s, from a picture to another
 
-    private static readonly Vector4 Panel = new(0.055f, 0.060f, 0.085f, 1f);
-
     private readonly NodeBase card;
-    private readonly ColorImageNode panel = new() { DisplayedColor = Panel };
+    private readonly ColorImageNode panel = new() { DisplayedColor = CardColours.Panel };
     private readonly IconImageNode art = Art();
     private readonly IconImageNode artOver = Art();
     private readonly SimpleImageNode scene = Scene(); // R-1873: the same two layers, for the loading screens
@@ -45,21 +42,22 @@ internal sealed class CardBackdrop
         artOver.AttachNode(card);
         scene.AttachNode(card);
         sceneOver.AttachNode(card);
-        veil = Plain(Panel with { W = Veil });
+        var (ground, most) = (CardColours.Panel, CardColours.Veil); // R-2240
+        veil = Plain(ground with { W = most });
         for (var x = 0f; x < VeilEnd - VeilWidth; x += FadeStep)
         {
             var left = 1f - (x / (VeilEnd - VeilWidth));
-            fade.Add(Plain(Panel with { W = Veil * left * left * (3f - (2f * left)) }));
+            fade.Add(Plain(ground with { W = most * left * left * (3f - (2f * left)) }));
         }
 
         for (var x = 0f; x < GlowWidth; x += FadeStep)
         {
-            glow.Add(Plain(Panel));
+            glow.Add(Plain(ground));
         }
 
         for (var i = 0; i < 5; i++) // four sides, then the band at the left
         {
-            frame.Add(Plain(Panel));
+            frame.Add(Plain(ground));
         }
     }
 
@@ -96,6 +94,7 @@ internal sealed class CardBackdrop
     /// <param name="lit">From 0 to 1, how much the mouse lights it.</param>
     public void Paint(Vector4 accent, float entered, float lit)
     {
+        accent = CardColours.Accent(accent);
         loading = false;
         var seen = entered * (Dim + ((1f - Dim) * lit));
         Paint(art, scene, pictures.Under, pictures.UnderAlpha * seen);

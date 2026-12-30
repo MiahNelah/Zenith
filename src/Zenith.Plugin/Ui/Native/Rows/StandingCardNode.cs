@@ -63,9 +63,9 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         back = new CardBackdrop(this);
         portrait.AttachNode(this);
         emblem.AttachNode(this);
-        title = Write(CardSizes.TitleFont, Labels.White);
+        title = Write(CardSizes.TitleFont, Inks.White);
         subtitle = Write(12, CardColours.Soft);
-        rank = Write(CardSizes.TitleFont, Labels.White);
+        rank = Write(CardSizes.TitleFont, Inks.White);
         rank.AlignmentType = AlignmentType.Right;
         rank.FontType = FontType.TrumpGothic;
         for (var i = 0; i < StandingCards.MostCounts; i++)
@@ -74,8 +74,8 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         }
 
         coin.AttachNode(this);
-        held = Write(13, Labels.White);
-        askedAt = Write(13, CardColours.Soft);
+        held = Write(13, Inks.White);
+        askedAt = Write(13, CardColours.Bright, true);
         AddEvent(AtkEventType.MouseClick, () =>
         {
             if (shown is { Masked: false } card)
@@ -95,7 +95,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
             tiles.Add(tile);
         }
 
-        asked = [.. Enumerable.Range(0, Kinds).Select(_ => (Write(12, CardColours.Soft), Write(13, Labels.Grey), Enumerable.Range(0, MostAsked).Select(_ => new ItemSlot(this)).ToArray()))];
+        asked = [.. Enumerable.Range(0, Kinds).Select(_ => (Write(12, CardColours.Bright, true), Write(13, Labels.Grey, true), Enumerable.Range(0, MostAsked).Select(_ => new ItemSlot(this)).ToArray()))];
     }
 
     /// <summary>The height of a card, chosen by the page.</summary>
@@ -178,14 +178,14 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         title.FontType = latin ? FontType.TrumpGothic : FontType.Axis;
         title.FontSize = latin ? CardSizes.TitleFont : CardSizes.TitleFontJapanese;
         title.String = itemData.Title;
-        title.TextColor = itemData.Done ? Labels.Green : Labels.White;
+        title.TextColor = itemData.Done ? Inks.Green : Inks.White;
         subtitle.String = string.Join("  ·  ", new[]
         {
             (ReferenceData as StandingLinks)?.Expansion(itemData.Row.Expansion),
             itemData.Row.Level > 0 ? $"{L.T(Text.InfoLevel)} {itemData.Row.Level.ToString(culture)}" : null,
         }.Where(t => !string.IsNullOrEmpty(t)));
         rank.String = $"{itemData.Rank?.ToString(culture) ?? "?"} / {itemData.Row.Last.ToString(culture)}";
-        rank.TextColor = itemData.Rank >= itemData.Row.Last ? Labels.Green : Accent(itemData.Row);
+        rank.TextColor = itemData.Rank >= itemData.Row.Last ? Inks.Green : CardColours.Accent(Accent(itemData.Row));
         IReadOnlyList<SideCount> counts = itemData.Week is { } week ? [.. itemData.Counts, week] : itemData.Counts;
         for (var i = 0; i < bars.Count; i++)
         {
@@ -226,16 +226,9 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
         }
     }
 
-    private TextNode Write(uint size, Vector4 color)
+    private TextNode Write(uint size, Vector4 color, bool onPicture = false)
     {
-        var node = new TextNode
-        {
-            FontSize = size,
-            TextColor = color,
-            TextOutlineColor = new Vector4(0f, 0f, 0f, 1f),
-            TextFlags = TextFlags.Ellipsis | TextFlags.Edge,
-            AlignmentType = AlignmentType.Left,
-        };
+        var node = CardColours.Write(size, color, onPicture);
         node.AttachNode(this);
         return node;
     }
@@ -308,7 +301,7 @@ internal sealed class StandingCardNode : ListItemNode<StandingCard>, IListItemNo
     private void Move()
     {
         const float Emblem = CardSizes.Emblem;
-        back.Paint(shown?.Done == true ? Labels.Green : Accent(shown?.Row), entered, lit);
+        back.Paint(shown?.Done == true ? Inks.Green : Accent(shown?.Row), entered, lit);
         var x = Pad - ((1f - entered) * Slide);
         var beside = emblem.IsVisible ? Emblem + 10f : 0f;
         CardBackdrop.Place(emblem, x, CardSizes.EmblemTop, Emblem, Emblem);
@@ -343,7 +336,7 @@ internal sealed class StandingRankNode : ListItemNode<StandingLine>, IListItemNo
     private const float Before = 14f;
     private const float MoreWidth = 40f;
 
-    private readonly ColorImageNode panel = new() { DisplayedColor = new Vector4(0.055f, 0.060f, 0.085f, 0.85f) };
+    private readonly ColorImageNode panel = new() { DisplayedColor = CardColours.Panel with { W = 0.85f } };
     private readonly ColorImageNode band = new();
     private readonly TextNode name;
     private readonly TextNode needs;
@@ -357,7 +350,7 @@ internal sealed class StandingRankNode : ListItemNode<StandingLine>, IListItemNo
         name = Write(14, AlignmentType.Left);
         needs = Write(12, AlignmentType.Left);
         more = Write(14, AlignmentType.Center);
-        more.TextColor = Labels.Grey;
+        more.TextColor = Inks.Grey;
         more.ShowClickableCursor = true;
         more.AddEvent(AtkEventType.MouseClick, () => (ReferenceData as StandingRankLinks)?.Goods());
         for (var i = 0; i < Lines * MostIcons; i++) // all from the start (R-594)
@@ -377,12 +370,12 @@ internal sealed class StandingRankNode : ListItemNode<StandingLine>, IListItemNo
     {
         EnableSelection = false;
         EnableHighlight = false;
-        var colour = itemData.Current ? Labels.Yellow : itemData.Reached == true ? Labels.Green : Labels.Grey;
+        var colour = itemData.Current ? Inks.Yellow : itemData.Reached == true ? Inks.Green : Inks.Grey;
         band.DisplayedColor = colour;
         name.String = itemData.Name;
-        name.TextColor = itemData.Rank == 0 || itemData.Reached is null ? Labels.White : colour;
+        name.TextColor = itemData.Rank == 0 || itemData.Reached is null ? Inks.White : colour;
         needs.String = itemData.Needs;
-        needs.TextColor = Labels.White;
+        needs.TextColor = Inks.White;
         var links = ReferenceData as StandingRankLinks;
         var beyond = itemData.Items.Count - slots.Count;
         more.String = beyond > 0 ? $"+{beyond}" : string.Empty;
@@ -414,7 +407,8 @@ internal sealed class StandingRankNode : ListItemNode<StandingLine>, IListItemNo
 
     private TextNode Write(uint size, AlignmentType side)
     {
-        var node = new TextNode { FontSize = size, TextColor = Labels.White, TextOutlineColor = new Vector4(0f, 0f, 0f, 1f), TextFlags = TextFlags.Ellipsis | TextFlags.Edge, AlignmentType = side };
+        var node = CardColours.Write(size, Inks.White);
+        node.AlignmentType = side;
         node.AttachNode(this);
         return node;
     }

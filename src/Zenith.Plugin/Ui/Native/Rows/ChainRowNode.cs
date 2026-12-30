@@ -33,8 +33,8 @@ internal sealed class ChainRowNode : ListItemNode<ChainRow>, IListItemNode
         name = Add(14, AlignmentType.Left);
         status = Add(12, AlignmentType.Right);
         detail = Add(12, AlignmentType.Left);
-        detail.TextColor = Labels.Grey;
-        arrow.TextColor = Labels.Grey;
+        detail.TextColor = Inks.Grey;
+        arrow.TextColor = Inks.Grey;
         ItemMenu.Attach(
             this,
             () => ItemData is { Masked: false } row ? new MenuTarget(0, row.Name, Actions: [ItemAction.CopyName]) : null,
@@ -54,19 +54,19 @@ internal sealed class ChainRowNode : ListItemNode<ChainRow>, IListItemNode
         }
 
         name.String = itemData.Name;
-        name.TextColor = Labels.White; // R-916: the highlight tells the current one
+        name.TextColor = Inks.White; // R-916: the highlight tells the current one
         detail.String = itemData.Detail;
         (status.String, status.TextColor) = itemData.Status switch
         {
-            RowStatus.Owned => (itemData.StatusText ?? string.Empty, Labels.Green),
-            RowStatus.Available => (itemData.StatusText ?? string.Empty, Labels.Yellow),
-            RowStatus.Missing => (itemData.StatusText ?? string.Empty, Labels.Red),
-            _ => (string.Empty, Labels.Grey), // R-771
+            RowStatus.Owned => (itemData.StatusText ?? string.Empty, Inks.Green),
+            RowStatus.Available => (itemData.StatusText ?? string.Empty, Inks.Yellow),
+            RowStatus.Missing => (itemData.StatusText ?? string.Empty, Inks.Red),
+            _ => (string.Empty, Inks.Grey), // R-771
         };
         TextTooltip = itemData.Tooltip;
         if (!itemData.Masked && (ReferenceData as ChainActions)?.Coloured() == true && itemData.Status is not RowStatus.Unknown) // R-1172
         {
-            name.TextColor = Labels.OfState(itemData.Status);
+            name.TextColor = Inks.OfState(itemData.Status);
             TextTooltip = QuestTints.Hint(itemData.Tooltip, itemData.StatusText);
             status.String = string.Empty;
         }

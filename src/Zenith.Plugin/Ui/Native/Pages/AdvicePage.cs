@@ -116,7 +116,7 @@ internal sealed class AdvicePage(NativeSources sources, Action<string, Func<Sect
         x += Bar + Gap;
         resetButton = NativeToolbar.ResetButton(root, x, Reset); // R-973
         x += Bar + Gap;
-        notices = AddText(root, new Vector2(x, 0f), new Vector2(Math.Max(40f, size.X - x), Bar), color: Labels.Grey); // R-411: one line
+        notices = AddText(root, new Vector2(x, 0f), new Vector2(Math.Max(40f, size.X - x), Bar), color: Inks.Grey); // R-411: one line
         NativeSeparator.Below(root, Bar + 2f, size.X); // R-377
         var y = Bar + Gap + 4f;
         layout = new RowLayout(false, false, false, false, (_, _) => { }) { Status = false, Toggle = Fold, Cells = RowCells.Advice, Chain = row => row.Quest == 0 ? null : () => open(new WishLink(nameof(CollectibleKind.Quest), 0, row.Name) { Item = row.Quest }) };
@@ -166,11 +166,11 @@ internal sealed class AdvicePage(NativeSources sources, Action<string, Func<Sect
         shown = key;
         string KindTitle(CollectibleKind kind) => Labels.Of(kind);
         var rows = AdviceRows.Rows(current, sources.ItemName, sources.ItemIcon, KindTitle, L.Language, search, filter, sources.Ui.NamesFor(search));
-        (notices.String, notices.TextColor) = !advice.Known ? (L.T(Text.WishlistNoCharacter), Labels.Grey)
-            : key.Item2 is { } names ? (L.F(Text.AdviceNotRead, names), Labels.Yellow) // R-406
-            : current.Count == 0 ? (L.T(Text.AdviceEmpty), Labels.Grey)
-            : rows.Count == 0 && filter != AdviceFilter.None ? (L.T(Text.AdviceNoMatch), Labels.Grey) // R-444
-            : (string.Empty, Labels.Grey);
+        (notices.String, notices.TextColor) = !advice.Known ? (L.T(Text.WishlistNoCharacter), Inks.Grey)
+            : key.Item2 is { } names ? (L.F(Text.AdviceNotRead, names), Inks.Yellow) // R-406
+            : current.Count == 0 ? (L.T(Text.AdviceEmpty), Inks.Grey)
+            : rows.Count == 0 && filter != AdviceFilter.None ? (L.T(Text.AdviceNoMatch), Inks.Grey) // R-444
+            : (string.Empty, Inks.Grey);
         notices.TextTooltip = notices.String;
         headings.Show(layout.Columns(headings.LineWidth), sort.Now);
         headings.IsVisible = rows.Count > 0;

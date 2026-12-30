@@ -53,7 +53,7 @@ internal sealed class StepDotNode : TextNode
     {
         IsVisible = owned is not null;
         String = owned == true ? "●" : "○";
-        TextColor = owned == true ? Labels.Green : Labels.Grey;
+        TextColor = owned == true ? Inks.Green : Inks.Grey;
     }
 }
 
@@ -105,7 +105,7 @@ internal sealed class WishStarNode : TextNode
         String = "★";
         FontSize = 18;
         AlignmentType = AlignmentType.Center;
-        TextColor = Labels.Faint;
+        TextColor = Inks.Faint;
         ShowClickableCursor = true; // R-469
         AddEvent(AtkEventType.MouseClick, () =>
         {
@@ -124,6 +124,6 @@ internal sealed class WishStarNode : TextNode
     public void SetValueSilent(bool on)
     {
         IsChecked = on;
-        TextColor = on ? Labels.Yellow : Labels.Faint;
+        TextColor = on ? Inks.Yellow : Inks.Faint;
     }
 }
