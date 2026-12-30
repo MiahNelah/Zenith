@@ -167,8 +167,8 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1932.</summary>
     public bool LootHideOwned { get; set; }
 
-    /// <summary>R-2230.</summary>
-    public bool Logbook { get; set; } = true;
+    /// <summary>R-2230: off until the player wants it.</summary>
+    public bool Logbook { get; set; }
 
     /// <summary>R-2231.</summary>
     public bool LogbookInDuties { get; set; } = true;
