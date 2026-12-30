@@ -3573,6 +3573,7 @@ Demande de l'utilisateur du 2026-12-29.
 - **R-2210** Les donjons où mènent les cartes aux trésors quittent « Donjons » pour leur onglet, « Donjons aux trésors », sur la ligne des donjons à embranchements, sans fond, des défis et des raids. « Donjons » garde les donjons et les exercices des novices. L'emporte sur R-1060 et R-1780.
 - **R-2211** Il s'ouvre en cartes, une par donjon, comme R-1781. Le jeu ne dit pas s'ils sont terminés (R-1061) : le pourcentage et le filtre « À faire » / « Terminés » suivent donc le butin de collection obtenu. Sans butin connu, la carte reste visible. L'onglet n'est pas dans le récapitulatif, comme R-1783.
 - **R-2212** À la première ouverture, l'onglet reprend les choix faits pour « Donjons », comme R-1782, et les souhaits y passent.
+- **R-2213** Le jeu ne donne pas d'illustration à ces donjons : le fond de leur carte est l'écran de chargement de leur zone, comme R-1873 (demande de l'utilisateur du 2026-12-30). Il en montre la région, et plusieurs ont le même : l'Aquapole et les trois d'Uznair, les deux du Lyhe Ghiah.
 
 ## F233 — Lisible dans tous les thèmes du jeu
 

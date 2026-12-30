@@ -24,6 +24,17 @@ public sealed class F232Tests
         Assert.True(Duties.IsDuty(CollectibleKind.TreasureDungeon));
     }
 
+    [Theory]
+    [Trait("Spec", "R-2213")]
+    [InlineData(true, "ui/loadingimage/-nowloading_base05.tex")]
+    [InlineData(false, null)]
+    public void Its_card_has_the_loading_screen_of_its_zone_unless_masked(bool known, string? path)
+    {
+        var duty = Aquapole with { Image = ZonePicture.Of("-nowloading_base05") };
+        var card = RaidCards.Card(RaidCards.BuildAlone(CollectibleKind.TreasureDungeon, [duty])[0], "Aquapole", true, RaidMode.All, _ => null, _ => !known, _ => [], Language.French, (_, _) => [])!;
+        Assert.Equal(path, ZonePicture.PathOf(card.Shown.Image));
+    }
+
     [Fact]
     [Trait("Spec", "R-2211")]
     public void Its_loot_tells_how_far_it_is()
