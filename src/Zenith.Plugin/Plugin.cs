@@ -169,7 +169,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         notifier.Counts = outfitView.Counts; // R-1121
         mainWindow = new MainWindow(ui, outfitView, parts.Tabs);
         configWindow = new ConfigWindow(config, Save);
-        unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player); // R-424
+        Core.Overview.WarmUp? steps = null;
+        unlockNotifier = new UnlockNotifier(framework, mainWindow.Tabs, alerts, player, character => steps?.Ready(character) == true); // R-424
         var questMap = new QuestMap(gameGui); // R-626
         var native = parts.Fill(new NativeSources(
             () => mainWindow.Recap.Current, mainWindow.Recap.SectionTitle, ui.ExpansionName, outfitView, mainWindow.Tabs, ui, ShowInImGui,
@@ -206,6 +207,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             DutyHere = () => DutyLoots.Here(duties.ContentFinderCondition.RowId, client.TerritoryType), // R-1930, R-1950
             Shortcut = shortcut, // F229
             Settled = () => player.IsLoaded && !conditions[ConditionFlag.BetweenAreas] && !conditions[ConditionFlag.BetweenAreas51],
+            Prepared = () => player.IsLoaded && steps?.Ready(player.ContentId) == true,
             Standings = parts.Peoples, // F183
             Missing = parts.Missing, // F189
             Logbook = parts.Logbook, // F219
@@ -222,7 +224,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         nativeUi = new NativeUi(native, languages.In(L.Language, native)); // F28
         const long AfterLogin = 3000;
         Action[] ahead = [() => _ = outfitView.View, .. mainWindow.Tabs.Select(t => (Action)(() => _ = t.View)), () => _ = mainWindow.Recap.Current, () => _ = native.Advice?.Current, () => _ = epic.Current];
-        var steps = new Core.Overview.WarmUp(ahead.Length, AfterLogin);
+        steps = new Core.Overview.WarmUp(ahead.Length, AfterLogin);
         warmUp = () =>
         {
             if (steps.Next(player.IsLoaded ? player.ContentId : 0, Environment.TickCount64) is { } step)

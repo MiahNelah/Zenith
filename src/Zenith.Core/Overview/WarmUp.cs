@@ -20,4 +20,7 @@ public sealed class WarmUp(int steps, long pause)
 
         return next < steps && now - since >= pause ? next++ : null;
     }
+
+    /// <summary>R-2382: every step was made for this character.</summary>
+    public bool Ready(ulong current) => current != 0 && current == character && next >= steps;
 }

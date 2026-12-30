@@ -31,7 +31,7 @@ internal sealed class SpotMapNode : ResNode
     private const int MostAetherytes = 8; // of a map
     private readonly List<(IconImageNode Icon, ItemZoneNode Zone)> aetherytes = []; // R-2340: under the marks
     private IReadOnlyDictionary<uint, uint> fares = new Dictionary<uint, uint>();
-    private uint from; // where the fares were read
+    private readonly ZoneReading from = new(); // R-2381
     private IReadOnlyList<SpotZone> zones = [];
     private Task<IDalamudTextureWrap>? loading;
     private uint shownMap;
@@ -101,7 +101,7 @@ internal sealed class SpotMapNode : ResNode
     /// <summary>R-2341: not at every drawing, the game counts them again each time.</summary>
     private void ReadFares()
     {
-        from = sources.Territory();
+        from.Read(sources.Territory(), sources.Settled());
         fares = sources.Fares();
     }
 
@@ -312,7 +312,7 @@ internal sealed class SpotMapNode : ResNode
     public void Tick()
     {
         Move();
-        if (zones.Count > 0 && sources.Territory() != from)
+        if (zones.Count > 0 && from.Due(sources.Territory(), sources.Settled()))
         {
             ReadFares(); // the prices are from where the player is
             Draw();

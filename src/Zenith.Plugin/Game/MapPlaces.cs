@@ -48,13 +48,14 @@ internal static class MapPlaces
         };
     }
 
-    /// <summary>R-2341: what each aetheryte of the player costs from here; an estate is not one of a map.</summary>
+    /// <summary>R-2341: what each aetheryte of the player costs from here; an estate is not one of a map. Nothing during a loading screen.</summary>
     public static IReadOnlyDictionary<uint, uint> Fares(IAetheryteList aetherytes)
     {
         var fares = new Dictionary<uint, uint>();
-        foreach (var entry in aetherytes)
+        var count = aetherytes.Length; // asked once: the game makes its whole list again each time, and "foreach" asks twice for each
+        for (var i = 0; i < count; i++)
         {
-            if (entry is { SubIndex: 0, Ward: 0, Plot: 0 })
+            if (aetherytes[i] is { SubIndex: 0, Ward: 0, Plot: 0 } entry)
             {
                 fares.TryAdd(entry.AetheryteId, entry.GilCost);
             }

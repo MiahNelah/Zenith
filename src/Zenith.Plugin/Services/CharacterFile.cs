@@ -1,4 +1,5 @@
 using Dalamud.Plugin.Services;
+using Zenith.Core.Overview;
 
 namespace Zenith.Services;
 
@@ -6,6 +7,8 @@ namespace Zenith.Services;
 /// <param name="what">For the log.</param>
 internal sealed class CharacterFile(IPluginLog log, DirectoryInfo directory, string prefix, string what)
 {
+    private readonly KeptFiles files = new();
+
     private string PathOf(ulong character) => Path.Combine(directory.FullName, $"{prefix}-{character:X16}.json");
 
     /// <param name="parse">Null for a text it cannot read.</param>
@@ -15,34 +18,29 @@ internal sealed class CharacterFile(IPluginLog log, DirectoryInfo directory, str
     {
         try
         {
-            if (!File.Exists(PathOf(character)))
+            var read = files.Load(PathOf(character), parse);
+            if (files.Unread(PathOf(character)))
             {
-                return null;
+                log.Warning("Ignoring unreadable {What}.", what);
             }
 
-            if (parse(File.ReadAllText(PathOf(character))) is { } seen)
-            {
-                return seen;
-            }
-
-            log.Warning("Ignoring unreadable {What}.", what);
+            return read;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             log.Warning(e, "Could not read the {What}.", what);
+            return null;
         }
-
-        return null;
     }
 
     public void Save(ulong character, string text)
     {
         try
         {
-            directory.Create();
-            var file = PathOf(character);
-            File.WriteAllText(file + ".tmp", text);
-            File.Move(file + ".tmp", file, overwrite: true);
+            if (files.Save(PathOf(character), text) is { } aside)
+            {
+                log.Warning("The unreadable {What} were set aside: {File}", what, Path.GetFileName(aside)); // R-2380
+            }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

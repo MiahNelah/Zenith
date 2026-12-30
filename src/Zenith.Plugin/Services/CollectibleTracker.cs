@@ -18,13 +18,13 @@ internal sealed class CollectibleTracker : IDisposable
     private readonly IUnlockState unlocks;
     private readonly IDataManager data;
     private readonly GameDataCatalog catalog;
-    private readonly IPluginLog log;
-    private readonly DirectoryInfo directory;
+    private readonly CharacterFile file;
     private readonly OwnershipTracker holdings;
     private (int Holdings, ulong Character, int Achievements)? weaponsRead;
     private DateTime nextPoll = DateTime.MinValue;
     private ulong character;
     private UnlockCache? cache;
+    private (ulong Character, Task<UnlockCache?> Read)? loading; // R-2383
     private HashSet<uint> questsAvailable = []; // R-562, never cached
     private QuestProgress? questProgress;
     private string questLevels = string.Empty;
@@ -37,8 +37,7 @@ internal sealed class CollectibleTracker : IDisposable
         OwnershipTracker holdings)
     {
         this.holdings = holdings;
-        this.log = log;
-        this.directory = directory;
+        file = new CharacterFile(log, directory, "unlocks", "unlocked collectibles");
         this.framework = framework;
         this.player = player;
         this.unlocks = unlocks;
@@ -128,8 +127,27 @@ internal sealed class CollectibleTracker : IDisposable
 
         if (cache is null || character != player.ContentId)
         {
-            character = player.ContentId;
-            cache = Load(character);
+            var current = player.ContentId;
+            if (cache is not null)
+            {
+                cache = null; // that of another character
+                Version++;
+            }
+
+            if (loading is not { } asked || asked.Character != current)
+            {
+                loading = asked = (current, Task.Run(() => file.Load(current, UnlockCache.TryParse)));
+            }
+
+            if (!asked.Read.IsCompleted)
+            {
+                nextPoll = DateTime.MinValue; // R-2383: at the next update
+                return;
+            }
+
+            loading = null;
+            character = current;
+            cache = asked.Read.GetAwaiter().GetResult() ?? UnlockCache.Empty;
             questsAvailable = [];
             questProgress = null;
             UnlockedJobs = null;
@@ -203,7 +221,7 @@ internal sealed class CollectibleTracker : IDisposable
         {
             cache = merged;
             Version++;
-            Save(character, merged);
+            file.Save(character, merged.Serialize());
         }
 
         UpdateAvailableQuests(cache.For(CollectibleKind.Quest));
@@ -255,39 +273,6 @@ internal sealed class CollectibleTracker : IDisposable
             questsAvailable = now;
             questLevels = state;
             Version++;
-        }
-    }
-
-    private FileInfo CacheFile(ulong contentId) => new(Path.Combine(directory.FullName, $"unlocks-{contentId:X16}.json"));
-
-    private UnlockCache Load(ulong contentId)
-    {
-        var file = CacheFile(contentId);
-        try
-        {
-            return file.Exists ? UnlockCache.TryParse(File.ReadAllText(file.FullName)) ?? UnlockCache.Empty : UnlockCache.Empty;
-        }
-        catch (IOException e)
-        {
-            log.Warning(e, "Could not read {File}", file.FullName);
-            return UnlockCache.Empty;
-        }
-    }
-
-    /// <summary>R-163: atomic write.</summary>
-    private void Save(ulong contentId, UnlockCache content)
-    {
-        var file = CacheFile(contentId);
-        try
-        {
-            directory.Create();
-            var temp = file.FullName + ".tmp";
-            File.WriteAllText(temp, content.Serialize());
-            File.Move(temp, file.FullName, overwrite: true);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            log.Warning(e, "Could not write {File}", file.FullName);
         }
     }
 

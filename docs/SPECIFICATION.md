@@ -3700,3 +3700,10 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 ## F248 — La fiche d'un repère
 
 - **R-2370** Le clic droit sur un repère (R-2330) propose aussi « Ouvrir la fiche », vers la même page ou la même quête que la ligne du lieu. Un repère qui réunit plusieurs lieux a une entrée par fiche, avec son nom, douze au plus. Un repère sans fiche, ou dont la fiche est celle déjà ouverte, n'a que « Partager » ; les éthérites aussi.
+
+## F249 — Corrections de la revue
+
+- **R-2380** Les fichiers de suivi d'un personnage (objets possédés, collections, défis irréels, rappels, niveaux) ne sont écrasés que s'ils ont pu être lus. Sinon l'ancien est renommé en `.unreadable` au premier enregistrement, et le journal le dit. Un accès refusé n'arrête jamais le suivi.
+- **R-2381** Les prix des éthérites (R-2341) sont relus une fois la nouvelle zone chargée, jamais pendant l'écran de chargement, où le jeu ne donne aucune liste.
+- **R-2382** La recherche de nouveautés (R-424) attend que les vues du personnage soient préparées (R-1910) : c'est elle qui les calculait, d'un coup, au chargement. Ce qui est obtenu avant n'est pas annoncé. Les rappels du journal de bord (R-2140) attendent de même.
+- **R-2383** Le fichier des collections d'un personnage est lu en arrière-plan ; en attendant, tout se passe comme sans personnage.
