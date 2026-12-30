@@ -193,7 +193,7 @@ internal sealed unsafe class LogbookAddon(NativeSources sources, Action<InfoTarg
         }
 
         var mouse = ImGui.GetMousePos() - ImGui.GetMainViewport().Pos - RootNode.ScreenPosition;
-        if (idle.Next(mouse.X >= 0f && mouse.Y >= 0f && mouse.X <= own.X && mouse.Y <= own.Y, now, Config.LogbookHideAfter)) // R-2101
+        if (idle.Next(mouse.X >= 0f && mouse.Y >= 0f && mouse.X <= own.X && mouse.Y <= own.Y, now, Config.LogbookAutoHide ? Config.LogbookHideAfter : 0)) // R-2101
         {
             (leaving, Rests) = (true, true);
             Close();

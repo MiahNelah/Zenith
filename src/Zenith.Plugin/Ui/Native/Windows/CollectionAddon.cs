@@ -55,6 +55,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     private readonly Action closeOptions;
     private readonly Action moved;
     private readonly PreviewLinks preview;
+    private readonly SettingsPage settings;
     private readonly Dictionary<string, CardPage> cards = new(StringComparer.Ordinal); // R-1727, by section
     private string? listOnce; // R-1726: the section, for a line that no card has
     private Vector2? shownAt;
@@ -101,7 +102,8 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
 
-        pages[SettingsId] = new SettingsPage(sources, () => [(Tracking.LastVisited, L.T(Core.Localization.Text.StartPageLast)), .. StartPageChoices()], () => [.. TabEntries().Where(t => TabFamilies.IsFirstLevel(t.Id))] /* R-1925 */); // R-324, reached from the title bar (R-354)
+        settings = new SettingsPage(sources, () => [(Tracking.LastVisited, L.T(Core.Localization.Text.StartPageLast)), .. StartPageChoices()]);
+        pages[SettingsId] = settings; // R-324, reached from the title bar (R-354)
         nativeSections = [Sections.Outfit, .. sources.Tabs.Select(t => t.Section)];
     }
 
@@ -113,14 +115,14 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             EpicId => L.T(Core.Localization.Text.Epic),
             AdviceId => L.T(Core.Localization.Text.TabAdvice),
             _ => WishlistView.Title,
-        })), .. TabEntries()]; // R-923
+        })), .. Listed(null)]; // R-923, R-2284
 
     /// <summary>R-923, R-944: the pages above the line.</summary>
     private IReadOnlyList<string> Pinned()
         => sources.Ui.Config.TrackingOff ? [MainWindow.WishlistId] : sources.Epic.Shown ? [RecapId, EpicId, MainWindow.WishlistId, AdviceId] : [RecapId, MainWindow.WishlistId, AdviceId];
 
     /// <summary>R-923: the page to open without another choice.</summary>
-    private string UsualPage => sources.Ui.Config.TrackingOff ? TabEntries()[0].Id : RecapId;
+    private string UsualPage => sources.Ui.Config.TrackingOff ? Listed(null).Select(t => t.Id).FirstOrDefault() ?? MainWindow.WishlistId : RecapId;
 
     /// <summary>R-520, R-1923: the outfits and every collection, by family, in the player's order.</summary>
     private List<(string Id, string Title)> TabEntries()
@@ -128,6 +130,14 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         var titles = sources.Tabs.ToDictionary(t => t.Section, t => t.Title, StringComparer.Ordinal);
         titles[Sections.Outfit] = OutfitView.Title;
         return [.. sources.Ui.Ordered([.. titles.Keys]).Where(t => !Core.Collectibles.SideContents.Replaced(t)).Select(t => (t, titles[t]))]; // R-1646
+    }
+
+    /// <summary>R-2284: those that are not hidden, and the one displayed.</summary>
+    private List<(string Id, string Title)> Listed(string? displayed)
+    {
+        var tabs = TabEntries();
+        var listed = TabVisibility.Listed(sources.Ui.Config.HiddenTabs, tabs.Select(t => t.Id), displayed);
+        return [.. tabs.Where(t => listed.Contains(t.Id))];
     }
 
     protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
@@ -341,8 +351,14 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     public string? OpenAt { get; set; }
 
     /// <summary>R-451, R-452: shows the settings, now or at the next opening.</summary>
-    public void ShowSettings()
+    /// <param name="logbook">R-2280: at the options of the logbook.</param>
+    public void ShowSettings(bool logbook = false)
     {
+        if (logbook)
+        {
+            settings.OpenLogbook();
+        }
+
         if (IsOpen)
         {
             Show(SettingsId);
@@ -438,7 +454,10 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
     /// <summary>R-1921: the tab last shown in the family, else its first one.</summary>
     private void OpenFamily(string id)
-        => Navigate(lastOf.GetValueOrDefault(id) ?? TabEntries().Select(t => t.Id).FirstOrDefault(t => TabFamilies.Of(t)?.Id == id));
+    {
+        var tabs = Listed(current).Select(t => t.Id).Where(t => TabFamilies.Of(t)?.Id == id).ToList();
+        Navigate(lastOf.GetValueOrDefault(id) is { } last && tabs.Contains(last) ? last : tabs.FirstOrDefault());
+    }
 
     /// <summary>R-1921: the tabs of the family shown; returns the height they take, 0 for a page of no family.</summary>
     private float ShowStrip()
@@ -455,7 +474,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
             return 0f;
         }
 
-        var tabs = TabEntries().Where(t => TabFamilies.Of(t.Id) == family).ToList();
+        var tabs = Listed(current).Where(t => TabFamilies.Of(t.Id) == family).ToList();
         var under = TabFamilies.Under(tabs.Select(t => t.Id), current);
         return strip.Show(
             [.. tabs.Where(t => TabFamilies.IsFirstLevel(t.Id)).Select(t => new StripTab(t.Id, t.Title, t.Id == (family.OneGroup ? current : SubTabs.LeaderOf(current)), (family.OneGroup ? finished : finishedGroups).Contains(t.Id)))],
@@ -494,6 +513,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         var done = sources.Ui.Config.TrackingOff ? new HashSet<string>() : TabFamilies.Finished(sources.Recap().Sections); // R-1924
         var open = TabFamilies.Of(current);
         ShowStrip(); // its colours
+        var families = Listed(current).Select(t => TabFamilies.Of(t.Id)).ToHashSet();
         rail.Show(
             [.. Pinned().Select(id => id switch // R-923: none, the families take their place
             {
@@ -502,7 +522,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
                 AdviceId => new RailEntry(id, AdviceRows.TabTitle(shownAdvice, L.Language), 61845, id == current), // R-405
                 _ => new RailEntry(id, wished == 0 ? WishlistView.Title : $"{WishlistView.Title} ({wished})", 61817, id == current),
             })],
-            [.. TabFamilies.All.Select(f => new RailEntry(f.Id, L.T(f.Title), f.Icon, f == open, done.Contains(f.Id)))]);
+            [.. sources.Ui.Families.Where(families.Contains).Select(f => new RailEntry(f.Id, L.T(f.Title), f.Icon, f == open, done.Contains(f.Id)))]);
         shownOrder = sources.Ui.TabOrderVersion;
         shownWishes = sources.Ui.WishlistVersion;
     }

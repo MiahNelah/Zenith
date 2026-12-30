@@ -7,7 +7,7 @@ namespace Zenith;
 [Serializable]
 public sealed class Configuration : IPluginConfiguration
 {
-    public const int CurrentVersion = 6;
+    public const int CurrentVersion = 8;
 
     /// <summary>A file without it is of version 1.</summary>
     public int Version { get; set; } = 1;
@@ -44,8 +44,29 @@ public sealed class Configuration : IPluginConfiguration
             Dungeons.IncludeCategories.ExceptWith([Duties.VariantDungeon, Duties.DeepDungeon]);
         }
 
-        Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.TreasureDungeon)); // R-2212
-        Dungeons.IncludeCategories.Remove(Duties.TreasureDungeon);
+        if (Version < 6)
+        {
+            Split(nameof(CollectibleKind.Dungeon), nameof(CollectibleKind.TreasureDungeon)); // R-2212
+            Dungeons.IncludeCategories.Remove(Duties.TreasureDungeon);
+        }
+
+        if (Version < 7)
+        {
+            Reminders = false; // R-2281: both were saved with their first default
+            LogbookHideAfter = LogbookHideAfter == 0 ? DefaultHideAfter : LogbookHideAfter;
+        }
+
+        TooltipBar = false; // R-2303: it was saved with its first default
+        if (LogbookHideAfter == 0)
+        {
+            (LogbookAutoHide, LogbookHideAfter) = (false, DefaultHideAfter); // R-2289: "never" is now a box
+        }
+
+        if (UntrackedRules == Core.Overview.TrackingRules.FirstDefault)
+        {
+            UntrackedRules = Core.Overview.TrackingRules.Default; // R-2290: never changed by the player
+        }
+
         Version = CurrentVersion;
         return true;
     }
@@ -177,9 +198,14 @@ public sealed class Configuration : IPluginConfiguration
     [Newtonsoft.Json.JsonProperty("HereHidden")] // its first name, in the saved settings
     public LogbookSections LogbookHidden { get; set; }
 
-    /// <summary>R-2101: in seconds, 0 for never.</summary>
+    /// <summary>R-2289.</summary>
+    public bool LogbookAutoHide { get; set; } = true;
+
+    /// <summary>R-2101: in seconds, kept while <see cref="LogbookAutoHide"/> is off.</summary>
     [Newtonsoft.Json.JsonProperty("HereHideAfter")] // its first name, in the saved settings
-    public int LogbookHideAfter { get; set; }
+    public int LogbookHideAfter { get; set; } = DefaultHideAfter;
+
+    private const int DefaultHideAfter = 5; // R-2281
 
     /// <summary>R-2094.</summary>
     [Newtonsoft.Json.JsonProperty("HereClosed")] // its first name, in the saved settings
@@ -188,8 +214,8 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-2140.</summary>
     public LogbookCalls LogbookCalls { get; set; } = LogbookCalls.All;
 
-    /// <summary>R-2112: all of them.</summary>
-    public bool Reminders { get; set; } = true;
+    /// <summary>R-2112: all of them; R-2281: off until the player wants them.</summary>
+    public bool Reminders { get; set; }
 
     /// <summary>R-2112: not shown.</summary>
     public ReminderKinds RemindersHidden { get; set; }
@@ -207,7 +233,7 @@ public sealed class Configuration : IPluginConfiguration
     public bool ShopObtained { get; set; }
 
     /// <summary>R-2071.</summary>
-    public bool TooltipBar { get; set; } = true;
+    public bool TooltipBar { get; set; } // R-2303
 
     /// <summary>R-1934.</summary>
     public bool LootOnRight { get; set; } = Core.Overview.ScreenSide.Default.Right;
@@ -225,6 +251,12 @@ public sealed class Configuration : IPluginConfiguration
 
     /// <summary>R-520: section keys in the player's order; empty for the original one.</summary>
     public List<string> TabOrder { get; set; } = [];
+
+    /// <summary>R-2282: the families in the player's order; empty for the original one.</summary>
+    public List<string> FamilyOrder { get; set; } = [];
+
+    /// <summary>R-2283: the tabs and the families not listed.</summary>
+    public HashSet<string> HiddenTabs { get; set; } = [];
 
     /// <summary>R-920: nothing is followed.</summary>
     public bool TrackingOff { get; set; }

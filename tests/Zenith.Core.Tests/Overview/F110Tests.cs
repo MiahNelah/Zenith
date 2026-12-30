@@ -98,7 +98,7 @@ public sealed class F110Tests
         TrackedSubject white = new(1, null, null), green = new(2, null, null);
         Assert.Equal(TrackingRule.None, TrackingRules.OfOutfit(TrackingRule.White, 0, [white, green], Hero));
         Assert.Equal(TrackingRule.White, TrackingRules.OfOutfit(TrackingRule.White, 0, [white, white], Hero));
-        Assert.Equal(TrackingRule.NewExpansion, TrackingRules.OfOutfit(TrackingRules.Default, 3, [white, green], Hero));
+        Assert.Equal(TrackingRule.NewExpansion, TrackingRules.OfOutfit(TrackingRules.FirstDefault, 3, [white, green], Hero));
         Assert.Equal(TrackingRule.None, TrackingRules.OfOutfit(Every, null, [], Hero));
     }
 
@@ -147,11 +147,12 @@ public sealed class F110Tests
 
     [Fact]
     [Trait("Spec", "R-1120")]
+    [Trait("Spec", "R-2290")]
     [Trait("Category", "Adversarial")]
     public void Eight_rules_each_with_its_name()
     {
         Assert.Equal(8, TrackingRules.All.Count);
         Assert.Equal(8, TrackingRules.All.Select(TrackingRules.Label).Distinct().Count());
-        Assert.Equal(TrackingRule.LockedClass | TrackingRule.NewExpansion, TrackingRules.Default);
+        Assert.Equal([.. TrackingRules.OfGear, TrackingRule.LockedClass, TrackingRule.NewExpansion], TrackingRules.All.Where(r => TrackingRules.Default.HasFlag(r)));
     }
 }

@@ -508,6 +508,10 @@ public enum Text
     BarPreview,
     WeaponSimple,
     NativeTabs,
+    TabsMain,
+    TabsHelp,
+    TabHide,
+    TabShow,
     NativeTabOrderReset,
     NativeMoveUp,
     NativeMoveDown,
@@ -555,7 +559,6 @@ public enum Text
     NativeTracking,
     TrackingAll,
     TrackingAllHelp,
-    TrackingByTab,
     TrackingHere,
     Epic,
     EpicNoCharacter,
@@ -675,6 +678,7 @@ public enum Text
     SimulateStoryEnd,
     SimulateStoryHelp,
     NativeAppearance,
+    NativeInterface,
     NativeOpenAchievements,
     NativeOpenTitles,
     NativeOpenPortraits,
@@ -994,7 +998,8 @@ public enum Text
     LootRest,
     LootAllOwned,
     LootHideOwned,
-    LootWindow,
+    LogbookSectionsTitle,
+    LogbookOpeningTitle,
     LootWindowMissing,
     LootWindowAlways,
     LootWindowNever,
@@ -1006,7 +1011,6 @@ public enum Text
     ShortcutUsed,
     ShortcutUsedHelp,
     ShopMissing,
-    ShopMissingHelp,
     ShopObtained,
     TooltipBar,
     LogbookTitle,
@@ -1493,6 +1497,10 @@ public static class Loc
         [Text.TabWeapons] = ["Weapons", "Armes", "Waffen", "武器"],
         [Text.WeaponRelics] = ["Relics", "Reliques", "Reliktwaffen", "レリック"],
         [Text.NativeTabs] = ["Tabs", "Onglets", "Reiter", "タブ"],
+        [Text.TabsMain] = ["Main tabs", "Onglets principaux", "Hauptreiter", "メインタブ"], // F239
+        [Text.TabsHelp] = ["A hidden tab is still tracked, and a link can still open it.", "Un onglet masqué reste suivi, et un lien peut encore l'ouvrir.", "Ein ausgeblendeter Reiter wird weiter erfasst, und ein Link kann ihn noch öffnen.", "非表示のタブも進捗は管理され、リンクから開くことができます。"],
+        [Text.TabHide] = ["Hide", "Masquer", "Ausblenden", "非表示にする"],
+        [Text.TabShow] = ["Show", "Afficher", "Einblenden", "表示する"],
         [Text.NativeTabOrderReset] = ["Restore the original order", "Rétablir l'ordre d'origine", "Ursprüngliche Reihenfolge", "元の順序に戻す"],
         [Text.NativeMoveUp] = ["Move up", "Monter", "Nach oben", "上へ"],
         [Text.NativeMoveDown] = ["Move down", "Descendre", "Nach unten", "下へ"],
@@ -1547,7 +1555,6 @@ public static class Loc
         [Text.NativeTracking] = ["Tracking", "Suivi", "Erfassung", "進捗管理"],
         [Text.TrackingAll] = ["Track my progress", "Suivre ma progression", "Meinen Fortschritt erfassen", "進捗を記録する"],
         [Text.TrackingAllHelp] = ["When off: no state, no bar, no wishlist, no recap, no advice, no notification. Your choices are kept.", "Décoché : ni état, ni barre, ni souhaits, ni récapitulatif, ni recommandations, ni notifications. Tes réglages sont gardés.", "Aus: kein Status, kein Balken, keine Wunschliste, keine Übersicht, keine Empfehlungen, keine Hinweise. Einstellungen bleiben erhalten.", "オフの場合、状態・バー・ウィッシュリスト・概要・おすすめ・通知を表示しません。設定は保持されます。"],
-        [Text.TrackingByTab] = ["Tab by tab", "Onglet par onglet", "Nach Reiter", "タブごと"],
         [Text.Epic] = ["Main scenario", "Épopée", "Hauptszenario", "メインクエスト"],
         [Text.EpicNoCharacter] = ["Log in with a character to see your progress.", "Connecte un personnage pour voir ta progression.", "Melde dich mit einem Charakter an, um deinen Fortschritt zu sehen.", "進捗を表示するにはキャラクターでログインしてください。"],
         [Text.EpicSteps] = ["Milestones", "Paliers", "Meilensteine", "節目"],
@@ -1670,6 +1677,7 @@ public static class Loc
         [Text.NativeOpenTitles] = ["Open the title list", "Ouvrir la liste des titres", "Titelliste öffnen", "称号リストを開く"],
         [Text.NativeOpenPortraits] = ["Open the portrait editor", "Ouvrir l'éditeur de portrait", "Porträt-Editor öffnen", "ポートレート編集を開く"],
         [Text.NativeGeneral] = ["General", "Général", "Allgemein", "一般"], // R-394
+        [Text.NativeInterface] = ["Interface", "Interface", "Oberfläche", "インターフェース"], // R-2292
         [Text.NativeAppearance] = ["Appearance", "Apparence", "Darstellung", "外観"], // R-388
         [Text.NativeBarStyle] = ["Progress bar style", "Style des barres de progression", "Stil der Fortschrittsbalken", "進行バーのスタイル"],
         [Text.TabAdvice] = ["Recommendations", "Recommandations", "Empfehlungen", "おすすめ"], // F39
@@ -1710,7 +1718,7 @@ public static class Loc
         [Text.NotifyNone] = ["None", "Aucune", "Keine", "なし"], // F40
         [Text.NotifyChat] = ["Chat: {0}", "Chat : {0}", "Chat: {0}", "チャット：{0}"],
         [Text.NotifyToast] = ["On-screen banner", "Bandeau à l'écran", "Bildschirmbanner", "画面バナー"], // R-429: was "On-screen notification"
-        [Text.NotifyCard] = ["On-screen item card (like atmas)", "Vignette d'objet à l'écran (comme les atmas)", "Gegenstandskarte auf dem Bildschirm (wie Atmas)", "画面のアイテムカード（アートマ風）"],
+        [Text.NotifyCard] = ["Item card", "Vignette d'objet", "Gegenstandskarte", "アイテムカード"],
         [Text.AdviceAdvances] = ["Advances your collection", "Fait progresser votre collection", "Bringt deine Sammlung voran", "コレクションが進みます"], // R-412
         [Text.NativeHideTabBars] = ["Hide the progress bars in the tabs", "Masquer les barres de progression dans les onglets", "Fortschrittsbalken in den Reitern ausblenden", "タブの進捗バーを隠す"], // R-432
         [Text.NotifyDalamud] = ["Dalamud notification", "Notification Dalamud", "Dalamud-Benachrichtigung", "Dalamud通知"],
@@ -1924,27 +1932,27 @@ public static class Loc
         [Text.LootRest] = ["Other loot", "Autre butin", "Weitere Beute", "その他の戦利品"],
         [Text.LootAllOwned] = ["You have everything", "Vous avez tout", "Alles vorhanden", "すべて入手済み"],
         [Text.LootHideOwned] = ["Hide what I have", "Masquer ce que je possède", "Vorhandenes ausblenden", "所持品を隠す"],
-        [Text.LootWindow] = ["Loot when entering a duty", "Butin à l'entrée d'une instance", "Beute beim Betreten", "突入時の戦利品"],
+        [Text.LogbookOpeningTitle] = ["Automatic opening", "Ouverture automatique", "Automatisches Öffnen", "自動で開く"],
+        [Text.LogbookSectionsTitle] = ["Sections shown in the logbook", "Sections à afficher dans le journal de bord", "Im Logbuch angezeigte Abschnitte", "冒険日誌に表示する項目"],
         [Text.LootWindowMissing] = ["If something to collect is missing", "S'il manque un objet à collectionner", "Wenn etwas zum Sammeln fehlt", "未収集の品があるとき"],
         [Text.LootWindowAlways] = ["Always", "Toujours", "Immer", "常に表示"],
         [Text.LootWindowNever] = ["Never", "Jamais", "Nie", "表示しない"],
-        [Text.ShopColoursTitle] = ["Spot items in the game", "Repérer les objets dans le jeu", "Gegenstände im Spiel erkennen", "ゲーム内でアイテムを見分ける"], // F206, F208
-        [Text.ShopColours] = ["See the items of my wishlist (yellow star)", "Voir les objets de ma liste de souhaits (étoile jaune)", "Gegenstände meiner Wunschliste erkennen (gelber Stern)", "ほしい物リストの物を見分ける（黄色い星）"],
+        [Text.ShopColoursTitle] = ["Visual markers", "Marqueurs visuels", "Visuelle Markierungen", "マーカー表示"], // F206, F208
+        [Text.ShopColours] = ["Wished items", "Objets souhaités", "Gewünschte Gegenstände", "ほしい物"],
         [Text.Shortcut] = ["Shortcut to open Zenith", "Raccourci pour ouvrir Zenith", "Tastenkürzel für Zenith", "Zenithを開くキー"], // F229
         [Text.ShortcutNone] = ["None: click here to choose", "Aucun : clique ici pour choisir", "Keines: zum Wählen hier klicken", "なし：クリックして設定"],
         [Text.ShortcutPress] = ["Press the keys. Delete: remove. Esc: cancel.", "Appuie sur les touches. Suppr : retirer. Échap : annuler.", "Tasten drücken. Entf: entfernen. Esc: abbrechen.", "キーを押してください（Delete：解除、Esc：中止）"],
         [Text.ShortcutUsed] = ["Also used by the game: {0}", "Sert aussi dans le jeu : {0}", "Auch im Spiel belegt: {0}", "ゲームでも使用中：{0}"],
         [Text.ShortcutUsedHelp] = ["These keys will do both. Choose others, or change those of the game.", "Ces touches feront les deux. Choisis-en d'autres, ou change celles du jeu.", "Diese Tasten lösen beides aus. Wähle andere oder ändere die des Spiels.", "両方が実行されます。別のキーを選ぶか、ゲーム側の設定を変更してください。"],
-        [Text.ShopMissing] = ["See what is missing from my collection (red star)", "Voir ce qui manque à ma collection (étoile rouge)", "Erkennen, was in meiner Sammlung fehlt (roter Stern)", "コレクションに足りない物を見分ける（赤い星）"], // R-2150
-        [Text.ShopMissingHelp] = ["Choose the types to complete, even those whose tab is not followed.", "Choisis les types à compléter, même ceux dont l'onglet n'est pas suivi.", "Wähle die Arten, auch solche, deren Reiter nicht erfasst wird.", "集めたい種類を選択。進捗管理していないタブの種類も選べます。"],
-        [Text.ShopObtained] = ["See what I already have (green star)", "Voir ce que je possède déjà (étoile verte)", "Erkennen, was ich schon habe (grüner Stern)", "入手済みの物を見分ける（緑の星）"],
-        [Text.TooltipBar] = ["See my progress on containers when hovering them", "Voir ma progression sur les conteneurs au survol", "Meinen Fortschritt bei Behältern im Tooltip sehen", "容器のツールチップで進捗を見る"], // R-2071
-        [Text.LogbookShown] = ["Use the logbook", "Utiliser le journal de bord", "Logbuch verwenden", "冒険日誌を使う"], // R-2230
-        [Text.LogbookInDuties] = ["Show it in duties", "L'afficher en instance", "In Inhalten anzeigen", "コンテンツ中も表示する"], // R-2231
-        [Text.LogbookHideAfter] = ["Hide the window after", "Masquer la fenêtre après", "Fenster ausblenden nach", "ウィンドウを隠すまで"], // R-2101
+        [Text.ShopMissing] = ["Missing items", "Objets manquants", "Fehlende Gegenstände", "足りない物"], // R-2150
+        [Text.ShopObtained] = ["Items already obtained", "Objets déjà obtenus", "Bereits erhaltene Gegenstände", "入手済みの物"],
+        [Text.TooltipBar] = ["Progress on containers when hovering", "Progression des conteneurs au survol", "Fortschritt bei Behältern im Tooltip", "ツールチップで容器の進捗を表示"], // R-2071
+        [Text.LogbookShown] = ["Show the logbook", "Afficher le journal de bord", "Logbuch anzeigen", "冒険日誌を表示する"], // R-2230
+        [Text.LogbookInDuties] = ["Show the logbook in duties", "Afficher le journal de bord en instance", "Logbuch in Inhalten anzeigen", "コンテンツ中も冒険日誌を表示する"], // R-2231
+        [Text.LogbookHideAfter] = ["Hide the logbook automatically", "Masquer automatiquement le journal de bord", "Logbuch automatisch ausblenden", "冒険日誌を自動的に隠す"], // R-2101
         [Text.LogbookSeconds] = ["{0} s", "{0} s", "{0} s", "{0}秒"],
         [Text.LogbookTitle] = ["Logbook", "Journal de bord", "Logbuch", "冒険日誌"], // F219
-        [Text.LogbookWishes] = ["Wishes sold here", "Souhaits en vente ici", "Hier erhältliche Wünsche", "ここで手に入るほしい物"],
+        [Text.LogbookWishes] = ["Wishes to buy nearby", "Souhaits achetables à proximité", "Wünsche in der Nähe erhältlich", "近くで買えるほしい物"],
         [Text.LogbookKeyQuests] = ["Key quests", "Quêtes importantes", "Wichtige Aufträge", "重要なクエスト"],
         [Text.LogbookOverall] = ["Zone progress", "Avancement", "Fortschritt", "進行度"],
         [Text.Reminders] = ["Reminders", "Rappels", "Erinnerungen", "リマインダー"], // F221
@@ -1958,9 +1966,9 @@ public static class Loc
         [Text.ReminderWait] = ["in {0}", "dans {0}", "in {0}", "あと{0}"],
         [Text.ReminderUnknown] = ["Not known yet", "Pas encore connu", "Noch unbekannt", "未確認"],
         [Text.ReminderBell] = ["Use a summoning bell once.", "Utilisez une fois une sonnette.", "Benutze einmal eine Krämerglocke.", "呼び鈴を一度使ってください。"],
-        [Text.LogbookCallReminders] = ["Open it when a reminder is ready", "L'ouvrir quand un rappel est prêt", "Öffnen, wenn eine Erinnerung fällig ist", "リマインダーの準備ができたら開く"], // R-2140
-        [Text.LogbookCallVistas] = ["Open it when a vista can be recorded", "L'ouvrir quand un point de vue est faisable", "Öffnen, wenn ein Aussichtspunkt möglich ist", "探検手帳の条件が揃ったら開く"],
-        [Text.LogbookCallFish] = ["Open it when a missing fish can be caught", "L'ouvrir quand un poisson manquant est pêchable", "Öffnen, wenn ein fehlender Fisch fangbar ist", "未入手の魚が釣れるようになったら開く"],
+        [Text.LogbookCallReminders] = ["Open the logbook for reminders", "Ouvrir le journal de bord pour les rappels", "Logbuch für Erinnerungen öffnen", "リマインダーで冒険日誌を開く"], // R-2140
+        [Text.LogbookCallVistas] = ["Open the logbook when a nearby vista can be recorded", "Ouvrir le journal de bord lorsqu'un point de vue proche est réalisable", "Logbuch öffnen, wenn ein naher Aussichtspunkt möglich ist", "近くの探検手帳の条件が揃ったら冒険日誌を開く"],
+        [Text.LogbookCallFish] = ["Open the logbook when some fish can be caught", "Ouvrir le journal de bord lorsqu'il est possible de pêcher certains poissons", "Logbuch öffnen, wenn bestimmte Fische fangbar sind", "特定の魚が釣れるときに冒険日誌を開く"],
         [Text.EmotePerform] = ["Perform the emote: {0}", "Faire l'emote : {0}", "Emote ausführen: {0}", "エモートを実行：{0}"], // R-2120
         [Text.LogbookAwaits] = ["waits for {0}", "attend {0}", "wartet auf {0}", "{0}待ち"], // R-2132
         [Text.LogbookNothing] = ["Nothing left to do here.", "Il ne reste rien à faire ici.", "Hier ist nichts mehr zu tun.", "ここでやることはありません。"],

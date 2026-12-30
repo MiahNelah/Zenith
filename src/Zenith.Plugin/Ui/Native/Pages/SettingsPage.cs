@@ -20,10 +20,12 @@ namespace Zenith.Ui.Native;
 /// Spec R-324, R-336: settings that are not filters (notifications, outfit counting, 1.0 content), shared with the ImGui window.
 /// </summary>
 internal sealed class SettingsPage(
-    NativeSources sources, Func<IReadOnlyList<(string Id, string Title)>> startPageChoices, Func<IReadOnlyList<(string Id, string Title)>> tabEntries) : NativePage
+    NativeSources sources, Func<IReadOnlyList<(string Id, string Title)>> startPageChoices) : NativePage
 {
     private const float LabelWidth = 200f;
     private const float ModeWidth = 300f;
+    private const float LogbookLabelWidth = 340f; // R-2288
+    private const float ExampleWidth = 560f;
     private const float SoundWidth = 140f;
     private const float RowHeight = 28f;
     private const float ScrollRoom = 24f;
@@ -32,7 +34,12 @@ internal sealed class SettingsPage(
     private readonly List<TallArea> areas = []; // R-1522
     private StyledBar? preview; // R-493
     private StyledBar? previewDone; // R-1611
-    private readonly List<TextNode> tabLabels = []; // R-522
+    private readonly TabSettings tabSettings = new(sources); // F239
+    private Action? showLogbook;
+    private bool logbookWanted;
+    private readonly MarkerExamples examples = new(sources); // F240
+    private ResNode? examplesPane;
+    private readonly List<(ResNode Holder, DropDownNode<int> Choice, Func<bool> On)> dependents = []; // R-2288
     private DropDownNode<int>? startPage;
     private TextInputNode? keysField; // R-2180
     private TextNode? keysNote;
@@ -59,12 +66,11 @@ internal sealed class SettingsPage(
         }
 
         var general = Pane();
-        var tracking = Pane();
-        var notifications = Pane();
+        var logbook = Pane();
         var appearance = Pane();
         var order = Pane();
         var debug = Pane();
-        var panes = new[] { general, order, tracking, notifications, appearance, debug };
+        var panes = new[] { general, logbook, order, appearance, debug };
         void Select(ResNode shown)
         {
             foreach (var pane in panes)
@@ -74,19 +80,20 @@ internal sealed class SettingsPage(
         }
 
         tabs.AddTab(L.T(Text.NativeGeneral), () => Select(general));
+        tabs.AddTab(L.T(Text.LogbookTitle), () => Select(logbook)); // R-2280
         tabs.AddTab(L.T(Text.NativeTabs), () => Select(order)); // R-522
-        tabs.AddTab(L.T(Text.NativeTracking), () => Select(tracking)); // R-924
-        tabs.AddTab(L.T(Text.NativeNotifications), () => Select(notifications)); // R-421
-        tabs.AddTab(L.T(Text.NativeAppearance), () => Select(appearance));
+        tabs.AddTab(L.T(Text.NativeInterface), () => Select(appearance)); // R-2292
         tabs.AddTab(L.T(Text.NativeDebug), () => Select(debug));
         Select(general);
+        showLogbook = () => tabs.SelectTab(L.T(Text.LogbookTitle));
 
         var scroll = new TallArea(); // R-1490, R-1522: more lines than the window has room for
         scroll.AttachNode(general);
         root = scroll.ContentNode;
         var y = 0f;
         var startY = y; // R-420: the drop-down is attached last, so that its list is drawn above the boxes
-        y += 3 * (RowHeight + Gap);
+        y += 2 * (RowHeight + Gap);
+        BuildTracking(root, size.X - ScrollRoom, ref y); // R-2291
         Heading(root, L.T(Text.OutfitSettings), size.X, ref y); // R-445
         Setting(root, L.T(Text.NativeArmoireCounts), () => config.Armoire == ArmoirePolicy.CountAsAcquired,
             on => config.Armoire = on ? ArmoirePolicy.CountAsAcquired : ArmoirePolicy.Exclude, size.X, ref y);
@@ -100,39 +107,6 @@ internal sealed class SettingsPage(
             on => config.OppositeGender = on ? OppositeGenderPolicy.Exclude : OppositeGenderPolicy.Include, size.X, ref y);
         Setting(root, L.T(Text.ExcludeGameMaster), () => config.ExcludeGameMaster, on => config.ExcludeGameMaster = on, size.X, ref y);
         y += Gap;
-        BuildSpoilers(root, size.X, ref y);
-        y += Gap;
-        Heading(root, L.T(Text.ShopColoursTitle), size.X, ref y); // R-1961
-        Setting(root, L.T(Text.ShopColours), () => config.ShopColours, on => config.ShopColours = on, size.X, ref y);
-        Setting(root, L.T(Text.ShopObtained), () => config.ShopObtained, on => config.ShopObtained = on, size.X, ref y);
-        Setting(root, L.T(Text.TooltipBar), () => config.TooltipBar, on => config.TooltipBar = on, size.X, ref y); // R-2071
-        y += Gap;
-        BuildStars(root, size.X - ScrollRoom, ref y);
-        y += Gap;
-        Heading(root, L.T(Text.LogbookTitle), size.X, ref y); // R-2095
-        Setting(root, L.T(Text.LogbookShown), () => config.Logbook, on => config.Logbook = on, size.X, ref y); // R-2230
-        Setting(root, L.T(Text.LogbookInDuties), () => config.LogbookInDuties, on => config.LogbookInDuties = on, size.X, ref y); // R-2231
-        BuildHideAfter(root, y); // its list opens over the whole window
-        y += RowHeight + Gap;
-        foreach (var (call, label) in new[] { (LogbookCalls.Reminders, Text.LogbookCallReminders), (LogbookCalls.Vistas, Text.LogbookCallVistas), (LogbookCalls.Fish, Text.LogbookCallFish) }) // R-2140
-        {
-            Setting(root, L.T(label), () => config.LogbookCalls.HasFlag(call), on => config.LogbookCalls = on ? config.LogbookCalls | call : config.LogbookCalls & ~call, size.X, ref y);
-        }
-
-        foreach (var section in LogbookInfo.All)
-        {
-            Setting(root, L.T(LogbookInfo.Label(section)), () => !config.LogbookHidden.HasFlag(section), on => config.LogbookHidden = on ? config.LogbookHidden & ~section : config.LogbookHidden | section, size.X, ref y);
-        }
-
-        y += Gap;
-        Heading(root, L.T(Text.Reminders), size.X, ref y); // R-2112
-        Setting(root, L.T(Text.RemindersShown), () => config.Reminders, on => config.Reminders = on, size.X, ref y);
-        foreach (var kind in Reminders.All)
-        {
-            Setting(root, L.T(Reminders.Label(kind)), () => !config.RemindersHidden.HasFlag(kind), on => config.RemindersHidden = on ? config.RemindersHidden & ~kind : config.RemindersHidden | kind, size.X, ref y);
-        }
-
-        y += Gap;
         Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
         Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);
         var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Inks.Grey);
@@ -142,8 +116,7 @@ internal sealed class SettingsPage(
         scroll.Tall = y;
         scroll.Size = general.Size;
         areas.Add(scroll);
-        BuildShortcut(root, startY + (2 * (RowHeight + Gap)), size.X - ScrollRoom);
-        BuildLootWindow(root, startY + RowHeight + Gap);
+        BuildShortcut(root, startY + RowHeight + Gap, size.X - ScrollRoom);
         AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
         var start = new DropDownNode<int>
         {
@@ -161,22 +134,9 @@ internal sealed class SettingsPage(
         start.AttachNode(root);
         start.SetValueSilent(StartIndex());
         startPage = start;
-        BuildTabOrder(order, size);
-        BuildTracking(tracking, size.X);
-
-        BuildNotifications(notifications, size);
-
-        root = appearance;
-        y = 0f;
-        Setting(root, L.T(Text.NativeHideTabBars), () => config.HideTabBars, on => config.HideTabBars = on, size.X, ref y); // R-432
-        Setting(root, L.T(Text.QuestStateText), () => config.QuestStateText, on => config.QuestStateText = on, size.X, ref y); // R-1172
-        Setting(root, L.T(Text.CompactHeads), () => config.CompactHeads, on => config.CompactHeads = on, size.X, ref y); // R-1329
-        Setting(root, L.T(Text.HideDescriptions), () => config.HideDescriptions, on => config.HideDescriptions = on, size.X, ref y); // R-1344
-        var noticeY = y; // attached last, its list is over what follows
-        y += RowHeight + Gap;
-        Heading(root, L.T(Text.NativeBarStyle), size.X, ref y);
-        BuildBar(root, y, size.X);
-        BuildNotice(root, noticeY);
+        BuildLogbook(logbook, logbook.Size);
+        tabSettings.Build(order, order.Size);
+        BuildInterface(appearance);
 
         root = debug;
         y = 0f;
@@ -205,6 +165,52 @@ internal sealed class SettingsPage(
         }
 
         BuildSimulation(root, storyY, size.X);
+    }
+
+    /// <summary>R-2292: what is hidden, what is pointed out, and how it all looks.</summary>
+    private void BuildInterface(ResNode pane)
+    {
+        var config = sources.Ui.Config;
+        var scroll = new TallArea();
+        scroll.AttachNode(pane);
+        var root = scroll.ContentNode;
+        var width = pane.Width - ScrollRoom;
+        var y = 0f;
+        BuildSpoilers(root, width, ref y);
+        y += Gap;
+        Heading(root, L.T(Text.ShopColoursTitle), width, ref y); // R-1961
+        Marker(MarkerSample.Wished, Text.ShopColours, () => config.ShopColours, on => config.ShopColours = on);
+        Marker(MarkerSample.Obtained, Text.ShopObtained, () => config.ShopObtained, on => config.ShopObtained = on);
+        Marker(MarkerSample.Container, Text.TooltipBar, () => config.TooltipBar, on => config.TooltipBar = on); // R-2071
+        AddText(root, new Vector2(0f, y), new Vector2(LogbookLabelWidth, MarkerExamples.Height), L.T(Text.ShopMissing));
+        examples.Add(root, new Vector2(LogbookLabelWidth + Gap, y), ExampleWidth, MarkerSample.Missing, () => config.StarTypes.Count > 0);
+        y += MarkerExamples.Height + 4f;
+        BuildStars(root, width, ref y);
+        examplesPane = pane;
+        y += Gap;
+        Heading(root, L.T(Text.NativeAppearance), width, ref y);
+        Setting(root, L.T(Text.NativeHideTabBars), () => config.HideTabBars, on => config.HideTabBars = on, width, ref y); // R-432
+        Setting(root, L.T(Text.QuestStateText), () => config.QuestStateText, on => config.QuestStateText = on, width, ref y); // R-1172
+        Setting(root, L.T(Text.CompactHeads), () => config.CompactHeads, on => config.CompactHeads = on, width, ref y); // R-1329
+        Setting(root, L.T(Text.HideDescriptions), () => config.HideDescriptions, on => config.HideDescriptions = on, width, ref y); // R-1344
+        var noticeY = y; // attached last, its list is over what follows
+        y += RowHeight + Gap;
+        var cardY = y;
+        y += RowHeight + Gap;
+        Heading(root, L.T(Text.NativeBarStyle), width, ref y);
+        scroll.Tall = BuildBar(root, y, width);
+        BuildNotice(root, noticeY);
+        BuildCardPlace(root, cardY);
+        scroll.Size = pane.Size;
+        areas.Add(scroll);
+
+        void Marker(MarkerSample sample, Text label, Func<bool> read, Action<bool> write) // R-2300: its example is on its line
+        {
+            var boxY = y + 4f;
+            Setting(root, L.T(label), read, write, LogbookLabelWidth, ref boxY);
+            examples.Add(root, new Vector2(LogbookLabelWidth + Gap, y), ExampleWidth, sample, read);
+            y += MarkerExamples.Height + 4f;
+        }
     }
 
     /// <summary>R-930, R-933, R-938.</summary>
@@ -247,30 +253,27 @@ internal sealed class SettingsPage(
         choice.SetValueSilent(sources.Ui.SimulatedStory is { } stage ? Math.Min(stage + 1, labels.Length - 1) : 0);
     }
 
-    /// <summary>R-2150: one box for each type, on three columns.</summary>
+    /// <summary>R-2150: one box for each type, on three columns, under what they are for.</summary>
     private void BuildStars(ResNode root, float width, ref float y)
     {
         const int Columns = 3;
-        Heading(root, L.T(Text.ShopMissing), width, ref y);
-        AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.ShopMissingHelp), Inks.Grey);
-        y += Line + 4f;
+        const float Indent = 20f;
+        width -= Indent;
         var rows = (StarTypes.All.Count + Columns - 1) / Columns;
         var column = (width - ((Columns - 1) * Gap)) / Columns;
         foreach (var (index, section) in StarTypes.All.Index())
         {
             var toggle = sources.Ui.StarToggle(section, section == Sections.Outfit ? L.T(Text.FamilyEquipment) : Labels.Of(Enum.Parse<CollectibleKind>(section)));
             var at = y + ((index % rows) * (Line + 4f));
-            Setting(root, toggle.Label, toggle.Read, toggle.Write, column, ref at, (index / rows) * (column + Gap));
+            Setting(root, toggle.Label, toggle.Read, toggle.Write, column, ref at, Indent + ((index / rows) * (column + Gap)));
         }
 
         y += rows * (Line + 4f);
     }
 
-    /// <summary>R-924: everything, then each tab, on three columns.</summary>
-    private void BuildTracking(ResNode root, float width)
+    /// <summary>R-924: everything, then the rules; each tab is in <see cref="TabSettings"/>.</summary>
+    private void BuildTracking(ResNode root, float width, ref float y)
     {
-        const int Columns = 3;
-        var y = 0f;
         Heading(root, L.T(Text.NativeTracking), width, ref y);
         Setting(root, L.T(Text.TrackingAll), () => !sources.Ui.Config.TrackingOff, sources.Ui.SetTracking, width, ref y);
         AddText(root, new Vector2(0f, y), new Vector2(width, Line), L.T(Text.TrackingAllHelp), Inks.Grey);
@@ -278,84 +281,60 @@ internal sealed class SettingsPage(
         Setting(root, L.T(Text.EpicShow), () => !sources.Ui.Config.HideEpic, sources.Ui.SetEpic, width, ref y); // R-944
         y += Gap;
         Heading(root, L.T(Text.TrackingRulesTitle), width, ref y);
-        Columned(TrackingRules.All, rule => new Toggle(L.T(TrackingRules.Label(rule)), () => sources.Ui.Applies(rule), on => sources.Ui.SetRule(rule, on))); // R-1120
-        Heading(root, L.T(Text.TrackingByTab), width, ref y);
-        Columned([.. tabEntries().Where(t => !Sections.IsInformation(t.Id))], entry => sources.Ui.TrackingToggle(entry.Id, entry.Title));
-
-        void Columned<T>(IReadOnlyList<T> entries, Func<T, Toggle> toggleOf)
+        foreach (var rule in TrackingRules.OfAll) // R-1120
         {
-            var rows = (entries.Count + Columns - 1) / Columns;
-            var column = (width - ((Columns - 1) * Gap)) / Columns;
-            foreach (var (index, entry) in entries.Index())
-            {
-                var toggle = toggleOf(entry);
-                var at = y + ((index % rows) * (Line + 4f));
-                Setting(root, toggle.Label, toggle.Read, toggle.Write, column, ref at, (index / rows) * (column + Gap));
-            }
-
-            y += (rows * (Line + 4f)) + Gap;
+            Setting(root, L.T(TrackingRules.Label(rule)), () => sources.Ui.Applies(rule), on => sources.Ui.SetRule(rule, on), width, ref y);
         }
+
+        y += Gap;
     }
 
-    /// <summary>R-522, R-1923: one list per family; one line per place, with its up and down buttons.</summary>
-    private void BuildTabOrder(ResNode root, Vector2 size)
+    /// <summary>R-2280: the logbook and its reminders.</summary>
+    private void BuildLogbook(ResNode pane, Vector2 size)
     {
-        const float ResetWidth = 240f;
-        const float Side = 24f; // eighteen lines in the highest column
-        const float Step = Side + 1f;
-        string[][] columns = [[TabFamilies.Equipment, TabFamilies.Collections], [TabFamilies.Duties, TabFamilies.Housing], [TabFamilies.Adventure, TabFamilies.Exploration], [TabFamilies.Jobs, TabFamilies.Items]];
-        var reset = new TextButtonNode
+        var config = sources.Ui.Config;
+        var scroll = new TallArea();
+        scroll.AttachNode(pane);
+        var root = scroll.ContentNode;
+        var width = size.X - ScrollRoom;
+        var y = 0f;
+        Heading(root, L.T(Text.LogbookTitle), width, ref y); // R-2095
+        Setting(root, L.T(Text.LogbookShown), () => config.Logbook, on => config.Logbook = on, width, ref y); // R-2230
+        var dutyY = y + 4f; // in the middle of its line
+        Setting(root, L.T(Text.LogbookInDuties), () => config.LogbookInDuties, on => config.LogbookInDuties = on, LogbookLabelWidth, ref dutyY); // R-2231
+        BuildLootWindow(root, y); // R-1933
+        y += RowHeight + Gap;
+        var hideY = y + 4f;
+        Setting(root, L.T(Text.LogbookHideAfter), () => config.LogbookAutoHide, on => config.LogbookAutoHide = on, LogbookLabelWidth, ref hideY); // R-2289
+        BuildHideAfter(root, y);
+        y += RowHeight + (2 * Gap);
+        Heading(root, L.T(Text.LogbookOpeningTitle), width, ref y);
+        foreach (var (call, label) in new[] { (LogbookCalls.Reminders, Text.LogbookCallReminders), (LogbookCalls.Vistas, Text.LogbookCallVistas), (LogbookCalls.Fish, Text.LogbookCallFish) }) // R-2140
         {
-            Position = new Vector2(size.X - ResetWidth, -4f),
-            Size = new Vector2(ResetWidth, 24f),
-            String = L.T(Text.NativeTabOrderReset),
-            OnClick = () => sources.Ui.SetTabOrder([]),
-        };
-        reset.AttachNode(root);
-        var width = (size.X - ((columns.Length - 1) * 2 * Gap)) / columns.Length;
-        var labels = new SortedDictionary<int, TextNode>(); // by place in the order
-        for (var column = 0; column < columns.Length; column++)
-        {
-            var at = new Vector2(column * (width + (2 * Gap)), 24f);
-            foreach (var family in columns[column].Select(id => TabFamilies.All.Single(f => f.Id == id)))
-            {
-                at.Y += NativeSeparator.Category(root, L.T(family.Title), at, width);
-                var places = tabEntries().Select((t, i) => (t.Id, Index: i)).Where(t => TabFamilies.Of(t.Id) == family).Select(t => t.Index).ToList();
-                foreach (var index in places)
-                {
-                    if (index != places[0])
-                    {
-                        Button(at, CircleButtonIcon.UpArrow, Text.NativeMoveUp, index, -1);
-                    }
-
-                    if (index != places[^1])
-                    {
-                        Button(at + new Vector2(Side + 2f, 0f), CircleButtonIcon.ArrowDown, Text.NativeMoveDown, index, 1);
-                    }
-
-                    labels[index] = AddText(root, at + new Vector2((2 * Side) + 10f, 0f), new Vector2(width - (2 * Side) - 10f, Side));
-                    at.Y += Step;
-                }
-            }
+            Setting(root, L.T(label), () => config.LogbookCalls.HasFlag(call), on => config.LogbookCalls = on ? config.LogbookCalls | call : config.LogbookCalls & ~call, width, ref y);
         }
 
-        tabLabels.AddRange(labels.Values);
-
-        void Button(Vector2 position, CircleButtonIcon icon, Text tooltip, int index, int step)
+        y += Gap;
+        Heading(root, L.T(Text.LogbookSectionsTitle), width, ref y); // R-2288
+        foreach (var section in LogbookInfo.All)
         {
-            var button = new CircleButtonNode
-            {
-                Position = position,
-                Size = new Vector2(Side, Side),
-                Icon = icon,
-                TextTooltip = L.T(tooltip),
-                OnClick = () => sources.Ui.SetTabOrder(TabOrder.Move([.. tabEntries().Select(t => t.Id)], index, step)),
-            };
-            button.AttachNode(root);
+            Setting(root, L.T(LogbookInfo.Label(section)), () => !config.LogbookHidden.HasFlag(section), on => config.LogbookHidden = on ? config.LogbookHidden & ~section : config.LogbookHidden | section, width, ref y);
         }
+
+        y += Gap;
+        Heading(root, L.T(Text.Reminders), width, ref y); // R-2112
+        Setting(root, L.T(Text.RemindersShown), () => config.Reminders, on => config.Reminders = on, width, ref y);
+        foreach (var kind in Reminders.All)
+        {
+            Setting(root, L.T(Reminders.Label(kind)), () => !config.RemindersHidden.HasFlag(kind), on => config.RemindersHidden = on ? config.RemindersHidden & ~kind : config.RemindersHidden | kind, width, ref y);
+        }
+
+        scroll.Tall = y;
+        scroll.Size = pane.Size;
+        areas.Add(scroll);
     }
 
-    /// <summary>R-520, R-522: the titles, and the start page choices, follow the order.</summary>
+    /// <summary>R-520: the start page choices follow the order.</summary>
     private void SyncTabOrder()
     {
         var version = HashCode.Combine(sources.Ui.TabOrderVersion, sources.Ui.TrackingVersion); // R-923
@@ -365,11 +344,6 @@ internal sealed class SettingsPage(
         }
 
         shownOrder = version;
-        foreach (var (label, entry) in tabLabels.Zip(tabEntries()))
-        {
-            label.String = entry.Title;
-        }
-
         startPages = startPageChoices();
         startPage.Options = [.. Enumerable.Range(0, startPages.Count)];
         startPage.SetValueSilent(StartIndex());
@@ -379,7 +353,8 @@ internal sealed class SettingsPage(
     private int StartIndex() => startPages.ToList().FindIndex(p => p.Id == sources.Ui.Config.StartPage) is >= 0 and var chosen ? chosen : 1;
 
     /// <summary>R-490 to R-493: shape and colours of the bars, with a framed preview under them.</summary>
-    private void BuildBar(ResNode root, float y, float width)
+    /// <returns>Where it ends.</returns>
+    private float BuildBar(ResNode root, float y, float width)
     {
         const float Edge = 1f;
         const float FrameHeight = 64f;
@@ -421,6 +396,7 @@ internal sealed class SettingsPage(
         };
         shape.AttachNode(root);
         shape.SetValueSilent(Math.Max(0, Array.IndexOf(shapes, config.BarShape)));
+        return y + FrameHeight;
 
         void Fill(Vector2 position, Vector2 size, Vector4 color)
         {
@@ -463,7 +439,7 @@ internal sealed class SettingsPage(
                 return Announcement.Completed(set?.Name ?? L.T(Text.NotifyTestItem), set is null ? 0 : sources.Outfits.IconOf(set.SetId), L.Language, set?.SetId ?? 0);
             }),
         };
-        foreach (var tab in sources.Tabs.Where(t => !Sections.IsInformation(t.Section) && !Core.Collectibles.Duties.Repeats(t.Kind))) // R-421, R-1571
+        foreach (var tab in sources.Tabs.Where(TabSettings.Notifies))
         {
             types.Add((tab.Section, tab.Title, () =>
             {
@@ -475,86 +451,25 @@ internal sealed class SettingsPage(
         return types;
     }
 
-    /// <summary>R-421 to R-423: per type, the mode and the sound; rows attached bottom first, so that a list is drawn above the rows below.</summary>
-    private void BuildNotifications(ResNode root, Vector2 size)
+    /// <summary>R-1685.</summary>
+    private void BuildCardPlace(ResNode root, float y)
     {
-        var config = sources.Ui.Config;
-        var y = 0f;
-        Heading(root, L.T(Text.NativeNotifications), size.X, ref y);
-        var types = NotifyTypes();
-        var modes = NotifyChoices.Modes;
-        var sounds = NotifyChoices.Sounds(L.Language);
-        const float Pitch = RowHeight + 4f;
-        var (page, placeY) = (root, y);
-        y += Pitch + Gap;
-        var top = y;
-        var scroll = new TallArea { Position = new Vector2(0f, top) }; // an open list is drawn over the window, not cut by the area
-        scroll.Tall = types.Count * Pitch;
-        scroll.Size = new Vector2(size.X, size.Y - 28f - (2 * Gap) - top);
-        areas.Add(scroll);
-        scroll.AttachNode(root);
-        root = scroll.ContentNode;
-        for (var i = types.Count - 1; i >= 0; i--)
+        AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.CardPlaceLabel));
+        var place = new DropDownNode<int>
         {
-            var (type, title, _) = types[i];
-            var rowY = i * Pitch;
-            AddText(root, new Vector2(0f, rowY), new Vector2(LabelWidth, RowHeight), title);
-            var setting = sources.Notifier?.SettingOf(type) ?? NotifySetting.Off;
-            void Save(Func<NotifySetting, NotifySetting> change)
-            {
-                config.Notifications[type] = change(sources.Notifier?.SettingOf(type) ?? NotifySetting.Off);
-                sources.Ui.Save();
-            }
-
-            var sound = new DropDownNode<int>
-            {
-                Position = new Vector2(LabelWidth + Gap + ModeWidth + Gap, rowY),
-                Size = new Vector2(SoundWidth, RowHeight),
-                MaxListOptions = 10,
-                Options = [.. Enumerable.Range(0, sounds.Count)],
-                GetLabelFunction = n => sounds[n],
-                OnOptionSelected = n => Save(s => NotifyChoices.WithSound(s, n)),
-            };
-            sound.AttachNode(root);
-            sound.SetValueSilent(setting.Sound);
-            var listen = new CircleButtonNode // R-428
-            {
-                Position = new Vector2(LabelWidth + Gap + ModeWidth + Gap + SoundWidth + Gap, rowY),
-                Size = new Vector2(RowHeight, RowHeight),
-                Icon = CircleButtonIcon.Volume,
-                TextTooltip = L.T(Text.NativeListen),
-                OnClick = () => Services.Notifier.Preview((sources.Notifier?.SettingOf(type) ?? NotifySetting.Off).Sound),
-            };
-            listen.AttachNode(root);
-            var mode = new DropDownNode<int>
-            {
-                Position = new Vector2(LabelWidth + Gap, rowY),
-                Size = new Vector2(ModeWidth, RowHeight),
-                MaxListOptions = 10,
-                Options = [.. Enumerable.Range(0, modes.Count)],
-                GetLabelFunction = m => NotifyChoices.ModeLabel(modes[m].Mode, modes[m].Channel, L.Language),
-                OnOptionSelected = m => Save(s => NotifyChoices.WithMode(s, m)),
-            };
-            mode.AttachNode(root);
-            mode.SetValueSilent(NotifyChoices.IndexOf(setting));
-        }
-
-        AddText(page, new Vector2(0f, placeY), new Vector2(LabelWidth, RowHeight), L.T(Text.CardPlaceLabel)); // R-1685
-        var place = new DropDownNode<int> // the last one: its open list is over the others
-        {
-            Position = new Vector2(LabelWidth + Gap, placeY),
+            Position = new Vector2(LabelWidth + Gap, y),
             Size = new Vector2(ModeWidth, RowHeight),
             MaxListOptions = 2,
             Options = [(int)CardPlace.Atma, (int)CardPlace.Notices],
             GetLabelFunction = p => L.T(p == (int)CardPlace.Notices ? Text.CardPlaceNotices : Text.CardPlaceAtma),
             OnOptionSelected = p =>
             {
-                config.CardPlace = (CardPlace)p;
+                sources.Ui.Config.CardPlace = (CardPlace)p;
                 sources.Ui.Save();
             },
         };
-        place.AttachNode(page);
-        place.SetValueSilent((int)config.CardPlace);
+        place.AttachNode(root);
+        place.SetValueSilent((int)sources.Ui.Config.CardPlace);
     }
 
     protected override void ReleaseNodes()
@@ -563,7 +478,11 @@ internal sealed class SettingsPage(
         areas.Clear();
         preview = null;
         previewDone = null;
-        tabLabels.Clear();
+        tabSettings.Release();
+        showLogbook = null;
+        dependents.Clear();
+        examples.Release();
+        examplesPane = null;
         startPage = null;
         (keysField, keysNote, choosingKeys) = (null, null, false);
         shownOrder = -1;
@@ -577,8 +496,32 @@ internal sealed class SettingsPage(
         }
     }
 
+    /// <summary>R-2280: at the next refresh, once built.</summary>
+    public void OpenLogbook() => logbookWanted = true;
+
     public override void Refresh()
     {
+        if (logbookWanted)
+        {
+            logbookWanted = false;
+            showLogbook?.Invoke();
+        }
+
+        tabSettings.Sync();
+        if (examplesPane?.IsVisible == true)
+        {
+            examples.Sync();
+        }
+
+        foreach (var (holder, choice, on) in dependents)
+        {
+            if (choice.IsEnabled != on())
+            {
+                choice.IsEnabled = on();
+                holder.Alpha = on() ? 1f : 0.45f; // under the mouse, the drop-down alone would light up again
+            }
+        }
+
         ReadKeys();
         SyncTabOrder();
         previewDone?.Sync();
@@ -601,20 +544,18 @@ internal sealed class SettingsPage(
     /// <summary>R-2101.</summary>
     private void BuildHideAfter(ResNode root, float y)
     {
-        AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.LogbookHideAfter));
         var choice = new DropDownNode<int>
         {
-            Position = new Vector2(LabelWidth + Gap, y),
             Size = new Vector2(ModeWidth, RowHeight),
-            Options = [0, 5, 10, 15, 30, 60, 120, 300],
-            GetLabelFunction = seconds => seconds == 0 ? L.T(Text.LootWindowNever) : L.F(Text.LogbookSeconds, seconds),
+            Options = [5, 10, 15, 30, 60, 120, 300],
+            GetLabelFunction = seconds => L.F(Text.LogbookSeconds, seconds),
             OnOptionSelected = seconds =>
             {
                 sources.Ui.Config.LogbookHideAfter = seconds;
                 sources.Ui.Save();
             },
         };
-        choice.AttachNode(root);
+        BesideBox(root, y, choice, () => sources.Ui.Config.LogbookAutoHide);
         choice.SetValueSilent(sources.Ui.Config.LogbookHideAfter);
     }
 
@@ -693,10 +634,8 @@ internal sealed class SettingsPage(
 
     private void BuildLootWindow(ResNode root, float y)
     {
-        AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.LootWindow));
         var choice = new DropDownNode<int>
         {
-            Position = new Vector2(LabelWidth + Gap, y),
             Size = new Vector2(ModeWidth, RowHeight),
             Options = [(int)LootWindowMode.Missing, (int)LootWindowMode.Always, (int)LootWindowMode.Never],
             GetLabelFunction = mode => L.T((LootWindowMode)mode switch { LootWindowMode.Always => Text.LootWindowAlways, LootWindowMode.Never => Text.LootWindowNever, _ => Text.LootWindowMissing }),
@@ -706,8 +645,17 @@ internal sealed class SettingsPage(
                 sources.Ui.Save();
             },
         };
-        choice.AttachNode(root);
+        BesideBox(root, y, choice, () => sources.Ui.Config.LogbookInDuties);
         choice.SetValueSilent((int)sources.Ui.Config.LootWindow);
+    }
+
+    /// <summary>R-2288, R-2289: a drop-down on the line of a box, greyed out without it.</summary>
+    private void BesideBox(ResNode root, float y, DropDownNode<int> choice, Func<bool> on)
+    {
+        var holder = new ResNode { Position = new Vector2(LogbookLabelWidth + Gap, y), Size = new Vector2(ModeWidth, RowHeight) };
+        holder.AttachNode(root);
+        choice.AttachNode(holder);
+        dependents.Add((holder, choice, on));
     }
 
     /// <summary>R-1211.</summary>

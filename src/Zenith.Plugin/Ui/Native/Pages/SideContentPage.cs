@@ -16,7 +16,7 @@ internal sealed class SideContentPage(NativeSources sources, PreviewLinks previe
     private const float Longest = 0.1f; // s: after a pause of the game, the movement goes on from where it was
 
     private ListNode<SideCard, SideCardNode>? list;
-    private (int Version, int Spoilers, BarLook Bars)? shown;
+    private (int Version, int Spoilers, BarLook Bars, int Hidden)? shown;
     private long last;
 
     protected override void Build(ResNode root, Vector2 size)
@@ -60,11 +60,12 @@ internal sealed class SideContentPage(NativeSources sources, PreviewLinks previe
             return;
         }
 
-        var now = (sources.SideVersion(), sources.Spoilers.Version, NativeBars.Current);
+        var now = (sources.SideVersion(), sources.Spoilers.Version, NativeBars.Current, sources.Ui.TabOrderVersion);
         if (shown != now)
         {
             shown = now;
-            NativeLists.Show(list, [.. sources.SideContents()], false);
+            var listed = SideContents.Listed(sources.Ui.Config.HiddenTabs); // R-2286
+            NativeLists.Show(list, [.. sources.SideContents().Where(c => listed.Contains(c.Id))], false);
         }
 
         var time = Environment.TickCount64;

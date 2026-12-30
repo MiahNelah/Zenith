@@ -46,13 +46,42 @@ public static class TabFamilies
     /// <summary>Null for what is not a tab.</summary>
     public static TabFamily? Of(string? section) => All.FirstOrDefault(f => f.Members.Contains(section, StringComparer.Ordinal));
 
-    /// <summary>R-1923: the player's order inside each family, the families in theirs. A tab of none comes last.</summary>
-    public static IReadOnlyList<string> Order(IReadOnlyList<string>? saved, IReadOnlyList<string> sections)
+    /// <summary>R-2282: the families in the player's order.</summary>
+    public static IReadOnlyList<TabFamily> InOrder(IReadOnlyList<string>? saved)
+        => [.. TabOrder.Apply(saved, [.. All.Select(f => f.Id)]).Select(id => All.Single(f => f.Id == id))];
+
+    /// <summary>R-2282: the tabs that change places with this one, itself included: those of the first line, or those under the same tab.</summary>
+    public static IReadOnlyList<string> Siblings(IReadOnlyList<string> order, string section)
     {
+        ArgumentNullException.ThrowIfNull(order);
+        var first = IsFirstLevel(section);
+        return [.. order.Where(s => Of(s) == Of(section) && IsFirstLevel(s) == first && (first || SubTabs.LeaderOf(s) == SubTabs.LeaderOf(section)))];
+    }
+
+    /// <summary>R-2282: one place up (-1) or down (+1) among its siblings; unchanged at the ends.</summary>
+    /// <param name="order">Every tab, as <see cref="Order"/> gives them.</param>
+    public static IReadOnlyList<string> Move(IReadOnlyList<string> order, string section, int step)
+    {
+        var siblings = Siblings(order, section);
+        var at = siblings.ToList().IndexOf(section);
+        if (step is not (1 or -1) || at < 0 || at + step < 0 || at + step >= siblings.Count)
+        {
+            return order;
+        }
+
+        var other = siblings[at + step];
+        return Order([.. order.Select(s => s == section ? other : s == other ? section : s)], order);
+    }
+
+    /// <summary>R-1923: the player's order inside each family, the families in theirs. A tab of none comes last.</summary>
+    /// <param name="families">R-2282: the families in the player's order; empty for the usual one.</param>
+    public static IReadOnlyList<string> Order(IReadOnlyList<string>? saved, IReadOnlyList<string> sections, IReadOnlyList<string>? families = null)
+    {
+        var inOrder = InOrder(families);
         ArgumentNullException.ThrowIfNull(sections);
         var usual = All.SelectMany(f => f.Members).ToList();
         int Place(string section) => usual.IndexOf(section) is var at and >= 0 ? at : usual.Count;
-        int Family(string section) => Of(section) is { } family ? All.TakeWhile(f => f != family).Count() : All.Count;
+        int Family(string section) => Of(section) is { } family ? inOrder.TakeWhile(f => f != family).Count() : All.Count;
         var order = TabOrder.Apply(saved, [.. sections.OrderBy(Place)]).ToList();
         int Group(string section) => Of(section)?.OneGroup != false ? order.IndexOf(section)
             : order.IndexOf(SubTabs.LeaderOf(section)) is var leader and >= 0 ? leader : order.FindIndex(s => SubTabs.LeaderOf(s) == SubTabs.LeaderOf(section)); // R-1925

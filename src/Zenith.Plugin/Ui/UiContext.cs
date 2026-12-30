@@ -17,16 +17,35 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
 
     public void Save() => save();
 
-    /// <summary>Incremented when the order of the tabs changes.</summary>
+    /// <summary>Incremented when the order of the tabs changes, or which ones are hidden.</summary>
     public int TabOrderVersion { get; private set; }
 
     /// <summary>R-520, R-521: sections in the player's order.</summary>
-    public IReadOnlyList<string> Ordered(IReadOnlyList<string> sections) => TabFamilies.Order(Config.TabOrder, sections); // R-1923
+    public IReadOnlyList<string> Ordered(IReadOnlyList<string> sections) => TabFamilies.Order(Config.TabOrder, sections, Config.FamilyOrder); // R-1923
 
     /// <summary>R-522: empty for the original order.</summary>
     public void SetTabOrder(IEnumerable<string> sections)
     {
         Config.TabOrder = [.. sections];
+        TabOrderVersion++;
+        Save();
+    }
+
+    /// <summary>R-2282.</summary>
+    public IReadOnlyList<TabFamily> Families => TabFamilies.InOrder(Config.FamilyOrder);
+
+    /// <summary>R-2282: empty for the original order.</summary>
+    public void SetFamilyOrder(IEnumerable<string> families)
+    {
+        Config.FamilyOrder = [.. families];
+        TabOrderVersion++;
+        Save();
+    }
+
+    /// <summary>R-2283: a tab or a family.</summary>
+    public void SetHidden(string id, bool hidden)
+    {
+        _ = hidden ? Config.HiddenTabs.Add(id) : Config.HiddenTabs.Remove(id);
         TabOrderVersion++;
         Save();
     }

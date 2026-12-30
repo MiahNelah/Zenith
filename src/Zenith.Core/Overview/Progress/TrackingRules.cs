@@ -34,9 +34,19 @@ public sealed record TrackingState(IReadOnlySet<uint>? Jobs, int? Reached, int? 
 /// <summary>Spec F110.</summary>
 public static class TrackingRules
 {
-    public const TrackingRule Default = TrackingRule.LockedClass | TrackingRule.NewExpansion;
+    /// <summary>R-2290: every colour of gear too.</summary>
+    public const TrackingRule Default = FirstDefault | TrackingRule.White | TrackingRule.Pink | TrackingRule.Green | TrackingRule.Blue | TrackingRule.Purple;
+
+    /// <summary>R-1120: before R-2290.</summary>
+    public const TrackingRule FirstDefault = TrackingRule.LockedClass | TrackingRule.NewExpansion;
 
     public static IReadOnlyList<TrackingRule> All { get; } = [.. Enum.GetValues<TrackingRule>().Where(r => r != TrackingRule.None)];
+
+    /// <summary>R-2287: the colours, which only gear has (R-1128); set with the tabs of the gear.</summary>
+    public static IReadOnlyList<TrackingRule> OfGear { get; } = [TrackingRule.White, TrackingRule.Pink, TrackingRule.Green, TrackingRule.Blue, TrackingRule.Purple];
+
+    /// <summary>R-2287: those of every tab.</summary>
+    public static IReadOnlyList<TrackingRule> OfAll { get; } = [.. All.Except(OfGear)];
 
     /// <summary>R-1128: only gear has a colour that says something; nearly all the items that unlock a collection are white.</summary>
     public static int ColourOf(ItemProperties item) => item.Jobs == 0 ? 0 : item.Rarity;

@@ -3186,7 +3186,7 @@ Demande de l'utilisateur du 2026-12-27. Remplace R-429 et R-430 : la vignette es
 
 L'élément du jeu est `_TextRelicAtma` (`ui/uld/TextRelicAtma.uld`). Aucune fonction connue ne permet de l'afficher : le plugin le reproduit, sans rien appeler dans le jeu.
 
-- **R-1680** Le mode « Vignette d'objet à l'écran (comme les atmas) » se choisit pour chaque type de notification, entre le bandeau et Dalamud. Une vignette enregistrée autrefois est de nouveau utilisée.
+- **R-1680** Le mode « Vignette d'objet » (à l'écran, comme les atmas) se choisit pour chaque type de notification, entre le bandeau et Dalamud. Une vignette enregistrée autrefois est de nouveau utilisée.
 - **R-1681** Elle a les images, les places, les tailles et les polices du fichier du jeu : cartouche beige arrondi, titre en majuscules, case de l'objet, nom. Le titre est « Nouveau : <onglet> » ou « Ensemble complété ». Sans icône, le nom prend la place de la case. Un titre en japonais prend la police ordinaire, l'autre n'ayant pas ces caractères.
 - **R-1682** Son animation est celle du fichier, à 30 images par seconde : deux cartouches arrivent d'en haut et d'en bas, un éclat, puis le texte ; 3,7 secondes en tout. Elle est centrée, aux sept dixièmes de la hauteur de l'écran (la place exacte dans le jeu n'est pas établie).
 - **R-1683** Les vignettes se suivent, une à la fois. Au-delà de cinq en attente, la dernière dit combien il y en a de plus.
@@ -3487,7 +3487,7 @@ Demande de l'utilisateur du 2026-12-29 : savoir quoi faire dans la zone où l'on
 - **R-2093** Un onglet non suivi (R-920) n'a pas de section ; les divulgâcheurs (F92) et les règles du suivi (F110) valent ici aussi.
 - **R-2094** En haut, toujours visible, une barre réunit les vents, les points de vue, les quêtes et les poissons de la zone, terminés compris ; les souhaits n'ont pas de total et n'y comptent pas. Un clic sur le titre d'une section la replie ou la déplie ; son nombre reste dans le titre, et le choix est gardé d'une session à l'autre et d'une zone à l'autre.
 - **R-2096** Les quêtes sont en deux sections : « Quêtes importantes » (épopée, chroniques, déblocage, tribus, métiers, compagnies, événements, selon R-583, leur type après le nom sauf pour celles de déblocage, dont l'icône est bleue), puis « Quêtes annexes ».
-- **R-2095** Réglages *Général* : une case par section, toutes actives au départ. Une section masquée ne compte pas dans la barre du haut. L'engrenage de la fenêtre y mène.
+- **R-2095** Réglages *Journal de bord* (R-2280) : une case par section, toutes actives au départ. Une section masquée ne compte pas dans la barre du haut. L'engrenage de la fenêtre y mène.
 
 ## F220 — Une seule fenêtre pour le butin et pour la zone
 
@@ -3496,7 +3496,7 @@ La fenêtre, appelée d'abord « À faire ici », est devenue le « Journal de b
 Demande de l'utilisateur du 2026-12-29 : réunir les fenêtres de F203 et de F219, et pouvoir les masquer après un délai.
 
 - **R-2100** La même fenêtre montre le butin dans une instance, ce qui reste à faire (F219) dans une zone, et les deux, butin d'abord, dans une opération sur le terrain (R-1950). Tout vaut pour les deux : bord de l'écran (R-1934), hauteur selon le contenu, barre du haut (le butin suivi y compte), sections repliables, engrenage. Les sections du butin repliées le restent jusqu'à l'arrêt du plugin. La case « Masquer ce que je possède » n'est là que pour un butin. Ouverte d'elle-même pour un butin (R-1933), elle se ferme à la sortie ; ouverte par le joueur, elle reste et suit le personnage.
-- **R-2101** Réglage *Général*, en tête de la rubrique « Journal de bord » : masquer la fenêtre après 5 s à 5 min, ou jamais (par défaut). Le délai repart de zéro quand la souris est sur la fenêtre, à chaque ouverture et à chaque changement de lieu ; le temps où le jeu la cache ne compte pas. Une fenêtre demandée par le joueur et masquée par le délai revient au changement de zone suivant ; fermée par le joueur, elle ne revient pas.
+- **R-2101** Réglage *Journal de bord* (R-2280) : masquer la fenêtre après 5 s à 5 min, ou jamais ; 5 s par défaut (R-2281). Le délai repart de zéro quand la souris est sur la fenêtre, à chaque ouverture et à chaque changement de lieu ; le temps où le jeu la cache ne compte pas. Une fenêtre demandée par le joueur et masquée par le délai revient au changement de zone suivant ; fermée par le joueur, elle ne revient pas.
 
 ## F221 — Rappels
 
@@ -3505,7 +3505,7 @@ Demande de l'utilisateur du 2026-12-29 : la fenêtre rappelle ce qui peut être 
 - **R-2110** En haut de la liste, hors des instances, une section repliable « Rappels » : chaque servant sur sa ligne (ceux qui sont revenus d'abord), la mission de l'escouade, la prochaine carte au trésor. En vert ce qui est prêt, sinon le temps restant ; le titre dit combien de lignes sont prêtes. Elle ne compte pas dans la barre du haut.
 - **R-2111** Les dates sont lues dans la mémoire du jeu, jamais demandées au serveur. Les dernières vues sont gardées pour chaque personnage. Ce que le jeu n'a pas encore dit est « pas encore connu » ; l'escouade n'a pas de ligne tant qu'aucune mission n'a été vue. Un servant sans métier ou non disponible n'est pas compté.
 - **R-2113** Une ligne : une icône (métier du servant, grande compagnie, coffre), le nom, l'état à droite et une fine barre de l'attente écoulée : la durée de la tâche du servant (`RetainerTask`), 18 h pour l'escouade et la carte.
-- **R-2112** Réglages *Général* : une case pour tous les rappels et une pour chacun, toutes actives au départ.
+- **R-2112** Réglages *Journal de bord* (R-2280) : une case pour tous les rappels, décochée au départ (R-2281), et une pour chacun, cochées.
 
 ## F222 — L'emote d'un point de vue
 
@@ -3586,10 +3586,10 @@ Retour du premier utilisateur, transmis le 2026-12-30 : textes blancs et jaunes 
 
 ## F234 — Se passer du journal de bord
 
-Demande de l'utilisateur du 2026-12-30. Deux cases en tête de la rubrique « Journal de bord » de *Général*.
+Demande de l'utilisateur du 2026-12-30. Deux cases en tête de la page *Journal de bord* des paramètres (R-2280).
 
-- **R-2230** « Utiliser le journal de bord », décochée au départ à la demande de l'utilisateur, y compris pour qui avait déjà Zenith : décochée, la fenêtre se ferme, ne s'ouvre plus d'elle-même (R-1933, R-2140) et son bouton disparaît de la fenêtre principale. Les autres réglages du journal sont gardés.
-- **R-2231** « L'afficher en instance », cochée au départ, ne compte que si le journal est utilisé : décochée, le journal se ferme en entrant dans une instance ou une opération sur le terrain et ne s'y ouvre pas de lui-même, quel que soit R-1933. Celui que le joueur avait ouvert revient à la sortie. Un clic sur son bouton l'y ouvre quand même, jusqu'à la sortie.
+- **R-2230** « Afficher le journal de bord », décochée au départ à la demande de l'utilisateur, y compris pour qui avait déjà Zenith : décochée, la fenêtre se ferme, ne s'ouvre plus d'elle-même (R-1933, R-2140) et son bouton disparaît de la fenêtre principale. Les autres réglages du journal sont gardés.
+- **R-2231** « Afficher le journal de bord en instance », cochée au départ, ne compte que si le journal est utilisé : décochée, le journal se ferme en entrant dans une instance ou une opération sur le terrain et ne s'y ouvre pas de lui-même, quel que soit R-1933. Celui que le joueur avait ouvert revient à la sortie. Un clic sur son bouton l'y ouvre quand même, jusqu'à la sortie.
 
 ## F235 — Les cartes dans les thèmes clairs
 
@@ -3619,3 +3619,30 @@ Demande de l'utilisateur du 2026-12-30 : le jeu ne décrit que le défi irréel 
 Retour de l'utilisateur du 2026-12-30.
 
 - **R-2270** Une quête a l'icône de son genre dans le journal. Le jeu y donne celle des quêtes annexes (61411, jaune) à 913 quêtes bleues (`EventIconType` 8 ou 10) : elles prennent la même en bleu (61419), dans les listes, les fiches, les sources d'un objet et celles des PNJ. Une quête bleue d'un job ou d'une Grande Compagnie garde l'icône de celui-ci.
+
+## F239 — Les réglages des onglets et du journal de bord
+
+Demande de l'utilisateur du 2026-12-30.
+
+- **R-2280** Les options du journal de bord, du butin à l'entrée d'une instance (R-1933) et des rappels quittent *Général* pour une page *Journal de bord* des paramètres. L'engrenage du journal ouvre cette page.
+- **R-2281** Les rappels sont coupés et le journal se masque après 5 s par défaut. Ces deux réglages étaient déjà enregistrés avec leur première valeur : à la mise à jour, les rappels sont coupés pour tous, et « jamais » devient 5 s ; un autre délai choisi est gardé.
+- **R-2282** La page *Onglets* a deux colonnes : les familles (R-1920) à gauche, les onglets de la famille choisie à droite. Les familles se déplacent aussi, ce qui vaut pour le rail et le récapitulatif ; les sous-onglets (R-1925) se déplacent entre eux, sous leur onglet. Un bouton rétablit l'ordre d'origine des deux. L'emporte sur R-522, R-1920 et R-1925 pour l'ordre.
+- **R-2283** Un œil masque ou affiche une famille ou un onglet ; il est estompé quand c'est masqué, le nom l'est quand l'onglet n'est pas visible. Masquer une famille masque ses onglets, masquer un onglet masque ceux qui sont sous lui, et chacun retrouve son réglage ensuite. Rien n'est masqué au départ. Masquer ne change ni le suivi, ni les comptes, ni les notifications.
+- **R-2284** Un onglet masqué n'est ni au-dessus des pages, ni dans le choix de la page d'ouverture ; une famille sans onglet visible quitte le rail. Un lien l'ouvre quand même : il est alors listé tant qu'il est affiché. S'il était la page d'ouverture ou la dernière vue, la fenêtre s'ouvre sur la page habituelle (R-923), ou sur les souhaits s'il ne reste aucun onglet.
+- **R-2285** Chaque ligne d'onglet règle aussi son suivi (R-924) et sa notification avec son son (R-421). La liste par onglet quitte la page *Suivi* (R-2291) ; la page *Notifications* disparaît, et l'emplacement de la vignette (R-1685) va dans *Apparence*.
+- **R-2286** Sous « Contenus annexes », chacune des six cartes (R-1640) a sa ligne et son œil : masquée, elle quitte la page. Si les six le sont, l'onglet aussi ; un lien vers la page les montre alors toutes. Une carte ne se déplace pas ; elle a une notification si elle a remplacé un onglet (R-1646), et son suivi reste celui de l'onglet. Un nom caché par l'anti-spoil (F92) l'est ici aussi.
+- **R-2287** Les cinq règles de couleur (R-1128), qui ne valent que pour l'équipement, se règlent dans la page *Onglets*, sous les onglets de la famille « Équipement ». Les règles sur les classes et les extensions, qui valent pour tous les onglets, sont dans *Général* (R-2291). Leur effet et les choix enregistrés ne changent pas. L'emporte sur R-1120 pour leur place.
+- **R-2288** Dans la page *Journal de bord*, le choix du butin (R-1933) est sur la ligne de « Afficher le journal de bord en instance », sans texte à lui, et grisé quand cette case est décochée. Les sections (R-2095) sont sous leur propre titre, « Sections à afficher dans le journal de bord ».
+- **R-2289** « Masquer automatiquement le journal de bord » est une case, cochée au départ, avec le délai (R-2101) à côté, grisé quand elle est décochée ; « jamais » quitte la liste, et un « jamais » enregistré décoche la case. Les trois ouvertures de R-2140 ont leur titre, « Ouverture automatique ».
+- **R-2290** L'équipement blanc, rose, vert, bleu et violet n'est pas suivi au départ, en plus de ce que dit R-1120 : une tenue dont chaque pièce est de ces couleurs ne l'est donc pas non plus (R-1123). À la mise à jour, qui n'avait jamais changé les règles reçoit les nouvelles ; les autres gardent les leurs.
+- **R-2291** L'interrupteur général du suivi, la page de l'épopée (R-944) et les règles sur les classes et les extensions sont dans *Général* ; la page *Suivi* disparaît. L'emporte sur R-924 et R-1120 pour leur place.
+- **R-2292** La page *Interface* des paramètres remplace *Apparence* : elle réunit l'anti-spoil (F92), « Marqueurs visuels » (R-1961, F240) et « Objets manquants » (R-2150), qui quittent *Général*, puis tout le contenu d'*Apparence*, sous ce titre. Elle défile.
+
+## F240 — Les marqueurs visuels, montrés
+
+Demande de l'utilisateur du 2026-12-30 : les réglages parlent de marqueurs visuels, plus d'étoiles, et un exemple montre au lieu de décrire.
+
+- **R-2300** Les réglages de R-2030, R-2071 et R-2150 se nomment « Marqueurs visuels », « Objets souhaités », « Objets déjà obtenus », « Objets manquants » et « Progression des conteneurs au survol ». Aucun ne cite une étoile ni une couleur. Ils sont dans une seule section, et chacun a son exemple sur sa ligne, dans le cadre des descriptions : le marqueur du jeu, dans sa couleur, devant un vrai objet. Coupé, le marqueur disparaît aussitôt et l'exemple est estompé. Les types des objets manquants sont juste dessous, en retrait. (Un cadre commun sous les cases, essayé d'abord, ne disait pas quelle case agissait sur quoi.)
+- **R-2301** L'objet est choisi parmi ceux du personnage : le premier souhait, un objet obtenu, un objet qui manque dans un type coché. Son infobulle, celle du jeu, porte donc le même marqueur. S'il n'y en a pas, un autre objet sert d'exemple, sans marqueur dans son infobulle. L'exemple se lit comme une ligne de boutique : un objet vendu ou échangé contre une seule monnaie est pris d'abord, avec son vrai prix à droite ; un objet que personne ne vend n'a pas de prix. L'anti-spoil (F92) vaut ici aussi.
+- **R-2302** L'exemple de la progression est un contenant, commencé si possible, avec sa barre et son compte ; son infobulle les montre aussi (R-2070).
+- **R-2303** Au départ, seul « Objets souhaités » est coché. La progression des conteneurs, active jusque-là (R-2071), est coupée aussi à la mise à jour, son premier défaut étant déjà enregistré.
