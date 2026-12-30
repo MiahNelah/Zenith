@@ -143,7 +143,7 @@ Ensembles de tenues :
 - **Donjons et raids (F45)** : verrouillé, débloqué, fait ; l'en-tête donne le nombre de contenus débloqués.
 - **Barre de progression (F46)** : forme (plate par défaut, arrondie, biseautée, segmentée, fine), couleur
   de la barre et du fond, avec un aperçu encadré dans l'apparence. Les anciens styles sont retirés.
-- **Réglages des onglets (F48, F239)** : Paramètres, « Onglets » : les familles à gauche, leurs onglets à droite ;
+- **Réglages des onglets (F48, F239)** : Paramètres, « Catégories » : les familles à gauche, leurs onglets à droite ;
   ordre, visibilité (œil), suivi et notification de chacun. Le récapitulatif suit le même ordre.
 - **Artisanat (F60)** : toutes les recettes, avec le métier, le type d'objet et le niveau. « Fabriqué » ou « À
   fabriquer » pour le carnet classique ; « Non suivi » pour les autres (livres de maître, exploration cosmique,

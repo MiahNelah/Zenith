@@ -3637,6 +3637,8 @@ Demande de l'utilisateur du 2026-12-30.
 - **R-2290** L'équipement blanc, rose, vert, bleu et violet n'est pas suivi au départ, en plus de ce que dit R-1120 : une tenue dont chaque pièce est de ces couleurs ne l'est donc pas non plus (R-1123). À la mise à jour, qui n'avait jamais changé les règles reçoit les nouvelles ; les autres gardent les leurs.
 - **R-2291** L'interrupteur général du suivi, la page de l'épopée (R-944) et les règles sur les classes et les extensions sont dans *Général* ; la page *Suivi* disparaît. L'emporte sur R-924 et R-1120 pour leur place.
 - **R-2292** La page *Interface* des paramètres remplace *Apparence* : elle réunit l'anti-spoil (F92), « Marqueurs visuels » (R-1961, F240) et « Objets manquants » (R-2150), qui quittent *Général*, puis tout le contenu d'*Apparence*, sous ce titre. Elle défile.
+- **R-2293** Les pages des paramètres, dans l'ordre : *Général*, *Interface*, *Catégories*, *Journal de bord*, *Débogage*. *Catégories* est le nouveau nom de la page *Onglets* (R-522, R-2282), trop vague au goût de l'utilisateur.
+- **R-2294** Dans *Général*, le raccourci (R-2180) a sa section, « Raccourcis », et se nomme « Ouvrir Zenith ». Il ferme toujours la fenêtre si elle est ouverte.
 
 ## F240 — Les marqueurs visuels, montrés
 
