@@ -16,6 +16,7 @@ namespace Zenith.Ui.Native;
 internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, PreviewLinks preview, Action toList) : CardPage
 {
     private const int Shown = 2; // cards in the window
+    private const int Fights = 3; // R-2252: the same, in a series
     private const float ModesWidth = 360f;
 
     private readonly RaidOverview raids = sources.Raids;
@@ -103,7 +104,7 @@ internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, Prev
         top = Bar + Gap;
         room = size.Y - top;
         RaidCardNode.Room = MathF.Floor((room - (Shown * Gap)) / Shown) - 1f; // before the list, which asks for it
-        RaidFloorNode.Room = CardSizes.Fit(room - Bar - Gap, Gap, RaidFloorNode.Least);
+        RaidFloorNode.Room = CardSizes.Share(room - Bar - Gap, Gap, Fights, RaidFloorNode.Least);
         cards = new ListNode<RaidCard, RaidCardNode>
         {
             Position = new Vector2(0f, top),
@@ -239,7 +240,7 @@ internal sealed class RaidPage(CollectibleKind kind, NativeSources sources, Prev
 
         var here = (card?.Tiles ?? []).Where(t => t.Tier == tier).ToList();
         onPage = [.. here.SelectMany(t => t.Versions).Where(v => !v.Masked).Select(v => v.Duty)];
-        NativeLists.Show(floors, [.. here.Select(t => new RaidFloorLine(card!.Series, t, [.. t.Versions.Select(raids.LootOf)]))], moved);
+        NativeLists.Show(floors, [.. here.Select(t => new RaidFloorLine(card!.Series, t, [.. t.Versions.Select(v => raids.LootOf(kind, v))]))], moved);
     }
 
     private void ShowTiers(RaidCard? card, List<int> held, int tier)

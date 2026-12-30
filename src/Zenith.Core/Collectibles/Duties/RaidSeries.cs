@@ -231,6 +231,10 @@ public static partial class RaidCards
         return !item.Equipment && item.State is { Status: not RowStatus.Unknown };
     }
 
+    /// <summary>R-2251: the loot that the card of a fight shows: the gear of the trials and of the raids is only on their sheet.</summary>
+    public static IReadOnlyList<LootItem> OnCard(CollectibleKind kind, IEnumerable<LootItem> loot)
+        => Sorted(loot.Where(i => !i.Equipment || kind is not (CollectibleKind.Trial or CollectibleKind.Raid or CollectibleKind.AllianceRaid)));
+
     /// <summary>R-1725: what is collected first, then the coffers and the materials, then the gear.</summary>
     public static IReadOnlyList<LootItem> Sorted(IEnumerable<LootItem> loot)
     {

@@ -65,4 +65,12 @@ public sealed class F204Tests
         var (icons, left) = CardSizes.Icons(loot, more, EventCards.MostLoot);
         return icons + left == loot + others && icons + (left > 0 ? 1 : 0) <= EventCards.MostLoot;
     }
+
+    [Theory]
+    [Trait("Spec", "R-2252")]
+    [InlineData(480f, 3)]
+    [InlineData(541f, 3)]
+    [InlineData(300f, 2)] // too low for three
+    public void Three_fights_fill_the_window(float room, int shown)
+        => Assert.Equal(shown, (int)(room / (CardSizes.Share(room, Gap, 3, 112f) + Gap)));
 }

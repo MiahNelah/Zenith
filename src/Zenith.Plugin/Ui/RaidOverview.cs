@@ -34,9 +34,9 @@ internal sealed class RaidOverview(IDataManager data, GameDataCatalog catalog, S
         return RaidCards.Only(RaidCards.Card(one, TitleOf(one), tab?.Follows == true, mode, d => states.State((kind, d.Id)), d => tab is not null && spoilers.Hides(tab, d.Id), d => Collected(d).Concat(one.Alone ? Outfits(d) : []).Where(i => !one.Alone || !spoilers.HidesItem(i.Id)), L.Language, steps), filter);
     }
 
-    /// <summary>R-1725: without what is hidden.</summary>
-    public IReadOnlyList<LootItem> LootOf(RaidVersion version)
-        => version.Masked ? [] : [.. RaidCards.Sorted(details.Rewards(ItemsOf(version.Duty))).Where(i => !spoilers.HidesItem(i.Id))];
+    /// <summary>R-1725, R-2251: without what is hidden.</summary>
+    public IReadOnlyList<LootItem> LootOf(CollectibleKind kind, RaidVersion version)
+        => version.Masked ? [] : [.. RaidCards.OnCard(kind, details.Rewards(ItemsOf(version.Duty))).Where(i => !spoilers.HidesItem(i.Id))];
 
     /// <summary>What it gives that is not worn.</summary>
     public IReadOnlyList<LootItem> Collected(DutyRow duty)

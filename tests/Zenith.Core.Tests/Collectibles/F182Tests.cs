@@ -108,6 +108,20 @@ public sealed class F182Tests
         Assert.Equal(1, RaidCards.TierToShow(done));
     }
 
+    [Theory]
+    [Trait("Spec", "R-2251")]
+    [InlineData(CollectibleKind.Trial, 1)]
+    [InlineData(CollectibleKind.Raid, 1)]
+    [InlineData(CollectibleKind.AllianceRaid, 1)]
+    [InlineData(CollectibleKind.Dungeon, 2)]
+    public void The_card_of_a_trial_or_of_a_raid_leaves_the_gear_to_its_sheet(CollectibleKind kind, int shown)
+    {
+        LootItem[] loot = [Item(1, RowStatus.Missing, true), Item(2, null)];
+        var told = RaidCards.OnCard(kind, loot);
+        Assert.Equal(shown, told.Count);
+        Assert.Contains(told, i => i.Id == 2);
+    }
+
     [Fact]
     [Trait("Spec", "R-1725")]
     public void What_is_collected_comes_first_and_the_gear_last()

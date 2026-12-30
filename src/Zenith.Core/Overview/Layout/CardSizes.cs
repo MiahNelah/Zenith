@@ -31,6 +31,9 @@ public static class CardSizes
         return Math.Max(least, MathF.Floor(room / count) - gap);
     }
 
+    /// <summary>R-2252: the height for which this many cards fill the room, never under the least.</summary>
+    public static float Share(float room, float gap, int count, float least) => Math.Max(least, MathF.Floor(room / count) - gap);
+
     /// <summary>R-1942: how many icons to show, and what the place after them says is left.</summary>
     /// <param name="loot">The items.</param>
     /// <param name="more">What is known to be left besides the most that a card shows.</param>
