@@ -3551,7 +3551,7 @@ Demande de l'utilisateur du 2026-12-29.
 Demande de l'utilisateur du 2026-12-29. Le jeu garde ses raccourcis dans une liste fermée : en ajouter un demanderait d'écrire dans sa mémoire. Zenith a donc le sien, dans ses paramètres.
 
 - **R-2180** *Général* a un champ pour le raccourci. Il se choisit comme dans le jeu : un clic dans le champ, puis les touches, avec Ctrl, Maj et Alt ou sans. Suppr ou Retour arrière l'enlève, Échap annule. Il n'y en a pas au départ.
-- **R-2181** Le raccourci ouvre ou ferme la fenêtre, une fois par appui, si ces touches exactement sont enfoncées. Il ne fait rien pendant la saisie d'un texte, une cinématique ou hors du jeu. Zenith lit le clavier sans rien y changer.
+- **R-2181** Le raccourci ouvre ou ferme la fenêtre, une fois par appui, si ces touches exactement sont enfoncées. Il ne fait rien pendant la saisie d'un texte, une cinématique, hors du jeu ou tant que Zenith se charge. Zenith lit le clavier sans rien y changer.
 - **R-2182** Si le jeu se sert des mêmes touches, le champ dit pour quoi, avec le nom que le jeu lui donne : les deux actions auront lieu.
 
 ## F230 — Rouvrir la fenêtre où on l'avait laissée
