@@ -2,6 +2,13 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.6.0
+
+- Cartes des fiches : les éthérites sont affichées avec leur prix ; un clic vous y téléporte, sans confirmation / Maps of the sheets: aetherytes are shown with their price; a click teleports you there, without confirmation
+- Cartes des fiches : un clic droit sur un point permet de le partager (<flag> s'ajoute à votre ligne de discussion, rien n'est envoyé à votre place) ou d'ouvrir sa fiche / Maps of the sheets: right-click a mark to share it (<flag> is added to your chat line, nothing is sent for you) or to open its sheet
+- Cartes des fiches : l'étendue des lieux de pêche, des ALÉA et des groupes de monstres est dessinée ; celle des monstres est une estimation / Maps of the sheets: the extent of fishing holes, FATEs and groups of monsters is drawn; that of monsters is an estimate
+- Cartes des fiches : les icônes sont plus grandes sur la carte entière et rétrécissent quand on zoome / Maps of the sheets: icons are larger on the whole map and shrink as you zoom in
+
 ## 0.5.0
 
 - Recherche globale : un champ dans la barre de titre cherche dans tous les onglets, par nom, par ID d'objet ou par provenance (instance, vendeur, zone, monnaie) ; Échap annule la recherche / Global search: a field in the title bar searches every tab, by name, item ID or origin (duty, vendor, zone, currency); Escape cancels the search
