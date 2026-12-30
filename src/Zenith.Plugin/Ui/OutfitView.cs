@@ -63,6 +63,9 @@ internal sealed class OutfitView
     /// <summary>R-920.</summary>
     public bool Follows => ui.Follows(Sections.Outfit);
 
+    /// <summary>R-2403.</summary>
+    public bool Watches => ui.Watches(Sections.Outfit);
+
     public int TrackingVersion => ui.TrackingVersion;
 
     /// <summary>F39: everything the character holds.</summary>
@@ -74,7 +77,11 @@ internal sealed class OutfitView
     public int? ExpansionOf(uint setId) => Expansions.FromPatch(PatchTable.For(patches, setId, []));
 
     /// <summary>R-1121: a set listed and followed.</summary>
-    public bool Counts(uint setId) => View.Entries.FirstOrDefault(e => e.Set.SetId == setId) is { Excluded: false, Followed: true };
+    public bool Counts(uint setId)
+        => (Follows || !Watches ? View : Make(CurrentOptions(), ui.Exclusion, Global) /* R-2403: rare, once for each completed set */).Entries.FirstOrDefault(e => e.Set.SetId == setId) is { Excluded: false, Followed: true };
+
+    private CollectionView Make(ProgressOptions options, ContentExclusion exclusion, GlobalRules? rules)
+        => CollectionViewBuilder.Build(catalog.Sets, catalog.Resolver, tracker.Snapshot, options, metadata, exclusion, rules?.Key is null ? null : rules.OfOutfits(ExpansionOf));
 
     private CollectionView? obtainedFor;
     private HashSet<uint> obtained = [];
@@ -321,7 +328,7 @@ internal sealed class OutfitView
         {
             viewExclusion = exclusion;
             viewRules = rules;
-            view = CollectionViewBuilder.Build(catalog.Sets, catalog.Resolver, tracker.Snapshot, options, metadata, exclusion, rules is null ? null : Global!.OfOutfits(ExpansionOf));
+            view = Make(options, exclusion, rules is null ? null : Global);
             viewVersion = tracker.Version;
             viewOptions = options;
             filterDirty = true;

@@ -14,7 +14,7 @@ namespace Zenith.Game;
 /// Spec F211: a yellow star, before what is wished, instead of the red one.
 /// Spec F212: in the duty finder, the star of a duty tells whether it still gives something to collect.
 /// Spec F215: in the crafting log, the same stars before the recipes and their ingredients.
-/// R-2030: only the stars the player asks for.
+/// R-2030: only the stars the player asks for; all of them in the dreamfitting (R-2420).
 /// R-1962: the only class that changes a window of the game, and only by these symbols: names keep their letters and colours, nothing is clicked, bought or sent.
 /// </summary>
 internal sealed unsafe class ShopTint : IDisposable
@@ -46,6 +46,8 @@ internal sealed unsafe class ShopTint : IDisposable
     private readonly Func<int> version;
     private readonly Func<uint, bool?> has;
     private readonly Func<IReadOnlyList<uint>, bool?> complete;
+    private readonly Func<uint, bool?> holds;
+    private readonly Func<uint, bool> wishes;
     private readonly Func<uint, bool> wished;
     private readonly Func<uint, NameMark> ofDuty;
     private readonly Lazy<Task<ShopNames>> names;
@@ -63,16 +65,19 @@ internal sealed unsafe class ShopTint : IDisposable
     /// <param name="shown">R-2030: what is left of a mark with the settings.</param>
     /// <param name="version">Changes with what the character has and wishes.</param>
     /// <param name="items">Their names in the language of the game; read once, at the first shop.</param>
-    /// <param name="complete">R-1970: whether the character has all these pieces, null when they are not followed.</param>
+    /// <param name="complete">R-1970: whether the character has all these pieces, null when that is not known.</param>
     /// <param name="sets">Read once, at the first dreamfitting.</param>
+    /// <param name="holds">R-2420: for the dreamfitting, whatever the settings.</param>
+    /// <param name="wishes">Likewise.</param>
     /// <param name="wished">R-2010.</param>
     /// <param name="duties">Their names in the language of the game; read once, at the first duty finder.</param>
     /// <param name="ofDuty">R-2020.</param>
     public ShopTint(IAddonLifecycle windows, IPluginLog log, Func<bool> wanted, Func<NameMark, NameMark> shown, Func<int> version, Func<uint, bool?> has, Func<IEnumerable<(uint Id, string Name)>> items,
-        Func<IReadOnlyList<uint>, bool?> complete, Func<IEnumerable<FittingSet>> sets, Func<uint, bool> wished,
+        Func<IReadOnlyList<uint>, bool?> complete, Func<IEnumerable<FittingSet>> sets, Func<uint, bool?> holds, Func<uint, bool> wishes, Func<uint, bool> wished,
         Func<IEnumerable<(uint Id, string Name)>> duties, Func<uint, NameMark> ofDuty)
     {
         (this.windows, this.log, this.wanted, this.shown, this.version, this.has, this.complete, this.wished, this.ofDuty) = (windows, log, wanted, shown, version, has, complete, wished, ofDuty);
+        (this.holds, this.wishes) = (holds, wishes);
         names = new(() => Task.Run(() => new ShopNames(items())));
         this.duties = new(() => Task.Run(() => new ShopNames(duties())));
         this.sets = new(() => Task.Run(() => new FittingSets(sets())));
@@ -119,7 +124,8 @@ internal sealed unsafe class ShopTint : IDisposable
     private void OnDraw(AddonEvent type, AddonArgs args)
     {
         var window = args.Addon.Address;
-        if (window == 0 || failed || (!wanted() && rewritten.Count == 0))
+        var on = args.AddonName == Fitting || wanted(); // R-2420
+        if (window == 0 || failed || (!on && rewritten.Count == 0))
         {
             return;
         }
@@ -136,7 +142,7 @@ internal sealed unsafe class ShopTint : IDisposable
 
             finder = Finders.Contains(args.AddonName);
             var all = finder ? duties : names;
-            var ready = wanted() && all.Value.IsCompletedSuccessfully ? all.Value.Result : null;
+            var ready = on && all.Value.IsCompletedSuccessfully ? all.Value.Result : null;
             fitting = null;
             if (ready is not null && args.AddonName == Fitting)
             {
@@ -145,10 +151,6 @@ internal sealed unsafe class ShopTint : IDisposable
             }
 
             Walk(&((AtkUnitBase*)window)->UldManager, ready, 0);
-            if (ready is null && !wanted())
-            {
-                rewritten.Clear();
-            }
         }
         catch (Exception e)
         {
@@ -235,11 +237,12 @@ internal sealed unsafe class ShopTint : IDisposable
             known[key] = seen = MarkOf(new ReadOnlySeStringSpan(text).ExtractText(), all);
         }
 
-        return shown(seen);
+        return fitting is null ? shown(seen) : seen; // R-2420
     }
 
     private NameMark MarkOf(string text, ShopNames all)
         => finder ? all.Mark(text, ofDuty)
-            : fitting?.Names(text) == true ? ShopStates.Mark(fitting.Complete(text, complete), fitting.Wished(text, wished)) // R-1970
+            : fitting?.Names(text) == true ? ShopStates.Mark(fitting.Complete(text, complete), fitting.Wished(text, wishes)) // R-1970
+            : fitting is not null ? ShopStates.Mark(all.Has(text, holds), all.Wished(text, wishes)) // R-2420
             : ShopStates.Mark(all.Has(text, has), all.Wished(text, wished));
 }

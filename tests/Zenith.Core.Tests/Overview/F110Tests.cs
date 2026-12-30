@@ -96,7 +96,7 @@ public sealed class F110Tests
     public void The_box_of_a_colour_says_what_it_does()
     {
         Assert.All(TrackingRules.OfGear, r => Assert.StartsWith("Ne pas suivre ", Loc.Get(Language.French, TrackingRules.Setting(r)), StringComparison.Ordinal));
-        Assert.All(TrackingRules.OfAll, r => Assert.Equal(TrackingRules.Label(r), TrackingRules.Setting(r)));
+        Assert.All(TrackingRules.OfAll, r => Assert.NotEqual(TrackingRules.Label(r), TrackingRules.Setting(r))); // R-2400
         Assert.Equal(8, TrackingRules.All.Select(TrackingRules.Setting).Distinct().Count());
     }
 
@@ -175,6 +175,7 @@ public sealed class F110Tests
     {
         Assert.Equal(8, TrackingRules.All.Count);
         Assert.Equal(8, TrackingRules.All.Select(TrackingRules.Label).Distinct().Count());
-        Assert.Equal([.. TrackingRules.OfGear, TrackingRule.LockedClass, TrackingRule.NewExpansion], TrackingRules.All.Where(r => TrackingRules.Default.HasFlag(r)));
+        Assert.Equal(TrackingRules.All.Except([TrackingRule.OpenExpansion]), TrackingRules.All.Where(r => TrackingRules.Default.HasFlag(r)));
+        Assert.All(TrackingRules.All, r => Assert.StartsWith("Ne pas suivre ", Loc.Get(Language.French, TrackingRules.Setting(r)), StringComparison.Ordinal)); // R-2400
     }
 }

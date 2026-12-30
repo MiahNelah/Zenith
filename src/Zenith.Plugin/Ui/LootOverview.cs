@@ -38,7 +38,7 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
         return place.Duty is { } duty ? DutyLoots.Sections(duty, catalog.LootOf(duty), raids.Everything(duty), Of, details.BossName, L.Language) : [];
     }
 
-    private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing, IReadOnlySet<uint> Counted, IReadOnlySet<uint> Left)? pieces;
+    private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing)? pieces;
 
     /// <summary>R-1960, R-2000: true for what is obtained, false for what is missing among the types with a star (R-2150), null for the rest.</summary>
     public bool? Has(uint item)
@@ -55,7 +55,7 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
 
         if (known.Equipment)
         {
-            return Starred(Core.Overview.Sections.Outfit) && Pieces().Missing.Contains(item) && !Held()(item) ? false : null;
+            return Starred(Core.Overview.Sections.Outfit) && Pieces().Contains(item) && !Held()(item) ? false : null;
         }
 
         return Misses(item) && (details.PackMisses(item) is not null || !Held()(item)) ? false : null; // a pack is about its cards
@@ -95,35 +95,30 @@ internal sealed class LootOverview(GameDataCatalog catalog, SpoilerGuard spoiler
             raids.Everything(duty).Any(i => wished(i) && !spoilers.HidesItem(i)));
     }
 
-    /// <summary>R-1970: null when that is not known, not followed, or missing without a star.</summary>
-    public bool? Complete(IReadOnlyList<uint> set)
+    /// <summary>R-1970, R-2420: whether all these pieces are had, whatever the settings; null when that is not known.</summary>
+    public bool? Complete(IReadOnlyList<uint> set) => outfits.Known ? set.All(Held()) : null;
+
+    /// <summary>R-2420: whether an item of the dreamfitting is had, whatever the settings; null when that is not known.</summary>
+    public bool? Holds(uint item)
     {
-        var starred = Starred(Core.Overview.Sections.Outfit);
-        if (!outfits.Known || (!outfits.Follows && !starred))
+        if (!outfits.Known)
         {
             return null;
         }
 
-        var (_, missing, counted, left) = Pieces();
-        return FittingSets.State(set, counted, missing, left, Held()) switch
-        {
-            true when outfits.Follows => true,
-            false when starred => false, // R-2150
-            _ => null,
-        };
+        return details.IsEquipment(item) ? Held()(item)
+            : details.Passive(item) is { Status: not RowStatus.Unknown } state ? ShopStates.Of(null, false, false, state.Status, Held()(item)) : null;
     }
 
-    private (Core.Outfits.CollectionView View, IReadOnlySet<uint> Missing, IReadOnlySet<uint> Counted, IReadOnlySet<uint> Left) Pieces()
+    private IReadOnlySet<uint> Pieces()
     {
         var view = outfits.View;
         if (!ReferenceEquals(pieces?.View, view))
         {
-            var followed = view.Entries.Where(e => !e.Excluded).ToList();
-            var all = followed.SelectMany(e => e.Progress.Pieces).ToLookup(p => p.Counting == Core.Outfits.PieceCounting.Counted, p => p.Piece.ItemId);
-            pieces = (view, followed.SelectMany(PieceWishes.Missing).ToHashSet(), all[true].ToHashSet(), all[false].ToHashSet());
+            pieces = (view, view.Entries.Where(e => !e.Excluded).SelectMany(PieceWishes.Missing).ToHashSet());
         }
 
-        return pieces!.Value;
+        return pieces!.Value.Missing;
     }
 
     private bool Hides(WishLink link)

@@ -30,18 +30,4 @@ public sealed class FittingSets
 
     /// <summary>R-2010: the set it names has a piece that is wished.</summary>
     public bool Wished(string? text, Func<uint, bool> wished) => names.Wished(text, id => pieces[id].Any(wished));
-
-    /// <summary>R-1970: whether the character has all of a set; null when none of it is followed.</summary>
-    /// <param name="counted">The pieces that count in the outfits that are followed.</param>
-    /// <param name="missing">Those of them that are found nowhere.</param>
-    /// <param name="left">The pieces these outfits do not count: they change nothing.</param>
-    public static bool? State(IReadOnlyList<uint> set, IReadOnlySet<uint> counted, IReadOnlySet<uint> missing, IReadOnlySet<uint> left, Func<uint, bool> held)
-    {
-        ArgumentNullException.ThrowIfNull(set);
-        ArgumentNullException.ThrowIfNull(counted);
-        ArgumentNullException.ThrowIfNull(missing);
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(held);
-        return set.Any(counted.Contains) ? !set.Any(p => !held(p) && (counted.Contains(p) ? missing.Contains(p) : !left.Contains(p))) : null;
-    }
 }

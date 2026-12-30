@@ -427,6 +427,8 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>R-2151: whether cards of a pack are missing, even when they are not followed; null for what is not a pack.</summary>
     public bool? PackMisses(uint id) => Cards.Count(Packs.GetValueOrDefault(id), states.Unlocks(CollectibleKind.TripleTriadCard)) is { } cards ? cards.Owned < cards.Total : null;
 
+    public bool IsEquipment(uint item) => data.GetExcelSheet<Item>().GetRowOrDefault(item) is { EquipSlotCategory.RowId: not 0 };
+
     /// <summary>R-2151.</summary>
     public QuestState? Passive(uint item) => states.Passive(item);
 

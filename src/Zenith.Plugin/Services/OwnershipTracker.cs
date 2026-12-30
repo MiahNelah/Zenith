@@ -21,12 +21,16 @@ internal sealed class OwnershipTracker : IDisposable
     private DateTime nextPoll = DateTime.MinValue;
     private ulong contentId;
     private OwnershipCache? cache;
+    private readonly Arrivals arrivals;
+    private bool started; // the arrivals
 
     public OwnershipTracker(IFramework framework, IPlayerState player, IPluginLog log, GameDataCatalog catalog, DirectoryInfo directory)
     {
         this.framework = framework;
         this.player = player;
         this.catalog = catalog;
+        var pieces = catalog.Sets.ToLookup(s => s.SetId, s => s.Pieces);
+        arrivals = new Arrivals(item => pieces[item].SelectMany(p => p).Select(p => p.ItemId));
         file = new CharacterFile(log, directory, "ownership", "owned items");
         framework.Update += OnUpdate;
     }
@@ -37,6 +41,9 @@ internal sealed class OwnershipTracker : IDisposable
 
     /// <summary>R-504: the character <see cref="Snapshot"/> belongs to, 0 for none.</summary>
     public ulong ContentId => contentId;
+
+    /// <summary>R-2410: what the character has just received, and since it is there.</summary>
+    public Arrivals Arrivals => arrivals;
 
     /// <summary>Incremented whenever <see cref="Snapshot"/> or <see cref="Character"/> changes.</summary>
     public int Version { get; private set; }
@@ -85,6 +92,14 @@ internal sealed class OwnershipTracker : IDisposable
         if (changed || switched || character != Character)
         {
             Publish(OwnershipCacheMerger.ToSnapshot(merged), character);
+        }
+
+        if (changed || switched || !started)
+        {
+            var owned = Snapshot;
+            var read = live.ContainsKey(SourceKeys.Inventory) && live.ContainsKey(SourceKeys.Armory) && live.ContainsKey(SourceKeys.Equipped);
+            started = arrivals.Observe(
+                contentId, read, [.. owned.Dresser, .. owned.Armoire, .. owned.Saddlebag, .. owned.Retainers, .. owned.Gearsets, .. Core.Collectibles.Armours.Registered(catalog.Sets, owned)], owned.Inventory);
         }
     }
 

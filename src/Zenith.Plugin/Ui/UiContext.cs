@@ -68,6 +68,9 @@ internal sealed class UiContext(Configuration config, Action save, ITextureProvi
 
     public bool Follows(string? section) => Tracking.Follows(section, Config.TrackingOff, Config.UntrackedTabs);
 
+    /// <summary>R-2403: the choice made for this tab, whatever the main switch says: for the notifications and the advice.</summary>
+    public bool Watches(string? section) => Tracking.Follows(section, false, Config.UntrackedTabs);
+
     public void SetTracking(bool on)
     {
         Config.TrackingOff = !on;

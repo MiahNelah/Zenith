@@ -74,7 +74,9 @@ public static class TrackingRules
         TrackingRule.Green => Text.RuleNoGreen,
         TrackingRule.Blue => Text.RuleNoBlue,
         TrackingRule.Purple => Text.RuleNoPurple,
-        _ => Label(rule),
+        TrackingRule.LockedClass => Text.RuleNoClass,
+        TrackingRule.NewExpansion => Text.RuleNoNewExpansion,
+        _ => Text.RuleNoOpenExpansion,
     };
 
     /// <summary>R-1122: every rule of <paramref name="active"/> that applies.</summary>
