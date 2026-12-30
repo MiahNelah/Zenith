@@ -174,15 +174,16 @@ internal sealed class SpotMapNode : ResNode
             if (seen.ElementAtOrDefault(i) is not { } spot || side <= 0f || view.Mark(spot.Place, side, Mark) is not { } place)
             {
                 icon.Position = area.Position = QuestInfoRowNode.Away; // R-870
-                area.Click = null;
+                area.Click = area.RightClick = null;
                 continue;
             }
 
             icon.IconId = spot.Icon == 0 ? CofferIcon : spot.Icon;
             var (x, y) = place;
             icon.Position = area.Position = origin + new Vector2(x, y);
-            area.SetTooltip(0, $"{SpotMap.Describe(spot, L.Language)}\n{L.T(Text.SpotOpenMap)}");
+            area.SetTooltip(0, $"{SpotMap.Describe(spot, L.Language)}\n{L.T(Text.SpotOpenMap)}\n{L.T(Text.SpotShare)}");
             area.Click = () => sources.ShowOnMap(spot.Place);
+            area.RightClick = () => ItemMenu.Choose(area, [(L.T(Text.MenuShare), () => ItemMenu.Share(spot.Place))]); // R-2330
         }
 
         if (zone is null || zone.Map == shownMap)
