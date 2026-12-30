@@ -2,6 +2,12 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.6.1
+
+- Chargement plus fluide : les courts blocages du jeu au démarrage du plugin sont réduits / Smoother loading: the short freezes of the game when the plugin starts are reduced
+- Un fichier de suivi illisible (collections, objets possédés, défis irréels, rappels, niveaux) n'est plus écrasé : il est mis de côté / An unreadable tracking file (collections, owned items, unreal trials, reminders, levels) is no longer overwritten: it is set aside
+- Les nouveautés et les rappels du journal de bord attendent quelques secondes après la connexion / New unlocks and logbook reminders wait a few seconds after login
+
 ## 0.6.0
 
 - Cartes des fiches : les éthérites sont affichées avec leur prix ; un clic vous y téléporte, sans confirmation / Maps of the sheets: aetherytes are shown with their price; a click teleports you there, without confirmation
