@@ -127,6 +127,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1120: what is not followed.</summary>
     public Core.Overview.TrackingRule UntrackedRules { get; set; } = Core.Overview.TrackingRules.Default;
 
+    /// <summary>R-2320: the colours leave the outfits and their pieces followed.</summary>
+    public bool ColoursSpareOutfits { get; set; } = true;
+
     /// <summary>Spec R-260: local chat message when a set is completed (off by default).</summary>
     public bool NotifySetCompletion { get; set; }
 
@@ -257,6 +260,9 @@ public sealed class Configuration : IPluginConfiguration
 
     /// <summary>R-2283: the tabs and the families not listed.</summary>
     public HashSet<string> HiddenTabs { get; set; } = [];
+
+    /// <summary>R-2322: the tabs and the families the global search leaves out.</summary>
+    public HashSet<string> UnsearchedTabs { get; set; } = [];
 
     /// <summary>R-920: nothing is followed.</summary>
     public bool TrackingOff { get; set; }

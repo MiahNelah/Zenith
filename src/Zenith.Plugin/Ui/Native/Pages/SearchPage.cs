@@ -25,7 +25,7 @@ internal sealed class SearchPage(NativeSources sources, Action<WishLink> open, P
     private ListNode<ItemRow, ItemRowNode>? list;
     private RowLayout? layout;
 
-    private (string Text, int Views, int Names, bool Origins)? asked;
+    private (string Text, int Views, int Names, bool Origins, int Tabs)? asked;
     private Task<IReadOnlyList<SearchGroup>>? running;
     private CancellationTokenSource? stop;
     private IReadOnlyList<SearchGroup>? found; // null before the first answer
@@ -149,7 +149,7 @@ internal sealed class SearchPage(NativeSources sources, Action<WishLink> open, P
         var names = sources.Ui.NamesFor(text);
         var origins = sources.Origins?.Current;
         var views = sources.Tabs.Aggregate(RuntimeHelpers.GetHashCode(sources.Outfits.View), (hash, tab) => HashCode.Combine(hash, RuntimeHelpers.GetHashCode(tab.View)));
-        var wanted = (text, views, names.Version, origins is not null);
+        var wanted = (text, views, names.Version, origins is not null, sources.Ui.SearchVersion);
         if (asked == wanted)
         {
             return;
@@ -161,7 +161,12 @@ internal sealed class SearchPage(NativeSources sources, Action<WishLink> open, P
         stop = new CancellationTokenSource();
         var token = stop.Token;
         var searched = text;
-        IReadOnlyList<SearchTab> tabs = [new SearchTab(Sections.Outfit, null, OfOutfits()), .. sources.Tabs.Select(OfTab)];
+        List<SearchTab> tabs = [.. sources.Tabs.Where(t => sources.Ui.Searches(t.Section)).Select(OfTab)]; // R-2322
+        if (sources.Ui.Searches(Sections.Outfit))
+        {
+            tabs.Insert(0, new SearchTab(Sections.Outfit, null, OfOutfits()));
+        }
+
         running = Task.Run(() => GlobalSearch.Find(tabs, searched, names, origins, token), token);
     }
 
@@ -215,7 +220,7 @@ internal sealed class SearchPage(NativeSources sources, Action<WishLink> open, P
             var more = hits.Count > GlobalSearch.Most;
             var total = Math.Min(hits.Count, GlobalSearch.Most);
             var count = total.ToString(CultureInfo.CurrentCulture) + (more ? "+" : string.Empty);
-            var title = group.Section == Sections.Outfit ? OutfitView.Title : TabOf(group.Section)?.Title ?? group.Section;
+            var title = TabFamilies.PathOf(group.Section, s => s == Sections.Outfit ? OutfitView.Title : TabOf(s)?.Title ?? s); // R-2323
             title = group.Related ? L.F(Core.Localization.Text.GlobalSearchFrom, title) : title;
             title = Hidden(group.Section) ? L.F(Core.Localization.Text.GlobalSearchHidden, title) : title;
             rows.Add(new ItemRow(0, 0, $"{title} ({count})", RowStatus.Unknown, string.Empty, string.Empty) { IsHeader = true, FoldKey = group.Key });

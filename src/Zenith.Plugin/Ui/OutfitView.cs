@@ -26,7 +26,7 @@ internal sealed class OutfitView
     private int viewVersion = -1;
     private ProgressOptions? viewOptions;
     private ContentExclusion? viewExclusion;
-    private (TrackingRule Rules, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? viewRules;
+    private (TrackingRule Rules, bool Spares, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? viewRules;
 
     /// <summary>F110.</summary>
     public GlobalRules? Global { get; init; }

@@ -390,7 +390,7 @@ internal sealed class CollectibleTab
     private bool Ignored => !Follows && Fates.HasState(Kind);
 
     private bool viewIgnored;
-    private (TrackingRule Rules, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? viewRules;
+    private (TrackingRule Rules, bool Spares, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? viewRules;
 
     /// <summary>F109, F110.</summary>
     public GlobalRules? Global { get; init; }

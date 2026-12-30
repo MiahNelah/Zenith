@@ -16,7 +16,7 @@ internal sealed class GlobalRules(GameDataCatalog catalog, SourceMetadata outfit
     private (EpicView? View, (int? Reached, int? Finished) At)? story;
 
     /// <summary>What the rules depend on; null when none applies. The set of jobs is a new one when it changes.</summary>
-    public (TrackingRule Rules, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? Key
+    public (TrackingRule Rules, bool Spares, int? Reached, int? Finished, IReadOnlySet<uint>? Jobs)? Key
     {
         get
         {
@@ -31,7 +31,7 @@ internal sealed class GlobalRules(GameDataCatalog catalog, SourceMetadata outfit
                 story = known = (view, TrackingRules.Story(view));
             }
 
-            return (ui.Config.UntrackedRules, known.At.Reached, known.At.Finished, tracker.UnlockedJobs);
+            return (ui.Config.UntrackedRules, ui.Config.ColoursSpareOutfits, known.At.Reached, known.At.Finished, tracker.UnlockedJobs);
         }
     }
 
@@ -44,7 +44,12 @@ internal sealed class GlobalRules(GameDataCatalog catalog, SourceMetadata outfit
         }
 
         var state = new TrackingState(key.Jobs, key.Reached, key.Finished);
-        return id => TrackingRules.Why(key.Rules, new TrackedSubject(TrackingRules.ColourOf(Properties(itemOf(id))), JobsOf(kind, id), expansionOf(id)), state);
+        return id =>
+        {
+            var item = itemOf(id);
+            var rules = TrackingRules.Sparing(key.Rules, key.Spares && setsOf.Value.Contains(item)); // R-2320
+            return TrackingRules.Why(rules, new TrackedSubject(TrackingRules.ColourOf(Properties(item)), JobsOf(kind, id), expansionOf(id)), state);
+        };
     }
 
     /// <summary>R-1123.</summary>
@@ -56,7 +61,8 @@ internal sealed class GlobalRules(GameDataCatalog catalog, SourceMetadata outfit
         }
 
         var state = new TrackingState(key.Jobs, key.Reached, key.Finished);
-        return set => TrackingRules.OfOutfit(key.Rules, expansionOf(set.SetId), set.Pieces.Select(p => new TrackedSubject(TrackingRules.ColourOf(Properties(p.ItemId)), WornBy(p.ItemId), null)), state);
+        var rules = TrackingRules.Sparing(key.Rules, key.Spares); // R-2320
+        return set => TrackingRules.OfOutfit(rules, expansionOf(set.SetId), set.Pieces.Select(p => new TrackedSubject(TrackingRules.ColourOf(Properties(p.ItemId)), WornBy(p.ItemId), null)), state);
     }
 
     private ItemProperties Properties(uint item) => catalog.Properties.GetValueOrDefault(item);

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Zenith.Core.Collectibles;
 using Zenith.Core.Sources;
 
@@ -13,7 +14,7 @@ public sealed record SearchTab(string Section, CollectibleKind? Kind, IEnumerabl
 /// <summary>R-2313: why a line is there. <see cref="Term"/>: null for a source that the tab tells.</summary>
 public sealed record SearchVia(string Text, OriginTerm? Term);
 
-/// <param name="Rank">R-2312: 0 for the very name, then the less it looks like it.</param>
+/// <param name="Rank">R-2312: -1 for the number of the item (R-2324), 0 for the very name, then the less it looks like it.</param>
 /// <param name="Via">Empty for a line found by its name.</param>
 public sealed record SearchHit(uint Id, int Rank, IReadOnlyList<SearchVia> Via);
 
@@ -40,7 +41,14 @@ public static class GlobalSearch
     /// <summary>R-2311: two letters; one is a word in Chinese characters.</summary>
     public static bool IsEnough(string? text) => TextSearch.Clean(text) is var clean && (clean.Length >= 2 || clean.Any(c => c >= '\u2E80'));
 
-    /// <summary>R-2310, R-2312, R-2313, R-2315. From any thread.</summary>
+    /// <summary>R-2324: 0 when the text is not a number. "#39231" too, as some sites write it.</summary>
+    private static uint NumberIn(string text)
+    {
+        var digits = text.Trim();
+        return uint.TryParse(digits.StartsWith('#') ? digits[1..] : digits, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : 0;
+    }
+
+    /// <summary>R-2310, R-2312, R-2313, R-2315, R-2324. From any thread.</summary>
     /// <param name="origins">null while it is being made.</param>
     public static IReadOnlyList<SearchGroup> Find(IReadOnlyList<SearchTab> tabs, string? text, OtherNames others, OriginIndex? origins, CancellationToken token = default)
     {
@@ -52,6 +60,7 @@ public static class GlobalSearch
         }
 
         var clean = TextSearch.Clean(text);
+        var number = NumberIn(text!);
         var aliases = new HashSet<string>(StringComparer.Ordinal); // R-2315: the sources are only told in the language of the game
         void Alias(string name)
         {
@@ -94,7 +103,11 @@ public static class GlobalSearch
             var unnamed = new List<SearchLine>();
             foreach (var line in tab.Lines)
             {
-                if (TextSearch.Rank(line.Name, clean) is { } own)
+                if (number != 0 && line.Item == number)
+                {
+                    hits.Add((new SearchHit(line.Id, -1, []), line.Name));
+                }
+                else if (TextSearch.Rank(line.Name, clean) is { } own)
                 {
                     hits.Add((new SearchHit(line.Id, own, []), line.Name));
                 }

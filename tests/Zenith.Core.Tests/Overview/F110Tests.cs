@@ -92,6 +92,28 @@ public sealed class F110Tests
     }
 
     [Fact]
+    [Trait("Spec", "R-2321")]
+    public void The_box_of_a_colour_says_what_it_does()
+    {
+        Assert.All(TrackingRules.OfGear, r => Assert.StartsWith("Ne pas suivre ", Loc.Get(Language.French, TrackingRules.Setting(r)), StringComparison.Ordinal));
+        Assert.All(TrackingRules.OfAll, r => Assert.Equal(TrackingRules.Label(r), TrackingRules.Setting(r)));
+        Assert.Equal(8, TrackingRules.All.Select(TrackingRules.Setting).Distinct().Count());
+    }
+
+    [Fact]
+    [Trait("Spec", "R-2320")]
+    public void The_colours_can_spare_the_outfits_and_nothing_else_does()
+    {
+        TrackedSubject white = new(1, null, null), locked = new(1, [40], null);
+        Assert.Equal(Every, TrackingRules.Sparing(Every, false));
+        var spared = TrackingRules.Sparing(Every, true);
+        Assert.Equal(TrackingRules.OfAll, TrackingRules.All.Where(r => spared.HasFlag(r)));
+        Assert.Equal(TrackingRule.None, TrackingRules.OfOutfit(spared, 0, [white, white], Hero));
+        Assert.Equal(TrackingRule.LockedClass, TrackingRules.OfOutfit(spared, 0, [locked], Hero));
+        Assert.Equal(TrackingRule.None, TrackingRules.Why(spared, white, Hero));
+    }
+
+    [Fact]
     [Trait("Spec", "R-1123")]
     public void An_outfit_with_one_followed_piece_is_followed()
     {
