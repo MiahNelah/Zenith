@@ -3648,3 +3648,17 @@ Demande de l'utilisateur du 2026-12-30 : les réglages parlent de marqueurs visu
 - **R-2301** L'objet est choisi parmi ceux du personnage : le premier souhait, un objet obtenu, un objet qui manque dans un type coché. Son infobulle, celle du jeu, porte donc le même marqueur. S'il n'y en a pas, un autre objet sert d'exemple, sans marqueur dans son infobulle. L'exemple se lit comme une ligne de boutique : un objet vendu ou échangé contre une seule monnaie est pris d'abord, avec son vrai prix à droite ; un objet que personne ne vend n'a pas de prix. L'anti-spoil (F92) vaut ici aussi.
 - **R-2302** L'exemple de la progression est un contenant, commencé si possible, avec sa barre et son compte ; son infobulle les montre aussi (R-2070).
 - **R-2303** Au départ, seul « Objets souhaités » est coché. La progression des conteneurs, active jusque-là (R-2071), est coupée aussi à la mise à jour, son premier défaut étant déjà enregistré.
+
+## F241 — La recherche globale
+
+Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retrouver une chose par son nom et pour explorer à partir d'une instance, d'une monnaie ou d'un PNJ.
+
+- **R-2310** Un champ « Rechercher » est au milieu de la barre de titre, quelle que soit la page. Les résultats remplacent la page tant qu'il contient un texte ; vidé, la page d'avant revient. Ils sont groupés par onglet : d'abord les noms, le groupe du meilleur résultat en tête, puis « En rapport ». Les onglets masqués (F239) viennent après tous les autres, sous « Onglet masqué ». La page n'est jamais la « dernière page visitée ».
+- **R-2311** Il faut deux lettres, ou un seul caractère chinois ou japonais. La recherche part 150 ms après la dernière frappe, sur un autre fil : le jeu ne l'attend pas.
+- **R-2312** Un groupe commence par le nom exact, puis les noms qui commencent par le texte, puis ceux dont un mot commence ainsi, puis les autres.
+- **R-2313** « En rapport » : les lignes dont une source nomme le texte, et celles dont l'objet vient d'une instance, d'un ALÉA, d'un monstre, d'un coffre, d'une quête, d'un vendeur, d'une zone ou s'échange contre une monnaie de ce nom. La colonne « Sources » dit laquelle. Ni les prix, ni les niveaux, ni le métier d'une recette ne se cherchent. Une ligne trouvée par son nom n'y est pas répétée. La liste des provenances est lue à la première recherche, en arrière-plan ; d'ici là, la page le dit.
+- **R-2314** Un groupe montre 5 lignes, puis « Tout afficher » ; seul, il est entier. Jamais plus de 300 lignes par groupe : « 300+ » invite à préciser.
+- **R-2315** Quand les autres langues sont actives (R-1490), les noms et les provenances se trouvent dans toutes les langues du jeu.
+- **R-2316** Ce que l'anti-spoil (F92) masque n'est ni montré ni compté, provenances comprises. Les contenus exclus par les filtres généraux non plus.
+- **R-2317** Un clic ouvre la fiche, la flèche ouvre la ligne dans son onglet. Une instance déjà dans son propre onglet n'est pas répétée par l'onglet qui les réunit.
+- **R-2318** Pendant une recherche, Échap l'annule au lieu de fermer la fenêtre, où que soit le curseur ; sans recherche, elle la ferme. (Rendre le clavier au champ, essayé, a été retiré à la demande de l'utilisateur.) Le bouton de fermeture ferme toujours. Pendant qu'on écrit ailleurs (discussion), Échap ne touche pas à la recherche.

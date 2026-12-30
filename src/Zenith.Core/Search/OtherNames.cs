@@ -1,4 +1,5 @@
 using Zenith.Core.Collectibles;
+using Zenith.Core.Localization;
 
 namespace Zenith.Core.Search;
 
@@ -6,15 +7,18 @@ namespace Zenith.Core.Search;
 public sealed class OtherNames
 {
     private readonly Func<uint, IEnumerable<string>> items;
+    private readonly Func<NameKey, IEnumerable<string>> things;
     private readonly IReadOnlyList<Func<CollectibleKind, uint, string?>> languages;
 
     /// <param name="items">The names of an item in the other languages.</param>
-    public OtherNames(Func<uint, IEnumerable<string>> items)
-        : this(items, [])
+    /// <param name="things">R-2315: those of anything that a sheet names.</param>
+    public OtherNames(Func<uint, IEnumerable<string>> items, Func<NameKey, IEnumerable<string>>? things = null)
+        : this(items, things ?? (_ => []), [])
     {
     }
 
-    private OtherNames(Func<uint, IEnumerable<string>> items, IReadOnlyList<Func<CollectibleKind, uint, string?>> languages) => (this.items, this.languages) = (items, languages);
+    private OtherNames(Func<uint, IEnumerable<string>> items, Func<NameKey, IEnumerable<string>> things, IReadOnlyList<Func<CollectibleKind, uint, string?>> languages)
+        => (this.items, this.things, this.languages) = (items, things, languages);
 
     public static OtherNames None { get; } = new(_ => []);
 
@@ -22,7 +26,14 @@ public sealed class OtherNames
     public int Version => languages.Count;
 
     /// <param name="language">The name of a line of a tab in one more language, null when unknown.</param>
-    public OtherNames With(Func<CollectibleKind, uint, string?> language) => new(items, [.. languages, language]);
+    public OtherNames With(Func<CollectibleKind, uint, string?> language) => new(items, things, [.. languages, language]);
+
+    /// <summary>R-2315.</summary>
+    public IEnumerable<string> Names(CollectibleKind kind, uint id) => languages.Select(l => l(kind, id)).OfType<string>();
+
+    public IEnumerable<string> Items(uint item) => item == 0 ? [] : items(item);
+
+    public IEnumerable<string> Of(NameKey key) => things(key);
 
     /// <param name="cleanedText">From <see cref="TextSearch.Clean"/>; the empty one is never asked of the other languages.</param>
     public bool Has(CollectibleKind kind, uint id, string cleanedText)

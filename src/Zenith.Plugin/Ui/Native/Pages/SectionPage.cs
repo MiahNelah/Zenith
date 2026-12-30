@@ -40,7 +40,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         ShowPreview = preview.Show,
         HoverPreview = preview.Show, // R-1312: opened by the hover
         Chain = tab.Kind == CollectibleKind.Quest ? row => () => preview.Chain(row.Id) // R-565
-            : InfoOf(tab.Kind) is { } info ? row => () => preview.Details(new InfoTarget(info, info == InfoKind.Fish ? tab.ItemOf(row.Id) : row.Id, tab.KindOf(row.Id) /* R-1571 */)) : null, // R-680, R-693
+            : InfoOf(tab.Kind) is not null ? row => () => preview.Details(PageOf(tab, row.Id)!) : null, // R-680, R-693
         KindActions = row => ItemMenus.KindActions(tab.Kind, row.Status, tab.InDutyFinder(row.Id), (!row.Expandable && tab.Sets.ContainsKey(row.Id)) || tab.Leads(row.Id) || RecipeOf(row) is not null), // R-360, R-575, R-644
         UnlockQuest = row => !row.Expandable && tab.Sets.TryGetValue(row.Id, out var set) ? () => open(new WishLink(Sections.Outfit, set, null)) // R-644
             : tab.UnlockQuestOf(row.Id) is { } quest ? () => QuestLinks.Show(sources, quest, open, preview) // R-612
@@ -81,6 +81,10 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
 
         preview.Details(recipe);
     }
+
+    /// <summary>R-680, R-693: the page of a line, null for nothing.</summary>
+    internal static InfoTarget? PageOf(CollectibleTab tab, uint id)
+        => InfoOf(tab.Kind) is { } info ? new InfoTarget(info, info == InfoKind.Fish ? tab.ItemOf(id) : id, tab.KindOf(id) /* R-1571 */) : null;
 
     /// <summary>R-680, R-694 to R-697: what a click on a line shows; null for nothing.</summary>
     private static InfoKind? InfoOf(CollectibleKind kind) => kind switch

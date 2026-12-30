@@ -23,6 +23,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     internal const string AdviceId = "Advice"; // F39
     internal const string AdviceSettingsId = "SettingsAdvice"; // R-551: the game cuts window names, so the difference comes first
     private const string SettingsId = "Settings";
+    private const string SearchId = "Search"; // F241
 
     /// <summary>R-910: the settings window of a section; a digit first, which no section starts with (see above).</summary>
     internal static string SettingsOf(string section, bool tracking) => $"0{section}{(tracking ? string.Empty : "-")}";
@@ -34,6 +35,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     private const float Gap = 8f;
     private const int PinnedMost = 4; // see Pinned
     private const float GearSize = 28f;
+    private const float SearchWidth = 520f;
 
     private readonly NativeSources sources;
     private readonly Dictionary<string, NativePage> pages = new(StringComparer.Ordinal);
@@ -56,6 +58,12 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     private readonly Action moved;
     private readonly PreviewLinks preview;
     private readonly SettingsPage settings;
+    private readonly SearchPage search; // F241
+    private TextInputNode? searchInput;
+    private string beforeSearch = RecapId;
+    private bool closing; // R-2318: the mouse is on the close button
+    private bool escapeHeld;
+    private long cancelledAt;
     private readonly Dictionary<string, CardPage> cards = new(StringComparer.Ordinal); // R-1727, by section
     private string? listOnce; // R-1726: the section, for a line that no card has
     private Vector2? shownAt;
@@ -103,6 +111,8 @@ internal sealed unsafe class CollectionAddon : NativeAddon
 
 
         settings = new SettingsPage(sources, () => [(Tracking.LastVisited, L.T(Core.Localization.Text.StartPageLast)), .. StartPageChoices()]);
+        search = new SearchPage(sources, Open, preview);
+        pages[SearchId] = search;
         pages[SettingsId] = settings; // R-324, reached from the title bar (R-354)
         nativeSections = [Sections.Outfit, .. sources.Tabs.Select(t => t.Section)];
     }
@@ -192,9 +202,77 @@ internal sealed unsafe class CollectionAddon : NativeAddon
                 OnClick = () => Show(SettingsId),
             };
             gear.AttachNode(window.HeaderContainerNode);
+            searchInput = new TextInputNode // R-2310: whatever the page
+            {
+                Size = new Vector2(SearchWidth, GearSize),
+                Position = new Vector2(MathF.Floor((Size.X - SearchWidth) / 2f), 5f),
+                PlaceholderString = L.T(Core.Localization.Text.Search),
+                OnInputReceived = text => Search(text.ExtractText()),
+                OnFocused = () => Search(search.Text),
+                OnEscapeEntered = CancelSearch,
+            };
+            searchInput.AttachNode(window.HeaderContainerNode);
+            window.CloseButtonNode.AddEvent(AtkEventType.MouseOver, () => closing = true);
+            window.CloseButtonNode.AddEvent(AtkEventType.MouseOut, () => closing = false);
         }
 
         Show(current);
+    }
+
+    /// <summary>R-2310: the results while there is a text, then the page that was there.</summary>
+    private void Search(string text)
+    {
+        search.Text = text;
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            if (current == SearchId)
+            {
+                Show(pages.ContainsKey(beforeSearch) ? beforeSearch : UsualPage);
+            }
+        }
+        else if (current != SearchId)
+        {
+            beforeSearch = current;
+            Show(SearchId);
+        }
+    }
+
+    private void CancelSearch()
+    {
+        if (current != SearchId && search.Text.Length == 0)
+        {
+            return;
+        }
+
+        cancelledAt = Environment.TickCount64;
+        searchInput?.SetValueSilent(string.Empty);
+        Search(string.Empty);
+    }
+
+    /// <summary>R-2318: Escape ends the search first, and closes the window only when there is none. The close button always works.</summary>
+    private void WatchEscape()
+    {
+        const long Settling = 300; // the game may read the same key a little later
+        var held = sources.EscapeHeld();
+        var pressed = held && !escapeHeld;
+        escapeHeld = held;
+        if (pressed && current == SearchId && !Game.GameStateReader.IsWriting() /* the field tells it itself, and the chat keeps its key */)
+        {
+            CancelSearch();
+        }
+
+        var recent = Environment.TickCount64 - cancelledAt < Settling;
+        if (recent && search.Text.Length == 0 && searchInput is { String.IsEmpty: false } field)
+        {
+            field.SetValueSilent(string.Empty); // the game gives a field its text back on Escape
+        }
+
+        var keep = !closing && (current == SearchId || recent || (held && !RespectCloseAll));
+        if (RespectCloseAll == keep)
+        {
+            RespectCloseAll = !keep; // nothing has the keyboard
+            DisableClose = keep; // the window has it
+        }
     }
 
     /// <summary>R-2090: the window of the zone.</summary>
@@ -218,6 +296,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
         shownAt = at;
+        WatchEscape();
         if (logbook is not null && logbook.IsVisible != sources.Ui.Config.Logbook)
         {
             logbook.IsVisible = sources.Ui.Config.Logbook; // R-2230
@@ -282,6 +361,10 @@ internal sealed unsafe class CollectionAddon : NativeAddon
     {
         logbook = null;
         ring = null;
+        searchInput = null;
+        (closing, escapeHeld, cancelledAt, RespectCloseAll) = (false, false, 0, true);
+        DisableClose = false;
+        search.Text = string.Empty;
         base.OnFinalize(addon);
         closeOptions(); // R-772: closed without being hidden first
         rail = null;
@@ -405,7 +488,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
         current = id;
-        if (id != SettingsId && sources.Ui.Config.LastPage != id) // R-2190
+        if (id is not (SettingsId or SearchId) && sources.Ui.Config.LastPage != id) // R-2190
         {
             sources.Ui.Config.LastPage = id;
             if (sources.Ui.Config.StartPage == Tracking.LastVisited)
