@@ -103,6 +103,9 @@ internal sealed class ItemOrigins
     public IEnumerable<OriginKind> KindsOf(uint item)
         => (ways.TryGetValue(item, out var found) ? found.Select(w => w.Kind) : []).Concat(salvaged.TryGetValue(item, out var from) ? from.Select(f => f.Kind).Distinct() : []);
 
+    /// <summary>R-2313: every item with a known way.</summary>
+    public IReadOnlyCollection<uint> Items => ways.Keys;
+
     /// <summary>R-694: every way, the merchants whose place is known first.</summary>
     public IReadOnlyList<Origin> Of(uint item)
         => [.. !ways.TryGetValue(item, out var found) ? [] : found.OrderBy(w => w.Kind is OriginKind.Shop or OriginKind.Exchange && merchants.Value.Of(w.A)?.Place is null).Select(w => Describe(item, w)).OfType<Origin>()];

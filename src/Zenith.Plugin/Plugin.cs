@@ -184,6 +184,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
             },
             ItemName = ItemName,
             ItemIcon = ItemIcon,
+            Origins = new OriginSearch(catalog, data, log, closing.Token), // F241
+            Log = log,
+            EscapeHeld = () => keys[Dalamud.Game.ClientState.Keys.VirtualKey.ESCAPE] || Dalamud.Bindings.ImGui.ImGui.IsKeyDown(Dalamud.Bindings.ImGui.ImGuiKey.Escape), // R-2318
             PropertiesOf = id => catalog.Properties.TryGetValue(id, out var known) ? known : null, // R-1090
             Notifier = alerts,
             Epic = epic, // F93

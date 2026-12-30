@@ -37,6 +37,18 @@ public static class TextSearch
     public static bool Contains(string source, string cleanedText)
         => cleanedText.Length == 0 || Invariant.IndexOf(Compose(source), Compose(cleanedText), Folding) >= 0;
 
+    /// <summary>R-2312: 0 for the very text, 1 at the start, 2 at the start of a word, 3 elsewhere; null when it is not there.</summary>
+    /// <param name="cleanedText">From <see cref="Clean"/>, not empty.</param>
+    public static int? Rank(string source, string cleanedText)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        var whole = Compose(source);
+        var at = Invariant.IndexOf(whole, Compose(cleanedText), Folding, out var length);
+        return at < 0 ? null
+            : at == 0 ? length == whole.Length ? 0 : 1
+            : char.IsLetterOrDigit(whole[at - 1]) ? 3 : 2;
+    }
+
     /// <summary>NFC-composes valid text; ill-formed UTF-16 (lone surrogates) is searched as-is instead of throwing.</summary>
     private static string Compose(string text)
     {

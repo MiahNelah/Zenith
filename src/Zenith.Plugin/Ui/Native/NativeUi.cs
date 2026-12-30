@@ -34,6 +34,14 @@ internal sealed record NativeSources(
     /// <summary>R-2301: who sells an item, and for what; null while the merchants are being read.</summary>
     public Func<uint, IReadOnlyList<ShopOffer>?> Offers { get; init; } = _ => null;
 
+    /// <summary>R-2318.</summary>
+    public Func<bool> EscapeHeld { get; init; } = () => false;
+
+    /// <summary>R-2313.</summary>
+    public Services.OriginSearch? Origins { get; init; }
+
+    public Dalamud.Plugin.Services.IPluginLog? Log { get; init; }
+
     /// <summary>R-1930: the ContentFinderCondition row of the duty the character is in, 0 for none.</summary>
     public Func<uint> DutyHere { get; init; } = () => 0;
 

@@ -53,7 +53,7 @@ internal sealed class SearchNames(GameDataCatalog catalog, IPluginLog log)
             var lines = new LineNames(names, catalog.Collectibles); // R-1513
             Language[] others = [.. Enum.GetValues<Language>().Where(l => l != names.Client)];
             var all = others.Aggregate(
-                new OtherNames(item => others.Select(l => names.Of(new NameKey(NameKeys.Item, item), l)).OfType<string>()),
+                new OtherNames(item => others.Select(l => names.Of(new NameKey(NameKeys.Item, item), l)).OfType<string>(), key => others.Select(l => names.Of(key, l)).OfType<string>()),
                 (made, language) => made.With((kind, id) => lines.Of(kind, id, language)));
             lock (changing)
             {
