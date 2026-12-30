@@ -48,6 +48,9 @@ internal sealed record NativeSources(
     /// <summary>R-1930: false on a loading screen.</summary>
     public Func<bool> Settled { get; init; } = () => false;
 
+    /// <summary>R-2382: the views of the character are made.</summary>
+    public Func<bool> Prepared { get; init; } = () => false;
+
     /// <summary>F229.</summary>
     public Services.KeyboardShortcut? Shortcut { get; init; }
 
@@ -330,7 +333,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     private void Watch()
     {
         var (config, now) = (sources.Ui.Config, Environment.TickCount64);
-        if (!allowed || now - watched < 2000 || config.LogbookCalls == Core.Collectibles.LogbookCalls.None || !sources.Settled() || !sources.Calm() || sources.ZoneHere() is not (not 0 and var zone))
+        if (!allowed || now - watched < 2000 || config.LogbookCalls == Core.Collectibles.LogbookCalls.None || !sources.Settled() || !sources.Prepared() || !sources.Calm() || sources.ZoneHere() is not (not 0 and var zone))
         {
             return;
         }

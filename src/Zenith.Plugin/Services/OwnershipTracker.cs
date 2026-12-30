@@ -16,9 +16,8 @@ internal sealed class OwnershipTracker : IDisposable
 
     private readonly IFramework framework;
     private readonly IPlayerState player;
-    private readonly IPluginLog log;
     private readonly GameDataCatalog catalog;
-    private readonly DirectoryInfo directory;
+    private readonly CharacterFile file;
     private DateTime nextPoll = DateTime.MinValue;
     private ulong contentId;
     private OwnershipCache? cache;
@@ -27,9 +26,8 @@ internal sealed class OwnershipTracker : IDisposable
     {
         this.framework = framework;
         this.player = player;
-        this.log = log;
         this.catalog = catalog;
-        this.directory = directory;
+        file = new CharacterFile(log, directory, "ownership", "owned items");
         framework.Update += OnUpdate;
     }
 
@@ -70,7 +68,7 @@ internal sealed class OwnershipTracker : IDisposable
         if (switched)
         {
             contentId = player.ContentId;
-            cache = Load(contentId);
+            cache = file.Load(contentId, OwnershipCacheSerializer.TryDeserialize);
         }
 
         var live = GameStateReader.Read(catalog.SetIds, catalog.Cabinet);
@@ -81,7 +79,7 @@ internal sealed class OwnershipTracker : IDisposable
         if (changed)
         {
             cache = merged;
-            Save(merged);
+            file.Save(merged.ContentId, OwnershipCacheSerializer.Serialize(merged));
         }
 
         if (changed || switched || character != Character)
@@ -95,48 +93,5 @@ internal sealed class OwnershipTracker : IDisposable
         Snapshot = snapshot;
         Character = character;
         Version++;
-    }
-
-    private FileInfo CacheFile(ulong id) => new(Path.Combine(directory.FullName, $"ownership-{id:X16}.json"));
-
-    private OwnershipCache? Load(ulong id)
-    {
-        var file = CacheFile(id);
-        if (!file.Exists)
-        {
-            return null;
-        }
-
-        try
-        {
-            var loaded = OwnershipCacheSerializer.TryDeserialize(File.ReadAllText(file.FullName));
-            if (loaded is null)
-            {
-                log.Warning("Ignoring unreadable ownership cache {File}", file.FullName);
-            }
-
-            return loaded;
-        }
-        catch (IOException e)
-        {
-            log.Warning(e, "Could not read ownership cache {File}", file.FullName);
-            return null;
-        }
-    }
-
-    private void Save(OwnershipCache value)
-    {
-        var file = CacheFile(value.ContentId);
-        try
-        {
-            directory.Create();
-            var temp = file.FullName + ".tmp";
-            File.WriteAllText(temp, OwnershipCacheSerializer.Serialize(value));
-            File.Move(temp, file.FullName, overwrite: true);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            log.Warning(e, "Could not write ownership cache {File}", file.FullName);
-        }
     }
 }

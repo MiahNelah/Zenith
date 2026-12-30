@@ -12,17 +12,20 @@ internal sealed class UnlockNotifier : IDisposable
     private readonly IReadOnlyList<CollectibleTab> tabs;
     private readonly Notifier notifier;
     private readonly IPlayerState player;
+    private readonly Func<ulong, bool> ready;
     private long next;
     private int at; // R-1912: the tab to look at
     private readonly Dictionary<string, UnlockWatcher> watchers = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (object View, bool? Loaded, ulong Character)> observed = new(StringComparer.Ordinal);
 
-    public UnlockNotifier(IFramework framework, IReadOnlyList<CollectibleTab> tabs, Notifier notifier, IPlayerState player)
+    /// <param name="ready">R-2382: the views of this character are made.</param>
+    public UnlockNotifier(IFramework framework, IReadOnlyList<CollectibleTab> tabs, Notifier notifier, IPlayerState player, Func<ulong, bool> ready)
     {
         this.framework = framework;
         this.tabs = [.. tabs.Where(t => Core.Collectibles.Fates.HasState(t.Kind) && !Core.Collectibles.Duties.Repeats(t.Kind))]; // R-1571, R-421: nothing to obtain in the others
         this.notifier = notifier;
         this.player = player;
+        this.ready = ready;
         framework.Update += OnUpdate;
     }
 
@@ -40,6 +43,11 @@ internal sealed class UnlockNotifier : IDisposable
         const double Most = 3; // ms in one update
         var since = System.Diagnostics.Stopwatch.GetTimestamp();
         var character = player.IsLoaded ? player.ContentId : 0;
+        if (character != 0 && !ready(character))
+        {
+            return; // R-2382: made here, they would stop the game
+        }
+
         while (at < tabs.Count)
         {
             if (System.Diagnostics.Stopwatch.GetElapsedTime(since).TotalMilliseconds > Most)
