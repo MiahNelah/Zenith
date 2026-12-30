@@ -2080,7 +2080,8 @@ ItemRow     ::= ⟨id, icône, nom, état: Owned | Missing | Unknown, sources, i
   le 2026-12-23) `AgentRecipeProductList.SearchForRecipesUsingItem`,
   `AgentRecipeMaterialList.OpenByRecipeId`, `AgentGatheringNote.OpenGatherableByItemId`,
   `AgentFishGuide.OpenForItemId`, `ItemFinderModule.SearchForItem` et
-  `AgentChatLog.LinkItem` (R-1070), avec leur `Instance`. Ces appels ouvrent des
+  `AgentChatLog.LinkItem` (R-1070), `AgentMap.SetFlagMapMarker` et
+  `AgentChatLog.InsertTextCommandParam` (R-2330), avec leur `Instance`. Ces appels ouvrent des
   fenêtres du jeu ou, pour « Équiper », font ce que fait le jeu quand le
   joueur utilise l'accessoire ; ils ne partent que d'un clic du joueur dans le
   menu. Limite : l'analyse ne vérifie pas l'argument `ActionType` ; seul
@@ -3673,3 +3674,7 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 - **R-2322** Dans la page *Catégories*, une loupe à côté de l'œil inclut ou exclut une famille ou un onglet de la recherche globale (F241). Exclure une famille exclut ses onglets, exclure un onglet exclut ceux qui sont sous lui, et chacun retrouve son réglage ensuite. La loupe est estompée quand l'onglet n'est pas cherché, et son infobulle dit pourquoi si cela vient d'au-dessus. Tout est cherché au départ ; masquer un onglet ne l'exclut pas. Les cartes des contenus annexes suivent leur onglet.
 - **R-2323** Dans les résultats, un onglet placé sous un autre est nommé avec lui : « Autres objets / Autre ».
 - **R-2324** Un nombre entier, précédé ou non de « # », trouve l'objet qui a cet ID, et ce qu'il débloque, avant tout nom qui contient ce nombre. L'ID doit être complet, d'au moins deux chiffres ; ceux des quêtes, PNJ ou instances ne sont pas cherchés.
+
+## F244 — Partager un point d'une carte
+
+- **R-2330** Sur la carte d'une fiche, un clic droit sur un repère propose « Partager » : le drapeau du joueur est posé à cet endroit sans ouvrir la carte, et `<flag>` s'ajoute à sa ligne de discussion. Rien n'est envoyé : le joueur choisit le canal et valide. Le drapeau précédent est remplacé, le jeu n'en garde qu'un. Le clic gauche ne change pas (R-1192).

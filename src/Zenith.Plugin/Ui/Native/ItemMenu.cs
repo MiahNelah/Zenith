@@ -1,3 +1,4 @@
+using Zenith.Core.Collectibles;
 using Zenith.Core.Localization;
 using Zenith.Core.Overview;
 using Dalamud.Bindings.ImGui;
@@ -155,9 +156,9 @@ internal static unsafe class ItemMenu
 
     /// <summary>
     /// A right click on <paramref name="node"/> opens the menu of the target known at click time; a left click runs
-    /// <paramref name="click"/> (R-356), when given.
+    /// <paramref name="click"/> (R-356), when given. <paramref name="other"/>: a right click where there is no target.
     /// </summary>
-    public static void Attach(NodeBase node, Func<MenuTarget?> target, Func<Action?>? open = null, Func<Action?>? click = null)
+    public static void Attach(NodeBase node, Func<MenuTarget?> target, Func<Action?>? open = null, Func<Action?>? click = null, Func<Action?>? other = null)
         => node.AddEvent(AtkEventType.MouseClick, (AtkEventListener* listener, AtkEventType type, int param, AtkEvent* atkEvent, AtkEventData* data) =>
         {
             if (data is null)
@@ -170,6 +171,10 @@ internal static unsafe class ItemMenu
                 if (target() is { } t)
                 {
                     Open(node, t, open?.Invoke());
+                }
+                else
+                {
+                    other?.Invoke()?.Invoke();
                 }
             }
             else
@@ -193,6 +198,22 @@ internal static unsafe class ItemMenu
         }
 
         menu.Open(node);
+    }
+
+    /// <summary>
+    /// R-2330: the flag of the player on a place, without opening the map, and "&lt;flag&gt;" in the player's own line, as the game's map does.
+    /// Sends nothing: the player does.
+    /// </summary>
+    public static void Share(QuestPlace place)
+    {
+        const uint Flag = 1048; // TextCommandParam
+        var map = AgentMap.Instance();
+        var chat = AgentChatLog.Instance();
+        if (map is not null && chat is not null)
+        {
+            map->SetFlagMapMarker(place.Territory, place.Map, new System.Numerics.Vector3(place.X, place.Y, place.Z));
+            chat->InsertTextCommandParam(Flag, false);
+        }
     }
 
     private static void Open(NodeBase node, MenuTarget target, Action? open)

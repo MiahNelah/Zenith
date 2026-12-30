@@ -906,6 +906,8 @@ public enum Text
     HuntNodes,
     HuntPortal,
     SpotOpenMap,
+    SpotShare,
+    MenuShare,
     ContentsObtained,
     ContentsCount,
     ScheduleNotice,
@@ -2065,6 +2067,8 @@ public static class Loc
         [Text.ScheduleMinutes] = ["{0} min before", "{0} min avant", "{0} Min. vorher", "{0}分前"],
         [Text.ScheduleNotice] = ["Announce a schedule", "Annoncer un horaire", "Zeitfenster ankündigen", "時間帯の予告"],
         [Text.ContentsCount] = ["{0} / {1} obtained", "{0} / {1} obtenus", "{0} / {1} erhalten", "入手済み {0} / {1}"],
+        [Text.SpotShare] = ["Right-click to share it", "Clic droit pour le partager", "Rechtsklick zum Teilen", "右クリックで共有"], // R-2330
+        [Text.MenuShare] = ["Share", "Partager", "Teilen", "共有"], // R-2330
         [Text.SpotOpenMap] = ["Click to open the game's map here", "Cliquer pour ouvrir la carte du jeu ici", "Klicken, um die Spielkarte hier zu öffnen", "クリックでゲームの地図を開く"], // R-1192
     };
 

@@ -168,6 +168,11 @@ public static class PluginPolicy
         new($"{Agent}.AgentFishGuide", "OpenForItemId", "void(uint32,boolean)"),
         new($"{Agent}.AgentChatLog", "Instance", $"{Agent}.AgentChatLog*()"),
         new($"{Agent}.AgentChatLog", "LinkItem", "void(uint32)"),
+
+        // R-2330: share a place of a map: the player's own flag, and "<flag>" in the player's input line (asked for by the user on 2026-12-30).
+        new($"{Agent}.AgentMap", "Instance", $"{Agent}.AgentMap*()"),
+        new($"{Agent}.AgentMap", "SetFlagMapMarker", "void(uint32,uint32,System.Numerics.Vector3,uint32)"),
+        new($"{Agent}.AgentChatLog", "InsertTextCommandParam", "boolean(uint32,boolean)"),
         new("FFXIVClientStructs.FFXIV.Client.UI.Misc.ItemFinderModule", "Instance", "FFXIVClientStructs.FFXIV.Client.UI.Misc.ItemFinderModule*()"),
         new("FFXIVClientStructs.FFXIV.Client.UI.Misc.ItemFinderModule", "SearchForItem", "void(uint32,boolean)"),
 

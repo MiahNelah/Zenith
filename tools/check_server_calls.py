@@ -112,6 +112,7 @@ REVIEWED = {
         "UseAction": (3, SERVER), "ExecuteEmote": (1, SERVER),
         "CanUseEmote": (1, READ), "GetAgentByInternalId": (1, READ),
         "SaveDeleteOutfit": (2, SCREEN), "LinkItem": (1, SCREEN),
+        "SetFlagMapMarker": (1, SCREEN), "InsertTextCommandParam": (1, SCREEN),
         "Show": (3, WINDOW), "CompareItem": (1, WINDOW), "OpenByRecipeId": (1, WINDOW), "OpenForGearset": (1, WINDOW), "OpenForItemId": (1, WINDOW),
         "OpenGatherableByItemId": (1, WINDOW), "OpenRegularDuty": (1, WINDOW), "SearchForItem": (1, WINDOW),
         "SearchForRecipesUsingItem": (1, WINDOW), "SearchRecipeByItemId": (1, WINDOW),

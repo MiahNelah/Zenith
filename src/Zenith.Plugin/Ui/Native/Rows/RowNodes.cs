@@ -20,7 +20,7 @@ namespace Zenith.Ui.Native;
 /// </summary>
 internal sealed class ItemZoneNode : CollisionNode
 {
-    public ItemZoneNode() => ItemMenu.Attach(this, () => Target?.Invoke(), click: () => Click);
+    public ItemZoneNode() => ItemMenu.Attach(this, () => Target?.Invoke(), click: () => Click, other: () => RightClick);
 
     /// <summary>R-770: a left click, null for none.</summary>
     public Action? Click
@@ -34,6 +34,9 @@ internal sealed class ItemZoneNode : CollisionNode
     }
 
     public Func<MenuTarget?>? Target { get; set; }
+
+    /// <summary>R-2330: a right click where there is no item.</summary>
+    public Action? RightClick { get; set; }
 
     public void SetTooltip(uint itemId, string text)
     {
