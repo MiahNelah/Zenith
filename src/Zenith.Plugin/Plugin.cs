@@ -106,7 +106,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         sideLevels = new SideLevelTracker(framework, player, client, log, pluginInterface.ConfigDirectory);
         reminders = new ReminderTracker(framework, player, log, pluginInterface.ConfigDirectory);
         var gameShortcuts = data.GetExcelSheet<Lumina.Excel.Sheets.ConfigKey>().Select(k => (Label: k.Label.ExtractText(), Name: k.Text.ExtractText().Trim())).Where(k => k.Label.Length > 0 && k.Name.Length > 0).DistinctBy(k => k.Label).ToDictionary(k => k.Label, k => k.Name);
-        shortcut = new KeyboardShortcut(framework, keys, config, Save, () => !player.IsLoaded || conditions[ConditionFlag.OccupiedInCutSceneEvent] || conditions[ConditionFlag.WatchingCutscene] || conditions[ConditionFlag.WatchingCutscene78], OpenMain, gameShortcuts); // F229
+        shortcut = new KeyboardShortcut(framework, keys, config, Save, () => nativeUi?.IsReady != true /* still loading */ || !player.IsLoaded || conditions[ConditionFlag.OccupiedInCutSceneEvent] || conditions[ConditionFlag.WatchingCutscene] || conditions[ConditionFlag.WatchingCutscene78], OpenMain, gameShortcuts); // F229
 
         var items = data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
         string ItemName(uint id) => items.TryGetRow(id, out var item) ? item.Name.ExtractText() : $"#{id}";
