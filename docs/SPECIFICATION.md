@@ -3692,3 +3692,7 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 - **R-2351** Lieux de pêche, au harpon compris : le rayon du jeu (celui de la table, divisé par 7), en bleu.
 - **R-2352** ALÉA : la taille de leur zone dans les fichiers du jeu, en violet ; aucun disque sans taille vraisemblable.
 - **R-2353** Monstres : le jeu ne donne pas d'étendue. Les points d'apparition connus à moins de 60 m l'un de l'autre sont réunis dans un disque rouge, avec 15 m de marge ; un point seul n'en a pas.
+
+## F247 — La taille des repères
+
+- **R-2360** Les repères et les éthérites des cartes ont 38 pixels de côté sur la carte entière, et rétrécissent à chaque cran de zoom jusqu'à 20 au plus près. La surface qui réagit à la souris suit.

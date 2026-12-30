@@ -44,6 +44,16 @@ public sealed record MapView
         return (On(x), On(y));
     }
 
+    /// <summary>R-2360: the side of a mark: large on the whole map, smaller as it is zoomed in, by as much at each notch of the wheel.</summary>
+    public float MarkSide
+    {
+        get
+        {
+            const double Large = 38, Small = 20;
+            return (float)Math.Round(Large - ((Large - Small) * Math.Log(Zoom) / Math.Log(MostZoom)));
+        }
+    }
+
     /// <summary>R-2350: the middle and the radius of an area on a view of this side; null when none of it is in view. It may go out of the view.</summary>
     public (float X, float Y, float Radius)? Circle(QuestPlace area, float side)
     {
