@@ -303,6 +303,7 @@ Ensembles de tenues :
 - **Onglets de la recherche (F243)** : une loupe à côté de l'œil choisit les catégories et les onglets que la recherche globale consulte
 - **Partager un point (F244)** : clic droit sur un repère de la carte d'une fiche pour mettre sa position dans la discussion, sans ouvrir la carte du jeu
 - **Éthérites sur les cartes (F245)** : les cartes des fiches montrent les éthérites, avec leur prix ; un clic pour s'y téléporter
+- **Zones sur les cartes (F246)** : l'étendue des lieux de pêche, des ALÉA et des groupes de monstres, en couleur sur les cartes des fiches
 - **Marqueurs visuels (F240)** : Paramètres, « Interface » : chaque marqueur a son exemple sur sa ligne, sur un vrai objet, avec son prix et son infobulle
 - **Suivi passif (F225)** : l'étoile rouge se choisit type par type (montures, mascottes, cartes…), même pour un onglet non suivi
 - **Météo réelle (F226)** : dans la zone du personnage, les points de vue et les poissons du journal suivent la météo affichée par le jeu ; le journal dit la condition qui manque

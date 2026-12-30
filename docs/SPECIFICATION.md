@@ -3685,3 +3685,10 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 - **R-2340** Les cartes des fiches montrent les éthérites que le jeu y dessine, sous les repères ; les petites éthérites des villes n'y sont pas. Une carte sans repère n'est toujours pas montrée.
 - **R-2341** Un clic téléporte le personnage, avec l'incantation et le prix du jeu ; l'infobulle donne ce prix, relu quand le joueur change de zone. Rien ne se passe si le jeu refuse la téléportation (combat, instance). Jamais sans clic. Le clic droit partage l'éthérite (R-2330).
 - **R-2342** Une éthérite qui n'est pas activée, ou où l'on ne peut pas aller, est estompée et ne réagit pas au clic gauche.
+
+## F246 — Les zones sur les cartes
+
+- **R-2350** Sur les cartes des fiches, un disque montre l'étendue d'un lieu, à l'échelle, sous les éthérites et les repères. Il est purement visuel : il ne réagit pas à la souris et ne sort pas de la carte.
+- **R-2351** Lieux de pêche, au harpon compris : le rayon du jeu (celui de la table, divisé par 7), en bleu.
+- **R-2352** ALÉA : la taille de leur zone dans les fichiers du jeu, en violet ; aucun disque sans taille vraisemblable.
+- **R-2353** Monstres : le jeu ne donne pas d'étendue. Les points d'apparition connus à moins de 60 m l'un de l'autre sont réunis dans un disque rouge, avec 15 m de marge ; un point seul n'en a pas.

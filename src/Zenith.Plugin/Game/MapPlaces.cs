@@ -70,6 +70,14 @@ internal static class MapPlaces
     public static QuestPlace? AtCoordinates(TerritoryType? territory, double x, double y)
         => territory?.Map.ValueNullable is { } map ? At(territory, QuestPlace.World(x + 0.05, map.OffsetX, map.SizeFactor), QuestPlace.World(y + 0.05, map.OffsetY, map.SizeFactor)) : null;
 
+    /// <summary>R-2351: a fishing hole or a spearfishing one, with its extent.</summary>
+    /// <param name="radius">That of the sheet.</param>
+    public static QuestPlace? AtHole(TerritoryType? territory, int x, int y, int radius)
+    {
+        const float Unit = 7f; // of the sheet, in one of the world
+        return AtPixels(territory, x, y) is { } place ? place with { Radius = radius / Unit } : null;
+    }
+
     /// <summary>From a point of the map's image, as fishing spots are.</summary>
     public static QuestPlace? AtPixels(TerritoryType? territory, int x, int y)
         => (x | y) != 0 && territory?.Map.ValueNullable is { } map

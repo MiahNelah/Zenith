@@ -14,6 +14,9 @@ public sealed record MapSpot(QuestPlace? Place, string Name, uint Icon = 0)
 /// <summary>R-2340: an aetheryte of a map.</summary>
 public sealed record MapAetheryte(uint Id, string Name, QuestPlace Place);
 
+/// <summary>R-2350: a circle around <see cref="Place"/>, only to be seen. <see cref="Icon"/>: that of its marks.</summary>
+public sealed record SpotArea(QuestPlace Place, uint Icon);
+
 /// <summary>A mark: one spot, or several that are close.</summary>
 public sealed record SpotMark(QuestPlace Place, IReadOnlyList<string> Names, uint Icon);
 
@@ -70,6 +73,42 @@ public static class SpotMap
         ArgumentNullException.ThrowIfNull(zone);
         ArgumentNullException.ThrowIfNull(view);
         return view.Zoom <= 1 ? zone.Spots : Marks([.. zone.All.Where(s => view.Shows(s.Place))]);
+    }
+
+    /// <summary>R-2351 to R-2353: the extent of the fishing holes and of the FATEs, and where a monster has several spots close to each other.</summary>
+    public static IReadOnlyList<SpotArea> Areas(SpotZone zone)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        return
+        [
+            .. zone.All.Where(s => s.Place.Radius > 0).Select(s => new SpotArea(s.Place, s.Icon)),
+            .. zone.All.Where(s => s.Icon == Monster && s.Place.Radius <= 0).GroupBy(s => string.Join('\n', s.Names), StringComparer.Ordinal).SelectMany(g => Packs([.. g.Select(s => s.Place)])).Select(p => new SpotArea(p, Monster)),
+        ];
+    }
+
+    /// <summary>R-2353: the spots that follow each other from close enough, in one circle; a lone spot has no known extent.</summary>
+    private static IEnumerable<QuestPlace> Packs(List<QuestPlace> left)
+    {
+        const float Near = 60f; // of the next one
+        const float Margin = 15f;
+        static float Far(QuestPlace a, float x, float z) => MathF.Sqrt(((a.X - x) * (a.X - x)) + ((a.Z - z) * (a.Z - z)));
+        while (left.Count > 0)
+        {
+            List<QuestPlace> pack = [left[^1]];
+            left.RemoveAt(left.Count - 1);
+            for (var i = 0; i < pack.Count; i++)
+            {
+                var from = pack[i];
+                pack.AddRange(left.Where(p => Far(p, from.X, from.Z) <= Near));
+                left.RemoveAll(p => Far(p, from.X, from.Z) <= Near);
+            }
+
+            if (pack.Count > 1)
+            {
+                var (x, z) = ((pack.Min(p => p.X) + pack.Max(p => p.X)) / 2f, (pack.Min(p => p.Z) + pack.Max(p => p.Z)) / 2f);
+                yield return pack[0] with { X = x, Z = z, Radius = pack.Max(p => Far(p, x, z)) + Margin };
+            }
+        }
     }
 
     /// <summary>R-1233: the closest ones together, no more than needed.</summary>

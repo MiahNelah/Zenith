@@ -640,12 +640,12 @@ internal sealed class ItemOrigins
         if (way.B == 1)
         {
             return data.GetExcelSheet<SpearfishingNotebook>().GetRowOrDefault(way.A) is { } notebook
-                ? Spot(way.Kind, ZoneOf(notebook.TerritoryType.ValueNullable), notebook.PlaceName.ValueNullable?.Name.ExtractText(), notebook.GatheringLevel) with { Place = MapPlaces.AtPixels(notebook.TerritoryType.ValueNullable, notebook.X, notebook.Y) }
+                ? Spot(way.Kind, ZoneOf(notebook.TerritoryType.ValueNullable), notebook.PlaceName.ValueNullable?.Name.ExtractText(), notebook.GatheringLevel) with { Place = MapPlaces.AtHole(notebook.TerritoryType.ValueNullable, notebook.X, notebook.Y, notebook.Radius) }
                 : null;
         }
 
         return data.GetExcelSheet<FishingSpot>().GetRowOrDefault(way.A) is { } spot
-            ? Spot(way.Kind, ZoneOf(spot.TerritoryType.ValueNullable), spot.PlaceName.ValueNullable?.Name.ExtractText(), spot.GatheringLevel) with { Place = MapPlaces.AtPixels(spot.TerritoryType.ValueNullable, spot.X, spot.Z) }
+            ? Spot(way.Kind, ZoneOf(spot.TerritoryType.ValueNullable), spot.PlaceName.ValueNullable?.Name.ExtractText(), spot.GatheringLevel) with { Place = MapPlaces.AtHole(spot.TerritoryType.ValueNullable, spot.X, spot.Z, spot.Radius) }
             : null;
     }
 

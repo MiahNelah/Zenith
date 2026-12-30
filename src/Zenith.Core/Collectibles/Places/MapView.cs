@@ -44,6 +44,15 @@ public sealed record MapView
         return (On(x), On(y));
     }
 
+    /// <summary>R-2350: the middle and the radius of an area on a view of this side; null when none of it is in view. It may go out of the view.</summary>
+    public (float X, float Y, float Radius)? Circle(QuestPlace area, float side)
+    {
+        ArgumentNullException.ThrowIfNull(area);
+        var (x, y) = Share(area);
+        var radius = area.RadiusShare * Zoom;
+        return radius <= 0 || x + radius <= 0 || x - radius >= 1 || y + radius <= 0 || y - radius >= 1 ? null : ((float)(x * side), (float)(y * side), (float)(radius * side));
+    }
+
     public bool Shows(QuestPlace spot)
     {
         ArgumentNullException.ThrowIfNull(spot);
