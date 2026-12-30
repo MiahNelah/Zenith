@@ -2,6 +2,15 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.7.0
+
+- Le raccourci de Zenith ouvre la fiche de ce que vous survolez : objets, montures, mascottes et autres éléments de collection dans les fenêtres du jeu, lignes et cartes de Zenith / The Zenith shortcut opens the sheet of what you hover: items, mounts, minions and other collection elements in the game's windows, lists and cards of Zenith
+- Il agit aussi dans le monde : PNJ, monstres (avec la bête du dresseur correspondante), mascottes, points de récolte, coffres des instances ; sur un joueur, il ouvre la fenêtre « Examiner » du jeu / It also works in the world: NPCs, monsters (with the matching beast of the beastmaster), minions, gathering points, coffers in duties; on a player, it opens the game's "Examine" window
+- Chaque type se désactive dans Paramètres > Général > Raccourci au survol / Each type can be turned off in Settings > General > Shortcut on hover
+- À savoir : Zenith ne s'ouvre plus en combat ; une case permet de revenir au comportement précédent (Paramètres > Général) / Please note: Zenith no longer opens in combat; a box brings the previous behaviour back (Settings > General)
+- « Activer le support multilingue » remplace « Autres langues », avec une aide / "Turn on multilingual support" replaces "Other languages", with some help
+- Paramètres : « Page à l'ouverture » passe dans Interface, et les raccourcis à la fin de Général / Settings: "Page shown when opening" moves to Interface, and the shortcuts to the end of General
+
 ## 0.6.2
 
 - Ouvrir le bahut, la coiffeuse mirage, la sacoche ou un servant n'annonce plus les pièces et les tenues qui y étaient déjà / Opening the armoire, the glamour dresser, the saddlebag or a retainer no longer announces the pieces and outfits that were already there
