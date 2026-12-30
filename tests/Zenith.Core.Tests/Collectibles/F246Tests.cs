@@ -24,6 +24,21 @@ public sealed class F246Tests
     }
 
     [Fact]
+    [Trait("Spec", "R-2370")]
+    public void A_mark_leads_to_the_page_of_each_of_its_spots_once()
+    {
+        InfoTarget wolf = new(InfoKind.Monster, 1), sheep = new(InfoKind.Monster, 2);
+        MapSpot[] spots =
+        [
+            new(At(0, 0), "Loup", 1) { Inside = wolf }, new(At(0, 0), "Loup", 1) { Inside = wolf }, new(At(0, 0), "Mouton", 1) { Inside = sheep },
+            new(At(0, 0), "Rien", 1), new(At(0, 0), "Quête", 1) { Quest = 9 },
+        ];
+        var mark = Assert.Single(Assert.Single(SpotMap.Zones(SpotMap.Rows("t", spots, Core.Localization.Language.French))).Spots);
+        Assert.Equal([new SpotPage("Loup", wolf, 0), new SpotPage("Mouton", sheep, 0), new SpotPage("Quête", null, 9)], mark.Pages);
+        Assert.Empty(Assert.Single(Zone(1, At(0, 0)).Spots).Pages);
+    }
+
+    [Fact]
     [Trait("Spec", "R-2360")]
     public void The_marks_get_smaller_as_the_map_is_zoomed_in()
     {

@@ -179,7 +179,7 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         under = List();
         under.IsVisible = false;
         list = List();
-        map = new SpotMapNode(client, () => RootNode.Scale.X) { Position = ContentStartPosition, Size = ContentSize, IsVisible = false };
+        map = new SpotMapNode(client, () => RootNode.Scale.X, Follow) { Position = ContentStartPosition, Size = ContentSize, IsVisible = false };
         map.AttachNode(this);
         shown = null;
         Refresh();
@@ -302,6 +302,19 @@ internal sealed unsafe class DetailsAddon(NativeSources client, SheetLanguage<Na
         var node = new InfoListNode(new QuestInfoActions(open, client.ShowOnMap, quest) { Inside = Go, Wish = (row, _) => client.Ui.ToggleWish(Sections.OutfitPiece, row.ItemId, false) }) { Position = ContentStartPosition, Size = ContentSize };
         node.AttachNode(this);
         return node;
+    }
+
+    /// <summary>R-2370: as the line of the spot does.</summary>
+    private void Follow(SpotPage page)
+    {
+        if (page.Quest != 0)
+        {
+            quest(page.Quest);
+        }
+        else if (page.Inside is { } to)
+        {
+            Go(to);
+        }
     }
 
     private void Go(InfoTarget to)

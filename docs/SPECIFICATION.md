@@ -3696,3 +3696,7 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 ## F247 — La taille des repères
 
 - **R-2360** Les repères et les éthérites des cartes ont 38 pixels de côté sur la carte entière, et rétrécissent à chaque cran de zoom jusqu'à 20 au plus près. La surface qui réagit à la souris suit.
+
+## F248 — La fiche d'un repère
+
+- **R-2370** Le clic droit sur un repère (R-2330) propose aussi « Ouvrir la fiche », vers la même page ou la même quête que la ligne du lieu. Un repère qui réunit plusieurs lieux a une entrée par fiche, avec son nom, douze au plus. Un repère sans fiche, ou dont la fiche est celle déjà ouverte, n'a que « Partager » ; les éthérites aussi.
