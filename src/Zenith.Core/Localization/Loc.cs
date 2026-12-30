@@ -1010,6 +1010,8 @@ public enum Text
     ShopObtained,
     TooltipBar,
     LogbookTitle,
+    LogbookShown,
+    LogbookInDuties,
     LogbookHideAfter,
     LogbookSeconds,
     LogbookWishes,
@@ -1937,6 +1939,8 @@ public static class Loc
         [Text.ShopMissingHelp] = ["Choose the types to complete, even those whose tab is not followed.", "Choisis les types à compléter, même ceux dont l'onglet n'est pas suivi.", "Wähle die Arten, auch solche, deren Reiter nicht erfasst wird.", "集めたい種類を選択。進捗管理していないタブの種類も選べます。"],
         [Text.ShopObtained] = ["See what I already have (green star)", "Voir ce que je possède déjà (étoile verte)", "Erkennen, was ich schon habe (grüner Stern)", "入手済みの物を見分ける（緑の星）"],
         [Text.TooltipBar] = ["See my progress on containers when hovering them", "Voir ma progression sur les conteneurs au survol", "Meinen Fortschritt bei Behältern im Tooltip sehen", "容器のツールチップで進捗を見る"], // R-2071
+        [Text.LogbookShown] = ["Use the logbook", "Utiliser le journal de bord", "Logbuch verwenden", "冒険日誌を使う"], // R-2230
+        [Text.LogbookInDuties] = ["Show it in duties", "L'afficher en instance", "In Inhalten anzeigen", "コンテンツ中も表示する"], // R-2231
         [Text.LogbookHideAfter] = ["Hide the window after", "Masquer la fenêtre après", "Fenster ausblenden nach", "ウィンドウを隠すまで"], // R-2101
         [Text.LogbookSeconds] = ["{0} s", "{0} s", "{0} s", "{0}秒"],
         [Text.LogbookTitle] = ["Logbook", "Journal de bord", "Logbuch", "冒険日誌"], // F219
