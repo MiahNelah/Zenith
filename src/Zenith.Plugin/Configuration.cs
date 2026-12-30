@@ -167,6 +167,12 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>R-1932.</summary>
     public bool LootHideOwned { get; set; }
 
+    /// <summary>R-2230.</summary>
+    public bool Logbook { get; set; } = true;
+
+    /// <summary>R-2231.</summary>
+    public bool LogbookInDuties { get; set; } = true;
+
     /// <summary>R-2095: not shown.</summary>
     [Newtonsoft.Json.JsonProperty("HereHidden")] // its first name, in the saved settings
     public LogbookSections LogbookHidden { get; set; }

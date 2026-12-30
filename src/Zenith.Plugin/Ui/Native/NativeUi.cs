@@ -272,12 +272,22 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         if (ready)
         {
             ItemMenu.Tick();
+            var config = sources.Ui.Config;
+            if (sources.Settled()) // a loading screen tells nothing
+            {
+                allowed = presence.Allowed(config.Logbook, config.LogbookInDuties, sources.DutyHere() != 0);
+                if (!allowed)
+                {
+                    logbook?.PutAway(config.Logbook && !byItself && !called); // R-2231: the player's own comes back after the duty
+                }
+            }
+
             if (visit.Moves(sources.DutyHere(), sources.Settled() && sources.Loots.Ready))
             {
                 ShowLoot();
             }
 
-            if (zones.Moves(sources.ZoneHere(), sources.Settled()) && logbook is { Exists: false, Rests: true } && !byItself && !called) // R-2101
+            if (zones.Moves(sources.ZoneHere(), sources.Settled()) && logbook is { Exists: false, Rests: true } && !byItself && !called && allowed) // R-2101
             {
                 OpenLogbook(logbook);
             }
@@ -289,6 +299,8 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     private readonly Core.Collectibles.DutyVisit visit = new();
     private readonly Core.Collectibles.DutyVisit zones = new(); // the same, of the zones
     private LogbookAddon? logbook; // F203, F219
+    private readonly Core.Collectibles.LogbookPresence presence = new(); // F234
+    private bool allowed;
     private bool byItself; // for a loot: it goes away with it
     private bool called; // R-2140: opened for something that became possible, it does not come back with the next zone
     private readonly Core.Collectibles.ReadyWatch watch = new();
@@ -298,7 +310,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     private void Watch()
     {
         var (config, now) = (sources.Ui.Config, Environment.TickCount64);
-        if (now - watched < 2000 || config.LogbookCalls == Core.Collectibles.LogbookCalls.None || !sources.Settled() || !sources.Calm() || sources.ZoneHere() is not (not 0 and var zone))
+        if (!allowed || now - watched < 2000 || config.LogbookCalls == Core.Collectibles.LogbookCalls.None || !sources.Settled() || !sources.Calm() || sources.ZoneHere() is not (not 0 and var zone))
         {
             return;
         }
@@ -324,7 +336,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     /// <summary>R-1930, R-1933: closed by the player, the window stays so until another duty.</summary>
     private void ShowLoot()
     {
-        if (sources.Loots.Find(visit.Current) is { } place && Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(place)))
+        if (allowed && sources.Loots.Find(visit.Current) is { } place && Core.Collectibles.DutyLoots.Opens(sources.Ui.Config.LootWindow, sources.Loots.Sections(place)))
         {
             var window = Logbook();
             if (!window.Exists)
@@ -362,13 +374,14 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     /// <summary>R-2090.</summary>
     public void ToggleLogbook()
     {
-        if (!ready)
+        if (!ready || !sources.Ui.Config.Logbook)
         {
             return;
         }
 
         (byItself, called) = (false, false);
         var window = Logbook();
+        presence.Ask(!window.Exists); // R-2231
         if (window.Exists)
         {
             window.Close();

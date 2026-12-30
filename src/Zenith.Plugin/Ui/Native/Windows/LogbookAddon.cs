@@ -44,6 +44,17 @@ internal sealed unsafe class LogbookAddon(NativeSources sources, Action<InfoTarg
     /// <summary>R-2140: something new to see, the delay starts again.</summary>
     public void Stay() => idle.Restart();
 
+    /// <summary>R-2230, R-2231: closed by a setting.</summary>
+    /// <param name="back">It comes back with the next zone.</param>
+    public void PutAway(bool back)
+    {
+        if (Exists && !leaving)
+        {
+            (leaving, Rests) = (true, back);
+            Close();
+        }
+    }
+
     private static Vector2 Screen => ImGui.GetMainViewport().Size;
 
     private float Above => Top + (page.Loot ? Box : 0f);

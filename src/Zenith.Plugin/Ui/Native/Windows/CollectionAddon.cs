@@ -159,6 +159,7 @@ internal sealed unsafe class CollectionAddon : NativeAddon
                 Icon = LogbookIcon,
                 TextTooltip = L.T(Core.Localization.Text.LogbookTitle),
                 OnClick = Logbook,
+                IsVisible = sources.Ui.Config.Logbook, // R-2230
             };
             logbook.AttachNode(window.HeaderContainerNode);
             ring = new KamiToolKit.UI.Nodes.Simplified.SimpleImageNode // only drawn: the button under it takes the clicks
@@ -207,6 +208,11 @@ internal sealed unsafe class CollectionAddon : NativeAddon
         }
 
         shownAt = at;
+        if (logbook is not null && logbook.IsVisible != sources.Ui.Config.Logbook)
+        {
+            logbook.IsVisible = sources.Ui.Config.Logbook; // R-2230
+        }
+
         if (logbook is not null && logbook.Icon != LogbookIcon)
         {
             logbook.Icon = LogbookIcon;

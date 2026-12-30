@@ -110,6 +110,8 @@ internal sealed class SettingsPage(
         BuildStars(root, size.X - ScrollRoom, ref y);
         y += Gap;
         Heading(root, L.T(Text.LogbookTitle), size.X, ref y); // R-2095
+        Setting(root, L.T(Text.LogbookShown), () => config.Logbook, on => config.Logbook = on, size.X, ref y); // R-2230
+        Setting(root, L.T(Text.LogbookInDuties), () => config.LogbookInDuties, on => config.LogbookInDuties = on, size.X, ref y); // R-2231
         BuildHideAfter(root, y); // its list opens over the whole window
         y += RowHeight + Gap;
         foreach (var (call, label) in new[] { (LogbookCalls.Reminders, Text.LogbookCallReminders), (LogbookCalls.Vistas, Text.LogbookCallVistas), (LogbookCalls.Fish, Text.LogbookCallFish) }) // R-2140
