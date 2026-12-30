@@ -68,6 +68,10 @@ public sealed class EmbeddedResourcesTests
     }
 
     [Fact]
+    [Trait("Spec", "R-2390")]
+    public void The_icon_of_the_plugin_is_embedded() => Assert.Contains("PNG", ReadResources()["Zenith.icon.png"][..8], StringComparison.Ordinal);
+
+    [Fact]
     [Trait("Spec", "R-500")]
     public void Relic_series_are_embedded_and_complete()
     {

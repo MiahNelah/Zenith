@@ -198,6 +198,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             ShowOnMap = questMap.Show,
             NoticePlace = new NoticePlace(gameGui).Read, // R-1685
             MapImage = MapPlaces.Images(data, textures), // R-1191
+            OwnIcon = () => textures.GetFromManifestResource(typeof(Plugin).Assembly, "Zenith.icon.png").RentAsync(), // R-2390
             AetherytesOf = MapPlaces.Aetherytes(data), // R-2340
             Fares = () => MapPlaces.Fares(aetherytes),
             Territory = () => client.TerritoryType,

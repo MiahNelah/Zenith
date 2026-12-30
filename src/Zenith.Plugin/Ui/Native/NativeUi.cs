@@ -158,6 +158,9 @@ internal sealed record NativeSources(
     /// <summary>The zone of the player.</summary>
     public Func<uint> Territory { get; init; } = () => 0;
 
+    /// <summary>R-2390: the icon of the plugin.</summary>
+    public Func<Task<Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap>>? OwnIcon { get; init; }
+
     /// <summary>R-1191: the image of a Map row, to be disposed of.</summary>
     public Func<uint, Task<Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap>?> MapImage { get; init; } = _ => null;
 
