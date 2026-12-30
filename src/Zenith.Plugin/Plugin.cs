@@ -33,6 +33,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     private readonly SideLevelTracker sideLevels; // F175
     private readonly ReminderTracker reminders; // F221
     private readonly KeyboardShortcut shortcut;
+    private readonly UnrealTracker unreal;
     private readonly Notifier alerts;
     private readonly UnlockNotifier unlockNotifier;
     private readonly MainWindow mainWindow;
@@ -105,6 +106,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         collectibles = new CollectibleTracker(framework, player, unlocks, data, catalog, log, pluginInterface.ConfigDirectory, tracker);
         sideLevels = new SideLevelTracker(framework, player, client, log, pluginInterface.ConfigDirectory);
         reminders = new ReminderTracker(framework, player, log, pluginInterface.ConfigDirectory);
+        unreal = new UnrealTracker(framework, player, data, log, pluginInterface.ConfigDirectory); // F237
         var gameShortcuts = data.GetExcelSheet<Lumina.Excel.Sheets.ConfigKey>().Select(k => (Label: k.Label.ExtractText(), Name: k.Text.ExtractText().Trim())).Where(k => k.Label.Length > 0 && k.Name.Length > 0).DistinctBy(k => k.Label).ToDictionary(k => k.Label, k => k.Name);
         shortcut = new KeyboardShortcut(framework, keys, config, Save, () => nativeUi?.IsReady != true /* still loading */ || !player.IsLoaded || conditions[ConditionFlag.OccupiedInCutSceneEvent] || conditions[ConditionFlag.WatchingCutscene] || conditions[ConditionFlag.WatchingCutscene78], OpenMain, gameShortcuts); // F229
 
@@ -379,6 +381,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         collectibles.Dispose();
         sideLevels.Dispose();
         reminders.Dispose();
+        unreal.Dispose();
         tracker.Dispose();
     }
 

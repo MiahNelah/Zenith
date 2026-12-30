@@ -374,7 +374,7 @@ public static partial class Duties
             duties.ToDictionary(d => d.Id, d => (IReadOnlyList<string>)[d.Support ? ItemFilters.Yes : ItemFilters.No])) { YesNo = true },
     ];
 
-    private static bool IsUnreal(string? englishName) => englishName?.Contains("(Unreal)", StringComparison.OrdinalIgnoreCase) == true;
+    public static bool IsUnreal(string? englishName) => englishName?.Contains("(Unreal)", StringComparison.OrdinalIgnoreCase) == true;
 
     /// <summary>R-540: the game's special events have no category.</summary>
     private static bool IsSpecialEvent(DutyRow row) => row.ContentType == 4 && string.IsNullOrWhiteSpace(row.UiCategory) && !IsUnreal(row.EnglishName);

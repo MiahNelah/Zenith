@@ -3606,3 +3606,10 @@ Demande de l'utilisateur du 2026-12-30 : sur la page d'une extension de défis, 
 - **R-2250** Dans la page d'une série ou d'une extension (raids, raids en alliance, donjons, défis), l'illustration d'un combat couvre toute sa carte, comme R-2160 : nom et état de chaque version à gauche, sous le voile, butin contre le bord droit, quel que soit le nombre d'objets. Un clic sur la carte ouvre la fiche du combat, un clic sur une version la sienne. La carte d'un combat terminé est verte. L'emporte sur R-1725 pour la place de l'illustration.
 - **R-2251** Dans les défis, les raids et les raids en alliance, la carte d'un combat ne montre pas l'équipement qu'il donne, à la demande de l'utilisateur du 2026-12-30 : il est sur la fiche. Les coffres et les matériaux restent. Les donjons gardent tout. L'emporte sur R-1725.
 - **R-2252** Trois combats remplissent la fenêtre dans la page d'une série ou d'une extension, pour mieux voir les illustrations (demande de l'utilisateur du 2026-12-30). Un palier de quatre combats se fait défiler : l'emporte sur R-1944.
+
+## F237 — Retenir les défis irréels d'une rotation à l'autre
+
+Demande de l'utilisateur du 2026-12-30 : le jeu ne décrit que le défi irréel du moment (R-540) et vide les anciens. La liste se construit peu à peu ; elle sera intégrée au mod plus tard, rien ne l'affiche encore.
+
+- **R-2260** À chaque chargement, le défi irréel du moment est ajouté à `unreal-trials.json`, dans le dossier de configuration : instance, mission, zone, illustration, niveau, extension, nom dans les quatre langues, jour et version du jeu où il a été vu. Un défi est reconnu à son instance et à son nom anglais, car le jeu pourrait reprendre le même numéro pour un autre. Rien n'en est jamais retiré, et le fichier ne dit rien du joueur. Un fichier illisible est mis de côté, pas écrasé.
+- **R-2261** Pour chaque personnage, `unreal-<personnage>.json` retient, de la même façon, les défis irréels terminés pendant qu'ils étaient en place : simple lecture de la mémoire du jeu, toutes les dix secondes.
