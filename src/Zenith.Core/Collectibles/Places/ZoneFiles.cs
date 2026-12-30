@@ -24,6 +24,31 @@ public enum ZoneObject
 /// </summary>
 public static class ZoneFiles
 {
+    /// <summary>R-2352: how far the areas go around their middle; one without a likely size is not there.</summary>
+    public static IReadOnlyDictionary<uint, float> FindRadii(ReadOnlySpan<byte> file, IReadOnlySet<uint> wanted)
+    {
+        ArgumentNullException.ThrowIfNull(wanted);
+        const int Step = 4;
+        const int OwnIdAt = 4, WidthAt = 36, DepthAt = 44;
+        const float Least = 5f, Most = 500f;
+        var found = new Dictionary<uint, float>();
+        for (var i = 0; i + DepthAt + sizeof(float) <= file.Length; i += Step)
+        {
+            if (BinaryPrimitives.ReadUInt32LittleEndian(file[i..]) != (uint)ZoneObject.Area || BinaryPrimitives.ReadUInt32LittleEndian(file[(i + OwnIdAt)..]) is var id && !wanted.Contains(id))
+            {
+                continue;
+            }
+
+            var (width, depth) = (BinaryPrimitives.ReadSingleLittleEndian(file[(i + WidthAt)..]), BinaryPrimitives.ReadSingleLittleEndian(file[(i + DepthAt)..]));
+            if (width is >= Least and <= Most && depth is >= Least and <= Most) // false for NaN
+            {
+                found.TryAdd(id, Math.Max(width, depth));
+            }
+        }
+
+        return found;
+    }
+
     public static IReadOnlyDictionary<uint, (float X, float Z)> FindPlaces(ReadOnlySpan<byte> file, IReadOnlySet<uint> wanted, ZoneObject kind)
     {
         ArgumentNullException.ThrowIfNull(wanted);

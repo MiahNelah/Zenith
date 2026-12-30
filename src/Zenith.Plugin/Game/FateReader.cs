@@ -12,7 +12,8 @@ internal static class FateReader
         var sheet = data.GetExcelSheet<Fate>();
         var items = data.GetExcelSheet<Item>();
         var rows = supplement.Fates.Keys.Select(id => sheet.GetRowOrDefault(id)).OfType<Fate>().ToList();
-        var places = ZonePlaces.Find(data, rows.Where(f => f.Location != 0).Select(f => f.Location).ToHashSet(), ZoneObject.Area);
+        var radii = new Dictionary<uint, float>();
+        var places = ZonePlaces.Find(data, rows.Where(f => f.Location != 0).Select(f => f.Location).ToHashSet(), ZoneObject.Area, radii: radii);
         return Fates.Build(
             rows.Select(f =>
             {
@@ -30,7 +31,7 @@ internal static class FateReader
                     map is { } n ? QuestPlace.Coordinate(at.Z, n.OffsetY, n.SizeFactor) : 0,
                     [.. supplement.Fates[f.RowId].Select(i => (i, items.GetRowOrDefault(i)?.Name.ExtractText() ?? string.Empty)).Where(i => i.Item2.Length > 0)])
                 {
-                    Place = MapPlaces.At(territory, at.X, at.Z), // R-699
+                    Place = MapPlaces.At(territory, at.X, at.Z) is { } place ? place with { Radius = radii.GetValueOrDefault(f.Location) } : null, // R-699, R-2352
                 };
             }),
             Ui.L.Language);

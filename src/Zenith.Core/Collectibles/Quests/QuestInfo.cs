@@ -7,6 +7,12 @@ namespace Zenith.Core.Collectibles;
 /// <summary>R-622: who gives a quest and where; X, Y and Z are world positions, the rest comes from the map.</summary>
 public sealed record QuestPlace(string? Giver, string? Zone, float X, float Y, float Z, uint Territory, uint Map, int SizeFactor = 100, int OffsetX = 0, int OffsetY = 0)
 {
+    /// <summary>R-2350: how far around it goes, in the unit of the world; 0 for a point.</summary>
+    public float Radius { get; init; }
+
+    /// <summary>R-2350: the same on the map's image, whose side is 1.</summary>
+    public double RadiusShare => Radius * Scale(SizeFactor) / 2048.0;
+
     /// <summary>What the player reads on the map: cut, not rounded, to one decimal.</summary>
     public (double X, double Y) Coordinates => (Coordinate(X, OffsetX, SizeFactor), Coordinate(Z, OffsetY, SizeFactor));
 

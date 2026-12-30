@@ -986,13 +986,13 @@ internal sealed class GameDataCatalog
 
         foreach (var fish in data.GetExcelSheet<FishParameter>().Where(f => f.IsInLog))
         {
-            Add(CollectibleKind.Fish, fish.RowId, fish.FishingSpot.ValueNullable is { } spot ? MapPlaces.AtPixels(spot.TerritoryType.ValueNullable, spot.X, spot.Z) : null);
+            Add(CollectibleKind.Fish, fish.RowId, fish.FishingSpot.ValueNullable is { } spot ? MapPlaces.AtHole(spot.TerritoryType.ValueNullable, spot.X, spot.Z, spot.Radius) : null);
         }
 
         var notebooks = data.GetExcelSheet<SpearfishingNotebook>();
         foreach (var fish in data.GetExcelSheet<SpearfishingItem>().Where(s => s.IsVisible))
         {
-            Add(CollectibleKind.Fish, fish.RowId, notebooks.TryGetRow(fish.TerritoryType.RowId, out var notebook) ? MapPlaces.AtPixels(notebook.TerritoryType.ValueNullable, notebook.X, notebook.Y) : null); // R-462
+            Add(CollectibleKind.Fish, fish.RowId, notebooks.TryGetRow(fish.TerritoryType.RowId, out var notebook) ? MapPlaces.AtHole(notebook.TerritoryType.ValueNullable, notebook.X, notebook.Y, notebook.Radius) : null); // R-462
         }
 
         var levels = data.GetExcelSheet<Level>();

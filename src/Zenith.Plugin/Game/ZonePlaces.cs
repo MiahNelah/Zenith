@@ -15,8 +15,9 @@ internal static class ZonePlaces
     /// <summary>R-841: outposts, housing, inns and headquarters, Gold Saucer, Firmament, Cosmic Exploration.</summary>
     private static readonly HashSet<uint> OtherUses = [.. Uses, 7, 13, 15, 21, 23, 60];
 
+    /// <param name="radii">R-2352: filled with those of the areas.</param>
     /// <param name="everywhere">R-841: also the other inhabited zones and the files of second rank.</param>
-    public static Dictionary<uint, (TerritoryType Territory, float X, float Z)> Find(IDataManager data, IReadOnlySet<uint> wanted, ZoneObject kind, bool everywhere = false)
+    public static Dictionary<uint, (TerritoryType Territory, float X, float Z)> Find(IDataManager data, IReadOnlySet<uint> wanted, ZoneObject kind, bool everywhere = false, Dictionary<uint, float>? radii = null)
     {
         if (wanted.Count == 0)
         {
@@ -43,6 +44,14 @@ internal static class ZonePlaces
                 foreach (var (id, (x, z)) in ZoneFiles.FindPlaces(file.Data, wanted, kind))
                 {
                     found.TryAdd(id, (territory, x, z));
+                }
+
+                if (radii is not null)
+                {
+                    foreach (var (id, radius) in ZoneFiles.FindRadii(file.Data, wanted))
+                    {
+                        radii.TryAdd(id, radius);
+                    }
                 }
             }
         }

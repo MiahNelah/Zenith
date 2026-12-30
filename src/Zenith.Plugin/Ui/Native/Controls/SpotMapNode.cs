@@ -23,6 +23,11 @@ internal sealed class SpotMapNode : ResNode
     private readonly TextNode only;
     private readonly ImGuiImageNode image;
     private readonly List<(IconImageNode Icon, ItemZoneNode Zone)> marks = [];
+    private const uint DiscIcon = 60496; // the one the game uses on its own map
+    private readonly ResNode clip; // R-2350: what goes out of the map is not drawn
+    private readonly List<IconImageNode> areas = [];
+    private IReadOnlyList<SpotArea> extents = [];
+    private SpotZone? measured;
     private const int MostAetherytes = 8; // of a map
     private readonly List<(IconImageNode Icon, ItemZoneNode Zone)> aetherytes = []; // R-2340: under the marks
     private IReadOnlyDictionary<uint, uint> fares = new Dictionary<uint, uint>();
@@ -52,6 +57,16 @@ internal sealed class SpotMapNode : ResNode
         ItemMenu.OnWheel(ground, Wheel);
         drag = new ItemMenu.Drag(ground);
         ground.AttachNode(this);
+        clip = new ResNode { Position = QuestInfoRowNode.Away };
+        clip.AddNodeFlags(NodeFlags.Clip);
+        clip.AttachNode(this);
+        for (var i = 0; i < Marks; i++)
+        {
+            var disc = new IconImageNode { FitTexture = true, IconId = DiscIcon, Position = QuestInfoRowNode.Away, Alpha = 0.7f /* already nearly clear in its middle */, IsVisible = false };
+            disc.AttachNode(clip);
+            areas.Add(disc);
+        }
+
         for (var i = 0; i < MostAetherytes; i++)
         {
             aetherytes.Add(MakeMark(SpotMap.Aetheryte));
@@ -209,6 +224,7 @@ internal sealed class SpotMapNode : ResNode
             area.RightClick = () => ItemMenu.Choose(area, [(L.T(Text.MenuShare), () => ItemMenu.Share(spot.Place))]); // R-2330
         }
 
+        DrawAreas(zone, side, origin);
         DrawAetherytes(zone, side, origin);
         if (zone is null || zone.Map == shownMap)
         {
@@ -220,6 +236,38 @@ internal sealed class SpotMapNode : ResNode
         shownMap = zone.Map;
         image.IsVisible = false; // not the map of the zone before
         loading = sources.MapImage(zone.Map);
+    }
+
+    /// <summary>R-2350: under everything else, and nothing of them reacts to the mouse.</summary>
+    private void DrawAreas(SpotZone? zone, float side, Vector2 origin)
+    {
+        if (!ReferenceEquals(zone, measured))
+        {
+            measured = zone;
+            extents = zone is null ? [] : SpotMap.Areas(zone);
+        }
+
+        clip.Position = zone is null ? QuestInfoRowNode.Away : origin;
+        clip.Size = new Vector2(side, side);
+        for (var i = 0; i < areas.Count; i++)
+        {
+            var disc = areas[i];
+            if (extents.ElementAtOrDefault(i) is not { } area || side <= 0f || view.Circle(area.Place, side) is not { } circle)
+            {
+                disc.IsVisible = false;
+                continue;
+            }
+
+            disc.IsVisible = true;
+            disc.Position = new Vector2(circle.X - circle.Radius, circle.Y - circle.Radius);
+            disc.Size = new Vector2(2f * circle.Radius, 2f * circle.Radius);
+            disc.MultiplyColor = area.Icon switch
+            {
+                SpotMap.Fate => new Vector3(0.65f, 0.35f, 0.9f),
+                SpotMap.Monster => new Vector3(0.9f, 0.3f, 0.25f),
+                _ => new Vector3(0.2f, 0.45f, 0.85f),
+            };
+        }
     }
 
     /// <summary>R-2340 to R-2342.</summary>
