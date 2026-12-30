@@ -2,6 +2,17 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.4.0
+
+- Paramètres réorganisés en cinq pages : Général, Interface, Catégories, Journal de bord et Débogage / Settings rearranged in five pages: General, Interface, Categories, Logbook and Debug
+- Catégories : chaque onglet se masque, se déplace, se suit et se notifie au même endroit, contenus annexes compris / Categories: hide, move, track and set the notification of each tab in one place, side contents included
+- Marqueurs visuels : chaque réglage montre son effet sur un vrai objet / Visual markers: each setting shows what it does on a real item
+- Défis et raids : l'illustration occupe toute la carte du combat, avec les récompenses à droite / Trials and raids: the picture fills the whole card, with the rewards on the right
+- Donjons des cartes aux trésors : l'écran de chargement en fond de carte / Treasure map dungeons: the loading screen as the background of the card
+- Les quêtes bleues ont leur icône bleue / Blue quests have their blue icon
+- Le raccourci clavier ne fait plus rien tant que Zenith se charge / The keyboard shortcut does nothing while Zenith is loading
+- À savoir, des réglages changent avec cette version : l'équipement blanc, rose, vert, bleu et violet n'est plus suivi, sauf si vous aviez modifié ces règles (Paramètres > Catégories > Équipement) ; les rappels et la progression des conteneurs au survol sont désactivés ; le journal de bord se masque après 5 s si aucun délai n'était choisi / Please note, some settings change with this version: white, pink, green, blue and purple gear is no longer tracked, unless you had changed these rules (Settings > Categories > Gear); the reminders and the progress on containers when hovering are off; the logbook hides after 5 s if no delay was chosen
+
 ## 0.3.0
 
 - Thèmes clairs du jeu : les textes et les cartes prennent des couleurs lisibles / Light themes of the game: texts and cards now use readable colours
