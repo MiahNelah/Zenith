@@ -3585,10 +3585,10 @@ Retour du premier utilisateur, transmis le 2026-12-30 : textes blancs et jaunes 
 
 ## F234 — Se passer du journal de bord
 
-Demande de l'utilisateur du 2026-12-30. Deux cases en tête de la rubrique « Journal de bord » de *Général*, cochées au départ.
+Demande de l'utilisateur du 2026-12-30. Deux cases en tête de la rubrique « Journal de bord » de *Général*.
 
-- **R-2230** « Utiliser le journal de bord » : décochée, la fenêtre se ferme, ne s'ouvre plus d'elle-même (R-1933, R-2140) et son bouton disparaît de la fenêtre principale. Les autres réglages du journal sont gardés.
-- **R-2231** « L'afficher en instance » : décochée, le journal se ferme en entrant dans une instance ou une opération sur le terrain et ne s'y ouvre pas de lui-même, quel que soit R-1933. Celui que le joueur avait ouvert revient à la sortie. Un clic sur son bouton l'y ouvre quand même, jusqu'à la sortie.
+- **R-2230** « Utiliser le journal de bord », décochée au départ à la demande de l'utilisateur, y compris pour qui avait déjà Zenith : décochée, la fenêtre se ferme, ne s'ouvre plus d'elle-même (R-1933, R-2140) et son bouton disparaît de la fenêtre principale. Les autres réglages du journal sont gardés.
+- **R-2231** « L'afficher en instance », cochée au départ, ne compte que si le journal est utilisé : décochée, le journal se ferme en entrant dans une instance ou une opération sur le terrain et ne s'y ouvre pas de lui-même, quel que soit R-1933. Celui que le joueur avait ouvert revient à la sortie. Un clic sur son bouton l'y ouvre quand même, jusqu'à la sortie.
 
 ## F235 — Les cartes dans les thèmes clairs
 
