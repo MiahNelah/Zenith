@@ -3726,3 +3726,9 @@ Demande de l'utilisateur du 2026-12-30 : chercher partout à la fois, pour retro
 ## F253 — Le Dreamfitting montre toujours tout
 
 - **R-2420** Dans la fenêtre du Dreamfitting, les trois marqueurs (possédé, souhaité, manquant) sont toujours là, quels que soient les réglages : marqueurs (R-2030, R-2150), suivi général, onglets et règles de suivi, filtres globaux, options des tenues. Un ensemble est possédé si le personnage a toutes ses pièces, où qu'elles soient rangées ; une pièce d'équipement seule est possédée de même, ce qui l'emporte ici sur R-2000. Un souhait passe avant le manque, jamais avant la possession. Rien n'est dit tant que la possession n'est pas lue. Les autres fenêtres suivent toujours les réglages. L'emporte sur R-1970 et R-1971.
+
+## F254 — Le support multilingue, avec les réglages du suivi
+
+- **R-2430** Dans *Général*, « Activer le support multilingue » (R-1490, toujours inactif par défaut) vient juste après « Suivre ma progression », sans section à lui. Ce qu'il apporte et ce qu'il coûte est dans l'infobulle d'un « ? » grisé et sans action, après sa case, comme R-2402 : une phrase courte par ligne, et « jusqu'à environ 150 Mo de RAM en plus » pour le coût. L'emporte sur R-1490 pour la place du texte.
+- **R-2431** « Page à l'ouverture » (R-420) est en tête de la page *Interface*. L'emporte sur R-420 pour sa place.
+- **R-2432** La section « Raccourcis » (R-2294) est la dernière de *Général*.

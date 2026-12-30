@@ -91,15 +91,6 @@ internal sealed class SettingsPage(
         scroll.AttachNode(general);
         root = scroll.ContentNode;
         var y = 0f;
-        var startY = y; // R-420: the drop-down is attached last, so that its list is drawn above the boxes
-        y += RowHeight + (2 * Gap);
-        if (sources.Shortcut is not null)
-        {
-            Heading(root, L.T(Text.ShortcutsTitle), size.X - ScrollRoom, ref y); // R-2294
-            BuildShortcut(root, y, size.X - ScrollRoom);
-            y += RowHeight + (2 * Gap);
-        }
-
         BuildTracking(root, size.X - ScrollRoom, ref y); // R-2291
         Heading(root, L.T(Text.OutfitSettings), size.X, ref y); // R-445
         Setting(root, L.T(Text.NativeArmoireCounts), () => config.Armoire == ArmoirePolicy.CountAsAcquired,
@@ -114,32 +105,16 @@ internal sealed class SettingsPage(
             on => config.OppositeGender = on ? OppositeGenderPolicy.Exclude : OppositeGenderPolicy.Include, size.X, ref y);
         Setting(root, L.T(Text.ExcludeGameMaster), () => config.ExcludeGameMaster, on => config.ExcludeGameMaster = on, size.X, ref y);
         y += Gap;
-        Heading(root, L.T(Text.OtherLanguagesTitle), size.X, ref y); // R-1490
-        Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, size.X, ref y);
-        var about = AddText(root, new Vector2(0f, y), new Vector2(size.X - ScrollRoom, 3 * Line), $"{L.T(Text.OtherLanguagesUse)} {L.T(Text.OtherLanguagesCost)}", Inks.Grey);
-        about.AlignmentType = AlignmentType.TopLeft;
-        about.TextFlags = TextFlags.WordWrap | TextFlags.MultiLine;
-        y += 3 * Line;
+        if (sources.Shortcut is not null)
+        {
+            Heading(root, L.T(Text.ShortcutsTitle), size.X - ScrollRoom, ref y); // R-2294
+            BuildShortcut(root, y, size.X - ScrollRoom);
+            y += RowHeight + (2 * Gap);
+        }
+
         scroll.Tall = y;
         scroll.Size = general.Size;
         areas.Add(scroll);
-        AddText(root, new Vector2(0f, startY), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
-        var start = new DropDownNode<int>
-        {
-            Position = new Vector2(LabelWidth + Gap, startY),
-            Size = new Vector2(ModeWidth, RowHeight),
-            MaxListOptions = 12,
-            Options = [.. Enumerable.Range(0, startPages.Count)],
-            GetLabelFunction = i => startPages[i].Title,
-            OnOptionSelected = i =>
-            {
-                config.StartPage = startPages[i].Id;
-                sources.Ui.Save();
-            },
-        };
-        start.AttachNode(root);
-        start.SetValueSilent(StartIndex());
-        startPage = start;
         BuildLogbook(logbook, logbook.Size);
         tabSettings.Build(order, order.Size);
         BuildInterface(appearance);
@@ -181,7 +156,7 @@ internal sealed class SettingsPage(
         scroll.AttachNode(pane);
         var root = scroll.ContentNode;
         var width = pane.Width - ScrollRoom;
-        var y = 0f;
+        var y = RowHeight + (2 * Gap); // under the first drop-down, attached last: its list is over what follows
         BuildSpoilers(root, width, ref y);
         y += Gap;
         Heading(root, L.T(Text.ShopColoursTitle), width, ref y); // R-1961
@@ -207,6 +182,7 @@ internal sealed class SettingsPage(
         scroll.Tall = BuildBar(root, y, width);
         BuildNotice(root, noticeY);
         BuildCardPlace(root, cardY);
+        BuildStartPage(root, 0f);
         scroll.Size = pane.Size;
         areas.Add(scroll);
 
@@ -217,6 +193,28 @@ internal sealed class SettingsPage(
             examples.Add(root, new Vector2(LogbookLabelWidth + Gap, y), ExampleWidth, sample, read);
             y += MarkerExamples.Height + 4f;
         }
+    }
+
+    /// <summary>R-420, R-2431.</summary>
+    private void BuildStartPage(ResNode root, float y)
+    {
+        AddText(root, new Vector2(0f, y), new Vector2(LabelWidth, RowHeight), L.T(Text.NativeStartPage));
+        var start = new DropDownNode<int>
+        {
+            Position = new Vector2(LabelWidth + Gap, y),
+            Size = new Vector2(ModeWidth, RowHeight),
+            MaxListOptions = 12,
+            Options = [.. Enumerable.Range(0, startPages.Count)],
+            GetLabelFunction = i => startPages[i].Title,
+            OnOptionSelected = i =>
+            {
+                sources.Ui.Config.StartPage = startPages[i].Id;
+                sources.Ui.Save();
+            },
+        };
+        start.AttachNode(root);
+        start.SetValueSilent(StartIndex());
+        startPage = start;
     }
 
     /// <summary>R-930, R-933, R-938.</summary>
@@ -284,6 +282,9 @@ internal sealed class SettingsPage(
         Setting(root, L.T(Text.EpicShow), () => !sources.Ui.Config.HideEpic, sources.Ui.SetEpic, width, ref y); // R-944
         var tracking = Setting(root, L.T(Text.TrackingAll), () => !sources.Ui.Config.TrackingOff, sources.Ui.SetTracking, width, ref y);
         Help(root, tracking, L.T(Text.TrackingAllHelp)); // R-2402
+        var config = sources.Ui.Config;
+        var languages = Setting(root, L.T(Text.OtherLanguages), () => config.OtherLanguages, on => config.OtherLanguages = on, width, ref y); // R-1490
+        Help(root, languages, L.T(Text.OtherLanguagesHelp)); // R-2430
         foreach (var rule in TrackingRules.OfAll) // R-1120
         {
             Setting(root, L.T(TrackingRules.Setting(rule)), () => sources.Ui.Applies(rule), on => sources.Ui.SetRule(rule, on), width, ref y);

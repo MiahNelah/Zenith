@@ -246,7 +246,7 @@ Ensembles de tenues :
 - **Fiche d'une tenue (F156)** : ses pièces et ses sources s'ouvrent dans la même fenêtre que les autres fiches.
 - **Changement de langue plus léger (F157)** : les noms sont lus par identifiant dans l'autre langue, sans refaire le catalogue ; une langue déjà lue revient aussitôt.
 - **Table des noms (F158)** : identifiant → nom en quatre langues, construite en arrière-plan au lancement ; elle sert aux fiches et à la recherche dans les autres langues.
-- **Autres langues en option (F159)** : réglage général, inactif par défaut (jusqu'à environ 260 Mo) ; seuls les textes du jeu changent de langue, pas l'interface.
+- **Autres langues en option (F159)** : réglage général, inactif par défaut (jusqu'à environ 150 Mo de RAM en plus) ; seuls les textes du jeu changent de langue, pas l'interface.
 - **Langues plus légères (F161)** : une autre langue est lue au premier clic ou à la première recherche, plus au lancement ; chaque langue lue est gardée tant qu'une fiche est ouverte. La table des noms est rangée de façon compacte (17 Mo au lieu de 50 pour les quatre langues) et la recherche s'en sert sans copie. La mémoire est rendue quand la dernière fiche se ferme ou quand l'option est désactivée.
 - **Commandes spéciales (F164)** : un onglet suivi, avec le rang de satisfaction de chaque PNJ, les points vers le rang suivant et les livraisons de la semaine ; la fiche montre ce que donne chaque rang.
 - **Tribus (F165)** : un onglet suivi, avec l'emblème, le rang et la réputation de chaque tribu ; la fiche donne sa devise et ses quêtes, rang par rang.
