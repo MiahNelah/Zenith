@@ -2,6 +2,14 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.6.2
+
+- Ouvrir le bahut, la coiffeuse mirage, la sacoche ou un servant n'annonce plus les pièces et les tenues qui y étaient déjà / Opening the armoire, the glamour dresser, the saddlebag or a retainer no longer announces the pieces and outfits that were already there
+- Dreamfitting : ce qui est possédé, souhaité ou manquant est toujours marqué, quels que soient les réglages / Dreamfitting: what is owned, wished or missing is always marked, whatever the settings
+- Couper le suivi de la progression ne coupe plus les notifications ni les recommandations / Turning progress tracking off no longer turns off the notifications and the recommendations
+- Paramètres : les options de suivi et de divulgation ont des noms plus clairs, et un « ? » explique ce que coupe le suivi / Settings: the tracking and spoiler options have clearer names, and a "?" explains what turning tracking off does
+- Le récapitulatif a l'icône de Zenith / The summary page has the Zenith icon
+
 ## 0.6.1
 
 - Chargement plus fluide : les courts blocages du jeu au démarrage du plugin sont réduits / Smoother loading: the short freezes of the game when the plugin starts are reduced
