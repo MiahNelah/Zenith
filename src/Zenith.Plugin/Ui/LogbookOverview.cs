@@ -145,7 +145,7 @@ internal sealed class LogbookOverview(IDataManager data, GameDataCatalog catalog
         }
 
         var here = catalog.Collectibles[CollectibleKind.Vista]
-            .Where(v => catalog.Places.GetValueOrDefault((CollectibleKind.Vista, v.Id))?.Territory == zone && own.Tab.FollowsItem(v.Id) && !spoilers.Hides(own.Tab, v.Id)).ToList();
+            .Where(v => catalog.Places.GetValueOrDefault((CollectibleKind.Vista, v.Id))?.Territory == zone && own.Tab.FollowsItem(v.Id) && !spoilers.Hides(own.Tab, v.Id) && tracker.GateOf(v.Id)?.Locked != true /* R-2492 */).ToList();
         return new LogbookGroup(
             LogbookSections.Vistas,
             (here.Count(v => own.Has(v.Id)), here.Count),

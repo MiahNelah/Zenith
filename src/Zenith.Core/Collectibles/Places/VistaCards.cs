@@ -26,13 +26,14 @@ public static class VistaCards
     /// <param name="seen">By vista, null when nothing is known.</param>
     /// <param name="hides">Whether a vista is hidden; the whole card is when all are.</param>
     /// <param name="open">Whether the hours and the weather of a vista are now.</param>
-    public static VistaCard Card(VistaZone zone, Func<uint, bool>? seen, Func<uint, bool> hides, Func<uint, bool> open, Language language)
+    /// <param name="awaits">R-2490: what a vista waits for, null when it can be recorded.</param>
+    public static VistaCard Card(VistaZone zone, Func<uint, bool>? seen, Func<uint, bool> hides, Func<uint, bool> open, Language language, Func<uint, string?>? awaits = null)
     {
         ArgumentNullException.ThrowIfNull(zone);
         ArgumentNullException.ThrowIfNull(hides);
         ArgumentNullException.ThrowIfNull(open);
         var masked = zone.Vistas.All(v => hides(v.Id));
-        bool Now(VistaRow vista) => seen?.Invoke(vista.Id) == false && !hides(vista.Id) && open(vista.Id);
+        bool Now(VistaRow vista) => seen?.Invoke(vista.Id) == false && !hides(vista.Id) && awaits?.Invoke(vista.Id) is null && open(vista.Id);
         LootItem Of(VistaRow vista)
         {
             var hidden = hides(vista.Id);
@@ -48,6 +49,7 @@ public static class VistaCards
                     string.IsNullOrWhiteSpace(vista.Emote) ? null : $"{Loc.Get(language, Text.InfoEmote)} : {vista.Emote.Trim()}",
                     hours is null ? null : $"{Loc.Get(language, Text.ColumnHours)} : {hours}",
                     vista.Weather is null ? null : $"{Loc.Get(language, Text.FishWeather)} : {vista.Weather}", // R-2130
+                    awaits?.Invoke(vista.Id) is { } awaited ? $"{Loc.Get(language, Text.ColumnCondition)} : {awaited}" : null,
                 }.OfType<string>()),
             };
         }

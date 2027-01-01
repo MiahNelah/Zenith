@@ -20,6 +20,13 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
     /// <summary>R-2130.</summary>
     public required Func<uint, HoursState> WeatherOf { get; init; }
 
+    /// <summary>R-2490.</summary>
+    public required Func<uint, VistaGate?> GateOf { get; init; }
+
+    private const uint Millith = 1009297; // R-2491: ENpcResident row, she opens the second part of the sightseeing log
+
+    public string VistaPerson => data.GetExcelSheet<ENpcResident>().GetRowOrDefault(Millith)?.Singular.ExtractText().Trim() ?? string.Empty;
+
     private readonly Lazy<Dictionary<uint, CardFacts>> cards = new(() => CardReader.Load(data).ToDictionary(c => c.Key, c => c.Value));
 
     private CardFacts? CardOf(uint card) => cards.Value.GetValueOrDefault(card);
@@ -199,6 +206,12 @@ internal sealed class CollectionSheets(IDataManager data, GameDataCatalog catalo
 
                 break;
             case CollectibleKind.Vista when catalog.Vistas.Sources.For(id).FirstOrDefault() is { } vista:
+                if (GateOf(id) is { } gate) // R-2490
+                {
+                    var person = gate.Ready ? catalog.Origins.Merchant(Millith) : null; // R-2491
+                    Add(Text.ColumnCondition, Names.Capitalize(gate.Told(VistaPerson, L.Language)), r => r with { Met = gate.Open, Place = person?.Place, Inside = person is null ? null : new InfoTarget(InfoKind.Merchant, Millith) });
+                }
+
                 Add(Text.ColumnRegion, vista.Category);
                 Add(Text.InfoPlace, vista.Facts?.Place, r => r with { Place = catalog.Places.GetValueOrDefault((CollectibleKind.Vista, id)) });
                 Add(Text.ColumnEmote, vista.Facts?.Emote, r => data.GetExcelSheet<Adventure>().GetRowOrDefault(id)?.Emote is { RowId: > 0 } asked ? r with { Icon = asked.ValueNullable?.Icon ?? 0, Inside = new InfoTarget(InfoKind.Sources, asked.RowId, CollectibleKind.Emote) } : r); // R-1346
