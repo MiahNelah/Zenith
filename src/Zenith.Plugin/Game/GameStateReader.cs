@@ -582,6 +582,14 @@ internal static unsafe class GameStateReader
     /// <summary>R-1701. A number rather than a nullable, which this class may not make (R-95).</summary>
     public const uint Unsaid = uint.MaxValue;
 
+    /// <summary>R-2480: the fashion accessory that a player has out, 0 for none. Dalamud does not tell it.</summary>
+    /// <param name="character">The address that Dalamud gives for a player, read at once.</param>
+    public static uint Accessory(nint character)
+    {
+        var shown = (FFXIVClientStructs.FFXIV.Client.Game.Character.Character*)character;
+        return shown is null ? 0u : shown->OrnamentData.OrnamentId;
+    }
+
     /// <summary>R-1701: the item of the menu that a window of the game opens; 0 for no item, <see cref="Unsaid"/> when this window does not say.</summary>
     public static uint MenuItem(string? window)
     {

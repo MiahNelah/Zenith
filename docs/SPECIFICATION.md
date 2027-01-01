@@ -3758,3 +3758,17 @@ Demande de l'utilisateur du 2026-12-30.
 
 - **R-2460** *Général* a une section sous les raccourcis, avec une case par type : objets, éléments de collection (R-2443, et les mascottes du monde), listes et cartes de Zenith (R-2442), PNJ, monstres, bêtes, joueurs, points de récolte, coffres. Toutes sont cochées par défaut, et un type ajouté plus tard le sera aussi. Au survol d'un type décoché, le raccourci agit comme R-2181. Un objet montré par une ligne de Zenith suit la case des objets quand celle des listes est décochée.
 - **R-2461** Un monstre qui est aussi une bête ouvre la fiche du monstre, qui mène à la bête (R-2452). Si *Monstres* est décoché et *Bêtes* coché, il ouvre directement la fiche de la bête, une bête non obtenue d'abord ; les autres monstres n'ouvrent rien.
+
+## F258 — Le raccourci sur une pièce miragée
+
+Demande de l'utilisateur du 2027-01-01.
+
+- **R-2470** Au survol d'une pièce d'équipement qui porte un mirage (R-2440), le raccourci demande quelle fiche ouvrir, au lieu d'ouvrir celle de la pièce. Le mirage est lu dans l'infobulle du jeu, partout où elle le donne ; le jeu n'en donne que le nom, et l'objet est retrouvé par lui, du même emplacement d'abord. Mirage absent ou inconnu : la fiche de la pièce, comme R-2440. Simple lecture.
+- **R-2471** La question est une petite fenêtre, son titre sous la souris : la pièce, puis l'objet de son mirage, chacun avec son icône et son nom. Un clic, ou le raccourci sur la ligne, ouvre la fiche et ferme la question ; une autre fiche ouverte la ferme aussi. Fermée sans choix, elle n'ouvre rien.
+
+## F259 — Le raccourci sur un joueur en selle
+
+Demande de l'utilisateur du 2027-01-01.
+
+- **R-2480** Au survol d'un joueur dans le monde (R-2450), le raccourci peut ouvrir, dans cet ordre : « Examiner » (R-2453), la fiche de sa monture, celle de son accessoire de mode. Ce qui n'a pas de fiche dans Zenith n'est pas proposé. Soi-même ne compte que si le jeu désigne son propre personnage sous la souris, pour la monture et l'accessoire, jamais pour « Examiner ». Rien en JcJ ni en combat. « Examiner » suit la case des joueurs, les deux fiches celle des éléments de collection (R-2460). La monture vient de Dalamud, l'accessoire de la mémoire du jeu, lue au moment de l'appui : simples lectures, rien n'est demandé au serveur.
+- **R-2481** Une seule réponse possible s'ouvre sans question. À partir de deux, la petite fenêtre de R-2471 les propose, chacune avec son icône et son nom ; la ligne « Examiner » porte le nom du joueur et l'icône de son job. La demande au serveur ne part qu'au choix de cette ligne, si R-2453 le permet encore à ce moment.

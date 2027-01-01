@@ -319,15 +319,22 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 (Core.Collectibles.CollectibleKind.BlueMagic, var action) => (Core.Collectibles.CollectibleKind.BlueMagic, spells.FirstOrDefault(s => s.Action.RowId == action).RowId),
                 var other => other,
             };
+        const uint JobIcons = 62100; // R-2481: framed, by their numbers
         var world = new WorldHover(targets);
         var coffers = new Lazy<Core.Collectibles.Coffers>(EmbeddedSources.LoadCoffers);
+        var glamours = Task.Run(() => new Glamours(items.Where(i => i.EquipSlotCategory.RowId != 0).Select(i => (i.RowId, i.EquipSlotCategory.RowId, i.Name.ExtractText())))); // R-2470: ahead, for the press not to wait
+        Action SheetOf(uint item) // R-2440, R-2470
+            => itemTooltip.Glamour is { Length: > 0 } shown && (items.GetRowOrDefault(item)?.EquipSlotCategory.RowId ?? 0) is not 0 and var slot
+                && glamours.GetAwaiter().GetResult().Of(shown, item, slot) is not 0 and var glamour
+                ? () => nativeUi.AskGlamour(item, glamour, OpenSheet)
+                : () => OpenSheet(item);
         bool On(HoverKind kind) => HoverKinds.Has(config.HoverOff, kind); // R-2460
         Action? InWorld()
         {
             var under = world.Read();
-            if (On(HoverKind.Player) && Core.Overview.WorldTargets.CanExamine(under, player.EntityId, client.IsPvP))
+            if (under.Kind == Core.Overview.WorldKind.Player)
             {
-                return () => Ui.Native.ItemMenu.Examine(under.Entity); // R-2453
+                return OfPlayer(under);
             }
 
             var page = under.Kind switch
@@ -341,6 +348,35 @@ public sealed class Plugin : IAsyncDalamudPlugin
             };
             return page is null ? null : () => nativeUi.OpenSheet(page);
         }
+
+        Action? OfPlayer(Core.Overview.WorldTarget under) // R-2480
+        {
+            var choices = Core.Overview.WorldTargets.OfPlayer(under, player.EntityId, client.IsPvP, On(HoverKind.Player), On(HoverKind.Collection)).Select(side => side switch
+            {
+                Core.Overview.PlayerSide.Mount => Shown(Core.Localization.Text.ChoiceMount, CollectibleKind.Mount, under.Mount),
+                Core.Overview.PlayerSide.Accessory => Shown(Core.Localization.Text.ChoiceAccessory, CollectibleKind.FashionAccessory, under.Accessory),
+                _ => new Ui.Native.ChoiceLine(Core.Localization.Text.ChoiceExamine, under.Name ?? string.Empty, JobIcons + under.Job, () => Examine(under)),
+            }).OfType<Ui.Native.ChoiceLine>().ToList();
+            return choices.Count switch
+            {
+                0 => null,
+                1 => choices[0].Open,
+                _ => () => nativeUi.Ask(L.T(Core.Localization.Text.ChoiceTitle), choices), // R-2481
+            };
+        }
+
+        void Examine(Core.Overview.WorldTarget under) // R-2453: a fight or PvP may have begun since the question
+        {
+            if (!conditions[ConditionFlag.InCombat] && Core.Overview.WorldTargets.CanExamine(under, player.EntityId, client.IsPvP))
+            {
+                Ui.Native.ItemMenu.Examine(under.Entity);
+            }
+        }
+
+        Ui.Native.ChoiceLine? Shown(Core.Localization.Text label, CollectibleKind kind, uint thing) // null when Zenith has no sheet for it
+            => LinePage(kind, thing) is { } page && Core.Overview.Shortcuts.LineOf(catalog.Collectibles[kind], thing) is { } id && catalog.Collectibles[kind].First(l => l.Id == id) is var line
+                ? new Ui.Native.ChoiceLine(label, line.Name, line.Icon, () => nativeUi.OpenSheet(page))
+                : null;
 
         InfoTarget? MonsterPage(uint monster) // R-2452, R-2461
         {
@@ -378,7 +414,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
             if (Core.Overview.Shortcuts.SheetOf(itemTooltip.Shown, itemTooltip.Hovered, id => ItemFacts(id).Known) is var item and not 0)
             {
-                return On(HoverKind.Item) ? () => OpenSheet(item) : null; // R-2440
+                return On(HoverKind.Item) ? SheetOf(item) : null; // R-2440
             }
 
             if (Hovered() is { Id: not 0 } thing)

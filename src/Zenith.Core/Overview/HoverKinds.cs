@@ -5,7 +5,7 @@ public enum HoverKind
 {
     Item,
 
-    /// <summary>Mounts, minions, accessories, glasses and spells, in the windows of the game; minions in the world.</summary>
+    /// <summary>Mounts, minions, accessories, glasses and spells, in the windows of the game; minions, and the mount and the accessory of a player, in the world.</summary>
     Collection,
 
     /// <summary>The lines and the cards of Zenith.</summary>

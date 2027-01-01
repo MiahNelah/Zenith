@@ -213,6 +213,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
             return;
         }
 
+        CloseQuestion();
         history.Restart(page);
         Present(page, true);
     }
@@ -270,6 +271,7 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
     private ChainAddon? chain; // R-565
     private StagesAddon? stages; // R-670
     private DetailsAddon? details; // R-693
+    private ChoiceAddon? question; // R-2471, R-2481
     private KamiToolKit.UI.Overlays.UiOverlay.OverlayController? overlay;
     private NotificationCard? card; // R-1683: a single one, whose content changes
     private bool ready;
@@ -519,6 +521,46 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
 
     /// <summary>R-2443: the page of a line of a tab.</summary>
     public void OpenSheet(Core.Collectibles.InfoTarget page) => Open(new DetailsSide(sources.PageOf(page)));
+
+    /// <summary>R-2471: asks which sheet to open, that of a piece or that of its glamour. Main thread only.</summary>
+    public void AskGlamour(uint piece, uint glamour, Action<uint> open)
+    {
+        ChoiceLine Of(Core.Localization.Text label, uint item) => new(label, sources.ItemName(item), sources.ItemIcon(item), () => open(item), item);
+        Ask(L.T(Core.Localization.Text.GlamourTitle), [Of(Core.Localization.Text.GlamourPiece, piece), Of(Core.Localization.Text.GlamourLook, glamour)]);
+    }
+
+    /// <summary>R-2471, R-2481: asks what to open, in a small window under the mouse. Main thread only.</summary>
+    public void Ask(string title, IReadOnlyList<ChoiceLine> choices)
+    {
+        if (!ready || Refused())
+        {
+            return;
+        }
+
+        question ??= new ChoiceAddon
+        {
+            InternalName = "ZenithNativeChoice",
+            Title = title,
+            Subtitle = string.Empty, // R-383
+            Size = ChoiceAddon.SizeOf(choices.Count),
+            RememberClosePosition = false,
+        };
+        question.Show(title, choices);
+        var screen = Dalamud.Bindings.ImGui.ImGui.GetMainViewport();
+        question.Dock = WindowDock.Under(Dalamud.Bindings.ImGui.ImGui.GetMousePos() - screen.Pos, question.Size, screen.Size);
+        if (!question.IsOpen)
+        {
+            question.Open();
+        }
+    }
+
+    private void CloseQuestion()
+    {
+        if (question?.IsOpen == true)
+        {
+            question.Close();
+        }
+    }
 
     /// <summary>R-1690: the sheet of an item, of an outfit or of a quest, without opening the main window. Main thread only.</summary>
     /// <returns>False when nothing has this number.</returns>
@@ -921,6 +963,12 @@ internal sealed class NativeUi(NativeSources sources, SheetLanguage<NativeSource
         {
             await overlay.DisposeAsync(); // also disposes the card
             overlay = null;
+        }
+
+        if (question is not null)
+        {
+            await question.DisposeAsync();
+            question = null;
         }
 
         if (preview is not null)

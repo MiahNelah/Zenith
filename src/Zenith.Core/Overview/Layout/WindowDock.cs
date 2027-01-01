@@ -16,6 +16,9 @@ public static class WindowDock
     /// <summary>R-1692: a sheet alone, without the main window.</summary>
     public static Vector2 Centre(Vector2 ownSize, Vector2 screen) => Vector2.Max(Vector2.Zero, (screen - ownSize) / 2f);
 
+    /// <summary>R-2471: its title under the mouse, so that nothing is chosen nor told before the mouse moves; always on the screen.</summary>
+    public static Vector2 Under(Vector2 mouse, Vector2 ownSize, Vector2 screen) => Vector2.Max(Vector2.Zero, Vector2.Min(mouse - new Vector2(40f, 20f), screen - ownSize));
+
     /// <summary>Right of the main window if it fits on screen, else left, else against the right edge; always clamped to the screen.</summary>
     public static Vector2 Place(Vector2 mainPosition, Vector2 mainSize, Vector2 ownSize, Vector2 screen)
     {

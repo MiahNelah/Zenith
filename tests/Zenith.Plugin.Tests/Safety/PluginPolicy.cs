@@ -40,6 +40,10 @@ public static class PluginPolicy
         new($"{Game}.UI.PlayerState", "SquadronMissionCompletionTimestamp", "int32"),
         new($"{Game}.UI.UIState", "NextMapAllowanceTimestamp", "int64"),
 
+        // R-2480: the fashion accessory of the player under the mouse (pure read, for the user's request of 2027-01-01).
+        new($"{Game}.Character.Character", "OrnamentData", $"{Game}.Character.OrnamentContainer", AddressAllowed: true),
+        new($"{Game}.Character.OrnamentContainer", "OrnamentId", "uint16"),
+
         // R-2131: the weather shown (a pure query, for the user's report of a wrong weather, 2026-12-29).
         new($"{Game}.WeatherManager", "Instance", $"{Game}.WeatherManager*()"),
         new($"{Game}.WeatherManager", "GetCurrentWeather", "byte()"),
@@ -263,6 +267,7 @@ public static class PluginPolicy
         new($"{Nodes}.StringArrayData", "StringArray", "InteropGenerator.Runtime.CStringPointer*"),
         new($"{Nodes}.StringArrayData", "SetValue", "void(int32,System.ReadOnlySpan`1<byte>,boolean,boolean,boolean)"),
         new("FFXIVClientStructs.FFXIV.Client.UI.AddonItemDetail", "DescriptionText", $"{Nodes}.AtkTextNode*"),
+        new("FFXIVClientStructs.FFXIV.Client.UI.AddonItemDetail", "GlamourItemName", "FFXIVClientStructs.FFXIV.Client.System.String.Utf8String", AddressAllowed: true), // R-2470: only read
         new($"{Nodes}.AtkTextNode", "X", "single"),
         new($"{Nodes}.AtkTextNode", "Y", "single"),
         new($"{Nodes}.AtkTextNode", "Width", "uint16"),

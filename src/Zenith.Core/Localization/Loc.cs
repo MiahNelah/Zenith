@@ -1047,6 +1047,13 @@ public enum Text
     HoverNode,
     HoverCoffer,
     HoverCofferHelp,
+    GlamourTitle,
+    GlamourPiece,
+    GlamourLook,
+    ChoiceTitle,
+    ChoiceExamine,
+    ChoiceMount,
+    ChoiceAccessory,
     CombatLock,
     CombatLockHelp,
     CombatRefused,
@@ -2024,7 +2031,7 @@ public static class Loc
         [Text.HoverTitle] = ["Shortcut on hover", "Raccourci au survol", "Kürzel beim Überfahren", "カーソルを合わせた時のショートカット"], // R-2460
         [Text.HoverHelp] = ["Pressed over one of these, the shortcut opens its details.", "Pressé au survol de l'un de ces éléments, le raccourci ouvre ses détails.", "Über einem dieser Elemente öffnet das Kürzel dessen Details.", "次の対象にカーソルを合わせて押すと、詳細を開きます。"], // R-2460
         [Text.HoverCollection] = ["Collection elements", "Éléments de collection", "Sammelobjekte", "コレクション"], // R-2460
-        [Text.HoverCollectionHelp] = ["Mounts, minions, fashion accessories, facewear and blue magic spells\nin the windows of the game, and minions in the world.", "Montures, mascottes, accessoires de mode, lunettes et sorts de mage bleu\ndans les fenêtres du jeu, et mascottes dans le monde.", "Reittiere, Begleiter, Modeaccessoires, Brillen und blaue Magie\nin den Fenstern des Spiels sowie Begleiter in der Welt.", "ゲームのウィンドウ内のマウント、ミニオン、ファッションアクセサリー、\nフェイスアクセサリー、青魔法と、フィールド上のミニオン。"], // R-2460
+        [Text.HoverCollectionHelp] = ["Mounts, minions, fashion accessories, facewear and blue magic spells\nin the windows of the game, minions in the world,\nand the mount and fashion accessory of a player.", "Montures, mascottes, accessoires de mode, lunettes et sorts de mage bleu\ndans les fenêtres du jeu, mascottes dans le monde,\net monture et accessoire de mode d'un joueur.", "Reittiere, Begleiter, Modeaccessoires, Brillen und blaue Magie\nin den Fenstern des Spiels Begleiter in der Welt\nsowie Reittier und Modeaccessoire eines Spielers.", "ゲームのウィンドウ内のマウント、ミニオン、ファッションアクセサリー、\nフェイスアクセサリー、青魔法、フィールド上のミニオン、\nプレイヤーのマウントとファッションアクセサリー。"], // R-2460
         [Text.HoverLine] = ["Lists and cards of Zenith", "Listes et cartes de Zenith", "Listen und Karten von Zenith", "Zenithのリストとカード"], // R-2460
         [Text.HoverBeastHelp] = ["With \"Monsters\", the sheet of the monster opens and leads to the beast.\nWithout it, the sheet of the beast opens directly.", "Avec « Monstres », la fiche du monstre s'ouvre et mène à la bête.\nSans, la fiche de la bête s'ouvre directement.", "Mit „Monster“ öffnet sich die Seite des Monsters, die zur Bestie führt.\nOhne öffnet sich direkt die Seite der Bestie.", "「モンスター図鑑」が有効ならモンスターの詳細を開き、そこから魔獣へ移動できます。\n無効なら魔獣の詳細を直接開きます。"], // R-2460
         [Text.HoverPlayer] = ["Players", "Joueurs", "Spieler", "プレイヤー"], // R-2460
@@ -2032,6 +2039,13 @@ public static class Loc
         [Text.HoverNode] = ["Gathering points", "Points de récolte", "Sammelstellen", "採集場所"], // R-2460
         [Text.HoverCoffer] = ["Coffers", "Coffres", "Schatztruhen", "宝箱"], // R-2460
         [Text.HoverCofferHelp] = ["In duties and field operations: what may be found there.", "En instance et en zone d'exploration : le butin possible.", "In Inhalten und Feldeinsätzen: die mögliche Beute.", "コンテンツと特殊フィールドで、入手できる可能性のある物を表示します。"], // R-2460
+        [Text.GlamourTitle] = ["Which item to show?", "Quel objet afficher ?", "Welchen Gegenstand anzeigen?", "どちらを表示しますか？"], // R-2471
+        [Text.GlamourPiece] = ["Equipment", "Pièce d'équipement", "Ausrüstung", "装備"], // R-2471
+        [Text.GlamourLook] = ["Glamour", "Mirage", "Projektion", "ミラージュ"], // R-2471
+        [Text.ChoiceTitle] = ["What to show?", "Que faut-il afficher ?", "Was anzeigen?", "何を表示しますか？"], // R-2481
+        [Text.ChoiceExamine] = ["Examine", "Examiner", "Untersuchen", "調べる"], // R-2481
+        [Text.ChoiceMount] = ["Mount", "Monture", "Reittier", "マウント"], // R-2481
+        [Text.ChoiceAccessory] = ["Fashion accessory", "Accessoire de mode", "Modeaccessoire", "ファッションアクセサリー"], // R-2481
         [Text.ShortcutUsedHelp] = ["These keys will do both. Choose others, or change those of the game.", "Ces touches feront les deux. Choisis-en d'autres, ou change celles du jeu.", "Diese Tasten lösen beides aus. Wähle andere oder ändere die des Spiels.", "両方が実行されます。別のキーを選ぶか、ゲーム側の設定を変更してください。"],
         [Text.ShopMissing] = ["Missing items", "Objets manquants", "Fehlende Gegenstände", "足りない物"], // R-2150
         [Text.ShopObtained] = ["Items already obtained", "Objets déjà obtenus", "Bereits erhaltene Gegenstände", "入手済みの物"],
