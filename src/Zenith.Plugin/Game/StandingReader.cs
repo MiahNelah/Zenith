@@ -99,5 +99,5 @@ internal static class StandingReader
     private static string? RegionOf(Level? level) => level?.Territory.ValueNullable?.PlaceNameRegion.ValueNullable?.Name.ExtractText();
 
     /// <summary>Without the German endings.</summary>
-    private static string? Plain(string? name) => name?.Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal);
+    internal static string? Plain(string? name) => name?.Replace("[a]", string.Empty, StringComparison.Ordinal).Replace("[p]", string.Empty, StringComparison.Ordinal);
 }

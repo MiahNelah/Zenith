@@ -46,7 +46,13 @@ public sealed record QuestRow(uint Id, string? Name, uint Icon, int Sort, int Le
 
     public IReadOnlyList<string> InstanceNames { get; init; } = [];
 
-    /// <summary>R-563: shown only, not checked.</summary>
+    /// <summary>R-2511.</summary>
+    public IReadOnlyList<QuestGate> Gates { get; init; } = [];
+
+    /// <summary>R-2515: one of <see cref="Previous"/> that only has to be at this step, 0 for none.</summary>
+    public (uint Quest, int Step) Begun { get; init; }
+
+    /// <summary>R-563: what is asked of it is in <see cref="Gates"/>.</summary>
     public string? Reputation { get; init; }
 
     public bool Repeatable { get; init; }
@@ -79,7 +85,14 @@ public enum QuestType
 }
 
 /// <summary>R-562: what the character has done; <see cref="LevelOf"/>: best level among some jobs (all when empty).</summary>
-public sealed record QuestProgress(Func<uint, bool> Done, Func<IReadOnlyList<uint>, int> LevelOf, uint Company, Func<uint, bool> InstanceDone);
+public sealed record QuestProgress(Func<uint, bool> Done, Func<IReadOnlyList<uint>, int> LevelOf, uint Company, Func<uint, bool> InstanceDone)
+{
+    /// <summary>R-2511.</summary>
+    public Func<QuestGate, GateState> Gate { get; init; } = _ => default;
+
+    /// <summary>R-2515: whether a quest is at this step, or further.</summary>
+    public Func<uint, int, bool> Begun { get; init; } = (_, _) => false;
+}
 
 public sealed record QuestCatalog(
     IReadOnlyList<RawCollectible> Rows, SourceMetadata Sources, IReadOnlyDictionary<uint, string> Patches, IReadOnlyList<Facet> Facets, QuestGraph Graph)
@@ -327,10 +340,11 @@ public static class Quests
         ArgumentNullException.ThrowIfNull(progress);
         return graph.Rows.Values
             .Where(q => q is { Event: false, Retired: false } && !progress.Done(q.Id) && !q.Locks.Any(progress.Done)
-                        && graph.Needs(q, progress.Done).Count == 0
+                        && graph.Needs(q, progress.Done).All(n => n == q.Begun.Quest && progress.Begun(n, q.Begun.Step)) // R-2515
                         && (q.Company == 0 || q.Company == progress.Company)
                         && q.Instances.All(progress.InstanceDone)
-                        && (q.Level <= 1 || progress.LevelOf(q.Jobs) >= q.Level))
+                        && (q.Level <= 1 || progress.LevelOf(q.Jobs) >= q.Level)
+                        && q.Gates.All(g => progress.Gate(g).Met != false)) // R-2511
             .Select(q => q.Id).ToHashSet();
     }
 
@@ -548,6 +562,7 @@ public static class Quests
             lines.Add(Loc.Format(language, Text.QuestNeedsReputation, q.Reputation));
         }
 
+        lines.AddRange(q.Gates.Where(g => g.Kind != QuestGateKind.Tribe).Select(g => QuestGates.Told(g, language)).Select(g => $"{g.Label}{(language == Language.French ? " : " : ": ")}{g.Value}")); // R-2513
         return lines.Count == 0 ? null : string.Join("\n", lines);
     }
 }

@@ -574,11 +574,11 @@ internal sealed class GameDataCatalog
     /// <summary>R-560 to R-563: every quest; <paramref name="names"/> receives the client names of the journal sections.</summary>
     private static QuestCatalog LoadQuests(IDataManager data, Dictionary<string, string> names)
     {
-        const byte One = 2;
         const uint Blue = 8;
         var sections = data.GetExcelSheet<JournalSection>(Dalamud.Game.ClientLanguage.English);
         var (jobsOf, order, idsOf) = LoadJobs(data);
         var rows = new List<QuestRow>();
+        var gates = new QuestGateReader(data);
         foreach (var quest in data.GetExcelSheet<Quest>())
         {
             var name = quest.Name.ExtractText();
@@ -601,10 +601,14 @@ internal sealed class GameDataCatalog
             var duties = quest.InstanceContent.Where(i => i.RowId != 0).ToList();
             var tribe = quest.BeastTribe.RowId == 0 ? null : quest.BeastTribe.ValueNullable?.Name.ExtractText().Trim();
             var rank = quest.BeastReputationRank.RowId == 0 ? null : quest.BeastReputationRank.ValueNullable?.Name.ExtractText().Trim();
+            var reputation = string.IsNullOrEmpty(tribe) ? null : string.IsNullOrEmpty(rank) ? tribe : $"{tribe} ({rank})";
+            var (previous, any) = gates.Previous(quest); // R-2510
             rows.Add(new QuestRow(quest.RowId, name, QuestIconReader.Of(quest), quest.SortKey, quest.ClassJobLevel[0], (int)quest.Expansion.RowId)
             {
-                Previous = [.. quest.PreviousQuest.Select(p => p.RowId).Where(p => p != 0)],
-                AnyPrevious = quest.PreviousQuestJoin == One,
+                Previous = previous,
+                AnyPrevious = any,
+                Begun = quest.Unknown7 == 0 ? default : (quest.PreviousQuest[0].RowId, quest.Unknown7), // R-2515
+                Gates = gates.Of(quest, reputation), // R-2511
                 Locks = [.. quest.QuestLock.Select(p => p.RowId).Where(p => p != 0)],
                 Section = category?.JournalSection.RowId ?? 0,
                 SectionKey = key,
@@ -620,7 +624,7 @@ internal sealed class GameDataCatalog
                 CompanyName = quest.GrandCompany.ValueNullable?.Name.ExtractText(),
                 Instances = [.. duties.Select(i => i.RowId)],
                 InstanceNames = [.. duties.Select(i => i.ValueNullable?.ContentFinderCondition.ValueNullable?.Name.ExtractText().Trim()).OfType<string>().Where(n => n.Length > 0)],
-                Reputation = string.IsNullOrEmpty(tribe) ? null : string.IsNullOrEmpty(rank) ? tribe : $"{tribe} ({rank})",
+                Reputation = reputation,
                 Unlocks = quest.EventIconType.RowId == Blue, // R-583
                 Repeatable = quest.IsRepeatable,
                 Event = quest.Festival.RowId != 0,
