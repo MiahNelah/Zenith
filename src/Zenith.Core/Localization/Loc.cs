@@ -325,6 +325,22 @@ public enum Text
     CurrentsField,
     VistaPoints,
     VistaNow,
+    BudgetOpen,
+    BudgetList,
+    BudgetHelp,
+    BudgetTokens,
+    BudgetGear,
+    BudgetNeeded,
+    BudgetHeld,
+    BudgetMissing,
+    BudgetUnpriced,
+    BudgetNothing,
+    BudgetClosed,
+    BudgetReady,
+    BudgetBlocked,
+    BudgetBlockedCount,
+    BudgetOthers,
+    ColumnCurrency,
     VistaFirst,
     VistaTalk,
     VistaExperience,
@@ -1328,6 +1344,22 @@ public static class Loc
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gelände", "フィールド"], // R-1870
         [Text.VistaPoints] = ["Vistas", "Points de vue", "Aussichtspunkte", "探検地点"], // R-1880
         [Text.VistaNow] = ["Right hours now: {0}", "À la bonne heure : {0}", "Gerade zur richtigen Zeit: {0}", "現在の時間帯で可能：{0}"], // R-1881
+        [Text.BudgetOpen] = ["Budget", "Budget", "Budget", "予算"], // R-2500
+        [Text.BudgetList] = ["Back to the list", "Retour à la liste", "Zur Liste", "リストに戻る"],
+        [Text.BudgetHelp] = ["Each currency is counted alone: a wish sold for several currencies counts in each of them. Click a currency to see its wishes.", "Chaque devise est comptée seule : un souhait vendu contre plusieurs devises compte dans chacune. Cliquez sur une devise pour voir ses souhaits.", "Jede Währung zählt für sich: Ein Wunsch mit mehreren möglichen Währungen zählt bei jeder. Klicke auf eine Währung, um ihre Wünsche zu sehen.", "通貨ごとに個別に計算します。複数の通貨で買えるものは、それぞれに含まれます。通貨をクリックすると対象が表示されます。"], // R-2501
+        [Text.BudgetTokens] = ["Items to exchange", "Objets d'échange", "Tauschgegenstände", "交換用アイテム"], // R-2502
+        [Text.BudgetGear] = ["Gear to exchange", "Équipement à échanger", "Ausrüstung zum Tauschen", "交換用装備"],
+        [Text.BudgetNeeded] = ["Needed", "Nécessaire", "Benötigt", "必要数"],
+        [Text.BudgetHeld] = ["Held", "Possédé", "Im Besitz", "所持数"],
+        [Text.BudgetMissing] = ["Missing", "Manquant", "Fehlt", "不足数"],
+        [Text.BudgetUnpriced] = ["Not sold by any shop", "Sans prix en boutique", "In keinem Laden erhältlich", "店で買えないもの"], // R-2505
+        [Text.BudgetNothing] = ["No wish has a price.", "Aucun souhait n'a de prix.", "Kein Wunsch hat einen Preis.", "価格のあるものはありません。"],
+        [Text.BudgetClosed] = ["condition not met", "condition non remplie", "Bedingung nicht erfüllt", "条件未達成"], // R-2503
+        [Text.BudgetReady] = ["Affordable", "Achetable", "Bezahlbar", "購入可能"], // R-2502
+        [Text.BudgetBlocked] = ["Locked", "Bloqué", "Gesperrt", "未開放"], // R-2508
+        [Text.BudgetBlockedCount] = ["Locked: {0}", "Bloqués : {0}", "Gesperrt: {0}", "未開放：{0}"],
+        [Text.BudgetOthers] = ["Also for: {0}", "Aussi contre : {0}", "Auch für: {0}", "他の価格：{0}"],
+        [Text.ColumnCurrency] = ["Currency", "Devise", "Währung", "通貨"],
         [Text.VistaFirst] = ["the first {0} vistas of A Realm Reborn", "les {0} premiers points de vue d'A Realm Reborn", "die ersten {0} Aussichtspunkte von A Realm Reborn", "新生エオルゼアの最初の探検地点{0}か所"], // R-2490
         [Text.VistaTalk] = ["a talk with {0}", "une discussion avec {0}", "ein Gespräch mit {0}", "{0}との会話"], // R-2491
         [Text.VistaExperience] = ["\uE0BC Experience", "\uE0BC Expérience", "\uE0BC Routine", "\uE0BC 経験値"], // R-1883: the symbol of the game

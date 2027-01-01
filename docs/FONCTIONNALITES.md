@@ -315,6 +315,7 @@ Ensembles de tenues :
 - **Pièce miragée (F258)** : pressé sur une pièce qui porte un mirage, le raccourci demande s'il faut ouvrir la fiche de la pièce ou celle de l'objet du mirage
 - **Monture d'un joueur (F259)** : pressé sur un joueur en selle ou avec un accessoire de mode, le raccourci demande s'il faut l'examiner, ou ouvrir la fiche de sa monture ou de son accessoire
 - **Seconde partie du carnet d'exploration (F260)** : les points de vue 21 à 80 d'A Realm Reborn disent s'ils sont encore fermés, avec le nombre des 20 premiers déjà vus, et ne sont ni annoncés comme faisables ni dans le journal de bord avant
+- **Budget de la liste de souhaits (F261)** : le bouton « Budget » donne, devise par devise, ce qu'il faut pour acheter tous les souhaits, ce que le personnage possède et ce qui lui manque ; un clic sur une devise montre les souhaits et leurs vendeurs
 - **Survol du monde (F256)** : hors combat, le raccourci ouvre aussi la fiche d'un PNJ, d'une mascotte, d'un monstre (avec sa bête du dresseur), d'un point de récolte ou d'un coffre d'instance, et la fenêtre « Examiner » d'un joueur
 - **Choix du survol (F257)** : une case par type (objets, collection, listes de Zenith, PNJ, monstres, bêtes, joueurs, récolte, coffres) dans une section sous les raccourcis
 - **Pas de Zenith en combat (F256)** : réglage actif par défaut, aucune fenêtre ne s'ouvre pendant un combat

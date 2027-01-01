@@ -85,16 +85,33 @@ internal sealed class AdviceView(OutfitView outfits, IReadOnlyList<CollectibleTa
             items.AddRange(ids.Count == 0 ? [] : tab.Held.Entries.Where(e => ids.Contains(e.Item.Id) && !e.Owned).Select(e => new WishedItem(tab.ItemOf(e.Item.Id), new UnlockTarget(tab.Kind, e.Item.Id, tab.NameOf(e.Item), false), null)));
         }
 
-        var kept = outfits.Holdings;
         return Purchases.Of(
             items,
-            item => offersOf.TryGetValue(item, out var known) ? known : offersOf[item] = catalog.Origins.OffersOf(item),
+            OffersOf,
             character.Held,
-            offer => offer.Quests.All(q => character.HasDone(q) == true)
-                     && (offer.Achievement == 0 || tabs.Any(t => t.Kind == CollectibleKind.Achievement && t.HasNow(offer.Achievement)))
-                     && (offer.Company.Company == 0 || character.CompanyRank(offer.Company.Company) >= offer.Company.Rank), // R-1771
-            new HashSet<uint>([.. kept.Bags, .. kept.Armory, .. kept.Equipped, .. kept.Saddlebag, .. kept.Retainers]));
+            offer => Opens(offer) == true,
+            Kept);
     }
+
+    /// <summary>R-1771: what the character has somewhere, to be used.</summary>
+    private HashSet<uint> Kept => outfits.Holdings is var kept ? [.. kept.Bags, .. kept.Armory, .. kept.Equipped, .. kept.Saddlebag, .. kept.Retainers] : [];
+
+    /// <summary>R-1771, R-2503: whether the character may use a counter; null when the game does not tell it.</summary>
+    private bool? Opens(ShopOffer offer)
+    {
+        var achievements = offer.Achievement == 0 ? null : tabs.FirstOrDefault(t => t.Kind == CollectibleKind.Achievement);
+        return !offer.Quests.All(q => character.HasDone(q) == true) || (offer.Company.Company != 0 && character.CompanyRank(offer.Company.Company) < offer.Company.Rank) ? false
+            : offer.Achievement != 0 && achievements?.HasNow(offer.Achievement) != true ? achievements?.ListLoaded == true ? false : null
+            : offer.Ranked ? null : true;
+    }
+
+    public bool KnowsSellers => catalog.Origins.KnowsSellers;
+
+    /// <summary>F261: what these wishes cost; null while the merchants are being read.</summary>
+    public Budget? BudgetOf(IEnumerable<BudgetWish> wishes)
+        => catalog.Origins.KnowsSellers ? Budget.Of(wishes, OffersOf, character.Held, Opens, catalog.Origins.KindOfCurrency, Kept, character.Company) : null;
+
+    private IReadOnlyList<ShopOffer> OffersOf(uint item) => offersOf.TryGetValue(item, out var known) ? known : offersOf[item] = catalog.Origins.OffersOf(item);
 
     private List<Advice> Build(CollectionView view)
     {

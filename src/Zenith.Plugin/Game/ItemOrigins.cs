@@ -117,6 +117,16 @@ internal sealed class ItemOrigins
     public IReadOnlyList<ShopOffer> OffersOf(uint item)
         => !ways.TryGetValue(item, out var found) ? [] : [.. found.Where(w => w.Coffer == 0).Select(w => OfferOf(item, w)).OfType<ShopOffer>()];
 
+    /// <summary>R-2502.</summary>
+    public Core.Overview.CurrencyKind KindOfCurrency(uint item)
+    {
+        const byte Purse = 16; // FilterGroup: gil, seals, tomestones
+        return data.GetExcelSheet<Item>().GetRowOrDefault(item) is not { } row ? Core.Overview.CurrencyKind.Token
+            : row.FilterGroup == Purse || MiscItems.KindOf(row.ItemUICategory.RowId) == CollectibleKind.Currency ? Core.Overview.CurrencyKind.Money
+            : row.EquipSlotCategory.RowId != 0 ? Core.Overview.CurrencyKind.Gear
+            : Core.Overview.CurrencyKind.Token;
+    }
+
     private ShopOffer? OfferOf(uint item, Way way)
     {
         const uint Gil = 1;

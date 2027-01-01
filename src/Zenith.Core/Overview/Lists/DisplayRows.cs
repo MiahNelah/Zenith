@@ -87,6 +87,9 @@ public sealed record ItemRow(uint Id, uint Icon, string Name, RowStatus Status, 
     /// <summary>R-933: leads nowhere and tells nothing.</summary>
     public bool Masked { get; init; }
 
+    /// <summary>R-2509: how far the icon and the name are from the left, in steps.</summary>
+    public int Depth { get; init; }
+
     /// <summary>R-306: a group header; only <see cref="Name"/> is shown.</summary>
     public bool IsHeader { get; init; }
     /// <summary>Value equality, <see cref="SourceList"/> compared item by item.</summary>
@@ -94,7 +97,7 @@ public sealed record ItemRow(uint Id, uint Icon, string Name, RowStatus Status, 
         => other is not null
            && Id == other.Id && Icon == other.Icon && Name == other.Name && Status == other.Status && Sources == other.Sources && Tooltip == other.Tooltip
            && Number == other.Number && Stars == other.Stars && Points == other.Points && Restoration == other.Restoration && Wish == other.Wish
-           && Section == other.Section && SectionLabel == other.SectionLabel && ItemId == other.ItemId && IsHeader == other.IsHeader && Masked == other.Masked && FoldKey == other.FoldKey && Advances == other.Advances
+           && Section == other.Section && SectionLabel == other.SectionLabel && ItemId == other.ItemId && IsHeader == other.IsHeader && Depth == other.Depth && Masked == other.Masked && FoldKey == other.FoldKey && Advances == other.Advances
            && StatusText == other.StatusText && Expandable == other.Expandable && Holds == other.Holds && Steps.SequenceEqual(other.Steps) && Cells.SequenceEqual(other.Cells)
            && SourceList.SequenceEqual(other.SourceList);
 

@@ -68,6 +68,8 @@ internal sealed record RowLayout(
     /// <summary>R-900: the tab's own columns.</summary>
     public IReadOnlyList<ListColumn> Cells { get; init; } = [];
 
+    public Text NameHeading { get; init; } = Text.ColumnName;
+
     public Text SectionHeading { get; init; } = Text.FacetType;
 
     /// <summary>R-1379: hidden until asked for.</summary>
@@ -93,7 +95,7 @@ internal sealed record RowLayout(
             yield return new ListColumn(ListColumnKind.Number, Text.ColumnNumber, NumberWidth, Right: true); // R-333, R-350
         }
 
-        yield return new ListColumn(ListColumnKind.Name, Text.ColumnName, 190f, 3f);
+        yield return new ListColumn(ListColumnKind.Name, NameHeading, 190f, 3f);
         if (Section)
         {
             yield return SectionColumn; // R-331: after the name

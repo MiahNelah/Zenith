@@ -27,6 +27,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
     private const float AnswerPart = 24f; // in the texture
     private const float AnswerSide = 20f;
     private const float PictureGap = 4f;
+    private const float DepthStep = 20f; // R-2509
 
     private readonly WishStarNode wish;
     private readonly IconImageNode icon;
@@ -46,6 +47,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
     private readonly HorizontalLineNode categoryLine;
     private RowLayout? laidOut;
     private bool headerShown;
+    private int depth; // R-2509
 
     private readonly TextNode marker;
     private readonly List<StepDotNode> dots = []; // R-536, created when needed
@@ -137,8 +139,9 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
 
     protected override void SetNodeData(ItemRow itemData)
     {
-        if (!ReferenceEquals(laidOut, Layout) || headerShown != itemData.IsHeader)
+        if (!ReferenceEquals(laidOut, Layout) || headerShown != itemData.IsHeader || depth != itemData.Depth)
         {
+            depth = itemData.Depth;
             headerShown = itemData.IsHeader;
             Arrange();
         }
@@ -335,7 +338,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
         if (layout.Icon) // R-301
         {
             icon.Size = new Vector2(side, side);
-            icon.Position = new Vector2(layout.IconStart, 2f);
+            icon.Position = new Vector2(layout.IconStart + (depth * DepthStep), 2f);
         }
         else
         {
@@ -377,6 +380,7 @@ internal sealed class ItemRowNode : ListItemNode<ItemRow>, IListItemNode
             };
             node.IsVisible = true;
             var shift = column.Pictures is null ? 0f : side + PictureGap;
+            shift += column.Kind == ListColumnKind.Name ? depth * DepthStep : 0f; // R-2509: the other columns stay in place
             if (column.Pictures is not null)
             {
                 PlacePicture(drawn++, column, x, width);

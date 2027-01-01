@@ -36,7 +36,7 @@ internal static class NativeToolbar
     }
 
     /// <summary>R-551: the settings of a page.</summary>
-    public static void SettingsButton(ResNode root, float x, Action open)
+    public static CircleButtonNode SettingsButton(ResNode root, float x, Action open)
     {
         var button = new CircleButtonNode
         {
@@ -47,6 +47,7 @@ internal static class NativeToolbar
             OnClick = open,
         };
         button.AttachNode(root);
+        return button;
     }
 
     /// <summary>Only when it changes.</summary>
