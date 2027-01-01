@@ -374,7 +374,18 @@ public static class QuestInfo
             Add(rows, language, Text.InfoCompany, quest.CompanyName, checkedBy is null ? null : checkedBy.Company == quest.Company);
         }
 
-        Add(rows, language, Text.InfoReputation, quest.Reputation);
+        if (!quest.Gates.Any(g => g.Kind == QuestGateKind.Tribe))
+        {
+            Add(rows, language, Text.InfoReputation, quest.Reputation);
+        }
+
+        foreach (var gate in quest.Gates) // R-2513
+        {
+            var (label, value) = QuestGates.Told(gate, language);
+            var state = checkedBy?.Gate(gate) ?? default;
+            rows.Add(new QuestInfoRow(label, state is { Met: false, Now: { } now } ? $"{value} ({Loc.Format(language, Text.GateNow, now)})" : value) { Met = state.Met });
+        }
+
         Add(rows, language, Text.ColumnHours, facts.Bell == default ? null : $"{Hour(facts.Bell.From)}–{Hour(facts.Bell.To)}"); // R-1349
         var paired = quest.Instances.Count == quest.InstanceNames.Count; // a nameless duty would shift the names
         for (var i = 0; i < quest.InstanceNames.Count; i++)

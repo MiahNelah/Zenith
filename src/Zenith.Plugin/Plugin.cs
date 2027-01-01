@@ -107,8 +107,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         tracker = new OwnershipTracker(framework, player, log, catalog, pluginInterface.ConfigDirectory);
         alerts = new Notifier(config, chat, toasts, notifications); // F40
         notifier = new CompletionNotifier(framework, tracker, catalog, config, alerts, player); // F27
-        collectibles = new CollectibleTracker(framework, player, unlocks, data, catalog, log, pluginInterface.ConfigDirectory, tracker);
         sideLevels = new SideLevelTracker(framework, player, client, log, pluginInterface.ConfigDirectory);
+        collectibles = new CollectibleTracker(framework, player, unlocks, data, catalog, log, pluginInterface.ConfigDirectory, tracker, sideLevels);
         reminders = new ReminderTracker(framework, player, log, pluginInterface.ConfigDirectory);
         unreal = new UnrealTracker(framework, player, data, log, pluginInterface.ConfigDirectory); // F237
         var gameShortcuts = data.GetExcelSheet<Lumina.Excel.Sheets.ConfigKey>().Select(k => (Label: k.Label.ExtractText(), Name: k.Text.ExtractText().Trim())).Where(k => k.Label.Length > 0 && k.Name.Length > 0).DistinctBy(k => k.Label).ToDictionary(k => k.Label, k => k.Name);

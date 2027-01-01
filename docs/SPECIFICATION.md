@@ -3794,3 +3794,19 @@ Demande de l'utilisateur du 2027-01-01 : voir la somme des devises nécessaires 
 - **R-2508** Le budget est un tableau comme celui de la liste (demande de l'utilisateur du 2027-01-01) : un bandeau d'en-têtes qui ne défile pas (Devise, État, Nécessaire, Possédé, Manquant, Marchand), les chiffres alignés à droite sous leur titre, un titre par type de devise. Les souhaits dépliés suivent les mêmes colonnes, leur prix sous « Nécessaire ». L'état d'une devise dit « Achetable » (vert, R-2502) ou combien de ses souhaits sont bloqués (jaune) ; celui d'un souhait, « Bloqué » (rouge). L'aide est en haut, à la place de la recherche.
 - **R-2509** Trois niveaux de retrait, icône comprise (demande de l'utilisateur du 2027-01-01) : le titre de section au bord, ses devises en retrait, leurs souhaits plus encore. Les souhaits sans prix sont au niveau des devises. Les autres colonnes ne bougent pas.
 - **R-2506** Mis à jour quand les souhaits, l'inventaire, les devises ou les déblocages changent. Simples lectures. Tant que les vendeurs ne sont pas lus, la page le dit.
+
+## F262 — Les autres conditions des quêtes
+
+Demande de l'utilisateur du 2027-01-01 : la quête 70352 demande un rang de commandes spéciales, mais était dite disponible ; traiter ce cas, puis les autres critères du même genre.
+
+- **R-2510** Certaines quêtes ont d'autres quêtes préalables, dans la feuille `QuestAcceptAdditionCondition` (jusqu'à trois nombres ; à partir de 65536, une quête). Elles s'ajoutent aux prérequis de R-561 : état, fiche et chaîne.
+- **R-2511** Une quête n'est « Disponible » (R-562) que si toutes ses conditions sont remplies : rang de satisfaction d'un client de commandes spéciales (`SatisfactionNpc`, `SatisfactionLevel`), réputation d'une tribu, grade de grande compagnie (`GrandCompanyRank`), monture (`MountRequired`), déblocage du jeu. Une condition dont l'état n'est pas connu ne ferme rien. Un rang qui n'est pas lu vaut 0.
+- **R-2512** La réputation : un rang supérieur, ou ce rang avec les points demandés. `BeastReputationValue` à 65535 demande tous les points du rang (les quêtes qui font monter de rang) ; 0, le rang seul (les quotidiennes).
+- **R-2513** La fiche dit chaque condition, en vert ou en rouge tant que la quête n'est pas faite, avec l'état du personnage quand il ne suffit pas (« actuel : rang 3 », « 300 / 510 »).
+- **R-2514** Un nombre sous 65536 dans la feuille de R-2510 est un déblocage du jeu, lu par `IUnlockState.IsUnlockLinkUnlocked`. Son nom est celui de la note de l'île de Lunule (`MKDLore`) qui le porte, sinon « un déblocage du jeu ».
+- **R-2515** Quand `Quest.Unknown7` n'est pas nul, la première quête préalable n'a pas besoin d'être terminée : il suffit qu'elle soit à cette étape (255 : la dernière). Les autres quêtes préalables doivent toujours l'être.
+- **R-2516** La maison demandée par une seule quête (67096) est dite dans la fiche, sans être vérifiée.
+- **R-2517** Certaines conditions ne sont que sur le serveur, ni dans les feuilles ni dans les scripts (demande de l'utilisateur du 2027-01-01, quête 70329) ; leurs seuils viennent des wikis publics : rang de félicité de l'île (70181 : 9, 70265 : 12, 70299 : 15, 70329 : 19), rang de résistant (69481 à 69487 : 5, 6, 7, 8, 9, 9, 10), niveau de savoir (71054 : 40). Ils sont comparés au dernier niveau vu (R-1650). Un niveau jamais vu ferme la quête, et la fiche dit qu'il se lit sur place.
+- **R-2518** Une quête de mage bleu demande le sort que la précédente envoie apprendre (paramètre `REWARD_AOZ_ACTION…` de cette dernière, un déblocage du jeu).
+- **R-2519** Les quêtes 70181, 70299 et 70329 demandent aussi une vision de l'île : la fiche le dit, sans la vérifier.
+- **Limites** Ne sont pas vérifiés : étages des donjons sans fond, notes des donjons à embranchements, missions et infrastructures de l'exploration cosmique, niveau de porteur du Mog postier.

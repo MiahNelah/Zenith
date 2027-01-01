@@ -20,6 +20,7 @@ internal sealed class CollectibleTracker : IDisposable
     private readonly GameDataCatalog catalog;
     private readonly CharacterFile file;
     private readonly OwnershipTracker holdings;
+    private readonly SideLevelTracker sideLevels;
     private (int Holdings, ulong Character, int Achievements)? weaponsRead;
     private DateTime nextPoll = DateTime.MinValue;
     private ulong character;
@@ -34,8 +35,9 @@ internal sealed class CollectibleTracker : IDisposable
 
     public CollectibleTracker(
         IFramework framework, IPlayerState player, IUnlockState unlocks, IDataManager data, GameDataCatalog catalog, IPluginLog log, DirectoryInfo directory,
-        OwnershipTracker holdings)
+        OwnershipTracker holdings, SideLevelTracker sideLevels)
     {
+        this.sideLevels = sideLevels;
         this.holdings = holdings;
         file = new CharacterFile(log, directory, "unlocks", "unlocked collectibles");
         this.framework = framework;
@@ -265,11 +267,18 @@ internal sealed class CollectibleTracker : IDisposable
         var best = levels.Values.DefaultIfEmpty(0).Max();
         questsWithDuties ??= [.. catalog.Quests.Raw.Rows.Values.Where(q => q.Instances.Count > 0)];
         var instances = GameStateReader.ReadCompletedInstances([.. questsWithDuties.SelectMany(q => q.Instances).Distinct()]) ?? [];
+        var clients = GameStateReader.ReadDeliveries() ?? [];
+        var tribes = GameStateReader.ReadTribes() ?? [];
+        var rank = player.GrandCompany.ValueNullable is { RowId: not 0 } own ? (int)player.GetGrandCompanyRank(own) : 0;
         questProgress = new QuestProgress(
             done.Contains,
             jobs => jobs.Count == 0 ? best : jobs.Max(j => levels.GetValueOrDefault(j)),
             player.GrandCompany.RowId,
-            instances.Contains);
+            instances.Contains)
+        {
+            Gate = gate => GateOf(gate, clients, tribes, rank),
+            Begun = (quest, step) => unlocks.IsUnlockLinkUnlocked(quest, (byte)step), // R-2515
+        };
         var unlocked = levels.Where(l => l.Value > 0).Select(l => l.Key).ToHashSet();
         if (UnlockedJobs?.SetEquals(unlocked) != true)
         {
@@ -278,13 +287,30 @@ internal sealed class CollectibleTracker : IDisposable
         }
 
         var now = catalog.Quests.Available(questProgress);
-        var state = string.Join(',', levels.Values.Append((int)player.GrandCompany.RowId).Append(instances.Count));
+        var state = string.Join(',', levels.Values.Append((int)player.GrandCompany.RowId).Append(instances.Count).Append(rank).Append(sideLevels.Version).Concat(clients.Concat(tribes).SelectMany(s => new[] { s.Key, s.Value.Rank, s.Value.Points })));
         if (!now.SetEquals(questsAvailable) || state != questLevels)
         {
             questsAvailable = now;
             questLevels = state;
             Version++;
         }
+    }
+
+    /// <summary>R-2511: a rank that is not read is 0, as for a character who has none.</summary>
+    private GateState GateOf(QuestGate gate, Dictionary<int, Standing> clients, Dictionary<int, Standing> tribes, int companyRank)
+    {
+        Standing At(Dictionary<int, Standing> read) => read.GetValueOrDefault((int)gate.Id - 1) ?? new Standing(0, 0);
+        return gate.Kind switch
+        {
+            QuestGateKind.Client => QuestGates.Of(gate, At(clients), r => Ui.L.F(Core.Localization.Text.GateRank, r), Ui.L.Language),
+            QuestGateKind.Tribe => QuestGates.Of(gate, At(tribes), r => data.GetExcelSheet<BeastReputationRank>().GetRowOrDefault((uint)r)?.Name.ExtractText() ?? "?", Ui.L.Language),
+            QuestGateKind.Company when gate.Id == player.GrandCompany.RowId => QuestGates.Of(gate, new Standing(companyRank, 0), r => new QuestGateReader(data).CompanyRank(gate.Id, (uint)r), Ui.L.Language),
+            QuestGateKind.Company => new GateState(false),
+            QuestGateKind.Mount => new GateState(data.GetExcelSheet<Mount>().TryGetRow(gate.Id, out var mount) && unlocks.IsMountUnlocked(mount)),
+            QuestGateKind.Level => QuestGates.Of(gate, sideLevels.Seen, Ui.L.Language), // R-2517
+            QuestGateKind.Unlock or QuestGateKind.Spell => new GateState(unlocks.IsUnlockLinkUnlocked(gate.Id)), // R-2514
+            _ => default,
+        };
     }
 
     /// <summary>

@@ -472,6 +472,15 @@ public enum Text
     QuestNeedsCompany,
     QuestNeedsDuty,
     QuestNeedsReputation,
+    GateRank,
+    GateNow,
+    GateMount,
+    GateHouse,
+    GateUnlock,
+    GateNote,
+    GateUnseen,
+    GateVision,
+    GateSpell,
     NativeContent,
     MenuRecipe,
     MenuCopyName,
@@ -1501,6 +1510,15 @@ public static class Loc
         [Text.QuestEvent] = ["Seasonal event", "Événement saisonnier", "Saisonales Ereignis", "シーズナルイベント"],
         [Text.QuestNeedsCompany] = ["Grand Company: {0}", "Grande Compagnie : {0}", "Staatliche Gesellschaft: {0}", "グランドカンパニー：{0}"],
         [Text.QuestNeedsDuty] = ["Duty to complete: {0}", "Mission à terminer : {0}", "Abzuschließender Inhalt: {0}", "必要コンテンツ：{0}"],
+        [Text.GateRank] = ["rank {0}", "rang {0}", "Rang {0}", "ランク{0}"], // R-2513
+        [Text.GateNow] = ["now: {0}", "actuel : {0}", "jetzt: {0}", "現在：{0}"],
+        [Text.GateMount] = ["Mount", "Monture", "Reittier", "マウント"],
+        [Text.GateHouse] = ["a house (not checked)", "une maison (non vérifié)", "ein Haus (nicht geprüft)", "ハウス（未確認）"],
+        [Text.GateUnlock] = ["an unlock of the game", "un déblocage du jeu", "eine Freischaltung im Spiel", "ゲーム内の開放条件"], // R-2514
+        [Text.GateNote] = ["the note {0}", "la note {0}", "die Notiz {0}", "記録「{0}」"],
+        [Text.GateUnseen] = ["unknown until you go there", "inconnu, à lire sur place", "unbekannt, erst vor Ort lesbar", "不明（現地で確認）"], // R-2517
+        [Text.GateVision] = ["the island visions of this rank (not checked)", "les visions de l'île à ce rang (non vérifié)", "die Inselziele dieser Stufe (nicht geprüft)", "このランクの開拓目標（未確認）"], // R-2519
+        [Text.GateSpell] = ["the blue magic spell {0}", "le sort de mage bleu {0}", "der Blaumagier-Zauber {0}", "青魔法「{0}」"], // R-2518
         [Text.QuestNeedsReputation] = ["Reputation: {0}", "Réputation : {0}", "Ruf: {0}", "友好度：{0}"],
         [Text.DutyVariant] = ["Variant dungeon", "Donjon à embranchements", "Variantendungeon", "ヴァリアントダンジョン"],
         [Text.DutyDeep] = ["Deep dungeon", "Donjon sans fond", "Tiefes Gewölbe", "ディープダンジョン"],
