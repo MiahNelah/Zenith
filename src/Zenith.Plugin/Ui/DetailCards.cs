@@ -82,14 +82,20 @@ internal sealed class DetailCards(IDataManager data, GameDataCatalog catalog, Qu
     /// <summary>R-1334: what the sources give to an event.</summary>
     private IReadOnlyList<(string Title, IReadOnlyList<QuestInfoRow> Rows)> Given(EventRow run) => areas.ObtainedFrom(s => s.Event != 0 && catalog.Events.Calendar.SameEvent(s.Event, run.Id));
 
-    private CollectionSheets sheets => field ??= new CollectionSheets(data, catalog) { Single = Single, RecipeFor = RecipeFor, HoursOf = VistaHours, WeatherOf = VistaWeather };
+    private CollectionSheets sheets => field ??= new CollectionSheets(data, catalog) { Single = Single, RecipeFor = RecipeFor, HoursOf = VistaHours, WeatherOf = VistaWeather, GateOf = VistaGate };
 
     private readonly Task<SourceLinks> links = client is null ? Task.Run(() => new SourceLinks(data, catalog)) : InAsync(client.links, l => l.In(data, catalog)); // ready before the first page
+
+    /// <summary>R-2490: what opens a vista, null for one that waits for no other.</summary>
+    public Func<uint, VistaGate?> VistaGate { get; init; } = _ => null;
 
     private HoursState VistaHours(uint vista) => Vistas.StateOf(catalog.Vistas.Sources.For(vista), EorzeaClock.Minute(DateTimeOffset.UtcNow), Notice());
 
     /// <summary>R-2131.</summary>
     public Func<SeenWeather?> Seen { get; init; } = () => null;
+
+    /// <summary>R-2490: what a vista of a closed part waits for, null for any other.</summary>
+    public string? VistaLock(uint vista) => VistaGate(vista) is { Locked: true } gate ? gate.Told(sheets.VistaPerson, L.Language) : null;
 
     /// <summary>R-2132.</summary>
     public string? VistaAwaits(uint vista) => Vistas.Awaited(catalog.Vistas.Sources.For(vista), DateTimeOffset.UtcNow, Seen());

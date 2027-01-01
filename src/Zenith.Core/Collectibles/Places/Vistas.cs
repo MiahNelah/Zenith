@@ -38,12 +38,47 @@ public sealed record VistaCatalog(IReadOnlyList<RawCollectible> Rows, SourceMeta
 
     /// <summary>R-1880: by expansion, then in the order of the sheet.</summary>
     public IReadOnlyList<VistaZone> Zones { get; init; } = [];
+
+    /// <summary>R-2490: the vistas of A Realm Reborn that open its other ones, in sheet order.</summary>
+    public IReadOnlyList<uint> First { get; init; } = [];
+
+    /// <summary>R-2490: the other ones.</summary>
+    public IReadOnlySet<uint> Second { get; init; } = new HashSet<uint>();
+
+    /// <summary>R-2490: null for a vista that waits for no other.</summary>
+    /// <param name="part">What the game opened (<see cref="Vistas.SecondPart"/>), null when it is not read.</param>
+    /// <param name="seen">By vista, null when nothing is known.</param>
+    public VistaGate? GateOf(uint vista, int? part, Func<uint, bool>? seen)
+        => !Second.Contains(vista) ? null
+            : seen is null ? new VistaGate(null, 0, First.Count)
+            : new VistaGate(part >= Vistas.SecondPart || Second.Any(seen) ? true : part is null ? null : false, First.Count(seen), First.Count);
+}
+
+/// <summary>R-2490: what opens the second part of A Realm Reborn. <see cref="Open"/>: null when it is not known.</summary>
+/// <param name="Done">How many of the first vistas are seen.</param>
+public sealed record VistaGate(bool? Open, int Done, int Total)
+{
+    public bool Locked => Open == false;
+
+    /// <summary>R-2491: only the person who opens it is left.</summary>
+    public bool Ready => Locked && Done >= Total;
+
+    /// <param name="person">Who opens it.</param>
+    public string Told(string person, Language language)
+        => Ready ? Loc.Format(language, Text.VistaTalk, person)
+            : Open is null ? Loc.Format(language, Text.VistaFirst, Total)
+            : $"{Loc.Format(language, Text.VistaFirst, Total)}, {Done} / {Total}";
 }
 
 /// <summary>Spec F43, sightseeing log.</summary>
 public static class Vistas
 {
     private const int PerExpansion = 1000;
+
+    private const int FirstOnes = 20; // R-2490: of A Realm Reborn
+
+    /// <summary>R-2490: the state of the log in the game: 0 without it, 1 for the first vistas of A Realm Reborn, 2 for all of them.</summary>
+    public const int SecondPart = 2;
 
     /// <summary>R-465: the order is expansion × 1000 + rank; rows keep the sheet order within an expansion.</summary>
     public static VistaCatalog Build(IEnumerable<VistaRow> rows, Language language)
@@ -75,8 +110,11 @@ public static class Vistas
         }
 
         _ = language;
+        var oldest = kept.Where(v => v.Expansion == 0).Select(v => v.Id).ToList();
         return new VistaCatalog(result, new SourceMetadata(sources), patches)
         {
+            First = [.. oldest.Take(FirstOnes)],
+            Second = oldest.Skip(FirstOnes).ToHashSet(),
             Facets = [FacetBuilder.Region([.. kept.Select(v => (v.Id, v.Region, v.Expansion))]) with { GroupOnly = true }],
             Zones =
             [

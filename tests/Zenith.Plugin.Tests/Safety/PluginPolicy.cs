@@ -40,6 +40,9 @@ public static class PluginPolicy
         new($"{Game}.UI.PlayerState", "SquadronMissionCompletionTimestamp", "int32"),
         new($"{Game}.UI.UIState", "NextMapAllowanceTimestamp", "int64"),
 
+        // R-2490: which part of the sightseeing log is open (pure read, for the user's request of 2027-01-01).
+        new($"{Game}.UI.PlayerState", "SightseeingLogUnlockState", "byte"),
+
         // R-2480: the fashion accessory of the player under the mouse (pure read, for the user's request of 2027-01-01).
         new($"{Game}.Character.Character", "OrnamentData", $"{Game}.Character.OrnamentContainer", AddressAllowed: true),
         new($"{Game}.Character.OrnamentContainer", "OrnamentId", "uint16"),

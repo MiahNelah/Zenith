@@ -325,6 +325,8 @@ public enum Text
     CurrentsField,
     VistaPoints,
     VistaNow,
+    VistaFirst,
+    VistaTalk,
     VistaExperience,
     LogPages,
     LootOtherShort,
@@ -1326,6 +1328,8 @@ public static class Loc
         [Text.CurrentsField] = ["In the field", "Sur le terrain", "Im Gelände", "フィールド"], // R-1870
         [Text.VistaPoints] = ["Vistas", "Points de vue", "Aussichtspunkte", "探検地点"], // R-1880
         [Text.VistaNow] = ["Right hours now: {0}", "À la bonne heure : {0}", "Gerade zur richtigen Zeit: {0}", "現在の時間帯で可能：{0}"], // R-1881
+        [Text.VistaFirst] = ["the first {0} vistas of A Realm Reborn", "les {0} premiers points de vue d'A Realm Reborn", "die ersten {0} Aussichtspunkte von A Realm Reborn", "新生エオルゼアの最初の探検地点{0}か所"], // R-2490
+        [Text.VistaTalk] = ["a talk with {0}", "une discussion avec {0}", "ein Gespräch mit {0}", "{0}との会話"], // R-2491
         [Text.VistaExperience] = ["\uE0BC Experience", "\uE0BC Expérience", "\uE0BC Routine", "\uE0BC 経験値"], // R-1883: the symbol of the game
         [Text.LootBought] = ["For the currencies of the dungeon", "Contre les monnaies du donjon", "Gegen die Währungen des Dungeons", "ダンジョンの通貨と交換"], // R-1851
         [Text.LootCoffersShort] = ["Coffers", "Coffres", "Truhen", "宝箱"],

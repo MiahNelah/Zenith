@@ -33,7 +33,7 @@ internal sealed class SectionPage(CollectibleTab tab, NativeSources sources, Act
         DisplayRows.ShowsIcon(tab.Kind)) // R-301, R-295
     {
         Wish = hasState, // R-873
-        OpenNow = tab.Kind == CollectibleKind.Vista ? row => Vistas.StateOf(row.SourceList, DateTimeOffset.UtcNow, sources.Ui.Config.ScheduleNotice, sources.Ui.Seen()) : null, // R-1000, R-2131
+        OpenNow = tab.Kind == CollectibleKind.Vista ? row => sources.Vistas.Awaits(row.Id) is not null ? HoursState.Closed /* R-2490 */ : Vistas.StateOf(row.SourceList, DateTimeOffset.UtcNow, sources.Ui.Config.ScheduleNotice, sources.Ui.Seen()) : null, // R-1000, R-2131
         SectionHidden = ColumnChoices.HidesType(tab.Kind),
         SectionHeading = tab.Kind switch { CollectibleKind.Craft => Text.ColumnClass, CollectibleKind.Armour => Text.ColumnSlot, _ => Text.FacetType },
         PreviewIcon = PreviewLinks.Has(tab.Kind) ? row => PreviewLinks.IconOf(tab.Kind, row) : null, // R-356, R-364

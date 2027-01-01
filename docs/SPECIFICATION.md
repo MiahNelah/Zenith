@@ -3772,3 +3772,11 @@ Demande de l'utilisateur du 2027-01-01.
 
 - **R-2480** Au survol d'un joueur dans le monde (R-2450), le raccourci peut ouvrir, dans cet ordre : « Examiner » (R-2453), la fiche de sa monture, celle de son accessoire de mode. Ce qui n'a pas de fiche dans Zenith n'est pas proposé. Soi-même ne compte que si le jeu désigne son propre personnage sous la souris, pour la monture et l'accessoire, jamais pour « Examiner ». Rien en JcJ ni en combat. « Examiner » suit la case des joueurs, les deux fiches celle des éléments de collection (R-2460). La monture vient de Dalamud, l'accessoire de la mémoire du jeu, lue au moment de l'appui : simples lectures, rien n'est demandé au serveur.
 - **R-2481** Une seule réponse possible s'ouvre sans question. À partir de deux, la petite fenêtre de R-2471 les propose, chacune avec son icône et son nom ; la ligne « Examiner » porte le nom du joueur et l'icône de son job. La demande au serveur ne part qu'au choix de cette ligne, si R-2453 le permet encore à ce moment.
+
+## F260 — La seconde partie du carnet d'exploration
+
+Demande de l'utilisateur du 2027-01-01, après un point de vue où le jeu ne disait rien : il n'était pas encore ouvert.
+
+- **R-2490** Les points de vue 21 à 80 d'A Realm Reborn ne peuvent être notés qu'après les 20 premiers, puis une discussion avec Millith Ironheart (Vieille Gridania). L'état vient du jeu (`SightseeingLogUnlockState` : 0 sans carnet, 1 pour les 20 premiers, 2 pour tous), simple lecture ; un seul de ces points déjà vu prouve aussi l'ouverture. Sans personnage, ou tant que l'état n'est pas lu, rien n'est dit fermé. Les autres extensions ne sont pas concernées.
+- **R-2491** La fiche d'un de ces points a une ligne « Condition », verte ou rouge : les 20 premiers, avec le nombre de vus ; quand ils le sont tous et que la suite est encore fermée, la discussion, avec la place et la fiche du PNJ.
+- **R-2492** Tant que la suite est fermée, ces points ne sont jamais « faisables maintenant » : ni verts ni jaunes dans la liste, pas comptés en bas des cartes ; le survol d'une icône de carte dit cette condition. Le journal de bord ne les montre pas, ne les compte pas et ne s'ouvre pas pour eux ; ils y viennent dès que la suite est ouverte (demande de l'utilisateur du 2027-01-01). Dans la fiche, les heures et la météo gardent leur couleur.

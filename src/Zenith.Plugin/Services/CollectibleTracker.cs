@@ -151,6 +151,7 @@ internal sealed class CollectibleTracker : IDisposable
             questsAvailable = [];
             questProgress = null;
             UnlockedJobs = null;
+            vistaPart = null;
             standings.Clear();
             JobLevels = null;
             Version++;
@@ -227,7 +228,17 @@ internal sealed class CollectibleTracker : IDisposable
         UpdateAvailableQuests(cache.For(CollectibleKind.Quest));
         UpdateRoutes();
         UpdateZones();
+        if (GameStateReader.ReadVistaPart() is >= 0 and var part && part != vistaPart)
+        {
+            vistaPart = part;
+            Version++;
+        }
     }
+
+    private int? vistaPart; // R-2490, never cached
+
+    /// <summary>R-2490: what opens a vista, null for one that waits for no other.</summary>
+    public VistaGate? GateOf(uint vista) => catalog.Vistas.GateOf(vista, cache is null ? null : vistaPart, UnlockTest(CollectibleKind.Vista));
 
     /// <summary>R-1624: the portraits without frame, by the item that gives them.</summary>
     private IEnumerable<uint> ReadPortraits()

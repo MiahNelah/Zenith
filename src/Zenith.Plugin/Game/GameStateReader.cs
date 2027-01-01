@@ -143,6 +143,13 @@ internal static unsafe class GameStateReader
         return logs;
     }
 
+    /// <summary>R-2490: which part of the sightseeing log of A Realm Reborn is open (see <see cref="Vistas.SecondPart"/>); -1 while the player state is not loaded.</summary>
+    public static int ReadVistaPart()
+    {
+        var state = PlayerState.Instance();
+        return state == null || !state->IsLoaded ? -1 : state->SightseeingLogUnlockState;
+    }
+
     /// <summary>R-2111: when the retainers and the squadron come back and when a map can be gathered again, in Unix seconds, 0 for what is not known; null while the player state is not loaded.</summary>
     public static RemindersSeen? ReadReminders()
     {
