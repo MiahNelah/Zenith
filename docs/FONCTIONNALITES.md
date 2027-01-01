@@ -312,6 +312,8 @@ Ensembles de tenues :
 - **Images des cartes (F227)** : l'image couvre toute la carte, assombrie sous les textes
 - **Raccourci clavier (F229)** : une combinaison au choix ouvre ou ferme la fenêtre ; les paramètres préviennent si le jeu s'en sert déjà
 - **Fiche de l'élément survolé (F255)** : le même raccourci, pressé sur un objet, une monture, une mascotte, un accessoire, des lunettes ou un sort de mage bleu dans le jeu, ou sur une ligne de Zenith, ouvre sa fiche
+- **Pièce miragée (F258)** : pressé sur une pièce qui porte un mirage, le raccourci demande s'il faut ouvrir la fiche de la pièce ou celle de l'objet du mirage
+- **Monture d'un joueur (F259)** : pressé sur un joueur en selle ou avec un accessoire de mode, le raccourci demande s'il faut l'examiner, ou ouvrir la fiche de sa monture ou de son accessoire
 - **Survol du monde (F256)** : hors combat, le raccourci ouvre aussi la fiche d'un PNJ, d'une mascotte, d'un monstre (avec sa bête du dresseur), d'un point de récolte ou d'un coffre d'instance, et la fenêtre « Examiner » d'un joueur
 - **Choix du survol (F257)** : une case par type (objets, collection, listes de Zenith, PNJ, monstres, bêtes, joueurs, récolte, coffres) dans une section sous les raccourcis
 - **Pas de Zenith en combat (F256)** : réglage actif par défaut, aucune fenêtre ne s'ouvre pendant un combat

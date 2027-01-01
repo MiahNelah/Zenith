@@ -1,6 +1,7 @@
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Plugin.Services;
 using Zenith.Core.Overview;
+using Zenith.Game;
 
 namespace Zenith.Services;
 
@@ -12,7 +13,11 @@ internal sealed class WorldHover(ITargetManager targets)
 {
     public WorldTarget Read()
         => targets.MouseOverTarget is not { } under ? default
-            : WorldTargets.KindOf((byte)under.ObjectKind, under.SubKind) is var kind && kind == WorldKind.Monster
-                ? new WorldTarget(kind, under is ICharacter monster ? monster.NameId : 0, 0)
-                : new WorldTarget(kind, under.BaseId, under.EntityId);
+            : (WorldTargets.KindOf((byte)under.ObjectKind, under.SubKind), under as ICharacter) switch
+            {
+                (WorldKind.Monster, var monster) => new WorldTarget(WorldKind.Monster, monster?.NameId ?? 0, 0),
+                (WorldKind.Player, { } rider) => new WorldTarget(
+                    WorldKind.Player, rider.BaseId, rider.EntityId, rider.CurrentMount?.RowId ?? 0, GameStateReader.Accessory(rider.Address), rider.Name.TextValue, rider.ClassJob.RowId), // R-2480
+                var (kind, _) => new WorldTarget(kind, under.BaseId, under.EntityId),
+            };
 }

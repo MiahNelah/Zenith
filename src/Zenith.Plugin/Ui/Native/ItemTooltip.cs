@@ -84,6 +84,16 @@ internal sealed unsafe class ItemTooltip : IDisposable
     /// <summary>R-2440: as the game gives it; the last one may stay once the mouse has left it.</summary>
     public ulong Hovered => gui.HoveredItem;
 
+    /// <summary>R-2470: the name of the glamour of the item shown, empty for none. Only read.</summary>
+    public string Glamour
+    {
+        get
+        {
+            var detail = Shown ? (AddonItemDetail*)window.Address : null;
+            return detail == null ? string.Empty : new ReadOnlySeStringSpan(detail->GlamourItemName.AsSpan()).ExtractText();
+        }
+    }
+
     /// <summary>On the game's thread. The game writes the text again at the next item.</summary>
     public void Dispose()
     {
