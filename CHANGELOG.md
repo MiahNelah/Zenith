@@ -2,6 +2,15 @@
 
 Le texte d'une version devient sa note de livraison sur GitHub et dans l'installateur de plugins.
 
+## 0.8.0
+
+- Liste de souhaits : le bouton « Budget » additionne, devise par devise, ce qu'il faut pour tout acheter, ce que vous possédez et ce qui manque ; un clic sur une devise montre les souhaits et leurs vendeurs / Wishlist: the "Budget" button adds up, currency by currency, what it takes to buy everything, what you own and what is missing; click a currency to see the wishes and their vendors
+- Quêtes : d'autres conditions sont prises en compte avant de dire une quête disponible (rang de commandes spéciales, réputation, grade de grande compagnie, rang de l'île et de la Résistance, sorts de mage bleu, quêtes préalables cachées) ; la fiche les affiche avec votre avancement / Quests: more conditions are checked before a quest is shown as available (custom delivery rank, reputation, Grand Company rank, island and Resistance ranks, blue magic spells, hidden previous quests); the sheet shows them with your progress
+- À savoir : le rang de l'île, celui de la Résistance et le niveau de savoir ne se lisent que sur place ; les quêtes concernées restent verrouillées tant que Zenith ne les a pas vus / Please note: the island rank, the Resistance rank and the knowledge level can only be read on the spot; the quests that need them stay locked until Zenith has seen them
+- Des quêtes qui s'ouvrent pendant la précédente ne sont plus dites verrouillées / Quests that open while the previous one is under way are no longer shown as locked
+- Carnet d'exploration : les points de vue 21 à 80 d'A Realm Reborn sont indiqués comme fermés, et absents du journal de bord, tant que les 20 premiers ne sont pas terminés / Sightseeing log: vistas 21 to 80 of A Realm Reborn are shown as closed, and left out of the logbook, until the first 20 are complete
+- Raccourci au survol : sur une pièce miragée, il demande quel objet ouvrir ; sur un joueur en selle ou avec un accessoire de mode, il propose de l'examiner ou d'ouvrir la fiche de sa monture ou de son accessoire / Shortcut on hover: on a glamoured piece, it asks which item to open; on a player riding a mount or using a fashion accessory, it offers to examine them or to open the sheet of the mount or accessory
+
 ## 0.7.0
 
 - Le raccourci de Zenith ouvre la fiche de ce que vous survolez : objets, montures, mascottes et autres éléments de collection dans les fenêtres du jeu, lignes et cartes de Zenith / The Zenith shortcut opens the sheet of what you hover: items, mounts, minions and other collection elements in the game's windows, lists and cards of Zenith
